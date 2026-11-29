@@ -54,17 +54,23 @@ export default function Agency({ onCinema }: { onCinema: () => void }) {
         if (preference.matches || document.hidden) continue;
 
         group.querySelectorAll<HTMLElement>('[data-agency-beat]').forEach((part, index) => {
-          const isLight = part.dataset.agencyBeat === 'light';
-          const animation = part.animate(isLight ? [
+          const beat = part.dataset.agencyBeat;
+          const openingRule = beat === 'rule';
+          const light = beat === 'light';
+          let frames: Keyframe[] = [
+            { transform: 'translateY(12px)', opacity: 0.72 },
+            { transform: 'translateY(0)', opacity: 1 },
+          ];
+          if (openingRule) frames = [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }];
+          if (light) frames = [
             { transform: 'translateX(-12%)', opacity: 0 },
             { opacity: 0.7, offset: 0.48 },
             { transform: 'translateX(12%)', opacity: 0 },
-          ] : [
-            { transform: 'translateY(12px)', opacity: 0.72 },
-            { transform: 'translateY(0)', opacity: 1 },
-          ], {
-            duration: isLight ? 960 : 460,
-            delay: isLight ? 0 : index * 65,
+          ];
+          const animation = part.animate(frames, {
+            duration: openingRule ? 780 : light ? 960 : 460,
+            delay: openingRule || light ? 0 : index * 65,
+            fill: light ? 'none' : 'backwards',
             easing: 'cubic-bezier(.22,1,.36,1)',
           });
           animations.add(animation);
@@ -146,6 +152,7 @@ export default function Agency({ onCinema }: { onCinema: () => void }) {
             <div className="hero-art-light" data-agency-beat="light" />
           </div>
           <div className="hero-grid-lines" aria-hidden="true" />
+          <div className="hero-keyline" data-agency-beat="rule" aria-hidden="true" />
           <div className="hero-copy">
             <p className="eyebrow" data-agency-beat><span className="eyebrow-line" /> Independent AI automation studio</p>
             <h1><span className="hero-title-line" data-agency-beat>The architecture</span>{' '}<span className="hero-title-line" data-agency-beat>of <em>better work.</em></span></h1>
@@ -195,7 +202,7 @@ export default function Agency({ onCinema }: { onCinema: () => void }) {
 
         <section className="section booking-section" id="site-book"><div className="booking-art" aria-hidden="true"><img src="assets/frames/10.webp" alt="" loading="lazy" /></div><div><p className="eyebrow">Let’s make room for better work</p><h2>Bring the bottleneck.<br />We’ll bring<br /><em>a fresh perspective.</em></h2><p className="section-intro">Tell us what takes too much time. We’ll start with a focused workflow conversation and see where automation can help.</p><a className="booking-email" href="mailto:ramonvallejerajr@gmail.com">ramonvallejerajr@gmail.com</a><p className="booking-note">A direct conversation with the engineer building your system.</p></div><div className="booking-panel"><h3>Start a conversation</h3><p>Share a little about your workflow.</p>{!webhook ? <div className="email-fallback"><span className="contact-symbol" aria-hidden="true">✉</span><h4>Let’s start with an email.</h4><p>Tell Ramon about your business, the tools you use, and the task you would love to stop doing manually.</p><a className="button" href="mailto:ramonvallejerajr@gmail.com?subject=Let%E2%80%99s%20talk%20about%20automation">Email Ramon</a><span>Your workflow, your questions, a direct reply.</span></div> : formState === 'success' ? <div className="form-success" role="status"><h4>Your request was delivered.</h4><p>Thanks for sharing your workflow. Ramon will review your request and follow up by email.</p><button type="button" className="text-link" onClick={() => setFormState('idle')}>Send another request</button></div> : <form onSubmit={submit}><div className="form-row"><label>Your name<input name="name" autoComplete="name" required maxLength={100} /></label><label>Work email<input name="email" type="email" autoComplete="email" required maxLength={254} /></label></div><label>Company <span>(optional)</span><input name="company" autoComplete="organization" maxLength={200} /></label><label>What would you like to simplify?<textarea name="notes" required rows={4} maxLength={3000} placeholder="Our tools, our process, and where things get stuck…" /></label><label className="honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label><p className="form-privacy">We use these details to respond to your enquiry. Please leave out passwords, credentials, or sensitive customer information.</p>{error && <p role="alert" className="form-error">{error}</p>}<button className="button" type="submit" disabled={formState === 'sending'}>{formState === 'sending' ? 'Sending your request…' : 'Request a conversation'}</button><a className="form-email" href="mailto:ramonvallejerajr@gmail.com">Prefer email? Contact Ramon directly.</a></form>}</div></section>
       </main>
-      <footer className="agency-footer"><div className="footer-top"><a className="agency-brand" href="#agency-top"><Mark /><span>raijuu<span className="brand-sub">AI AUTOMATION</span></span></a><p>Less friction. More possibility.</p><a href="#agency-top">Back to top</a></div><div className="footer-bottom"><span>© {CURRENT_YEAR} Raijuu. Thoughtfully engineered.</span><button type="button" onClick={onCinema}>Visit the 3D cinema</button><a href="https://ramonvallejera.com/" target="_blank" rel="noreferrer">ramonvallejera.com</a></div></footer>
+      <footer className="agency-footer"><div className="footer-keyline" aria-hidden="true" /><div className="footer-top"><a className="agency-brand" href="#agency-top"><Mark /><span>raijuu<span className="brand-sub">AI AUTOMATION</span></span></a><p>Less friction. More possibility.</p><a href="#agency-top">Back to top</a></div><nav className="footer-links" aria-label="Footer navigation"><a href="#site-systems">What we build</a><a href="#site-portfolio">Selected work</a><a href="#site-process">Our approach</a><a href="#site-book">Start a conversation</a></nav><div className="footer-bottom"><span>© {CURRENT_YEAR} Raijuu. Thoughtfully engineered.</span><button type="button" onClick={onCinema}>Visit the 3D cinema</button><a href="https://ramonvallejera.com/" target="_blank" rel="noreferrer">ramonvallejera.com</a></div></footer>
     </div>
   );
 }

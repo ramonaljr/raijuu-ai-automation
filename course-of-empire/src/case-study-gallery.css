@@ -1,0 +1,86 @@
+/* Case studies are presented as source material, with the featured workflow at full width. */
+.agency-page .section-applications {
+  max-width: none;
+  background: #14100d;
+  border-block: 1px solid #c2a46840;
+  padding-inline: max(5vw, calc((100% - 1440px) / 2));
+}
+
+.agency-page .case-archive-intro { margin-bottom: clamp(1.75rem, 4vw, 3.5rem); }
+.agency-page .case-archive-intro h2 { font-size: clamp(3.25rem, 6vw, 6.4rem); }
+.agency-page .case-archive-intro > p { max-width: 30rem; }
+.agency-page .case-archive-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  padding: .75rem 0;
+  border-block: 1px solid #c2a46840;
+  margin-bottom: 1.5rem;
+}
+.agency-page .case-archive-controls .filter-group { margin: 0; }
+.agency-page .case-archive-controls .portfolio-count { margin: 0; font-size: .875rem; }
+.agency-page .case-archive-controls button { min-height: 44px; }
+.agency-page .case-archive-controls button[aria-pressed='true'] { background: #d8c399; border-color: #d8c399; color: #18100a; }
+
+.agency-page .section-applications .case-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: stretch;
+  background: #1b1510;
+  border-color: #c2a46870;
+}
+.agency-page .case-featured .case-preview {
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3.5vw, 3rem);
+  background: radial-gradient(ellipse at 50% 45%, #eee6d539, transparent 75%), #241f1a;
+  width: 100%;
+  margin: 0;
+  min-height: 16rem;
+  border: 0;
+  border-right: 1px solid #c2a46850;
+}
+.agency-page .case-featured .case-preview img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: contain;
+  border: 1px solid #c2a46880;
+  filter: none;
+  box-shadow: 0 16px 34px #0008;
+}
+.agency-page .case-featured .case-preview:hover img { transform: scale(1.025); }
+.agency-page .case-featured .application-body { padding: clamp(1.25rem, 3.4vw, 3.25rem); }
+.agency-page .case-featured .application-body h3 {
+  font-size: clamp(2rem, 3.2vw, 3.6rem);
+  text-wrap: balance;
+}
+.agency-page .case-featured .application-body > p:not(.case-category) {
+  display: block;
+  margin-bottom: 1.3rem;
+}
+.agency-page .section-applications .case-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1.5rem;
+  gap: 1.35rem;
+}
+.agency-page .case-index .case-preview img { height: auto; aspect-ratio: 2 / 1; }
+.agency-page .case-index .application-body > p:not(.case-category) { -webkit-line-clamp: 3; }
+
+@media (max-width: 720px) {
+  .agency-page .section-applications .case-featured, .agency-page .section-applications .case-index { grid-template-columns: 1fr; }
+  .agency-page .case-featured .case-preview { min-height: 0; border-right: 0; border-bottom: 1px solid #c2a46850; }
+  .agency-page .section-applications { padding-inline: 22px; }
+  .agency-page .case-archive-intro h2 { font-size: clamp(2.65rem, 9vw, 4.5rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .agency-page .case-featured .case-preview img { animation: case-print-reveal 480ms ease-out; }
+  @keyframes case-print-reveal {
+    from { opacity: .72; clip-path: inset(0 8%); }
+    to { opacity: 1; clip-path: inset(0); }
+  }
+}
