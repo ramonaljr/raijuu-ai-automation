@@ -1,69 +1,53 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Agency from './Agency';
 import { startCinema } from './cinema';
 
 export default function App() {
-  const [siteOpen, setSiteOpen] = useState(true);
+  const [siteOpen, setSiteOpen] = useState(false);
   const agencyScroll = useRef(0);
   const cinemaScroll = useRef(0);
   const cinemaTrigger = useRef<HTMLElement | null>(null);
-  const agencyDestination = useRef<string | undefined>(undefined);
-  const hasOpenedCinema = useRef(false);
 
-  useLayoutEffect(() => {
-    document.body.classList.toggle('agency-active', siteOpen);
-    if (siteOpen) {
-      document.body.classList.remove('is-loading', 'is-locked');
-      document.dispatchEvent(new CustomEvent('cinema-visibility', { detail: false }));
-      if (!hasOpenedCinema.current) {
-        const hash = window.location.hash.slice(1);
-        const target = document.getElementById(hash);
-        if (target?.closest('.agency-shell')) target.scrollIntoView();
-        return;
-      }
-
-      const section = agencyDestination.current;
-      agencyDestination.current = undefined;
-      const target = section ? document.getElementById(section) : null;
-      if (target) {
-        target.scrollIntoView();
-        target.focus({ preventScroll: true });
-      } else {
-        window.scrollTo({ top: agencyScroll.current, behavior: 'instant' });
-        (cinemaTrigger.current ?? document.getElementById('agency-main'))?.focus({ preventScroll: true });
-      }
-      return;
-    }
-
-    const entered = document.getElementById('preloader')?.classList.contains('is-done');
-    if (!entered) document.body.classList.add('is-loading');
-    window.scrollTo({ top: cinemaScroll.current, behavior: 'instant' });
+  useEffect(() => {
+    // Preserve the original cinema-first arrival after React mounts its stage.
     startCinema();
-    document.dispatchEvent(new CustomEvent('cinema-visibility', { detail: true }));
-
-    const unsupported = document.getElementById('noGl')?.classList.contains('is-on');
-    document.querySelector<HTMLButtonElement>(unsupported ? '#noGl button' : entered ? '.header__about' : '.preloader__skip')?.focus({ preventScroll: true });
-  }, [siteOpen]);
+  }, []);
 
   const openSite = (section?: string) => {
     cinemaScroll.current = window.scrollY;
-    agencyDestination.current = section;
     const overlay = document.getElementById('overlay');
     if (overlay && !overlay.hidden) document.getElementById('ovClose')?.click();
     setSiteOpen(true);
+    document.body.classList.remove('is-loading', 'is-locked', 'has-cursor');
+    document.body.classList.add('agency-active');
+    document.dispatchEvent(new CustomEvent('cinema-visibility', { detail: false }));
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: agencyScroll.current, behavior: 'instant' });
+      if (section) document.getElementById(section)?.scrollIntoView();
+      else (cinemaTrigger.current ?? document.getElementById('agency-main'))?.focus({ preventScroll: true });
+    });
   };
 
   const closeSite = () => {
     agencyScroll.current = window.scrollY;
     cinemaTrigger.current = document.activeElement as HTMLElement;
-    hasOpenedCinema.current = true;
     setSiteOpen(false);
+    document.body.classList.remove('agency-active');
+    requestAnimationFrame(() => {
+      window.scrollTo(0, cinemaScroll.current);
+      startCinema();
+      document.dispatchEvent(new CustomEvent('cinema-visibility', { detail: true }));
+      const entered = document.getElementById('preloader')?.classList.contains('is-done');
+      if (!entered) document.body.classList.add('is-loading');
+      const unsupported = document.getElementById('noGl')?.classList.contains('is-on');
+      document.querySelector<HTMLButtonElement>(unsupported ? '#noGl button' : entered ? '.header__about' : '.preloader__skip')?.focus({ preventScroll: true });
+    });
   };
 
   return (
     <>
       <div className="agency-shell" hidden={!siteOpen}><Agency onCinema={closeSite} /></div>
-      <div className={siteOpen ? "cinema-shell is-agency-hidden" : "cinema-shell"} inert={siteOpen} aria-hidden={siteOpen}>
+      <div className={siteOpen ? "cinema-shell is-agency-background" : "cinema-shell"} inert={siteOpen} aria-hidden={siteOpen}>
       {/* Preloader */}
       <div className="preloader" id="preloader" role="status" aria-live="polite">
         <p className="preloader__top caps">Raijuu — AI Automation</p>
