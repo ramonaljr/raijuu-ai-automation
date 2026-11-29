@@ -9,7 +9,7 @@ export default function CaseStudyGallery() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const filtered = CASE_STUDIES.filter(study => category === 'All' || study.category === category);
-  const visible = category === 'All' && !expanded ? filtered.slice(0, 6) : filtered;
+  const visible = category === 'All' && !expanded ? filtered.slice(0, 3) : filtered;
 
   useEffect(() => {
     if (!active || !dialogRef.current) return;
@@ -24,7 +24,7 @@ export default function CaseStudyGallery() {
   }, [active]);
 
   return <>
-    <div className="section-heading"><div><p className="eyebrow">Selected work · {CASE_STUDIES.length} case studies</p><h2>Systems built.<br /><em>Decisions explained.</em></h2></div><div><p>Documented automation builds across n8n, Make, and Zapier. Each uses a fictional client scenario, with workflow screenshots and source code you can explore.</p><div className="filter-group" aria-label="Filter case studies">{['All', 'Finance', 'Sales', 'Support', 'HR', 'Operations'].map(item => <button key={item} type="button" aria-pressed={category === item} className={category === item ? 'active' : ''} onClick={() => setCategory(item)}>{item}</button>)}</div></div></div>
+    <div className="section-heading"><div><p className="eyebrow">Selected work</p><h2>Explore the builds.</h2></div><div><p>Documented automation builds across n8n, Make, and Zapier. Each uses a fictional client scenario, with workflow screenshots and source code you can explore.</p><div className="filter-group" aria-label="Filter case studies">{['All', 'Finance', 'Sales', 'Support', 'HR', 'Operations'].map(item => <button key={item} type="button" aria-pressed={category === item} className={category === item ? 'active' : ''} onClick={() => setCategory(item)}>{item}</button>)}</div></div></div>
     <p className="portfolio-count" aria-live="polite">Showing {visible.length} of {filtered.length} {category === 'All' ? 'case studies' : `${category.toLowerCase()} builds`}</p>
     <div className="application-grid">{visible.map(study => <article className="application-card case-card" key={study.slug}>
       <button className="case-preview" type="button" onClick={() => setActive(study)} aria-label={`View ${study.title} case study`}><img src={study.image} alt={`${study.platform} workflow canvas for ${study.title}`} width="1440" height="720" loading="lazy" /><span className="case-preview-label">View the workflow</span><span className="case-platform">{study.platform}</span></button>

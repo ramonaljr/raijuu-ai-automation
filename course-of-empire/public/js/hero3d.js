@@ -1026,7 +1026,9 @@ function project(cx, cy, cz, u0, v0, Fs) {
 const pointer = { x: 0, y: 0, sx: 0, sy: 0, px: -100, py: -100, seen: false, onUI: false };
 const cursor = $('#cursor');
 if (finePointer) {
-  document.documentElement.classList.add('has-cursor');
+  const syncCursor = () => document.documentElement.classList.toggle('has-cursor', !document.body.classList.contains('agency-active'));
+  document.addEventListener('cinema-visibility', syncCursor);
+  syncCursor();
   window.addEventListener('pointermove', (e) => {
     pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
     pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
@@ -1528,7 +1530,7 @@ const SOUND_TRACKS = [
 ];
 const Sound = (() => {
   let on = true, ctx = null, master = null;
-  let visible = true;
+  let visible = !document.body.classList.contains('agency-active');
   document.addEventListener('cinema-visibility', (event) => {
     visible = event.detail;
     if (master) master.gain.setTargetAtTime(on && visible && !document.hidden ? SOUND_MASTER : 0, ctx.currentTime, 0.1);
@@ -1579,8 +1581,7 @@ const Sound = (() => {
 })();
 
 /* ---------- Start: load everything behind the preloader, then Enter ---------- */
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-window.scrollTo(0, 0);
+if (!document.body.classList.contains('agency-active')) window.scrollTo(0, 0);
 const pre = el('preloader'), preCount = el('preCount'), preStatus = el('preStatus');
 const arrived = [];     // share of each file downloaded, 0…1
 function track(promise) { const k = arrived.push(0) - 1; return promise.then((v) => { arrived[k] = 1; return v; }); }

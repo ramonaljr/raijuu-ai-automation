@@ -1,179 +1,235 @@
-import { useEffect, useRef, useState } from 'react';
-import type { FormEvent } from 'react';
-import SystemGraphic from './SystemGraphic';
+import { useRef, useState } from 'react';
+import AuditPanel from './AuditPanel';
 import CaseStudyGallery from './CaseStudyGallery';
-import { SystemsGallery, DeliveryJourney, EngagementEntrances } from './CinematicSections';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-const FAQS = [
-  ['Where should we start?', 'Start with one frequent, measurable bottleneck. In the workflow audit, we map your current process, identify the handoffs, and agree on what a useful first build would look like.'],
-  ['Can you work with our existing tools?', 'We start with your current stack and check the available APIs, webhooks, permissions, and data access before recommending an approach. You do not need to replace everything to automate one process.'],
-  ['Who owns the workflows and code?', 'The intended handover includes workflows, code, configuration notes, and recovery instructions in your own accounts. The exact deliverables and access arrangements are agreed in the project scope.'],
-  ['How do you handle sensitive data?', 'We agree on data access, retention, and review requirements before a build. Hosting and model choices depend on those requirements; human approval can be kept around sensitive actions.'],
-  ['What happens after launch?', 'We document the workflow, make failures visible, and walk your team through operating it. Ongoing support and monitoring can be scoped separately around your needs.'],
+const SERVICES = [
+  {
+    title: 'Sales & support',
+    description: 'Route new enquiries, follow up with leads, and give your support team the context to pick up a conversation.',
+    examples: 'Lead qualification · Customer support · CRM follow-up',
+  },
+  {
+    title: 'Operations',
+    description: 'Connect the tools your team already uses. Move information between them, assign work, and flag missed handoffs.',
+    examples: 'Intake · Onboarding · Internal approvals',
+  },
+  {
+    title: 'Finance & documents',
+    description: 'Pull the details out of invoices and documents, check them against your records, and send exceptions for review.',
+    examples: 'Invoice processing · Document intake · Payment reminders',
+  },
 ];
 
-function Mark({ small = false }: { small?: boolean }) {
-  return <svg className={small ? 'brand-mark small' : 'brand-mark'} viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke="currentColor" strokeOpacity=".5" /><circle cx="20" cy="20" r="4" fill="currentColor" /></svg>;
+const INVOICE_STEPS = [
+  {
+    label: 'Receive',
+    title: 'The invoice arrives.',
+    description: 'n8n picks up an invoice from Gmail and checks whether it has already been seen. Duplicate files stop here.',
+    tool: 'Gmail',
+    record: [['Input', 'Invoice PDF'], ['Check', 'Duplicate file'], ['Next', 'Read the invoice']],
+  },
+  {
+    label: 'Match',
+    title: 'The details are checked.',
+    description: 'AI reads the PDF. Fixed rules compare the extracted details against the purchase order and delivery record in Airtable.',
+    tool: 'OpenAI + Airtable',
+    record: [['Input', 'Extracted invoice fields'], ['Check', 'Order and delivery match'], ['Next', 'Route for review']],
+  },
+  {
+    label: 'Approve',
+    title: 'A person makes the call.',
+    description: 'Matching invoices go to the budget owner in Slack. Invoices with discrepancies go to accounts payable for review.',
+    tool: 'Slack',
+    record: [['Input', 'Invoice and match results'], ['Check', 'Human approval'], ['Next', 'Post if approved']],
+  },
+  {
+    label: 'Record',
+    title: 'The outcome is logged.',
+    description: 'Approved invoices become bills in QuickBooks. The workflow logs the result so finance can see what happened to each invoice.',
+    tool: 'QuickBooks',
+    record: [['Input', 'Approval decision'], ['Action', 'Create approved bill'], ['Output', 'Audit log']],
+  },
+];
+
+const PROCESS = [
+  { title: 'Map the work', description: 'Walk through one real example together. We identify the handoffs, the exceptions, and what a successful first build would do.' },
+  { title: 'Build and test', description: 'We connect your tools, encode your rules, and test with representative inputs. Your team reviews the result before launch.' },
+  { title: 'Hand it over', description: 'You get the workflow in your own accounts, with documentation and recovery steps. Ongoing support can be scoped separately.' },
+];
+
+const FAQS = [
+  ['Do we need to replace our tools?', 'We start with the tools you already use and check their APIs, permissions, and data access before proposing a build.'],
+  ['Where does AI fit in?', 'AI can read messy inputs like emails, documents, and support requests. We use explicit rules for predictable decisions and route sensitive actions to a person for review.'],
+  ['Who owns the workflow?', 'The intended handover includes the workflow, code, configuration notes, and recovery instructions in your accounts. We agree on exact deliverables and access before the build.'],
+  ['What happens after launch?', 'We document the workflow, show your team how to run it, and make failures visible. Monitoring, maintenance, and further builds are available by agreement.'],
+];
+
+function Wordmark() {
+  return (
+    <a className="agency-brand" href="#site-top" aria-label="Raijuu home">
+      <span className="brand-bolt" aria-hidden="true" />
+      <span>raijuu<span className="brand-sub">Automation studio</span></span>
+    </a>
+  );
+}
+
+function WorkflowExample() {
+  const [active, setActive] = useState(0);
+  const step = INVOICE_STEPS[active];
+
+  return (
+    <section className="workflow-section agency-wrap" aria-labelledby="workflow-title">
+      <div className="workflow-intro">
+        <p className="eyebrow">Workflow walkthrough</p>
+        <h2 id="workflow-title">Follow an invoice.</h2>
+        <p>See how a documented n8n build takes an invoice from inbox to approved bill in a sample construction finance workflow.</p>
+      </div>
+      <div className="workflow-view">
+        <div className="workflow-controls" role="group" aria-label="Invoice workflow steps">
+          {INVOICE_STEPS.map((item, index) => (
+            <button key={item.label} type="button" aria-pressed={index === active} onClick={() => setActive(index)}>
+              {item.label}
+            </button>
+          ))}
+        </div>
+        <div className="workflow-stage" aria-live="polite" aria-atomic="true">
+          <div className="workflow-copy" key={step.label}>
+            <p className="workflow-tool">{step.tool}</p>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </div>
+          <dl className="workflow-record">
+            {step.record.map(([label, value]) => (
+              <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export default function Agency({ onCinema }: { onCinema: () => void }) {
-  const pageRef = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [team, setTeam] = useState(8);
-  const [hours, setHours] = useState(5);
-  const [cost, setCost] = useState(30);
-  const [formState, setFormState] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
-  const [error, setError] = useState('');
-  const webhook = import.meta.env.VITE_AUDIT_WEBHOOK_URL?.trim();
-  const hoursSaved = team * hours * 0.65;
-  const savings = Math.round(hoursSaved * cost * 50);
-  const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-
-  useEffect(() => {
-    const page = pageRef.current;
-    if (!page) return;
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const animations = new Map<Element, Animation>();
-    const reset = () => {
-      for (const animation of animations.values()) animation.cancel();
-      animations.clear();
-    };
-    const sections = page.querySelectorAll('main > section, .agency-footer');
-    const backgroundObserver = new IntersectionObserver(entries => {
-      for (const entry of entries) entry.target.classList.toggle('motion-in-view', entry.isIntersecting);
-    });
-    sections.forEach(section => backgroundObserver.observe(section));
-    const observer = new IntersectionObserver(entries => {
-      if (preference.matches) return;
-      for (const entry of entries) {
-        const target = entry.target as HTMLElement;
-        // A hidden agency must not animate while the cinema owns the screen.
-        if (!target.getClientRects().length) continue;
-        const leavingUp = entry.boundingClientRect.top < 0;
-        const previous = animations.get(target);
-        const entering = entry.isIntersecting && entry.intersectionRatio >= 0.12;
-        if (!entering && !previous) continue;
-        previous?.cancel();
-        const distance = entering ? 30 : leavingUp ? -24 : 24;
-        const animation = target.animate(entering ? [
-          { opacity: 0, transform: `translateY(${leavingUp ? -30 : distance}px)`, filter: 'blur(5px)' },
-          { opacity: 1, transform: 'translateY(0)', filter: 'blur(0px)' },
-        ] : [
-          { opacity: 1, transform: 'translateY(0)', filter: 'blur(0px)' },
-          { opacity: 0, transform: `translateY(${distance}px)`, filter: 'blur(4px)' },
-        ], { duration: entering ? 850 : 450, easing: 'cubic-bezier(.2,.7,.2,1)', fill: entering ? 'none' : 'both' });
-        animations.set(target, animation);
-      }
-    }, { threshold: [0, 0.12] });
-    page.querySelectorAll('.cinematic-heading, .gallery-exhibit, .journey-step, .engagement-entrance, .interlude-frame, .studio-manifesto, .hero-copy, .cinema-invite, .hero-bottom, .stack-strip, .section-heading, .service-row, .application-card, .cinema-feature-copy, .process-grid article, .engagement-section article, .calculator-section > div, .founder-section > div, .founder-section > figure, .faq-section > div, .booking-section > div:not(.booking-art), .process-illustration, .footer-top, .footer-bottom').forEach(target => observer.observe(target));
-    const galleryObserver = new MutationObserver(() => {
-      page.querySelectorAll('.application-card').forEach(target => observer.observe(target));
-    });
-    const gallery = page.querySelector('.application-grid');
-    if (gallery) galleryObserver.observe(gallery, { childList: true });
-    preference.addEventListener('change', reset);
-    const syncVisibility = () => page.classList.toggle('motion-paused', document.hidden);
-    document.addEventListener('visibilitychange', syncVisibility);
-    syncVisibility();
-    return () => {
-      observer.disconnect();
-      galleryObserver.disconnect();
-      backgroundObserver.disconnect();
-      preference.removeEventListener('change', reset);
-      document.removeEventListener('visibilitychange', syncVisibility);
-      reset();
-    };
-  }, []);
-
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (formState === 'sending') return;
-    if (!webhook) {
-      setError('Online requests are unavailable. Please email Ramon using the link below.');
-      setFormState('error');
-      return;
-    }
-    const form = event.currentTarget;
-    const values = Object.fromEntries(new FormData(form));
-    if (!String(values.name).trim()) {
-      setError('Please enter your name.');
-      return;
-    }
-    if (values.website) return;
-    setFormState('sending');
-    setError('');
-    try {
-      const response = await fetch(webhook, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...values, name: String(values.name).trim(), email: String(values.email).trim(), estimatedAnnualSavings: savings, bottleneck: 'Workflow audit', source: 'raijuu-landing' }),
-        signal: AbortSignal.timeout(15000),
-      });
-      if (!response.ok) throw new Error('Delivery failed');
-      setFormState('success');
-      form.reset();
-    } catch {
-      setError('Your request could not be delivered. Please try again or email Ramon directly.');
-      setFormState('error');
-    }
-  }
+  const menuToggle = useRef<HTMLButtonElement>(null);
 
   return (
-    <div className="agency-page" ref={pageRef}>
-      <a className="skip-link" href="#agency-main">Skip to content</a>
-      <header className="agency-nav">
-        <a className="agency-brand" href="#agency-top" aria-label="Raijuu home"><Mark /><span>raijuu<span className="brand-sub">AI AUTOMATION</span></span></a>
-        <button className="mobile-toggle" type="button" aria-expanded={menuOpen} aria-controls="agency-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close menu' : 'Menu'}<span aria-hidden="true">{menuOpen ? '−' : '+'}</span></button>
-        <nav id="agency-navigation" className={menuOpen ? 'agency-navigation is-open' : 'agency-navigation'} aria-label="Main navigation" onClick={() => setMenuOpen(false)} onKeyDown={event => { if (event.key === 'Escape') { setMenuOpen(false); document.querySelector<HTMLButtonElement>('.mobile-toggle')?.focus(); } }}>
-          <a href="#site-systems">What we build</a><a href="#site-portfolio">Selected work</a><a href="#site-process">Our approach</a>
-          <button className="nav-cinema" type="button" onClick={onCinema}><span className="play-icon" aria-hidden="true">▷</span> The cinema</button>
-          <a className="button button-small" href="#site-book">Let’s talk</a>
-        </nav>
+    <div className="agency-page" id="site-top">
+      <a className="agency-skip" href="#agency-main">Skip to content</a>
+      <header className="agency-header">
+        <div className="agency-wrap agency-nav">
+          <Wordmark />
+          <button ref={menuToggle} className="mobile-toggle" type="button" aria-expanded={menuOpen} aria-controls="agency-navigation" onClick={() => setMenuOpen(!menuOpen)}>
+            {menuOpen ? 'Close menu' : 'Menu'}
+          </button>
+          <nav className="agency-navigation" id="agency-navigation" data-open={menuOpen} aria-label="Main navigation" onKeyDown={event => {
+            if (event.key === 'Escape' && menuOpen) {
+              setMenuOpen(false);
+              menuToggle.current?.focus();
+            }
+          }}>
+            <a href="#site-systems" onClick={() => setMenuOpen(false)}>Services</a>
+            <a href="#site-portfolio" onClick={() => setMenuOpen(false)}>Work</a>
+            <a href="#site-process" onClick={() => setMenuOpen(false)}>Approach</a>
+            <button type="button" className="nav-cinema" onClick={onCinema}>3D Cinema</button>
+            <a className="button button-small" href="#site-book" onClick={() => setMenuOpen(false)}>Request an audit</a>
+          </nav>
+        </div>
       </header>
 
       <main id="agency-main" tabIndex={-1}>
-        <section className="agency-hero" id="agency-top">
-          <div className="hero-art" aria-hidden="true"><img src="assets/hall/plate.webp" alt="" width="2688" height="1512" fetchPriority="high" /></div>
-          <div className="hero-grid-lines" aria-hidden="true" />
-          <div className="hero-copy">
-            <p className="eyebrow"><span className="eyebrow-line" /> Independent automation studio</p>
-            <h1>The architecture<br />of <em>better work.</em></h1>
-            <p className="hero-description">Thoughtful AI systems for the work between the work. We connect your tools, simplify your operations, and give your team room to move.</p>
-            <div className="hero-actions"><a className="button" href="#site-book">Find your first automation</a><a className="text-link" href="#site-systems">Explore what we build</a></div>
-            <div className="hero-signature"><span className="signature-rule" /> Built around your business. Owned by you.</div>
+        <section className="agency-hero" aria-labelledby="agency-title">
+          <div className="hero-image" aria-hidden="true">
+            <img src="assets/agency/storm.webp" alt="" width="1440" height="960" fetchPriority="high" />
           </div>
-          <button className="cinema-invite" type="button" onClick={onCinema}><span className="cinema-play" aria-hidden="true">▷</span><span><span className="eyebrow">A different perspective</span><strong>Step into the cinema</strong><span className="cinema-invite-meta">An interactive 3D journey through change</span></span></button>
-          <div className="hero-bottom"><span>Systems with intention.</span><span>Philippines · Working worldwide</span><a href="#site-systems">Discover the studio</a></div>
+          <div className="agency-wrap hero-content">
+            <p className="eyebrow">Independent AI automation studio</p>
+            <h1 id="agency-title">The architecture<br /> of <em>better work.</em></h1>
+            <p className="hero-description">We build AI automations for the work your team keeps doing by hand, from following up with leads to processing invoices.</p>
+            <div className="hero-actions">
+              <a className="button" href="#site-book">Request a workflow audit</a>
+              <a className="button button-outline" href="#site-portfolio">See what we’ve built</a>
+            </div>
+          </div>
         </section>
 
-        <section className="studio-interlude" aria-label="From complexity to clarity"><div className="interlude-gallery">{['01', '05', '09', '13'].map((frame, index) => <figure className="interlude-frame" key={frame}><img src={`assets/frames/${frame}.webp`} alt="" loading="lazy" width="450" height="650" /><figcaption>{['The work', 'The friction', 'The shift', 'The possibility'][index]}</figcaption></figure>)}</div><p className="studio-manifesto">The best systems don’t add more to your day.<br />They give you <em>something back.</em><span>Less chasing. Fewer handoffs. More room for the work you care about.</span></p></section>
+        <div className="agency-wrap tool-rail" aria-label="Tools we work with">
+          <span>Built around your tools</span>
+          <ul><li>n8n</li><li>Make</li><li>OpenAI</li><li>Claude</li><li>Postgres</li><li>Supabase</li></ul>
+        </div>
 
-        <section className="stack-strip" aria-label="Technology we work with"><span>Good systems.<br /><strong>Familiar tools.</strong></span><div>{['n8n', 'OpenAI', 'Claude', 'Make', 'Postgres', 'Supabase'].map(tool => <span key={tool}>{tool}</span>)}</div></section>
+        <section className="agency-wrap services-section" id="site-systems" aria-labelledby="services-title">
+          <div className="section-heading">
+            <div><p className="eyebrow">What we build</p><h2 id="services-title">Give routine work<br /> a better route.</h2></div>
+            <p>Start with a process that repeats often enough to get in your way. We connect the tools, build in checks, and give exceptions a clear owner.</p>
+          </div>
+          <div className="service-grid">
+            {SERVICES.map(service => (
+              <article key={service.title}>
+                <h3>{service.title}</h3><p>{service.description}</p>
+                <p className="service-examples">{service.examples}</p>
+              </article>
+            ))}
+          </div>
+        </section>
 
-        <SystemsGallery />
+        <WorkflowExample />
 
-        <section className="section section-applications" id="site-portfolio"><CaseStudyGallery /></section>
+        <section className="portfolio-section" id="site-portfolio" aria-label="Selected work">
+          <div className="agency-wrap"><CaseStudyGallery /></div>
+        </section>
 
-        <section className="cinema-feature" aria-labelledby="cinema-heading"><img src="assets/hall/painting.webp" alt="A classical painting of an empire at its height" loading="lazy" width="1200" height="700" /><div className="cinema-feature-copy"><p className="eyebrow">The Raijuu cinema</p><h2 id="cinema-heading">Every system<br />has a <em>turning point.</em></h2><p>Architecture. Friction. Autonomy. Explore the story behind the studio in an immersive, scroll-driven 3D experience.</p><button className="button button-light" type="button" onClick={onCinema}>Enter the 3D cinema <span aria-hidden="true">▷</span></button><span className="cinema-note">Sound optional · Best explored at your own pace</span></div></section>
+        <section className="agency-wrap process-section" id="site-process" aria-labelledby="process-title">
+          <div className="section-heading">
+            <div><p className="eyebrow">How we work</p><h2 id="process-title">One workflow.<br />A clear handover.</h2></div>
+            <p>Start with a focused project. Once it’s running, we can scope improvements, additional workflows, or ongoing support.</p>
+          </div>
+          <ol className="process-list">
+            {PROCESS.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.description}</p></li>)}
+          </ol>
+        </section>
 
-        <DeliveryJourney />
+        <section className="agency-wrap founder-section" aria-labelledby="founder-title">
+          <img src="assets/portraits/ramon-roman-general.jpg" alt="Illustrated portrait of Ramon Vallejera Jr" width="1024" height="1536" loading="lazy" />
+          <div>
+            <p className="eyebrow">Founder & engineer</p>
+            <h2 id="founder-title">Meet Ramon.</h2>
+            <p>I’m Ramon Vallejera Jr, the engineer behind Raijuu. I build and hand over workflows your team can understand, trace, and operate. I work from the Philippines with teams worldwide.</p>
+            <a className="text-link" href="https://ramonvallejera.com/" target="_blank" rel="noreferrer">Explore my portfolio</a>
+          </div>
+        </section>
 
-        <EngagementEntrances />
+        <section className="agency-wrap faq-section" aria-labelledby="faq-title">
+          <div><p className="eyebrow">Before you start</p><h2 id="faq-title">Common questions.</h2></div>
+          <div className="faq-list">
+            {FAQS.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
+          </div>
+        </section>
 
-        <section className="section calculator-section" id="site-roi"><div><p className="eyebrow">A useful starting point</p><h2>What could your<br />team <em>get back?</em></h2><p className="section-intro">Explore the value of time spent on repetitive work. A starting conversation, not a promise.</p><div className="range-fields">{[
-          { label: 'People on your team', value: team, max: 50, min: 1, unit: 'people', set: setTeam },
-          { label: 'Repetitive work per person', value: hours, max: 30, min: 1, unit: 'hours / week', set: setHours },
-          { label: 'Hourly time value (USD)', value: cost, max: 200, min: 10, unit: 'USD / hour', set: setCost },
-        ].map(({ label, value, max, min, unit, set }) => <label key={label} className="range-field"><span>{label}<strong>{value} <small>{unit}</small></strong></span><input type="range" min={min} max={max} value={value} onChange={e => set(Number(e.target.value))} /></label>)}</div></div><div className="calculator-result"><div className="value-orbit" aria-hidden="true"><span /><span /><span /></div><Mark /><span className="eyebrow">Potential annual time value</span><output aria-live="polite">{money.format(savings)}</output><p>About <strong>{Math.round(hoursSaved)} hours each week</strong> for work that needs your people.</p><div className="calculator-assumptions">Illustrative estimate: 65% of repetitive hours recovered over 50 working weeks. Excludes implementation, tools, and ongoing costs. Time value is not guaranteed cash savings.</div><a className="button" href="#site-book">Explore your opportunity</a></div></section>
+        <AuditPanel />
 
-        <section className="section founder-section" id="site-about"><figure className="founder-portrait"><img src="assets/portraits/ramon-roman-general.jpg" alt="Ramon Vallejera Jr in a Roman-inspired oil portrait with bronze armor and a laurel wreath" loading="lazy" width="1024" height="1536" /><figcaption>Ramon Vallejera Jr · Founder &amp; Engineer</figcaption></figure><div><p className="eyebrow">The person behind the systems</p><h2>Hi, I’m <em>Ramon.</em></h2><p className="founder-role">Ramon Vallejera Jr · AI Automation Engineer</p><p>I build around a simple principle: understand the work before automating it. Keep calculations exact, use AI for the messy inputs, and make the system easy to understand when something needs attention.</p><div className="founder-links"><a className="text-link" href="https://ramonvallejera.com/" target="_blank" rel="noreferrer">Explore my portfolio</a><span>Philippines · Remote worldwide</span></div></div></section>
-
-        <section className="section faq-section" id="site-faq"><div><p className="eyebrow">Before we begin</p><h2>Good questions.<br /><em>Clear answers.</em></h2><SystemGraphic variant="orbit" /></div><div className="faq-list">{FAQS.map(([question, answer]) => <details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></section>
-
-        <section className="section booking-section" id="site-book"><div className="booking-art" aria-hidden="true"><img src="assets/frames/10.webp" alt="" loading="lazy" /></div><div><p className="eyebrow">Let’s make room for better work</p><h2>Bring the bottleneck.<br />We’ll bring<br /><em>a fresh perspective.</em></h2><p className="section-intro">Tell us what takes too much time. We’ll start with a focused workflow conversation and see where automation can help.</p><a className="booking-email" href="mailto:ramonvallejerajr@gmail.com">ramonvallejerajr@gmail.com</a><p className="booking-note">A direct conversation with the engineer building your system.</p></div><div className="booking-panel"><h3>Start a conversation</h3><p>Share a little about your workflow.</p>{!webhook ? <div className="email-fallback"><span className="contact-symbol" aria-hidden="true">✉</span><h4>Let’s start with an email.</h4><p>Tell Ramon about your business, the tools you use, and the task you would love to stop doing manually.</p><a className="button" href="mailto:ramonvallejerajr@gmail.com?subject=Let%E2%80%99s%20talk%20about%20automation">Email Ramon</a><span>Your workflow, your questions, a direct reply.</span></div> : formState === 'success' ? <div className="form-success" role="status"><h4>Your request was delivered.</h4><p>Thanks for sharing your workflow. Ramon will review your request and follow up by email.</p><button type="button" className="text-link" onClick={() => setFormState('idle')}>Send another request</button></div> : <form onSubmit={submit}><div className="form-row"><label>Your name<input name="name" autoComplete="name" required maxLength={100} /></label><label>Work email<input name="email" type="email" autoComplete="email" required maxLength={254} /></label></div><label>Company <span>(optional)</span><input name="company" autoComplete="organization" maxLength={200} /></label><label>What would you like to simplify?<textarea name="notes" required rows={4} maxLength={3000} placeholder="Our tools, our process, and where things get stuck…" /></label><label className="honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label><p className="form-privacy">We use these details to respond to your enquiry. Please leave out passwords, credentials, or sensitive customer information.</p>{error && <p role="alert" className="form-error">{error}</p>}<button className="button" type="submit" disabled={formState === 'sending'}>{formState === 'sending' ? 'Sending your request…' : 'Request a conversation'}</button><a className="form-email" href="mailto:ramonvallejerajr@gmail.com">Prefer email? Contact Ramon directly.</a></form>}</div></section>
+        <section className="agency-wrap cinema-section" aria-labelledby="cinema-title">
+          <div className="cinema-feature">
+            <img src="assets/hall/painting.webp" alt="" width="1200" height="700" loading="lazy" />
+            <div>
+              <p className="eyebrow">The Raijuu cinema</p>
+              <h2 id="cinema-title">Course of Empire.</h2>
+              <p>An interactive 3D journey through architecture, friction, and autonomy.</p>
+              <button className="button button-outline" type="button" onClick={onCinema}>Enter the cinema</button>
+            </div>
+          </div>
+        </section>
       </main>
-      <footer className="agency-footer"><div className="footer-top"><a className="agency-brand" href="#agency-top"><Mark /><span>raijuu<span className="brand-sub">AI AUTOMATION</span></span></a><p>Less friction. More possibility.</p><a href="#agency-top">Back to top</a></div><div className="footer-bottom"><span>© {CURRENT_YEAR} Raijuu. Thoughtfully engineered.</span><button type="button" onClick={onCinema}>Visit the 3D cinema</button><a href="https://ramonvallejera.com/" target="_blank" rel="noreferrer">ramonvallejera.com</a></div></footer>
+
+      <footer className="agency-footer">
+        <div className="agency-wrap footer-content">
+          <Wordmark />
+          <p>© {CURRENT_YEAR} Raijuu</p>
+          <a className="text-link" href="mailto:ramonvallejerajr@gmail.com">Email Ramon</a>
+        </div>
+      </footer>
     </div>
   );
 }
