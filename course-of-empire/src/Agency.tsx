@@ -35,55 +35,62 @@ export default function Agency({ onCinema }: { onCinema: () => void }) {
     const page = pageRef.current;
     if (!page) return;
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const animations = new Map<Element, Animation>();
-    const reset = () => {
-      for (const animation of animations.values()) animation.cancel();
+    const animations = new Set<Animation>();
+    const stopEntrances = () => {
+      animations.forEach(animation => animation.cancel());
       animations.clear();
     };
-    const sections = page.querySelectorAll('main > section, .agency-footer');
+
     const backgroundObserver = new IntersectionObserver(entries => {
       for (const entry of entries) entry.target.classList.toggle('motion-in-view', entry.isIntersecting);
     });
-    sections.forEach(section => backgroundObserver.observe(section));
-    const observer = new IntersectionObserver(entries => {
-      if (preference.matches) return;
+    page.querySelectorAll('main > section, .agency-footer').forEach(section => backgroundObserver.observe(section));
+
+    const entrances = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        const target = entry.target as HTMLElement;
-        // A hidden agency must not animate while the cinema owns the screen.
-        if (!target.getClientRects().length) continue;
-        const leavingUp = entry.boundingClientRect.top < 0;
-        const previous = animations.get(target);
-        const entering = entry.isIntersecting && entry.intersectionRatio >= 0.12;
-        if (!entering && !previous) continue;
-        previous?.cancel();
-        const distance = entering ? 30 : leavingUp ? -24 : 24;
-        const animation = target.animate(entering ? [
-          { opacity: 0, transform: `translateY(${leavingUp ? -30 : distance}px)`, filter: 'blur(5px)' },
-          { opacity: 1, transform: 'translateY(0)', filter: 'blur(0px)' },
-        ] : [
-          { opacity: 1, transform: 'translateY(0)', filter: 'blur(0px)' },
-          { opacity: 0, transform: `translateY(${distance}px)`, filter: 'blur(4px)' },
-        ], { duration: entering ? 850 : 450, easing: 'cubic-bezier(.2,.7,.2,1)', fill: entering ? 'none' : 'both' });
-        animations.set(target, animation);
+        if (!entry.isIntersecting) continue;
+        const group = entry.target;
+        entrances.unobserve(group);
+        if (preference.matches || document.hidden) continue;
+
+        group.querySelectorAll<HTMLElement>('[data-agency-beat]').forEach((part, index) => {
+          const isLight = part.dataset.agencyBeat === 'light';
+          const animation = part.animate(isLight ? [
+            { transform: 'translateX(-12%)', opacity: 0 },
+            { opacity: 0.7, offset: 0.48 },
+            { transform: 'translateX(12%)', opacity: 0 },
+          ] : [
+            { transform: 'translateY(12px)', opacity: 0.72 },
+            { transform: 'translateY(0)', opacity: 1 },
+          ], {
+            duration: isLight ? 960 : 460,
+            delay: isLight ? 0 : index * 65,
+            easing: 'cubic-bezier(.22,1,.36,1)',
+          });
+          animations.add(animation);
+          const forget = () => animations.delete(animation);
+          animation.onfinish = forget;
+          animation.oncancel = forget;
+        });
       }
-    }, { threshold: [0, 0.12] });
-    page.querySelectorAll('.cinematic-heading, .gallery-exhibit, .journey-step, .engagement-entrance, .interlude-frame, .studio-manifesto, .hero-copy, .cinema-invite, .hero-bottom, .stack-strip, .section-heading, .service-row, .application-card, .cinema-feature-copy, .process-grid article, .engagement-section article, .calculator-section > div, .founder-section > div, .founder-section > figure, .faq-section > div, .booking-section > div:not(.booking-art), .process-illustration, .footer-top, .footer-bottom').forEach(target => observer.observe(target));
-    const galleryObserver = new MutationObserver(() => {
-      page.querySelectorAll('.application-card').forEach(target => observer.observe(target));
-    });
-    const gallery = page.querySelector('.application-grid');
-    if (gallery) galleryObserver.observe(gallery, { childList: true });
-    preference.addEventListener('change', reset);
-    const syncVisibility = () => page.classList.toggle('motion-paused', document.hidden);
+    }, { rootMargin: '0px 0px -8% 0px' });
+
+    page.querySelectorAll('[data-agency-entrance]').forEach(group => entrances.observe(group));
+    const syncVisibility = () => {
+      page.classList.toggle('motion-paused', document.hidden);
+      if (document.hidden || page.closest('[hidden]')) stopEntrances();
+    };
+    preference.addEventListener('change', stopEntrances);
     document.addEventListener('visibilitychange', syncVisibility);
+    document.addEventListener('cinema-visibility', stopEntrances);
     syncVisibility();
     return () => {
-      observer.disconnect();
-      galleryObserver.disconnect();
+      entrances.disconnect();
       backgroundObserver.disconnect();
-      preference.removeEventListener('change', reset);
+      preference.removeEventListener('change', stopEntrances);
       document.removeEventListener('visibilitychange', syncVisibility);
-      reset();
+      document.removeEventListener('cinema-visibility', stopEntrances);
+      stopEntrances();
     };
   }, []);
 
@@ -133,21 +140,36 @@ export default function Agency({ onCinema }: { onCinema: () => void }) {
       </header>
 
       <main id="agency-main" tabIndex={-1}>
-        <section className="agency-hero" id="agency-top">
-          <div className="hero-art" aria-hidden="true"><img src="assets/hall/plate.webp" alt="" width="2688" height="1512" fetchPriority="high" /></div>
+        <section className="agency-hero" id="agency-top" data-agency-entrance>
+          <div className="hero-art" aria-hidden="true">
+            <img src="assets/hall/plate.webp" alt="" width="2688" height="1512" fetchPriority="high" />
+            <div className="hero-art-light" data-agency-beat="light" />
+          </div>
           <div className="hero-grid-lines" aria-hidden="true" />
           <div className="hero-copy">
-            <p className="eyebrow"><span className="eyebrow-line" /> Independent automation studio</p>
-            <h1>The architecture<br />of <em>better work.</em></h1>
-            <p className="hero-description">Thoughtful AI systems for the work between the work. We connect your tools, simplify your operations, and give your team room to move.</p>
-            <div className="hero-actions"><a className="button" href="#site-book">Find your first automation</a><a className="text-link" href="#site-systems">Explore what we build</a></div>
+            <p className="eyebrow" data-agency-beat><span className="eyebrow-line" /> Independent AI automation studio</p>
+            <h1><span className="hero-title-line" data-agency-beat>The architecture</span>{' '}<span className="hero-title-line" data-agency-beat>of <em>better work.</em></span></h1>
+            <p className="hero-description" data-agency-beat>We build AI workflows that connect your tools and take repetitive work off your team’s plate, with a person in the loop where decisions matter.</p>
+            <div className="hero-actions"><a className="button hero-primary" href="#site-book">Request a workflow audit</a><a className="text-link" href="#site-systems">Explore what we build</a></div>
             <div className="hero-signature"><span className="signature-rule" /> Built around your business. Owned by you.</div>
           </div>
           <button className="cinema-invite" type="button" onClick={onCinema}><span className="cinema-play" aria-hidden="true">▷</span><span><span className="eyebrow">A different perspective</span><strong>Step into the cinema</strong><span className="cinema-invite-meta">An interactive 3D journey through change</span></span></button>
           <div className="hero-bottom"><span>Systems with intention.</span><span>Philippines · Working worldwide</span><a href="#site-systems">Discover the studio</a></div>
         </section>
 
-        <section className="studio-interlude" aria-label="From complexity to clarity"><div className="interlude-gallery">{['01', '05', '09', '13'].map((frame, index) => <figure className="interlude-frame" key={frame}><img src={`assets/frames/${frame}.webp`} alt="" loading="lazy" width="450" height="650" /><figcaption>{['The work', 'The friction', 'The shift', 'The possibility'][index]}</figcaption></figure>)}</div><p className="studio-manifesto">The best systems don’t add more to your day.<br />They give you <em>something back.</em><span>Less chasing. Fewer handoffs. More room for the work you care about.</span></p></section>
+        <section className="studio-interlude" aria-label="From complexity to clarity">
+          <div className="interlude-gallery" data-agency-entrance>
+            {['01', '05', '09', '13'].map((frame, index) => (
+              <figure className="interlude-frame" key={frame}>
+                <div className="interlude-art" data-agency-beat>
+                  <img src={`assets/frames/${frame}.webp`} alt="" loading="lazy" width="450" height="650" />
+                </div>
+                <figcaption>{['The work', 'The friction', 'The shift', 'The possibility'][index]}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="studio-manifesto">The best systems don’t add more to your day.<br />They give you <em>something back.</em><span>Less chasing. Fewer handoffs. More room for the work you care about.</span></p>
+        </section>
 
         <section className="stack-strip" aria-label="Technology we work with"><span>Good systems.<br /><strong>Familiar tools.</strong></span><div>{['n8n', 'OpenAI', 'Claude', 'Make', 'Postgres', 'Supabase'].map(tool => <span key={tool}>{tool}</span>)}</div></section>
 

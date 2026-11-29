@@ -15,7 +15,13 @@ export function SystemsGallery() {
   const system = SYSTEMS[active];
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => { reducedRef.current = preference.matches; };
+    const sync = () => {
+      reducedRef.current = preference.matches;
+      if (preference.matches) {
+        stageRef.current?.style.setProperty('--gallery-x', '0deg');
+        stageRef.current?.style.setProperty('--gallery-y', '0deg');
+      }
+    };
     sync();
     preference.addEventListener('change', sync);
     return () => preference.removeEventListener('change', sync);
@@ -58,11 +64,26 @@ export function DeliveryJourney() {
   useEffect(() => {
     const root = journeyRef.current;
     if (!root) return;
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset.step));
-    }, { rootMargin: '-25% 0px -40% 0px', threshold: 0 });
-    root.querySelectorAll('[data-step]').forEach(item => observer.observe(item));
-    return () => observer.disconnect();
+    const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-step]'));
+    let observer: IntersectionObserver | undefined;
+
+    const observeReadingLine = () => {
+      observer?.disconnect();
+      const height = window.innerHeight;
+      const line = Math.round(height * 0.45);
+      observer = new IntersectionObserver(entries => {
+        const current = entries.find(entry => entry.isIntersecting);
+        if (current) setActive(Number((current.target as HTMLElement).dataset.step));
+      }, { rootMargin: `-${line}px 0px -${height - line - 1}px 0px` });
+      steps.forEach(step => observer?.observe(step));
+    };
+
+    observeReadingLine();
+    window.addEventListener('resize', observeReadingLine);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', observeReadingLine);
+    };
   }, []);
 
   return <section className="cinematic-journey" id="site-process" ref={journeyRef} aria-labelledby="journey-title">

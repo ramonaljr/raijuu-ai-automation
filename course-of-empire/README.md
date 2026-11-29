@@ -19,7 +19,7 @@ Payload fields: `name`, `email`, `company`, `notes`, `bottleneck`, `estimatedAnn
 
 ## Motion and QA
 
-Agency content uses bidirectional scroll entrances/exits, image-led chapter layouts, animated SVG workflow studies, and slow ambient light backgrounds. The original cinema intro remains the first experience on every visit. Background motion pauses offscreen and when the tab is hidden. Reduced-motion preferences disable the agency animations. Content remains visible if the animation effect does not initialize.
+The agency uses a brief light cue and staggered hero typography on entry, followed by a one-time artwork reveal in the interlude. The systems gallery and delivery journey transition within a stable frame. Content stays in place as visitors leave or revisit a section. The original cinema intro remains the first experience on every visit. Background motion pauses offscreen and when the tab is hidden. Reduced-motion preferences disable the agency animations. Content remains visible if the animation effect does not initialize.
 
 Before releasing, check desktop, tablet, and narrow-phone layouts; mobile menu and Escape handling; application filters; FAQ expansion; calculator updates; contact fallback; cinema loading, Enter, scrolling through chapters, and returning to the agency. When the form is configured, verify success and failure with the endpoint owner before sending test enquiries.
 
