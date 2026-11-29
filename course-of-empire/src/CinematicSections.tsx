@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { PointerEvent } from 'react';
 import './cinematic-sections.css';
 
 const SYSTEMS = [
@@ -9,15 +10,43 @@ const SYSTEMS = [
 
 export function SystemsGallery() {
   const [active, setActive] = useState(0);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const reducedRef = useRef(false);
   const system = SYSTEMS[active];
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => {
+      reducedRef.current = preference.matches;
+      if (preference.matches) {
+        stageRef.current?.style.setProperty('--gallery-x', '0deg');
+        stageRef.current?.style.setProperty('--gallery-y', '0deg');
+      }
+    };
+    sync();
+    preference.addEventListener('change', sync);
+    return () => preference.removeEventListener('change', sync);
+  }, []);
+
+  function move(event: PointerEvent<HTMLDivElement>) {
+    if (reducedRef.current || event.pointerType !== 'mouse') return;
+    const stage = stageRef.current;
+    if (!stage) return;
+    const box = stage.getBoundingClientRect();
+    stage.style.setProperty('--gallery-x', `${((event.clientX - box.left) / box.width - 0.5) * 5}deg`);
+    stage.style.setProperty('--gallery-y', `${-((event.clientY - box.top) / box.height - 0.5) * 4}deg`);
+  }
+  function reset() {
+    stageRef.current?.style.setProperty('--gallery-x', '0deg');
+    stageRef.current?.style.setProperty('--gallery-y', '0deg');
+  }
 
   return <section className="cinematic-systems" id="site-systems" aria-labelledby="systems-title">
     <div className="cinematic-heading"><p className="eyebrow">What we build</p><h2 id="systems-title">From friction<br />to autonomy.</h2><p>Bring your tools together in a system built around your team.</p></div>
     <div className="system-selector" role="group" aria-label="Explore automation systems">{SYSTEMS.map((item,index) => <button type="button" key={item.label} aria-pressed={index === active} className={index === active ? 'is-selected' : ''} onClick={() => setActive(index)}><span className="selector-line" aria-hidden="true" />{item.label}</button>)}</div>
-    <div className="gallery-stage">
+    <div className="gallery-stage" ref={stageRef} onPointerMove={move} onPointerLeave={reset}>
       <div className="gallery-room" aria-hidden="true"><div className="gallery-light" /><div className="gallery-floor" /></div>
       <div className="gallery-exhibit" aria-hidden="true"><div className="gallery-art">{SYSTEMS.map((item,index) => <img key={item.image} className={index === active ? 'is-current' : ''} src={`assets/frames/${item.image}.webp`} alt="" loading="lazy" width="1000" height="650" />)}<span className="gallery-glass" /></div><span className="gallery-plaque">{system.eyebrow}</span></div>
-      <div className="gallery-narrative"><div className="gallery-caption" aria-live="polite" aria-atomic="true"><p className="eyebrow">{system.eyebrow}</p><h3>{system.title.split('\n').map((line,index) => <span key={line}>{index > 0 && <br />}{line}</span>)}</h3><p>{system.description}</p><div className="gallery-flow" aria-label="Example workflow">{system.flow.map((step,index) => <span key={step}>{index > 0 && <i aria-hidden="true" />}{step}</span>)}</div><p className="gallery-tools">{system.tools}</p></div><a className="text-link" href="#site-book">Discuss this system</a></div>
+      <div className="gallery-narrative" key={system.label} aria-live="polite" aria-atomic="true"><p className="eyebrow">{system.eyebrow}</p><h3>{system.title.split('\n').map((line,index) => <span key={line}>{index > 0 && <br />}{line}</span>)}</h3><p>{system.description}</p><div className="gallery-flow" aria-label="Example workflow">{system.flow.map((step,index) => <span key={step}>{index > 0 && <i aria-hidden="true" />}{step}</span>)}</div><p className="gallery-tools">{system.tools}</p><a className="text-link" href="#site-book">Discuss this system</a></div>
     </div>
     <p className="cinematic-footnote">Business rules first. AI where it helps. A person where it matters.</p>
   </section>;
