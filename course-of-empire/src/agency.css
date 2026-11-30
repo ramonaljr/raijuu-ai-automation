@@ -528,3 +528,17 @@ html.has-cursor .agency-page :is(input:not([type=range]), textarea) { cursor: te
   .cinema-invite-meta { font-size:12px; }
   .agency-page .eyebrow { font-size:12px; }
 }
+
+/* Scroll-linked section entrances and exits. Content stays visible without JS. */
+@media (prefers-reduced-motion: no-preference) {
+  .agency-page.section-motion-ready main > section,
+  .agency-page.section-motion-ready .agency-footer {
+    opacity: calc(.48 + .52 * var(--section-visibility, 1));
+  }
+  .agency-page.section-motion-ready :is(main > section, .agency-footer):not(:focus-within)
+    :is(.hero-title-line, h2, .stack-strip > div, .footer-top, .footer-bottom) {
+    translate: 0 var(--section-shift, 0px);
+  }
+  .agency-page.section-motion-ready main > section:focus-within,
+  .agency-page.section-motion-ready .agency-footer:focus-within { opacity: 1; }
+}

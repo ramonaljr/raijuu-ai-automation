@@ -44,7 +44,55 @@ export default function Agency({ onCinema }: { onCinema: () => void }) {
     const backgroundObserver = new IntersectionObserver(entries => {
       for (const entry of entries) entry.target.classList.toggle('motion-in-view', entry.isIntersecting);
     });
-    page.querySelectorAll('main > section, .agency-footer').forEach(section => backgroundObserver.observe(section));
+    const sections = Array.from(page.querySelectorAll<HTMLElement>('main > section, .agency-footer'));
+    sections.forEach(section => backgroundObserver.observe(section));
+
+    // Measure both edges so tall sections settle while their middle is visible.
+    let scrollFrame = 0;
+    const updateSectionMotion = () => {
+      scrollFrame = 0;
+      if (preference.matches || document.hidden || page.closest('[hidden]')) return;
+      const viewport = window.innerHeight;
+      const ramp = Math.min(viewport * 0.32, 280);
+      const states = sections.map(section => {
+        const bounds = section.getBoundingClientRect();
+        const distance = Math.max(1, Math.min(ramp, bounds.height));
+        const enter = Math.max(0, Math.min(1, (viewport - bounds.top) / distance));
+        const leave = Math.max(0, Math.min(1, bounds.bottom / distance));
+        return {
+          section,
+          visibility: Math.min(enter, leave).toFixed(3),
+          shift: `${((1 - enter) * 46 - (1 - leave) * 34).toFixed(1)}px`,
+        };
+      });
+      states.forEach(({ section, visibility, shift }) => {
+        if (section.style.getPropertyValue('--section-visibility') === visibility
+          && section.style.getPropertyValue('--section-shift') === shift) return;
+        section.style.setProperty('--section-visibility', visibility);
+        section.style.setProperty('--section-shift', shift);
+      });
+      page.classList.add('section-motion-ready');
+    };
+    const scheduleSectionMotion = () => {
+      if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateSectionMotion);
+    };
+    const syncSectionMotion = () => {
+      if (preference.matches) {
+        page.classList.remove('section-motion-ready');
+        sections.forEach(section => {
+          section.style.removeProperty('--section-visibility');
+          section.style.removeProperty('--section-shift');
+        });
+      } else {
+        scheduleSectionMotion();
+      }
+    };
+    window.addEventListener('scroll', scheduleSectionMotion, { passive: true });
+    window.addEventListener('resize', scheduleSectionMotion);
+    preference.addEventListener('change', syncSectionMotion);
+    const sectionResizeObserver = new ResizeObserver(scheduleSectionMotion);
+    sections.forEach(section => sectionResizeObserver.observe(section));
+    syncSectionMotion();
 
     const entrances = new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -79,17 +127,30 @@ export default function Agency({ onCinema }: { onCinema: () => void }) {
     const syncVisibility = () => {
       page.classList.toggle('motion-paused', document.hidden);
       if (document.hidden || page.closest('[hidden]')) stopEntrances();
+      else scheduleSectionMotion();
     };
     preference.addEventListener('change', stopEntrances);
     document.addEventListener('visibilitychange', syncVisibility);
     document.addEventListener('cinema-visibility', stopEntrances);
+    document.addEventListener('cinema-visibility', scheduleSectionMotion);
     syncVisibility();
     return () => {
       entrances.disconnect();
       backgroundObserver.disconnect();
+      sectionResizeObserver.disconnect();
+      window.cancelAnimationFrame(scrollFrame);
+      window.removeEventListener('scroll', scheduleSectionMotion);
+      window.removeEventListener('resize', scheduleSectionMotion);
+      preference.removeEventListener('change', syncSectionMotion);
+      page.classList.remove('section-motion-ready');
+      sections.forEach(section => {
+        section.style.removeProperty('--section-visibility');
+        section.style.removeProperty('--section-shift');
+      });
       preference.removeEventListener('change', stopEntrances);
       document.removeEventListener('visibilitychange', syncVisibility);
       document.removeEventListener('cinema-visibility', stopEntrances);
+      document.removeEventListener('cinema-visibility', scheduleSectionMotion);
       stopEntrances();
     };
   }, []);
