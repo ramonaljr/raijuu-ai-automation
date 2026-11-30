@@ -142,7 +142,8 @@ const moment = (id, sec = 0) => { const g = SEGS.find((x) => x.id === id); retur
 const hermite = (a, m0, m1) => (a * a * a - 2 * a * a + a) * m0 + (-2 * a * a * a + 3 * a * a) + (a * a * a - a * a) * m1;   // 0 → 1 with given end slopes
 const run = (a, m0, m1) => { const a3 = a * a * a, a4 = a3 * a, a5 = a4 * a;   // the same, but starting and stopping without a jerk: a slower start, a faster middle
   return (a - 6 * a3 + 8 * a4 - 3 * a5) * m0 + (10 * a3 - 15 * a4 + 6 * a5) + (-4 * a3 + 7 * a4 - 3 * a5) * m1; };
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reducedMotionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+let reducedMotion = reducedMotionQuery.matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const phone = matchMedia('(max-width: 767px), (orientation: landscape) and (max-height: 560px)');   // the phone layout (css/hero3d-responsive.css)
 const smallScreen = !finePointer && Math.min(screen.width, screen.height) < 600;   // a phone: it gets the films at 720p (a third of the weight to load, decode and hold) and a lighter hall
@@ -1103,6 +1104,17 @@ railItems.forEach((item, i) => item.addEventListener('click', () => {
 el('logo').addEventListener('click', (e) => { e.preventDefault(); scrollToProgress(0); });
 // "Watch again" does not jump: it plays the return to the first hall at its own pace. Any input takes the scroll back.
 let glide = null;
+const onReducedMotionChange = (event) => {
+  reducedMotion = event.matches;
+  dirty = true;
+  if (reducedMotion) {
+    glide = null;
+    for (const [layer] of domLayers) layer.style.translate = '';
+    window.scrollTo({ top: window.scrollY, behavior: 'instant' });
+  }
+};
+if (reducedMotionQuery.addEventListener) reducedMotionQuery.addEventListener('change', onReducedMotionChange);
+else reducedMotionQuery.addListener(onReducedMotionChange);
 function glideToEnd(ms) {
   if (reducedMotion) return window.scrollTo(0, 0);
   // The ruined hall stands still until the return begins, so the wait is skipped: the page is put at the first
@@ -1489,7 +1501,7 @@ function frame(now) {
   stepGlide(performance.now());
   const still = update(dt);
   if (opening) {   // Enter was pressed: the dark is eaten away (1.9 s, eased in and out)
-    const a = clamp((performance.now() - opening) / OPEN_MS);
+    const a = reducedMotion ? 1 : clamp((performance.now() - opening) / OPEN_MS);
     opened = a < 0.5 ? 2 * a * a : 1 - Math.pow(-2 * a + 2, 2) / 2;
     if (a >= 1) { opening = 0; opened = 1; }
   }

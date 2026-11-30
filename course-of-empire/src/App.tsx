@@ -23,8 +23,21 @@ export default function App() {
     document.dispatchEvent(new CustomEvent('cinema-visibility', { detail: false }));
     requestAnimationFrame(() => {
       window.scrollTo({ top: agencyScroll.current, behavior: 'instant' });
-      if (section) document.getElementById(section)?.scrollIntoView();
-      else (cinemaTrigger.current ?? document.getElementById('agency-main'))?.focus({ preventScroll: true });
+      const destination = section ? document.getElementById(section) : null;
+      if (destination) {
+        destination.scrollIntoView({ behavior: 'instant' });
+        destination.focus({ preventScroll: true });
+        return;
+      }
+
+      const trigger = cinemaTrigger.current;
+      const focusTarget = trigger?.getClientRects().length
+        ? trigger
+        : trigger?.closest('.agency-nav')?.querySelector<HTMLElement>('.mobile-toggle');
+      focusTarget?.focus({ preventScroll: true });
+      if (!focusTarget || document.activeElement !== focusTarget) {
+        document.getElementById('agency-main')?.focus({ preventScroll: true });
+      }
     });
   };
 
