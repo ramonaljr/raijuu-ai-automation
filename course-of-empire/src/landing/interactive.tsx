@@ -1,117 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import type { ComponentType, FormEvent } from "react";
+import { useState } from "react";
+import type { FormEvent } from "react";
 
 const contactEmail = "ramonvallejerajr@gmail.com";
 const contactHref = `mailto:${contactEmail}?subject=Raijuu%20workflow%20audit`;
 const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
-
-type NavItem = { label: string; href: string };
-
-export function LandingNav({ items }: { items: readonly NavItem[] }) {
-  const [open, setOpen] = useState(false);
-  const button = useRef<HTMLButtonElement>(null);
-
-  function closeMenu() {
-    setOpen(false);
-    button.current?.focus();
-  }
-
-  return (
-    <div className="rj-navigation" onKeyDown={(event) => {
-      if (event.key === "Escape" && open) closeMenu();
-    }}>
-      <button className="rj-menu" type="button" ref={button} aria-controls="rj-nav" aria-expanded={open} onClick={() => setOpen(!open)}>
-        {open ? "Close" : "Menu"} <span aria-hidden="true">{open ? "−" : "+"}</span>
-      </button>
-      <nav className={open ? "rj-nav rj-nav-open" : "rj-nav"} id="rj-nav" aria-label="Main navigation">
-        {items.map((item) => <a key={item.href} href={item.href} onClick={() => {
-          setOpen(false);
-          if (open) {
-            const destination = document.querySelector<HTMLElement>(item.href);
-            destination?.setAttribute("tabindex", "-1");
-            destination?.focus({ preventScroll: true });
-          }
-        }}>{item.label}</a>)}
-      </nav>
-    </div>
-  );
-}
-
-export function ReactorVisual() {
-  const [Scene, setScene] = useState<ComponentType | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    void import("./Reactor").then(({ default: Reactor }) => {
-      if (active) setScene(() => Reactor);
-    }).catch(() => {
-      // The art remains visible if the WebGL module fails to load.
-    });
-    return () => { active = false; };
-  }, []);
-
-  return (
-    <div className="rj-reactor">
-      <div className="rj-reactor-fallback" />
-      {Scene && <Scene />}
-    </div>
-  );
-}
-
-export function LandingMotion() {
-  useEffect(() => {
-    const page = document.getElementById("agency-top");
-    if (!page || !("IntersectionObserver" in window)) return;
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const liveAnimations = new Set<Animation>();
-    const diagram = page.querySelector<HTMLElement>("[data-rj-diagram]");
-
-    const reveals = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        reveals.unobserve(entry.target);
-        if (preference.matches || document.hidden || typeof entry.target.animate !== "function") continue;
-        const animation = entry.target.animate(
-          [{ opacity: 0.3, transform: "translateY(32px)" }, { opacity: 1, transform: "translateY(0)" }],
-          { duration: 720, easing: "cubic-bezier(.22, 1, .36, 1)" },
-        );
-        liveAnimations.add(animation);
-        animation.onfinish = animation.oncancel = () => { liveAnimations.delete(animation); };
-      }
-    }, { threshold: 0.14 });
-
-    const steps = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting || !diagram) continue;
-        const step = (entry.target as HTMLElement).dataset.rjStep;
-        if (step !== undefined) diagram.dataset.stage = step;
-      }
-    }, { rootMargin: "-41% 0px -42% 0px" });
-
-    page.querySelectorAll("[data-rj-reveal]").forEach((element) => reveals.observe(element));
-    page.querySelectorAll("[data-rj-step]").forEach((element) => steps.observe(element));
-
-    function stopAnimations() {
-      if (document.hidden || preference.matches) {
-        liveAnimations.forEach((animation) => animation.cancel());
-      }
-    }
-    document.addEventListener("visibilitychange", stopAnimations);
-    preference.addEventListener("change", stopAnimations);
-
-    return () => {
-      reveals.disconnect();
-      steps.disconnect();
-      liveAnimations.forEach((animation) => animation.cancel());
-      document.removeEventListener("visibilitychange", stopAnimations);
-      preference.removeEventListener("change", stopAnimations);
-    };
-  }, []);
-
-  return null;
-}
 
 export function AuditTools({ demoHref, auditWebhook }: { demoHref?: string; auditWebhook?: string }) {
   const [team, setTeam] = useState(8);
@@ -164,15 +58,15 @@ export function AuditTools({ demoHref, auditWebhook }: { demoHref?: string; audi
   }
 
   return (
-    <section className="rj-contact" id="site-book" aria-labelledby="rj-contact-title">
+    <section className="rj-contact" id="site-book" aria-labelledby="rj-contact-title" data-story-progress>
       <div className="rj-wrap rj-contact-inner">
         <div className="rj-contact-copy">
           <h2 id="rj-contact-title">What slows<br />your team down<span className="rj-accent">?</span></h2>
           <p>Tell us about one task you’d like to spend less time on. We’ll use it to scope the first workflow.</p>
-          {demoHref ? <a className="rj-button rj-button-primary" href={demoHref}>Start the workflow demo</a> :
-            !auditWebhook && <a className="rj-button rj-button-primary" href={contactHref}>Email Ramon</a>}
-          {(demoHref || auditWebhook) && <a className="rj-text-link rj-contact-email" href={contactHref}>Email Ramon directly</a>}
+          <a className="rj-text-link rj-contact-email" href={contactHref}>Email Ramon</a>
+          {demoHref && <a className="rj-button rj-button-primary" href={demoHref}>Start the workflow demo</a>}
         </div>
+        <div className="rj-contact-media" aria-hidden="true" />
 
         {auditWebhook && (formState === "success" ?
           <div className="rj-contact-form" role="status">

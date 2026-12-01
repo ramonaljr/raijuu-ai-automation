@@ -1,49 +1,41 @@
-import type { ReactNode } from "react";
+import type { CSSProperties } from "react";
 import { CASE_STUDIES } from "../case-studies";
-import { AuditTools, LandingMotion, LandingNav, ReactorVisual } from "./interactive";
+import { AuditTools } from "./interactive";
+import { Dock, SceneVisual, Showreel, StoryboardMotion } from "./Storyboard";
 import "./landing.css";
 
 const navigation = [
-  { label: "What we build", href: "#site-systems" },
-  { label: "Selected work", href: "#site-portfolio" },
-  { label: "Our approach", href: "#site-process" },
+  { label: "Studio", href: "#site-about" },
+  { label: "Capabilities", href: "#site-process" },
+  { label: "Work", href: "#site-portfolio" },
+  { label: "Contact", href: "#site-book" },
 ];
 
-const services = [
-  { name: "Finance", description: "Match invoices against purchase orders, route exceptions to your team, and post approved bills to QuickBooks.", tools: "Gmail / Slack / QuickBooks" },
-  { name: "Sales", description: "Qualify incoming leads, update the CRM, and get the right person to follow up while the conversation is still fresh.", tools: "Airtable / HubSpot / Gmail" },
-  { name: "Customer support", description: "Answer common questions from your policies and records. Send refunds and sensitive requests to a person with the full context.", tools: "WhatsApp / Slack / Airtable" },
-  { name: "Operations", description: "Connect intake, onboarding, and reporting so each step starts with the information your team needs.", tools: "n8n / Make / Google Workspace" },
+const capabilities = [
+  { name: "Finance", copy: "Match invoices to purchase orders, route exceptions for review, and post approved bills to QuickBooks." },
+  { name: "Sales", copy: "Qualify enquiries, update the CRM, and get the right rep to follow up." },
+  { name: "Support", copy: "Answer from your own policies and records, then send sensitive requests to a person with context." },
+  { name: "Operations", copy: "Connect onboarding, intake, and reporting so each step starts with the right information." },
 ];
 
-const features = [
-  { slug: "ai-invoice-processing-approval", title: "Invoice approvals", brief: "Match invoices to purchase orders and delivery records, then ask for approval in Slack.", color: "finance" },
-  { slug: "solar-lead-scoring-follow-up", title: "Lead routing", brief: "Score enquiries, assign a rep, and escalate leads that miss the follow-up window.", color: "sales" },
-  { slug: "ai-customer-support-agent", title: "WhatsApp support", brief: "Answer from store policies and hand complex conversations to the support team.", color: "support" },
+const selected = [
+  { slug: "ai-invoice-processing-approval", title: "Invoice approvals", frame: "invoice" },
+  { slug: "solar-lead-scoring-follow-up", title: "Lead routing", frame: "lead" },
+  { slug: "ai-customer-support-agent", title: "Customer support", frame: "support" },
+  { slug: "hotel-employee-onboarding", title: "Employee onboarding", frame: "onboarding" },
+  { slug: "ai-appointment-setter", title: "Appointment booking", frame: "booking" },
+  { slug: "order-stock-check", title: "Order stock check", frame: "stock" },
 ];
 
-const stages = [
-  { title: "Map the work.", label: "Map", description: "We trace one workflow from trigger to outcome, including where information goes missing and who handles exceptions." },
-  { title: "Build the system.", label: "Build", description: "We connect your tools, define clear rules for decisions, and add human approval wherever the work calls for it." },
-  { title: "Test and hand over.", label: "Launch", description: "We test normal runs and failure cases, document how to recover, and show your team how to run and monitor the system." },
+const questions = [
+  ["Where do we start?", "We map one frequent, measurable task, agree on what should happen when it fails, then build and test it with your team."],
+  ["Can you use the tools we already have?", "Yes. We check available APIs, permissions, and data access before recommending changes to your stack."],
+  ["Who owns the workflows and code?", "We agree on ownership during scoping. A typical handover includes the workflows, configuration, and recovery instructions in your accounts."],
+  ["How do you handle sensitive data?", "We set access, retention, hosting, and human approval requirements before the build."],
+  ["What happens after launch?", "We document how to run and recover the workflow. We can scope ongoing monitoring and support separately."],
 ];
 
-const faqs = [
-  ["Where should we start?", "Choose a task your team repeats often and can measure. In the workflow audit, we map the current process and agree on what a useful first build would do."],
-  ["Can you work with our existing tools?", "We start with your current stack and check available APIs, permissions, and data access before we recommend an approach."],
-  ["Who owns the workflows and code?", "We agree on ownership and access during scoping. A typical handover includes workflows, code, configuration notes, and recovery instructions in your accounts."],
-  ["How do you handle sensitive data?", "We agree on access, retention, hosting, and review requirements before the build. We can keep human approval around sensitive actions."],
-  ["What happens after launch?", "We document the workflow, show your team how to operate it, and make failures visible. We can scope ongoing monitoring and improvements separately."],
-];
-
-type Plan = {
-  name: string;
-  description: string;
-  price: string;
-  period: string;
-  features: readonly string[];
-};
-
+type Plan = { name: string; description: string; price: string; period: string; features: readonly string[] };
 export type LandingProps = {
   demoHref?: string;
   portalHref?: string;
@@ -51,204 +43,180 @@ export type LandingProps = {
   plans?: { monthly: readonly Plan[]; annually: readonly Plan[] };
 };
 
-function Brand() {
-  return (
-    <a className="rj-brand" href="#agency-top" aria-label="Raijuu home">
-      <span className="rj-mark" aria-hidden="true" />
-      <span>RAIJUU<span className="rj-brand-ai"> AI</span></span>
-    </a>
-  );
-}
-
 function Anchor({ id }: { id: string }) {
   return <span id={id} className="rj-anchor" aria-hidden="true" />;
 }
 
-function SectionHeading({ children, id }: { children: ReactNode; id: string }) {
-  return <h2 className="rj-heading" data-rj-reveal id={id}>{children}</h2>;
+function Pixels({ kind }: { kind: "light" | "dark" | "silver" }) {
+  return (
+    <div className={`rj-pixel-cut rj-pixel-${kind}`} data-story-cut aria-hidden="true">
+      {Array.from({ length: 32 }, (_, i) => <i key={i} style={{ "--pixel-weight": ((i * 13 + 7) % 17) / 17 } as CSSProperties} />)}
+    </div>
+  );
+}
+
+function SignalChamber() {
+  return (
+    <section className="rj-signal" id="site-systems" aria-labelledby="rj-signal-title" data-scene-track data-story-progress>
+      <Anchor id="service-section" />
+      <div className="rj-signal-stage">
+        <div className="rj-signal-light" aria-hidden="true" />
+        <h2 className="rj-signal-title" id="rj-signal-title">From signal to system</h2>
+        <div className="rj-index-field rj-index-left" aria-hidden="true">
+          {["Invoices", "Incoming leads", "Appointments", "New hires", "Order status", "Customer messages", "Reports"].map((label, index) => <span key={label} style={{ "--word-index": index } as CSSProperties}>{label}</span>)}
+        </div>
+        <div className="rj-index-field rj-index-right" aria-hidden="true">
+          {["Read", "Validate", "Route", "Approve", "Sync", "Notify", "Monitor"].map((label, index) => <span key={label} style={{ "--word-index": index } as CSSProperties}>{label}</span>)}
+        </div>
+        <p className="rj-signal-marquee" aria-hidden="true">INTAKE&nbsp; RULES&nbsp; REVIEW&nbsp; ACTION&nbsp;</p>
+        <SceneVisual mode="cube" />
+        <a className="rj-signal-next" href="#site-about">The studio <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+  );
+}
+
+function Studio() {
+  return (
+    <section className="rj-studio" id="site-about" aria-labelledby="rj-studio-title" data-story-progress>
+      <Anchor id="about-section" />
+      <Anchor id="team-section" />
+      <Anchor id="values-section" />
+      <div className="rj-studio-wordmark" aria-hidden="true">RAIJUU</div>
+      <div className="rj-studio-copy">
+        <h2 id="rj-studio-title">The studio</h2>
+        <p>Good systems give people room to work.</p>
+        <p>I’m <a href="https://ramonvallejera.com/">Ramon Vallejera Jr.</a>, an AI automation engineer with a finance background. I build around how your team works, with clear rules for decisions and a way for people to step in.</p>
+      </div>
+    </section>
+  );
+}
+
+function Capabilities() {
+  return (
+    <section className="rj-sectors" id="site-process" aria-labelledby="rj-sectors-title" data-story-progress>
+      <Anchor id="process-section" />
+      <Anchor id="integrations-section" />
+      <div className="rj-sectors-head">
+        <p className="rj-label">Connected by design</p>
+        <h2 id="rj-sectors-title">The capabilities</h2>
+        <p>Map the work. Connect the tools. Test with your team.</p>
+      </div>
+      <div className="rj-orbit-window" aria-hidden="true">
+        <div className="rj-orbit-core" />
+        {[0, 1].map((ring) => (
+          <div className={`rj-orbit-ring rj-orbit-${ring}`} key={ring}>
+            {Array.from({ length: 12 }, (_, index) => (
+              <i key={index} className={`rj-frame-${selected[(index + ring * 3) % selected.length].frame}`} style={{ "--orbit-angle": `${index * 30 + ring * 15}deg` } as CSSProperties} />
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className="rj-capabilities">
+        {capabilities.map(({ name, copy }) => (
+          <details key={name}>
+            <summary>{name}</summary>
+            <p>{copy}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function WorkArchive() {
+  const featured = selected.flatMap((feature) => {
+    const study = CASE_STUDIES.find(({ slug }) => slug === feature.slug);
+    return study ? [{ ...feature, study }] : [];
+  });
+  const archived = CASE_STUDIES.filter(({ slug }) => !selected.some((feature) => feature.slug === slug));
+
+  return (
+    <section className="rj-archive" id="site-portfolio" aria-labelledby="rj-archive-title">
+      <Anchor id="projects-section" />
+      <div className="rj-work-flight">
+        <div className="rj-work-heading">
+          <p className="rj-label">Raijuu portfolio</p>
+          <h2 id="rj-archive-title">Selected workflow<br />builds</h2>
+          <p>Working demos and their source code.</p>
+        </div>
+        <div className="rj-work-plates">
+          {featured.map(({ slug, title, frame, study }) => (
+            <article className="rj-work-plate" key={slug} data-story-progress>
+              <a href={study.repoUrl} className={`rj-work-image rj-frame-${frame}`}>
+                <span className="rj-work-art" aria-hidden="true" />
+                <span className="rj-work-caption"><span>{study.category}</span><strong>{title}</strong><span aria-hidden="true">↗</span></span>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+      <details className="rj-more">
+        <summary>More workflow builds</summary>
+        <ul>{archived.map((study) => <li key={study.slug}><a href={study.repoUrl}>{study.title}</a><span>{study.category}</span></li>)}</ul>
+      </details>
+    </section>
+  );
+}
+
+function FooterInformation({ plans }: Pick<LandingProps, "plans">) {
+  return (
+    <div className="rj-reference" id="site-faq">
+      <Anchor id="faq-section" />
+      <div>
+        <h2>Questions</h2>
+        {questions.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
+      </div>
+      {plans && (
+        <div id="pricing-section">
+          <h2>Plans</h2>
+          {plans.monthly.map(({ name, price, period, features }, index) => {
+            const annual = plans.annually[index];
+            return (
+              <details key={name}>
+                <summary>{name} <span>{price}{period}</span></summary>
+                <ul>{features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+                {annual && (annual.price !== price || annual.period !== period) && <p>Annual plan {annual.price}{annual.period}</p>}
+              </details>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
 }
 
 export default function LandingPage({ demoHref, portalHref, auditWebhook, plans }: LandingProps) {
-  const featureSlugs = new Set(features.map(({ slug }) => slug));
-
   return (
     <div className="rj" id="agency-top">
       <a className="rj-skip" href="#agency-main">Skip to content</a>
-      <header className="rj-header">
-        <div className="rj-wrap rj-header-inner">
-          <Brand />
-          <LandingNav items={navigation} />
-          <a className="rj-button rj-button-header" href="#site-book">Let’s talk</a>
-        </div>
-      </header>
-
+      <div className="rj-site-progress" aria-hidden="true" />
+      <Dock links={navigation} />
       <main id="agency-main" tabIndex={-1}>
-        <section className="rj-hero" aria-labelledby="rj-hero-title">
-          <div className="rj-wrap rj-hero-inner">
-            <div className="rj-hero-copy">
-              <p className="rj-eyebrow rj-hero-kicker">Independent AI automation studio</p>
-              <h1 id="rj-hero-title">
-                <span><span>Put work</span></span>
-                <span><span>in motion<span className="rj-accent">.</span></span></span>
-              </h1>
-              <p className="rj-hero-description">We build AI workflows that connect your tools and take repetitive work off your team’s plate.</p>
-              <div className="rj-hero-actions">
-                <a className="rj-button rj-button-primary" href="#site-book">Request a workflow audit</a>
-                <a className="rj-text-link" href="#site-portfolio">See the work</a>
-              </div>
-            </div>
-
-            <div className="rj-hero-art" aria-hidden="true">
-              <div className="rj-hero-grid" />
-              <div className="rj-hero-scale" />
-              <ReactorVisual />
-              <span className="rj-art-corner rj-art-corner-top" />
-              <span className="rj-art-corner rj-art-corner-bottom" />
-            </div>
-          </div>
-        </section>
-
-        <div className="rj-toolband" id="integrations-section">
-          <div className="rj-wrap rj-toolband-inner">
-            <span className="rj-eyebrow">Tools we work with</span>
-            <ul aria-label="Tools we work with">
-              {["n8n", "OpenAI", "Make", "QuickBooks", "Airtable", "Slack"].map((tool) => <li key={tool}>{tool}</li>)}
-            </ul>
-          </div>
-        </div>
-
-        <section className="rj-wrap rj-section rj-services" id="site-systems" aria-labelledby="rj-services-title">
-          <Anchor id="service-section" />
-          <SectionHeading id="rj-services-title">What we build<span className="rj-accent">.</span></SectionHeading>
-          <div className="rj-services-grid">
-            {services.map((service) => (
-              <article key={service.name} className="rj-service" data-rj-reveal>
-                <h3>{service.name}</h3>
-                <p>{service.description}</p>
-                <p className="rj-service-tools">{service.tools}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="rj-work" id="site-portfolio" aria-labelledby="rj-work-title">
-          <Anchor id="projects-section" />
-          <div className="rj-wrap rj-section">
-            <SectionHeading id="rj-work-title">Selected work<span className="rj-accent">.</span></SectionHeading>
-            <p className="rj-section-lead">Working demos built around common business problems. Each one links to the workflow and its documentation.</p>
-            <div className="rj-work-grid">
-              {features.map((feature) => {
-                const study = CASE_STUDIES.find(({ slug }) => slug === feature.slug);
-                if (!study) return null;
-                return (
-                  <article className="rj-project" key={study.slug} data-rj-reveal>
-                    <a className={`rj-project-art rj-project-${feature.color}`} href={study.repoUrl} aria-label={`View the ${feature.title} workflow on GitHub`}>
-                      <span className="rj-project-image" />
-                    </a>
-                    <p className="rj-eyebrow rj-project-category">{study.category}</p>
-                    <h3><a href={study.repoUrl}>{feature.title}</a></h3>
-                    <p className="rj-project-description">{feature.brief}</p>
-                  </article>
-                );
-              })}
-            </div>
-            <details className="rj-archive">
-              <summary>Browse the full workflow archive <span aria-hidden="true" /></summary>
-              <ul>
-                {CASE_STUDIES.filter(({ slug }) => !featureSlugs.has(slug)).map((study) => (
-                  <li key={study.slug}><a href={study.repoUrl}>{study.title}</a><span>{study.category}</span></li>
-                ))}
-              </ul>
-            </details>
-          </div>
-        </section>
-
-        <section className="rj-wrap rj-section rj-process" id="site-process" aria-labelledby="rj-process-title">
-          <Anchor id="process-section" />
-          <SectionHeading id="rj-process-title">How we build it<span className="rj-accent">.</span></SectionHeading>
-          <div className="rj-process-grid">
-            <div className="rj-process-sticky" aria-hidden="true">
-              <div className="rj-process-display" data-rj-diagram data-stage="0">
-                <div className="rj-process-orbit">
-                  <i /><i /><i />
-                  <span className="rj-process-core" />
-                </div>
-                <div className="rj-process-path">
-                  {stages.map((stage) => <span key={stage.label}>{stage.label}</span>)}
-                </div>
-              </div>
-            </div>
-            <ol className="rj-stages">
-              {stages.map((stage, index) => (
-                <li key={stage.title} data-rj-step={index}>
-                  <span aria-hidden="true" className="rj-stage-index">0{index + 1}</span>
-                  <div><h3>{stage.title}</h3><p>{stage.description}</p></div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className="rj-studio" id="site-about" aria-labelledby="rj-studio-title">
-          <Anchor id="about-section" />
-          <Anchor id="team-section" />
-          <Anchor id="values-section" />
-          <div className="rj-wrap rj-studio-inner" data-rj-reveal>
-            <div>
-              <p className="rj-eyebrow">Meet the founder</p>
-              <h2 id="rj-studio-title">Ramon<br className="rj-studio-break" /> Vallejera Jr<span className="rj-accent">.</span></h2>
-            </div>
-            <div>
-              <p>I’m an AI automation engineer with a finance background. I build workflows around how your team works, with clear rules for decisions and a way for people to step in when needed.</p>
-              <a className="rj-text-link" href="https://ramonvallejera.com/">Explore my portfolio</a>
-            </div>
-          </div>
-        </section>
-
-        {plans && (
-          <section className="rj-wrap rj-section rj-faq" id="pricing-section" aria-labelledby="rj-plans-title">
-            <SectionHeading id="rj-plans-title">Plans<span className="rj-accent">.</span></SectionHeading>
-            <div className="rj-faq-list">
-              {plans.monthly.map((plan, index) => {
-                const annual = plans.annually[index];
-                return (
-                  <details key={plan.name}>
-                    <summary>{plan.name} <span>{plan.price}{plan.period}</span></summary>
-                    <p>{plan.description}</p>
-                    <ul>{plan.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
-                    {annual && (annual.price !== plan.price || annual.period !== plan.period) && <p>Annual plan: {annual.price}{annual.period}</p>}
-                  </details>
-                );
-              })}
-            </div>
-          </section>
-        )}
-
-        <section className="rj-wrap rj-section rj-faq" id="site-faq" aria-labelledby="rj-faq-title">
-          <Anchor id="faq-section" />
-          <SectionHeading id="rj-faq-title">Questions<span className="rj-accent">.</span></SectionHeading>
-          <div className="rj-faq-list">
-            {faqs.map(([question, answer]) => (
-              <details key={question}>
-                <summary>{question}<span aria-hidden="true" /></summary>
-                <p>{answer}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-
+        <Showreel links={navigation} />
+        <Pixels kind="dark" />
+        <SignalChamber />
+        <Pixels kind="light" />
+        <Studio />
+        <Pixels kind="silver" />
+        <Capabilities />
+        <Pixels kind="dark" />
+        <WorkArchive />
+        <Pixels kind="light" />
         <AuditTools demoHref={demoHref} auditWebhook={auditWebhook} />
+        <FooterInformation plans={plans} />
       </main>
-
-      <footer className="rj-footer">
-        <div className="rj-wrap rj-footer-inner">
-          <Brand />
-          <span>Philippines · Working worldwide</span>
+      <Pixels kind="silver" />
+      <footer className="rj-footer" data-story-progress>
+        <div className="rj-footer-metal" aria-hidden="true" />
+        <div className="rj-footer-top">
+          <span>Raijuu AI · Philippines</span>
           {portalHref && <a href={portalHref}>Client portal</a>}
-          <a href="#agency-top">Back to top</a>
+          <a href="#agency-top">Back to top <span aria-hidden="true">↑</span></a>
         </div>
+        <div className="rj-footer-brand" aria-hidden="true">RAIJUU</div>
       </footer>
-      <LandingMotion />
+      <StoryboardMotion />
     </div>
   );
 }
