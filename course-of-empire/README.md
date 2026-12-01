@@ -9,7 +9,11 @@ npm run build
 npm run lint
 ```
 
-The page opens directly on the studio. The Three.js scene is loaded separately and has a static fallback. Scroll drives the hero camera and the process illustration. The process content remains in document order, and reduced motion disables the camera animation, parallax, and sticky illustration.
+The landing opens with a five-shot reel and a live Three.js sculpture. The visitor can select a shot, pause playback, or scroll through the reel.
+
+The scroll sequence continues through the photo-faced 3D cube and the studio manifesto, into orbiting capability tiles and a layered workflow archive. Pixel dissolves and depth parallax connect the chapters. The page ends with the audit and contact controls and a textured footer.
+
+The two Three.js scenes load separately when they approach the viewport. Static fallbacks remain when WebGL is unavailable. Reduced motion removes the scroll choreography and ambient motion while retaining navigation, shot selection and content.
 
 The workflow archive links to demonstration builds in `src/case-studies.ts`, adapted from Ramon's AI Automation Portfolio with permission. The project artwork was generated for this redesign. Geist fonts are distributed under the license in `public/assets/fonts/geist.LICENSE.txt`.
 
