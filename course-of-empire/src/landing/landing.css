@@ -584,10 +584,10 @@
   .rj-reel-head h1 { margin-top: .65rem; font-size: clamp(2rem, 11.3vw, 5.4rem); }
   .rj-reel-note { font-size: .58rem; top: calc(100% + .85rem); }
   .rj-scene-showreel { inset: 14% 3% 30%; }
-  .rj-reel-nav { top: 42%; width: auto; gap: 1.15rem; font-size: .62rem; }
+  .rj-reel-nav { top: max(8.25rem, 21%); width: auto; gap: clamp(.8rem, 3.8vw, 1.15rem); font-size: .69rem; }
   .rj-reel-controls { inset-block-end: 14%; width: calc(100% - 2 * var(--gutter)); gap: .35rem; }
   .rj-shot-rail { min-width: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .rj-reel-thumb { padding: .25rem .2rem; font-size: .51rem; overflow-wrap: anywhere; }
+  .rj-reel-thumb { padding: .25rem .2rem; font-size: .58rem; overflow-wrap: anywhere; }
   .rj-reel-foot { grid-template-columns: 1fr auto; }
   .rj-reel-foot p { grid-column: 1 / -1; max-width: 24rem; font-size: .75rem; }
   .rj-scroll-link { justify-self: start; }
