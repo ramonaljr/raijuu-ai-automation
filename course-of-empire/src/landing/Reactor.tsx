@@ -2,12 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import bookingImage from "./media/frame-booking.webp";
-import financeImage from "./media/frame-invoice.webp";
-import leadImage from "./media/frame-lead.webp";
-import onboardingImage from "./media/frame-onboarding.webp";
-import stockImage from "./media/frame-stock.webp";
-import supportImage from "./media/frame-support.webp";
 
 type ReactorProps = { className?: string; mode?: "showreel" | "cube"; shot?: number; paused?: boolean };
 
@@ -93,10 +87,16 @@ export default function Reactor({ className, mode = "showreel", shot, paused = f
       add(fin, 0, 0.54, 0.35, 1.1);
     } else {
       const loader = new THREE.TextureLoader();
-      const images: readonly (string | { src: string })[] = [leadImage, bookingImage, onboardingImage, stockImage, financeImage, supportImage];
+      const images = [
+        new URL("./media/frame-lead.webp", import.meta.url),
+        new URL("./media/frame-booking.webp", import.meta.url),
+        new URL("./media/frame-onboarding.webp", import.meta.url),
+        new URL("./media/frame-stock.webp", import.meta.url),
+        new URL("./media/frame-invoice.webp", import.meta.url),
+        new URL("./media/frame-support.webp", import.meta.url),
+      ];
       const faces = images.map((image) => {
-        const url = typeof image === "string" ? image : image.src;
-        const texture = loader.load(url, () => start());
+        const texture = loader.load(image.href, () => start());
         texture.colorSpace = THREE.SRGBColorSpace;
         return new THREE.MeshBasicMaterial({ map: texture });
       });
