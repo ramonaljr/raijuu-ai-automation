@@ -1,7 +1,9 @@
-import { createRoot } from 'react-dom/client';
-import App from './App';
-import './agency.css';
+import { createRoot } from "react-dom/client";
+import LandingPage from "./landing/LandingPage";
 
-const root = document.getElementById('root');
-if (!root) throw new Error('#root is missing from index.html');
-createRoot(root).render(<App />);
+const root = document.getElementById("root");
+if (!root) throw new Error("#root is missing from index.html");
+
+createRoot(root).render(
+  <LandingPage auditWebhook={import.meta.env.VITE_AUDIT_WEBHOOK_URL?.trim() || undefined} />,
+);
