@@ -58,7 +58,7 @@ export function AuditTools({ demoHref, auditWebhook }: { demoHref?: string; audi
   }
 
   return (
-    <section className="rj-contact" id="site-book" aria-labelledby="rj-contact-title" data-story-progress>
+    <section className="rj-contact" id="site-book" aria-labelledby="rj-contact-title">
       <div className="rj-wrap rj-contact-inner">
         <div className="rj-contact-copy">
           <h2 id="rj-contact-title">What slows<br />your team down<span className="rj-accent">?</span></h2>
