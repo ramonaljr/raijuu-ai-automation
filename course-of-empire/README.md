@@ -9,11 +9,7 @@ npm run build
 npm run lint
 ```
 
-The landing opens with a five-shot reel and a live Three.js sculpture. The visitor can select a shot, pause playback, or scroll through the reel.
-
-The scroll sequence continues through the photo-faced 3D cube and the studio manifesto, into orbiting capability tiles and a layered workflow archive. Pixel dissolves and depth parallax connect the chapters. The page ends with the audit and contact controls and a textured footer.
-
-The two Three.js scenes load separately when they approach the viewport. Static fallbacks remain when WebGL is unavailable. Reduced motion removes the scroll choreography and ambient motion while retaining navigation, shot selection and content.
+The opening film uses the supplied 3D footage. Scrolling drives its playhead through the hero, the interlude, and the workflow section. The clip does not autoplay. A locally bundled first frame remains visible when reduced motion is enabled or playback is unavailable. The remaining portfolio and contact sections are ordinary document flow.
 
 The workflow archive links to demonstration builds in `src/case-studies.ts`, adapted from Ramon's AI Automation Portfolio with permission. The project artwork was generated for this redesign. Geist fonts are distributed under the license in `public/assets/fonts/geist.LICENSE.txt`.
 

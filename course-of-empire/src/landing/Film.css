@@ -1,0 +1,43 @@
+.landing-film {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #101312;
+  z-index: 0;
+}
+
+.landing-film__poster,
+.landing-film__video,
+.landing-film__shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.landing-film__poster {
+  background-image: url("./media/film-poster.webp");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.landing-film__video {
+  display: block;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.landing-film__video.is-ready { opacity: 1; }
+
+.landing-film__shade {
+  background:
+    linear-gradient(0deg, #111318f2, transparent 57%, #11131892),
+    linear-gradient(90deg, #101319c2, #10131928 65%, #11131855);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-film__video { transition: none; }
+}
