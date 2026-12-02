@@ -4,20 +4,25 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 
 const contactEmail = "ramonvallejerajr@gmail.com";
-const contactHref = `mailto:${contactEmail}?subject=Raijuu%20workflow%20audit`;
+const emailSubject = "Raijuu workflow audit";
+const emailBody = "Hi Ramon,\n\nThe task I want to simplify:\n\nThe tools my team uses for it:\n\nHow often we do it:\n";
+const contactHref = `mailto:${contactEmail}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
 const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
 export function AuditTools({ demoHref, auditWebhook }: { demoHref?: string; auditWebhook?: string }) {
   const [team, setTeam] = useState(8);
   const [hours, setHours] = useState(5);
   const [cost, setCost] = useState(30);
+  const [reclaimed, setReclaimed] = useState(50);
   const [formState, setFormState] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [error, setError] = useState("");
-  const savings = Math.round(team * hours * 0.65 * cost * 50);
+  const hoursPerYear = Math.round(team * hours * (reclaimed / 100) * 50);
+  const savings = Math.round(team * hours * (reclaimed / 100) * cost * 50);
   const inputs = [
     { label: "People doing the task", value: team, setValue: setTeam, min: 1, max: 50, unit: "" },
     { label: "Hours per person each week", value: hours, setValue: setHours, min: 1, max: 30, unit: "h" },
     { label: "Hourly cost per person", value: cost, setValue: setCost, min: 10, max: 200, unit: " USD" },
+    { label: "Share of task time reclaimed", value: reclaimed, setValue: setReclaimed, min: 0, max: 100, unit: "%" },
   ];
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -61,10 +66,10 @@ export function AuditTools({ demoHref, auditWebhook }: { demoHref?: string; audi
     <section className="rj-contact" id="site-book" aria-labelledby="rj-contact-title">
       <div className="rj-wrap rj-contact-inner">
         <div className="rj-contact-copy">
-          <h2 id="rj-contact-title">What slows<br />your team down<span className="rj-accent">?</span></h2>
-          <p>Tell us about one task you’d like to spend less time on. We’ll use it to scope the first workflow.</p>
-          <a className="rj-text-link rj-contact-email" href={contactHref}>Email Ramon</a>
-          {demoHref && <a className="rj-button rj-button-primary" href={demoHref}>Start the workflow demo</a>}
+          <h2 id="rj-contact-title">Start with<br />one workflow.</h2>
+          <p>Tell Ramon which task repeats, which tools are involved, and how often it happens. He’ll reply by email with a suggested first step.</p>
+          <a className={auditWebhook ? "rj-text-link rj-contact-email" : "rj-button rj-button-primary rj-contact-email"} href={contactHref}>Email Ramon about an audit</a>
+          {demoHref && <a className="rj-text-link" href={demoHref}>Start the workflow demo</a>}
         </div>
         <div className="rj-contact-media" aria-hidden="true" />
 
@@ -89,7 +94,7 @@ export function AuditTools({ demoHref, auditWebhook }: { demoHref?: string; audi
         )}
 
         <details className="rj-calculator" id="site-roi">
-          <summary>Estimate the value of your time <span aria-hidden="true" /></summary>
+          <summary>Model time you could free up <span aria-hidden="true" /></summary>
           <div className="rj-calculator-body">
             {inputs.map(({ label, value, setValue, min, max, unit }) => (
               <label key={label}>
@@ -97,8 +102,8 @@ export function AuditTools({ demoHref, auditWebhook }: { demoHref?: string; audi
                 <input type="range" min={min} max={max} value={value} onChange={(event) => setValue(event.currentTarget.valueAsNumber)} />
               </label>
             ))}
-            <p><output>{currency.format(savings)}</output> per year</p>
-            <p>Illustrative estimate using 50 workweeks and 65% of task time reclaimed.</p>
+            <p><output>{hoursPerYear.toLocaleString("en-US")} hours · {currency.format(savings)}</output> in staff time per year</p>
+            <p>This scenario uses your assumptions and a 50-week year. Staff time is valued before implementation and running costs.</p>
           </div>
         </details>
       </div>
