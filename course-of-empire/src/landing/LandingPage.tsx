@@ -12,9 +12,9 @@ const workflow = [
 ];
 
 const featured = [
-  { slug: "ai-invoice-processing-approval", name: "Match and approve invoices", image: "invoice", summary: "Check invoices against orders and receipts, send exceptions for review, then post approved bills." },
-  { slug: "solar-lead-scoring-follow-up", name: "Route new leads", image: "lead", summary: "Capture an enquiry, check for duplicates, and give the right rep the context to follow up." },
-  { slug: "ai-customer-support-agent", name: "Triage customer requests", image: "support", summary: "Answer routine questions from your own policies and hand sensitive cases to your team." },
+  { slug: "ai-invoice-processing-approval", name: "Match and approve invoices", image: "invoice", summary: "A construction finance workflow that checks the details before a bill is posted.", steps: ["Invoice arrives by email", "A person approves in Slack", "Approved bill is added to QuickBooks"] },
+  { slug: "solar-lead-scoring-follow-up", name: "Route new leads", image: "lead", summary: "A sales workflow that gives each enquiry a route to the right person.", steps: ["Website enquiry is checked for duplicates", "Rules score and assign the lead", "Manager is alerted if follow-up is overdue"] },
+  { slug: "ai-customer-support-agent", name: "Triage customer requests", image: "support", summary: "A WhatsApp support workflow grounded in store policies and records.", steps: ["Customer sends a WhatsApp message", "Refunds and unusual cases go to a person", "The conversation is logged for the team"] },
 ];
 
 const questions = [
@@ -40,21 +40,20 @@ function Anchor({ id }: { id: string }) {
 function Flight({ demoHref }: Pick<LandingProps, "demoHref">) {
   return (
     <div id="rj-film-track" className="rj-flight">
-      <Film videoSrc={filmUrl} trackId="rj-film-track" />
       <section className="rj-hero rj-wrap" id="site-reel" aria-labelledby="rj-hero-title">
         <div className="rj-hero-copy">
-          <p className="rj-kicker">AI automation studio</p>
-          <h1 id="rj-hero-title">Give work<br />a clearer <em>path.</em></h1>
-          <p className="rj-hero-description">Connect the tools you already use. Take repeated work off your team’s plate and keep people in charge of the decisions.</p>
+          <p className="rj-hero-label">AI workflow automation</p>
+          <h1 id="rj-hero-title">Automate the work<br /> <em>you repeat.</em></h1>
+          <p className="rj-hero-description">Connect your existing tools to handle invoices, leads, and support requests, with people in charge of decisions.</p>
           <div className="rj-actions">
             <a className="rj-button rj-button-primary" href="#site-book">Request a workflow audit</a>
             <a className="rj-text-link" href="#site-portfolio">See sample builds</a>
           </div>
         </div>
-        <a className="rj-scroll-guide" href="#site-systems">See how it works <span aria-hidden="true">↓</span></a>
+        <Film videoSrc={filmUrl} trackId="rj-film-track" />
       </section>
-      <div className="rj-bridge" aria-hidden="true">
-        <span className="rj-bridge-line" />
+      <div className="rj-bridge rj-wrap" aria-hidden="true">
+        <span>Capture · Review · Complete</span><span className="rj-bridge-line" />
       </div>
       <section className="rj-workflow rj-wrap" id="site-systems" aria-labelledby="rj-workflow-title">
         <Anchor id="site-process" />
@@ -62,10 +61,10 @@ function Flight({ demoHref }: Pick<LandingProps, "demoHref">) {
         <Anchor id="process-section" />
         <Anchor id="integrations-section" />
         <div className="rj-workflow-copy">
-          <p className="rj-kicker">How it works</p>
-          <h2 id="rj-workflow-title">From signal<br />to action.</h2>
+          <p className="rj-hero-label">How it works</p>
+          <h2 id="rj-workflow-title">From request<br />to resolution.</h2>
           <p>Automate the handoffs across finance, sales, support, and operations, with a human review step whenever it matters.</p>
-          <a className="rj-button rj-button-glass" href={demoHref ?? "#site-portfolio"}>{demoHref ? "Try the workflow demo" : "Explore workflow examples"}</a>
+          <a className="rj-button rj-button-dark" href={demoHref ?? "#site-portfolio"}>{demoHref ? "Try the workflow demo" : "Explore workflow examples"}</a>
         </div>
         <ol className="rj-workflow-steps" aria-label="A workflow in three steps">
           {workflow.map(({ title, description }, index) => (
@@ -88,27 +87,25 @@ function WorkIndex() {
     <section id="site-portfolio" className="rj-work rj-wrap" aria-labelledby="rj-work-title">
       <Anchor id="projects-section" />
       <div className="rj-index-head">
-        <div>
-          <p className="rj-kicker">Workflow portfolio</p>
-          <h2 id="rj-work-title">Built to run.</h2>
-        </div>
-        <p>Explore working demos, what each one handles, and the source code behind it.</p>
+        <h2 id="rj-work-title">Workflow examples</h2>
+        <p>Demonstration builds using sample data. Each shows what starts the workflow, where people step in, and what happens next.</p>
       </div>
       <ul className="rj-work-index">
-        {featured.map(({ slug, name, image, summary }) => {
+        {featured.map(({ slug, name, image, summary, steps }) => {
           const study = CASE_STUDIES.find((item) => item.slug === slug);
           if (!study) return null;
           return (
             <li key={slug}>
-              <a className="rj-work-row" href={study.repoUrl}>
+              <article className="rj-work-row">
                 <span className={`rj-work-image rj-image-${image}`} aria-hidden="true" />
-                <span className="rj-work-copy">
-                  <span className="rj-kicker">{study.category}</span>
-                  <strong>{name}</strong>
-                  <span>{summary}</span>
-                </span>
-                <span className="rj-work-link">View source <span aria-hidden="true">↗</span></span>
-              </a>
+                <div className="rj-work-copy">
+                  <span className="rj-work-category">{study.category}</span>
+                  <h3>{name}</h3>
+                  <p>{summary}</p>
+                  <ol className="rj-work-facts">{steps.map((step) => <li key={step}>{step}</li>)}</ol>
+                  <a className="rj-work-link" href={study.repoUrl} aria-label={`View source code for ${name.toLowerCase()} on GitHub`}>View source code <span aria-hidden="true">↗</span></a>
+                </div>
+              </article>
             </li>
           );
         })}
@@ -131,11 +128,8 @@ function Founder() {
       <Anchor id="about-section" />
       <Anchor id="team-section" />
       <Anchor id="values-section" />
-      <p className="rj-kicker">About Raijuu</p>
-      <div>
-        <h2 id="rj-founder-title">Your process comes first.</h2>
-        <p>I’m <a href="https://ramonvallejera.com/">Ramon Vallejera Jr.</a>, an AI automation engineer with a finance background. I start by mapping how work moves through your business and where people need to step in.</p>
-      </div>
+      <h2 id="rj-founder-title">Meet Ramon.</h2>
+      <p>I’m <a href="https://ramonvallejera.com/">Ramon Vallejera Jr.</a>, an AI automation engineer with a finance background. I start by mapping how work moves through your business and where people need to step in.</p>
     </section>
   );
 }

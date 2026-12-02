@@ -7,6 +7,29 @@
   z-index: 0;
 }
 
+.landing-film__toggle {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  z-index: 3;
+  min-height: 2.75rem;
+  pointer-events: auto;
+  border: 1px solid rgb(255 255 255 / 34%);
+  border-radius: 999px;
+  padding: 0.65rem 0.95rem;
+  background: rgb(15 18 20 / 76%);
+  color: #fff;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+.landing-film__toggle:hover:not(:disabled) { background: rgb(15 18 20 / 94%); }
+.landing-film__toggle:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.landing-film__toggle:disabled { cursor: default; opacity: 0.72; }
+
 .landing-film__poster,
 .landing-film__video,
 .landing-film__shade {
@@ -35,9 +58,16 @@
 .landing-film__shade {
   background:
     linear-gradient(0deg, #111318f2, transparent 57%, #11131892),
-    linear-gradient(90deg, #101319c2, #10131928 65%, #11131855);
+    linear-gradient(90deg, #101319db, #1013197a 46%, #10131928 72%);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .landing-film__video { transition: none; }
+}
+
+@media (max-width: 600px) {
+  .landing-film__toggle {
+    padding: 0.58rem 0.78rem;
+    font-size: 0.7rem;
+  }
 }
