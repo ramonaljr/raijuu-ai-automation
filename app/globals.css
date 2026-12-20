@@ -422,7 +422,7 @@ body {
   }
 }
 /* Hero: the "Automate this" tag stands in for the cursor across the whole section (HeroFlow). */
-@media (pointer: fine) and (min-width: 1024px) {
+@media (pointer: fine) and (min-width: 1280px) {
   .hero-cursor,
   .hero-cursor * {
     cursor: none !important;

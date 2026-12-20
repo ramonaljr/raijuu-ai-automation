@@ -103,7 +103,7 @@ function Hero() {
       <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-ink/60 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent" />
       <HeroFlow />
-      <Container className="relative flex min-h-[max(640px,100svh)] flex-col justify-end pb-10 pt-32">
+      <Container className="relative flex min-h-[max(640px,100svh)] flex-col justify-end pb-10 pt-32 xl:min-h-[max(800px,100svh)]">
         <p
           className="intro-up font-label inline-flex w-fit items-center gap-2.5 rounded bg-ink/65 px-2 py-1 text-[12px] font-medium uppercase tracking-[0.1em] text-white"
           style={step(0)}

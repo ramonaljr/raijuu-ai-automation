@@ -8,23 +8,29 @@ import { cn } from './ui';
  * The hero's live workflow: eleven automations we have built, in the order a
  * customer meets them, from first contact to the team that serves them. Each
  * pill names the chore; on its turn (or on hover or click) it flips to
- * "Automated" and says what happened instead. A volt line draws from the step
- * before, and the steps already run keep a faint trail, so the path reads
- * start to finish. x/y are the pill's dot, in % of the hero. The layout snakes
- * across the top band, then down the right edge, clear of the headline.
+ * "Automated" and says what happened instead.
+ *
+ * The whole path is always drawn faintly so visitors can see where to go next;
+ * steps already run glow brighter, and the newest segment draws itself in.
+ *
+ * x/y are the pill's dot, in % of the hero. Four columns (x 8, 37, 64, 94) and
+ * rows 11% apart (88px at the 800px minimum). An open card is about 80px tall and covers only its own
+ * column band, so no open card ever sits on top of another pill. The path snakes
+ * left to right, back right to left, then down the right edge, clear of the
+ * headline in the bottom-left.
  */
 const NODES = [
-  { task: 'Find new prospects · B2B', time: '21:30', done: 'Prospects researched', text: 'Decision-makers found and scored, each with a first email waiting for your OK.', x: 37, y: 12, side: 'right' },
-  { task: 'Reply to new leads · Solar', time: '21:42', done: 'Answered in under a second', text: 'Every enquiry scored and assigned, escalated if nobody follows up in 15 minutes.', x: 60, y: 17, side: 'right' },
-  { task: 'Book appointments', time: '21:47', done: 'Booked by the voice agent', text: 'Callers book, move or cancel at any hour. Your calendar stays in step.', x: 93, y: 11, side: 'left' },
-  { task: 'Move the client pipeline', time: '21:55', done: 'Pipeline moved itself', text: 'Move a card and the folder, nudges and emails happen once, on their own.', x: 93, y: 24, side: 'left' },
-  { task: 'Check stock on orders · Store', time: '22:03', done: 'Order confirmed and reserved', text: 'Every order checked before it is promised, or flagged for restock.', x: 60, y: 30, side: 'right' },
-  { task: 'Answer support chats', time: '22:11', done: 'Answered on WhatsApp', text: 'Replies come from your policies and order records. Refunds go to a person.', x: 37, y: 29, side: 'right' },
-  { task: 'File client attachments', time: '22:19', done: 'Filed and confirmed', text: 'Every attachment named, saved to Drive, logged and confirmed to the sender.', x: 60, y: 41, side: 'right' },
-  { task: 'Chase unpaid invoices', time: '22:26', done: 'Reminder sent on policy', text: 'Overdue invoices chased by your rules, and stopped the moment a customer disputes.', x: 93, y: 47, side: 'left' },
-  { task: 'Approve supplier invoices', time: '22:34', done: 'Matched, then approved', text: 'Each invoice matched to its PO before approval, then posted to the books.', x: 93, y: 55, side: 'left' },
-  { task: 'Screen job applicants', time: '22:41', done: 'Applicant screened', text: 'Every applicant scored against the job, with interviews booked for you.', x: 93, y: 63, side: 'left' },
-  { task: 'Onboard new hires · Hotel', time: '22:50', done: 'New hire set up', text: 'One form starts their tasks, documents and check-ins for the first 30 days.', x: 93, y: 71, side: 'left' },
+  { task: 'Find new prospects · B2B', time: '21:30', done: 'Prospects researched', text: 'Scored, with a first email to approve.', x: 8, y: 11, side: 'right' },
+  { task: 'Reply to new leads · Solar', time: '21:42', done: 'Answered in under a second', text: 'Scored, assigned, escalated at 15 min.', x: 37, y: 11, side: 'right' },
+  { task: 'Book appointments', time: '21:47', done: 'Booked by the voice agent', text: 'Book, move or cancel at any hour.', x: 94, y: 11, side: 'left' },
+  { task: 'Move the client pipeline', time: '21:55', done: 'Pipeline moved itself', text: 'Folder, nudges and emails, once each.', x: 64, y: 22, side: 'right' },
+  { task: 'Check stock on orders · Store', time: '22:03', done: 'Order confirmed and reserved', text: 'Checked before it is promised.', x: 37, y: 22, side: 'right' },
+  { task: 'Answer support chats', time: '22:11', done: 'Answered on WhatsApp', text: 'From your policies. Refunds go to a person.', x: 8, y: 22, side: 'right' },
+  { task: 'File client attachments', time: '22:19', done: 'Filed and confirmed', text: 'Named, saved to Drive and logged.', x: 37, y: 33, side: 'right' },
+  { task: 'Chase unpaid invoices', time: '22:26', done: 'Reminder sent on policy', text: 'Stops the moment a customer disputes.', x: 94, y: 33, side: 'left' },
+  { task: 'Approve supplier invoices', time: '22:34', done: 'Matched, then approved', text: 'Matched to its PO, posted to the books.', x: 94, y: 45, side: 'left' },
+  { task: 'Screen job applicants', time: '22:41', done: 'Applicant screened', text: 'Scored against the job, interview booked.', x: 94, y: 57, side: 'left' },
+  { task: 'Onboard new hires · Hotel', time: '22:50', done: 'New hire set up', text: 'Tasks and check-ins for the first 30 days.', x: 94, y: 69, side: 'left' },
 ] as const;
 
 const CYCLE_MS = 4200;
@@ -44,7 +50,7 @@ function curve(a: (typeof NODES)[number], b: (typeof NODES)[number], w: number, 
   const len = Math.hypot(dx, dy) || 1;
   let px = dy / len, py = -dx / len;
   if (py > 0 || (py === 0 && px < 0)) [px, py] = [-px, -py];
-  const bow = Math.min(len * 0.28, h * 0.12);
+  const bow = Math.min(len * 0.12, 36);
   const cx = (ax + bx) / 2 + px * bow, cy = (ay + by) / 2 + py * bow;
   return `M ${ax} ${ay} Q ${cx} ${cy} ${bx} ${by}`;
 }
@@ -100,26 +106,41 @@ export function HeroFlow() {
   }, [active, reduced, hovering]);
 
   return (
-    <div ref={box} className="pointer-events-none absolute inset-0 z-10 hidden lg:block">
+    <div ref={box} className="pointer-events-none absolute inset-0 z-10 hidden xl:block">
       {size ? (
         <svg aria-hidden viewBox={`0 0 ${size[0]} ${size[1]}`} className="intro-toast absolute inset-0 size-full" style={{ '--step': 5 } as CSSProperties}>
-          {/* The trail: every step up to the open one. Earlier segments stay faint;
-              the newest one draws itself in. Keyed by step so only new ones animate. */}
-          {NODES.slice(1, active + 1).map((n, k) => {
-            const current = k + 1 === active;
+          {/* The full path is always there: the road ahead as a faint dashed line so
+              the next stop is easy to find, steps already run as a solid trail, and
+              while a pill is hovered the segment to the next pill lights up. */}
+          {NODES.slice(1).map((n, k) => {
+            const ran = k + 1 <= active;
+            const next = hovering && k === active;
             return (
               <path
                 key={n.task}
                 d={curve(NODES[k], n, size[0], size[1])}
-                pathLength={1}
                 fill="none"
                 stroke="var(--color-volt)"
                 strokeWidth={1.5}
-                strokeOpacity={current ? 0.9 : 0.3}
-                className={cn('transition-[stroke-opacity] duration-700', current && 'flow-line')}
+                strokeOpacity={next ? 0.85 : ran ? 0.5 : 0.4}
+                strokeDasharray={ran || next ? undefined : '4 6'}
+                className="transition-[stroke-opacity] duration-500"
               />
             );
           })}
+          {/* The newest segment draws itself in on top. Keyed by step so it replays. */}
+          {active > 0 ? (
+            <path
+              key={active}
+              d={curve(NODES[active - 1], NODES[active], size[0], size[1])}
+              pathLength={1}
+              fill="none"
+              stroke="var(--color-volt)"
+              strokeWidth={1.75}
+              strokeOpacity={0.95}
+              className="flow-line"
+            />
+          ) : null}
         </svg>
       ) : null}
       {NODES.map((n, i) => {
@@ -153,7 +174,7 @@ export function HeroFlow() {
                 'pointer-events-auto absolute -top-[18px] block cursor-pointer overflow-hidden rounded-md border text-left backdrop-blur-md transition-[border-color,width,background-color] duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt',
                 n.side === 'right' ? 'left-6' : 'right-6',
                 // Open card is solid so pills it covers never show through its copy.
-                on ? 'w-[300px] border-volt/60 bg-ink shadow-2xl shadow-black/50' : 'w-max border-white/15 bg-ink/75 hover:bg-ink/85',
+                on ? 'w-[320px] border-volt/60 bg-ink shadow-2xl shadow-black/50' : 'w-max border-white/15 bg-ink/75 hover:bg-ink/85',
               )}
             >
               {/* Closed: the chore. Open: the same slot flips to "Automated". Both share one grid cell. */}
@@ -184,14 +205,14 @@ export function HeroFlow() {
                 )}
               >
                 {/* Zero width while closed so the hidden copy never stretches the pill. */}
-                <div className={cn('overflow-hidden', on ? 'w-[298px]' : 'w-0')}>
-                  <div className="flex items-center gap-3 px-3 pb-3">
+                <div className={cn('overflow-hidden', on ? 'w-[318px]' : 'w-0')}>
+                  <div className="flex items-center gap-3 px-3 pb-2">
                     <div className="min-w-0 flex-1">
-                      <p className="text-[19px] font-semibold tracking-[-0.02em] text-white">{n.done}</p>
-                      <p className="mt-0.5 text-[13.5px] leading-snug text-white/75">{n.text}</p>
+                      <p className="truncate text-[17px] font-semibold leading-[1.2] tracking-[-0.02em] text-white">{n.done}</p>
+                      <p className="truncate text-[12.5px] leading-[1.35] text-white/75">{n.text}</p>
                     </div>
-                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-volt text-ink">
-                      <ArrowUpRight className="size-4" strokeWidth={2.2} />
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-volt text-ink">
+                      <ArrowUpRight className="size-3.5" strokeWidth={2.2} />
                     </span>
                   </div>
                 </div>
