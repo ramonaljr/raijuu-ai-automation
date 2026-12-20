@@ -14,7 +14,7 @@ export default function IndustriesPage() {
     <>
       <PageIntro label="Who we build for" lines={['Different trades,', 'the same lost leads.']} intro="Every business here loses leads the same way: slow replies, no follow-up, and a site that does not ask for the booking." />
       <Container className="pb-12">
-        <ul className="border-t border-line">
+        <ul data-reveal="stagger" className="border-t border-line">
           {INDUSTRIES.map((ind, i) => (
             <li key={ind.slug} id={ind.slug} className="grid scroll-mt-24 items-center gap-6 border-b border-line py-8 md:grid-cols-[60px_1.2fr_1fr_220px]">
               <span className="font-label text-[11px] text-graphite">{String(i + 1).padStart(2, '0')}</span>

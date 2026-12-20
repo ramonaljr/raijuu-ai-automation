@@ -4,7 +4,7 @@ import { Btn, Chip, cn } from './ui';
 
 export function PricingCards() {
   return (
-    <div className="mt-12 grid gap-5 lg:grid-cols-3">
+    <div data-reveal="stagger" className="mt-12 grid gap-5 lg:grid-cols-3">
       {TIERS.map((t) => (
         <article
           key={t.id}

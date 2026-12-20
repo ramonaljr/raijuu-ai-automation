@@ -1,31 +1,41 @@
-'use client';
-
-import { useEffect, useRef, type ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { cn } from './ui';
 
-/** Fades children up once they enter the viewport. Reduced motion shows them at once (see globals.css). */
-export function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
+type RevealKind = 'up' | 'fade' | 'stagger' | 'lines' | 'rule';
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add('is-in');
-          io.disconnect();
-        }
-      },
-      { rootMargin: '0px 0px -8% 0px' },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
+/**
+ * Marks a block for the site-wide MotionObserver (components/site/Motion.tsx).
+ * It stays hidden until it scrolls into view, then rises in. `stagger` reveals
+ * the direct children one after another. Reduced motion shows it at once.
+ */
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+  kind = 'up',
+  as: Tag = 'div',
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  kind?: RevealKind;
+  as?: 'div' | 'ul' | 'ol' | 'section' | 'li';
+}) {
   return (
-    <div ref={ref} className={cn('reveal', className)} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>
+    <Tag
+      data-reveal={kind === 'up' ? '' : kind}
+      className={cn(className)}
+      style={delay ? ({ '--delay': `${delay}ms` } as CSSProperties) : undefined}
+    >
       {children}
-    </div>
+    </Tag>
   );
+}
+
+/** Spreads reveal props onto any element without a wrapper. */
+export function reveal(kind: RevealKind = 'up', delay = 0) {
+  return {
+    'data-reveal': kind === 'up' ? '' : kind,
+    style: delay ? ({ '--delay': `${delay}ms` } as CSSProperties) : undefined,
+  };
 }

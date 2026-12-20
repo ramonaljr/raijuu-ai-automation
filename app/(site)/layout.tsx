@@ -1,6 +1,7 @@
 import { Inter_Tight, JetBrains_Mono } from 'next/font/google';
 import { Nav } from '@/components/site/Nav';
 import { Footer } from '@/components/site/Footer';
+import { MotionObserver } from '@/components/site/Motion';
 
 const display = Inter_Tight({ subsets: ['latin'], variable: '--font-inter-tight', display: 'swap' });
 const label = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains', display: 'swap', weight: ['400', '500'] });
@@ -14,6 +15,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Nav />
       <main id="main">{children}</main>
       <Footer />
+      <MotionObserver />
     </div>
   );
 }

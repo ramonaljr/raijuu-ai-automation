@@ -296,7 +296,7 @@ export function WorkGrid() {
           );
         })}
       </div>
-      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+      <div data-reveal="stagger" className="mt-8 grid gap-4 sm:grid-cols-2">
         {list.map((w, i) => (
           <Link
             key={w.slug}
@@ -343,7 +343,7 @@ export function InsightsGrid() {
           );
         })}
       </div>
-      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+      <div data-reveal="stagger" className="mt-8 grid gap-4 sm:grid-cols-2">
         {list.map((a, i) => (
           <Link
             key={a.slug}

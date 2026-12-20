@@ -23,10 +23,10 @@ export default function PricingPage() {
 
       <Container className="py-24">
         <Label>In detail</Label>
-        <h2 className="font-display mt-4 text-[clamp(1.8rem,3vw,2.4rem)] font-semibold tracking-[-0.03em]">
+        <h2 data-reveal="" className="font-display mt-4 text-[clamp(1.8rem,3vw,2.4rem)] font-semibold tracking-[-0.03em]">
           What each plan <span className="hl">covers.</span>
         </h2>
-        <div className="mt-8 overflow-x-auto">
+        <div data-reveal="" className="mt-8 overflow-x-auto">
           <table className="w-full min-w-[560px] border-collapse text-left text-[15px]">
             <thead>
               <tr>
@@ -54,8 +54,8 @@ export default function PricingPage() {
 
       <Container className="border-t border-line py-20">
         <Label>Add-ons</Label>
-        <h2 className="font-display mt-4 text-[clamp(1.8rem,3vw,2.4rem)] font-semibold tracking-[-0.03em]">Power up your plan.</h2>
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <h2 data-reveal="" className="font-display mt-4 text-[clamp(1.8rem,3vw,2.4rem)] font-semibold tracking-[-0.03em]">Power up your plan.</h2>
+        <div data-reveal="stagger" className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {ADDONS.map((a) => (
             <div key={a} className="rounded-xl border border-line bg-mist p-5">
               <p className="font-medium">{a}</p>
@@ -68,7 +68,7 @@ export default function PricingPage() {
       <Container className="grid gap-10 border-t border-line py-20 lg:grid-cols-[1fr_2fr]">
         <div>
           <Label>FAQ</Label>
-          <h2 className="font-display mt-4 text-[clamp(1.8rem,3vw,2.4rem)] font-semibold tracking-[-0.03em]">Frequently asked <span className="hl">questions.</span></h2>
+          <h2 data-reveal="" className="font-display mt-4 text-[clamp(1.8rem,3vw,2.4rem)] font-semibold tracking-[-0.03em]">Frequently asked <span className="hl">questions.</span></h2>
         </div>
         <Faq items={FAQ} />
       </Container>

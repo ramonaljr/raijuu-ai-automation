@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import type { CSSProperties } from 'react';
 import { Check } from 'lucide-react';
-import { Btn, Chip, Container, Heading, Label } from '@/components/site/ui';
-import { DELIVERABLES, PROCESS, WE_DO, YOU_DO } from '@/lib/site/content';
+import { ProcessScroll } from '@/components/site/ScrollScenes';
+import { Btn, Container, Heading, Label } from '@/components/site/ui';
+import { DELIVERABLES, WE_DO, YOU_DO } from '@/lib/site/content';
 
 export const metadata: Metadata = {
   title: 'Process',
@@ -13,35 +14,24 @@ export default function ProcessPage() {
   return (
     <>
       <Container className="pb-12 pt-16 sm:pt-24">
-        <Label>The process</Label>
-        <Heading as="h1" lines={['From first call', 'to live in 14 days.']} className="mt-5 max-w-3xl" />
-        <p className="mt-6 max-w-xl text-[17px] text-graphite">Five steps, two weeks, and a clear list of who does what. You spend about two hours of your time in total.</p>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <Label intro>The process</Label>
+        <Heading as="h1" lines={['From first call', 'to live in 14 days.']} intro className="mt-5 max-w-3xl" style={{ '--step': 1 } as CSSProperties} />
+        <p className="intro-up mt-6 max-w-xl text-[17px] text-graphite" style={{ '--step': 3 } as CSSProperties}>
+          Five steps, two weeks, and a clear list of who does what. You spend about two hours of your time in total.</p>
+        <div className="intro-up mt-8 flex flex-wrap gap-3" style={{ '--step': 4 } as CSSProperties}>
           <Btn href="/book">Book a discovery call</Btn>
           <Btn href="#timeline" variant="outline">See the timeline</Btn>
         </div>
       </Container>
 
-      <section id="timeline" className="grid grid-cols-2 gap-px bg-line sm:grid-cols-3 lg:grid-cols-5" aria-label="Steps">
-        {PROCESS.map((p, i) => (
-          <article key={p.title} className="on-dark relative isolate flex aspect-[3/4] flex-col justify-end bg-ink p-5">
-            <Image src={p.photo.src} alt="" fill sizes="20vw" className="-z-10 object-cover opacity-60" />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
-            <p aria-hidden className="font-display absolute left-4 top-2 text-7xl font-semibold tracking-[-0.06em] text-transparent [-webkit-text-stroke:1.5px_#FFD60A]">
-              {String(i + 1).padStart(2, '0')}
-            </p>
-            <Chip active className="w-fit">{p.week}</Chip>
-            <p className="font-label mt-2 text-[10.5px] uppercase tracking-[0.1em] text-white/60">Step {String(i + 1).padStart(2, '0')} / 05</p>
-            <h2 className="text-2xl font-semibold text-white">{p.title}</h2>
-            <p className="mt-1 text-sm text-white/75">{p.text}</p>
-          </article>
-        ))}
+      <section id="timeline" aria-label="Steps" className="scroll-mt-16">
+        <ProcessScroll />
       </section>
 
       <Container className="py-20">
         <Label>Collaboration</Label>
-        <h2 className="font-display mt-4 text-[clamp(1.8rem,3vw,2.4rem)] font-semibold tracking-[-0.03em]">What you do vs. what we do.</h2>
-        <div className="mt-8 grid overflow-hidden rounded-2xl border border-line md:grid-cols-2">
+        <h2 data-reveal="" className="font-display mt-4 text-[clamp(1.8rem,3vw,2.4rem)] font-semibold tracking-[-0.03em]">What you do vs. what we do.</h2>
+        <div data-reveal="" className="mt-8 grid overflow-hidden rounded-2xl border border-line md:grid-cols-2">
           <div className="p-6">
             <p className="font-label text-[11px] uppercase tracking-[0.1em] text-graphite">You do</p>
             <ol className="mt-4 space-y-3">
@@ -63,8 +53,8 @@ export default function ProcessPage() {
 
       <Container className="border-t border-line py-20">
         <Label>The deliverables</Label>
-        <h2 className="font-display mt-4 text-[clamp(1.8rem,3vw,2.4rem)] font-semibold tracking-[-0.03em]">What you get at handover.</h2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <h2 data-reveal="" className="font-display mt-4 text-[clamp(1.8rem,3vw,2.4rem)] font-semibold tracking-[-0.03em]">What you get at handover.</h2>
+        <div data-reveal="stagger" className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {DELIVERABLES.map((d) => (
             <div key={d.title} className="rounded-2xl border border-line bg-mist p-6">
               <p className="font-label text-[11px] uppercase tracking-[0.1em] text-graphite">{d.kind}</p>
