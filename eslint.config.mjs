@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "course-of-empire/dist/**",
+    "course-of-empire/public/js/vendor/**",
   ]),
 ]);
 
