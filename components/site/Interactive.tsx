@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
-import { ArrowLeft, ArrowRight, Minus, Plus } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Minus, Plus } from 'lucide-react';
 import {
   BUSINESS_TYPES,
   LIVE_LOG,
@@ -13,7 +13,7 @@ import {
   WORK,
   type Img,
 } from '@/lib/site/content';
-import { Btn, Chip, Container, Toast, cn } from './ui';
+import { Btn, Chip, Container, Odometer, Toast, cn } from './ui';
 
 /* Services: one row open at a time; hover or focus opens a row. */
 export function ServicesRows() {
@@ -203,53 +203,151 @@ export function ResultsDeck({ intro }: { intro: ReactNode }) {
 }
 
 /* Live log: rows arrive one by one once the panel is on screen. */
+/* The night log: a rolling feed of what ran overnight. Every few seconds the list
+   scrolls up one row and the newest entry (bottom) becomes the open one, shown in the
+   detail card below. Pause, the arrow buttons, or the keyboard (up/down to move,
+   right to step) take over. Runs only while on screen; still for reduced motion. */
+const LOG_MS = 3000;
+const LOG_ROWS = 6;
+const LOG_ROW_H = 46;
+const logAt = (n: number) => LIVE_LOG[((n % LIVE_LOG.length) + LIVE_LOG.length) % LIVE_LOG.length];
+
 export function LiveLog() {
+  const reduced = useSyncExternalStore(subscribeRM, () => window.matchMedia(RM_QUERY).matches, () => false);
   const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [step, setStep] = useState(LOG_ROWS - 1);
+  const [pick, setPick] = useState<number | null>(null);
+
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        setShown(true);
-        io.disconnect();
-      }
-    });
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.3 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
+  const auto = inView && !paused && !reduced;
+  useEffect(() => {
+    if (!auto) return;
+    const t = window.setTimeout(() => {
+      setStep((v) => v + 1);
+      setPick(null);
+    }, LOG_MS);
+    return () => window.clearTimeout(t);
+  }, [auto, step]);
+
+  const first = step - LOG_ROWS + 1;
+  const activeStep = pick ?? step;
+  const active = logAt(activeStep);
+  const move = (d: number) => {
+    setPaused(true);
+    setPick((p) => Math.min(step, Math.max(first, (p ?? step) + d)));
+  };
+  const next = () => {
+    setStep((v) => v + 1);
+    setPick(null);
+  };
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowUp') move(-1);
+    else if (e.key === 'ArrowDown') move(1);
+    else if (e.key === 'ArrowRight') next();
+    else return;
+    e.preventDefault();
+  };
+
   return (
-    <div ref={ref} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-7">
-      <p className="font-label flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-volt">
-        <span aria-hidden className="pulse-dot size-2 rounded-full bg-volt" /> Live · Tonight
-      </p>
-      <p className="mt-4 flex items-baseline gap-3">
-        <span className="font-display text-5xl font-semibold tracking-[-0.04em] text-white">128</span>
-        <span className="font-label text-xs uppercase tracking-[0.12em] text-white/60">Leads answered</span>
-      </p>
-      <ul className="font-label mt-6 space-y-1.5 text-[13px]" aria-label="Sample activity log">
-        {LIVE_LOG.map((row, idx) => (
-          <li
-            key={row.time + row.text}
-            className={cn(
-              'flex items-center justify-between gap-3 rounded-lg px-3 py-2.5',
-              row.highlight ? 'border border-volt/80 bg-volt/10 text-white' : 'text-white/80',
-              shown ? 'log-row' : 'opacity-0',
-            )}
-            style={{ animationDelay: `${idx * 260}ms` }}
-          >
-            <span className="flex gap-4">
-              <span className="text-white/50">{row.time}</span>
-              {row.text}
-            </span>
-            <span className="rounded-full border border-white/15 px-2 py-0.5 text-[10px] uppercase tracking-[0.08em] text-white/60">
-              {row.tag}
-            </span>
-          </li>
-        ))}
-      </ul>
-      <p className="font-label mt-5 text-[10.5px] uppercase tracking-[0.1em] text-white/40">Sample data</p>
+    <div
+      ref={ref}
+      tabIndex={0}
+      role="group"
+      aria-label="Sample night log. Up and down arrows move, right arrow steps."
+      onKeyDown={onKey}
+      className="overflow-hidden rounded-xl border border-white/15 bg-ink/75 backdrop-blur-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-volt"
+    >
+      <div className="flex items-end justify-between gap-4 border-b border-white/10 px-6 pb-4 pt-6">
+        <p className="font-label flex items-center gap-2.5 text-[12px] font-medium uppercase tracking-[0.12em] text-white">
+          <span aria-hidden className="pulse-dot size-2 rounded-full bg-volt" /> Live · Tonight
+        </p>
+        <div data-reveal="fade" className="text-right">
+          <Odometer value={(1286 + step - (LOG_ROWS - 1)).toLocaleString('en-US')} className="font-display block text-[34px] font-semibold leading-none tracking-[-0.04em] text-white" />
+          <p className="font-label mt-2 text-[11.5px] uppercase tracking-[0.12em] text-white/75">Tasks tonight</p>
+        </div>
+      </div>
+
+      <div className="overflow-hidden px-3 pt-2" style={{ height: LOG_ROWS * LOG_ROW_H + 8 }}>
+        {/* Re-keyed every step: the whole list slides up one row, the new bottom row fades in. */}
+        <ul key={step} className={cn(!reduced && 'log-shift')} style={{ '--row': `${LOG_ROW_H}px` } as CSSProperties}>
+          {Array.from({ length: LOG_ROWS }, (_, k) => first + k).map((n, k) => {
+            const row = logAt(n);
+            const on = n === activeStep;
+            return (
+              <li key={n} className={cn(k === LOG_ROWS - 1 && !reduced && 'log-row')} style={{ height: LOG_ROW_H }}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPaused(true);
+                    setPick(n);
+                  }}
+                  className="flex size-full items-center gap-4 rounded-lg px-3 text-left transition-colors hover:bg-white/[0.04]"
+                >
+                  <span
+                    aria-hidden
+                    className={cn('size-2 shrink-0 rounded-full transition-colors', on ? 'bg-volt shadow-[0_0_0_5px_rgb(255_214_10/0.2)]' : 'bg-white/45')}
+                  />
+                  <span className="font-label text-[12px] font-medium text-volt/85">{row.time}</span>
+                  <span className={cn('min-w-0 flex-1 truncate text-[15.5px] font-medium', on ? 'text-volt' : 'text-white/90')}>{row.text}</span>
+                  <span className={cn('font-label hidden text-[11.5px] uppercase tracking-[0.1em] sm:block', on ? 'text-volt' : 'text-white/70')}>
+                    {row.tag}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div key={activeStep} className="log-row mx-3 mt-1 flex items-center gap-4 rounded-lg border border-volt/45 bg-volt/[0.04] p-4">
+        <span aria-hidden className="size-2.5 shrink-0 rounded-full bg-volt shadow-[0_0_0_5px_rgb(255_214_10/0.2)]" />
+        <div className="min-w-0 flex-1">
+          <p className="font-label text-[11.5px] uppercase tracking-[0.12em] text-white/70">
+            <span className="mr-2 text-volt">{active.time}</span>Workflow
+          </p>
+          <p className="mt-1 text-[22px] font-semibold tracking-[-0.02em] text-white">{active.workflow}</p>
+          <p className="font-label mt-1 text-[11px] uppercase tracking-[0.12em] text-white/50">Result</p>
+          <p className="text-[14px] leading-snug text-white/80">{active.result}</p>
+        </div>
+        <Link
+          href="/services/automation"
+          aria-label={`How ${active.workflow.toLowerCase()} works`}
+          className="grid size-10 shrink-0 place-items-center rounded-full bg-volt text-ink transition-transform hover:scale-105"
+        >
+          <ArrowUpRight className="size-4" strokeWidth={2.2} />
+        </Link>
+      </div>
+
+      <div className="flex items-center justify-between gap-4 px-3 pb-4 pt-3">
+        <button
+          type="button"
+          onClick={() => setPaused((v) => !v)}
+          className="inline-flex items-center gap-2.5 rounded-full border border-white/25 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
+        >
+          <span aria-hidden className="grid size-4 place-items-center rounded-full border border-volt/60">
+            <span className={cn('size-2 rounded-full bg-volt', paused && 'opacity-40')} />
+          </span>
+          {paused ? 'Play' : 'Pause'}
+        </button>
+        <div className="flex items-center gap-1">
+          <button type="button" aria-label="Previous entry" onClick={() => move(-1)} className="grid size-8 place-items-center rounded-full text-white/80 hover:bg-white/10">
+            ↑
+          </button>
+          <button type="button" aria-label="Next entry" onClick={() => move(1)} className="grid size-8 place-items-center rounded-full text-white/80 hover:bg-white/10">
+            ↓
+          </button>
+          <span className="font-label ml-2 hidden text-[11px] uppercase tracking-[0.1em] text-white/50 lg:inline">To move, → to step</span>
+        </div>
+      </div>
     </div>
   );
 }

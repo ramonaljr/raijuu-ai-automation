@@ -1,25 +1,25 @@
 'use client';
 
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
-import type React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { cn } from './ui';
 
 /**
- * The hero's live workflow: five event nodes float over the photo. Every few
- * seconds one expands to say what just ran, and a thin volt line draws from
- * the node that ran before it. x/y are the node's dot, in % of the hero.
+ * The hero's live workflow. Each pill names a chore an owner still does by
+ * hand; when it opens (on its turn, on hover or on click) it flips to
+ * "Automated" and says what happened instead. A thin volt line draws from the
+ * pill that ran before it. x/y are the pill's dot, in % of the hero.
  */
 const NODES = [
-  { time: '21:42', event: 'New lead captured', title: 'Lead capture', text: 'Every form, call and DM lands in one inbox, source attached.', x: 37, y: 13, side: 'right' },
-  { time: '21:44', event: 'Quote sent · Contractor', title: 'Quotes', text: 'Estimates go out from the site visit form, with a nudge if they sit.', x: 60, y: 19, side: 'right' },
-  { time: '21:47', event: 'Call booked', title: 'Booking', text: 'Leads pick a slot on your calendar. No back and forth.', x: 93, y: 12, side: 'left' },
-  { time: '21:52', event: 'Text reply sent', title: 'Instant reply', text: 'Missed calls and forms get a text back in seconds.', x: 37, y: 31, side: 'right' },
-  { time: '21:58', event: 'Order shipped · Store', title: 'E-commerce', text: 'Order updates, abandoned cart nudges and restock alerts on autopilot.', x: 93, y: 25.5, side: 'left' },
-  { time: '22:05', event: 'Client docs in · CPA', title: 'Client intake', text: 'Tax docs and signed letters collected, with reminders until they land.', x: 60, y: 46, side: 'right' },
-  { time: '22:10', event: 'Review request sent', title: 'Follow-up', text: 'Reminders, no-show nudges and review asks go out alone.', x: 93, y: 39, side: 'left' },
-  { time: '22:18', event: 'Proposal signed · Consulting', title: 'Onboarding', text: 'A signed proposal sends the invoice, welcome email and kickoff link.', x: 93, y: 52.5, side: 'left' },
-  { time: '22:31', event: 'Win-back offer sent · Retail', title: 'Repeat visits', text: 'Customers who went quiet get a timed offer to come back in.', x: 93, y: 66, side: 'left' },
+  { task: 'Reply to new leads', time: '21:42', done: 'Texted back in 4 sec', text: 'Every form, call and DM gets an instant reply, source attached.', x: 37, y: 13, side: 'right' },
+  { task: 'Send quotes · Contractor', time: '21:44', done: 'Quote sent on site', text: 'Estimates go out from the visit form, with a nudge if they sit.', x: 60, y: 19, side: 'right' },
+  { task: 'Book the call', time: '21:47', done: 'Booked on your calendar', text: 'Leads pick a slot themselves. No back and forth.', x: 93, y: 12, side: 'left' },
+  { task: 'Call back missed calls', time: '21:52', done: 'Missed call texted back', text: 'Every missed call gets a text in seconds, day or night.', x: 37, y: 31, side: 'right' },
+  { task: 'Update orders · Store', time: '21:58', done: 'Shipping update sent', text: 'Order updates, cart nudges and restock alerts on their own.', x: 93, y: 25.5, side: 'left' },
+  { task: 'Chase client docs · CPA', time: '22:05', done: 'Tax docs collected', text: 'Reminders keep going until every document lands.', x: 60, y: 46, side: 'right' },
+  { task: 'Ask for reviews', time: '22:10', done: 'Review request sent', text: 'Happy customers get asked at the right moment.', x: 93, y: 39, side: 'left' },
+  { task: 'Onboard clients · Consulting', time: '22:18', done: 'Client onboarded', text: 'A signed proposal sends the invoice, welcome and kickoff link.', x: 93, y: 52.5, side: 'left' },
+  { task: 'Win back customers · Retail', time: '22:31', done: 'Win-back offer sent', text: 'Customers who went quiet get a timed offer to come back.', x: 93, y: 66, side: 'left' },
 ] as const;
 
 const CYCLE_MS = 4200;
@@ -46,16 +46,6 @@ export function HeroFlow() {
   const prev = (active - 1 + NODES.length) % NODES.length;
   const box = useRef<HTMLDivElement>(null);
   const tag = useRef<HTMLDivElement>(null);
-  // Cursor label: moved straight on the DOM so pointer moves never re-render the hero.
-  const moveTag = (e: React.PointerEvent) => {
-    const el = tag.current;
-    if (!el || e.pointerType !== 'mouse') return;
-    el.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
-    el.dataset.on = '';
-  };
-  const hideTag = () => {
-    if (tag.current) delete tag.current.dataset.on;
-  };
   const [size, setSize] = useState<[number, number] | null>(null);
 
   useEffect(() => {
@@ -64,6 +54,31 @@ export function HeroFlow() {
     const ro = new ResizeObserver(([e]) => setSize([e.contentRect.width, e.contentRect.height]));
     ro.observe(el);
     return () => ro.disconnect();
+  }, []);
+
+  // "Automate this" replaces the cursor anywhere in the hero (mouse only) and
+  // goes away as soon as the pointer leaves it. Moved straight on the DOM so
+  // pointer moves never re-render the hero.
+  useEffect(() => {
+    const hero = box.current?.parentElement;
+    const el = tag.current;
+    if (!hero || !el) return;
+    hero.classList.add('hero-cursor');
+    const move = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      el.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+      el.dataset.on = '';
+    };
+    const hide = () => delete el.dataset.on;
+    hero.addEventListener('pointermove', move);
+    hero.addEventListener('pointerleave', hide);
+    window.addEventListener('scroll', hide, { passive: true });
+    return () => {
+      hero.classList.remove('hero-cursor');
+      hero.removeEventListener('pointermove', move);
+      hero.removeEventListener('pointerleave', hide);
+      window.removeEventListener('scroll', hide);
+    };
   }, []);
 
   useEffect(() => {
@@ -93,7 +108,7 @@ export function HeroFlow() {
         const on = i === active;
         return (
           <div
-            key={n.event}
+            key={n.task}
             className={cn('intro-toast absolute', on ? 'z-20' : 'z-0')}
             style={{ left: `${n.x}%`, top: `${n.y}%`, '--step': i * 0.5 } as CSSProperties}
           >
@@ -107,27 +122,41 @@ export function HeroFlow() {
             <button
               type="button"
               aria-expanded={on}
-              aria-label={`${n.title}: ${n.event}`}
+              aria-label={`${n.task}. Automated: ${n.done}`}
               onClick={() => setActive(i)}
               onMouseEnter={() => {
                 setActive(i);
                 setHovering(true);
               }}
-              onPointerMove={moveTag}
-              onPointerLeave={() => {
-                hideTag();
-                setHovering(false);
-              }}
+              onPointerLeave={() => setHovering(false)}
               onFocus={() => setActive(i)}
               className={cn(
-                'pointer-events-auto absolute -top-[18px] block cursor-pointer [@media(pointer:fine)]:cursor-none overflow-hidden rounded-md border bg-ink/75 text-left backdrop-blur-md transition-[border-color,width,background-color] duration-500 hover:bg-ink/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt',
+                'pointer-events-auto absolute -top-[18px] block cursor-pointer overflow-hidden rounded-md border text-left backdrop-blur-md transition-[border-color,width,background-color] duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt',
                 n.side === 'right' ? 'left-6' : 'right-6',
-                on ? 'w-[300px] border-volt/60' : 'w-max border-white/15',
+                // Open card is solid so pills it covers never show through its copy.
+                on ? 'w-[300px] border-volt/60 bg-ink shadow-2xl shadow-black/50' : 'w-max border-white/15 bg-ink/75 hover:bg-ink/85',
               )}
             >
-              <p className="font-label whitespace-nowrap px-3 py-2 text-[11.5px] font-medium uppercase tracking-[0.08em] text-white">
-                <span className="mr-2 text-volt">{n.time}</span>
-                {n.event}
+              {/* Closed: the chore. Open: the same slot flips to "Automated". Both share one grid cell. */}
+              <p className="font-label grid whitespace-nowrap px-3 py-2 text-[11.5px] font-medium uppercase tracking-[0.08em]">
+                <span
+                  className={cn(
+                    'col-start-1 row-start-1 flex items-center gap-2 text-white transition-[opacity,translate] duration-400',
+                    on ? '-translate-y-2 opacity-0' : 'opacity-100',
+                  )}
+                >
+                  <span aria-hidden className="size-2.5 rounded-sm border border-white/50" />
+                  {n.task}
+                </span>
+                <span
+                  className={cn(
+                    'col-start-1 row-start-1 flex items-center gap-2 text-volt transition-[opacity,translate] duration-400',
+                    on ? 'opacity-100' : 'translate-y-2 opacity-0',
+                  )}
+                >
+                  <Check aria-hidden className="size-3.5" strokeWidth={3} />
+                  Automated · {n.time}
+                </span>
               </p>
               <div
                 className={cn(
@@ -139,7 +168,7 @@ export function HeroFlow() {
                 <div className={cn('overflow-hidden', on ? 'w-[298px]' : 'w-0')}>
                   <div className="flex items-center gap-3 px-3 pb-3">
                     <div className="min-w-0 flex-1">
-                      <p className="text-[19px] font-semibold tracking-[-0.02em] text-white">{n.title}</p>
+                      <p className="text-[19px] font-semibold tracking-[-0.02em] text-white">{n.done}</p>
                       <p className="mt-0.5 text-[13.5px] leading-snug text-white/75">{n.text}</p>
                     </div>
                     <span className="grid size-9 shrink-0 place-items-center rounded-full bg-volt text-ink">

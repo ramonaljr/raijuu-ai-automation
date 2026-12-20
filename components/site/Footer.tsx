@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FOOTER_COLUMNS, SITE } from '@/lib/site/content';
 import { Btn } from './ui';
+import { FooterSlogan } from './HeroHeadline';
 
 /** The one shared footer. Every page ends here so the slogan and links never drift. */
 export function Footer() {
@@ -8,9 +9,7 @@ export function Footer() {
     <footer className="on-dark bg-ink text-white">
       <div className="mx-auto max-w-[1240px] px-5 pt-16 sm:px-8">
         <div data-reveal="" className="flex flex-wrap items-center justify-between gap-6 border-b border-white/10 pb-10">
-          <p className="font-display text-[clamp(1.8rem,3.4vw,2.6rem)] font-semibold tracking-[-0.03em]">
-            {SITE.slogan[0]} <span className="hl text-ink">{SITE.slogan[1]}</span>
-          </p>
+          <FooterSlogan className="font-display text-[clamp(1.8rem,3.4vw,2.6rem)] font-semibold tracking-[-0.03em]" />
           <Btn href="/book" variant="white">
             Book a call
           </Btn>

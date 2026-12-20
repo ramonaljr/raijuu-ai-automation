@@ -421,6 +421,13 @@ body {
     transform: translateY(125%);
   }
 }
+/* Hero: the "Automate this" tag stands in for the cursor across the whole section (HeroFlow). */
+@media (pointer: fine) and (min-width: 1024px) {
+  .hero-cursor,
+  .hero-cursor * {
+    cursor: none !important;
+  }
+}
 /* Rotating hero headline: each line leaves up through its mask, the next rises in. */
 @keyframes headline-out {
   to {
@@ -530,6 +537,15 @@ body {
 .log-row {
   animation: log-in 0.5s ease both;
 }
+/* Night log: the list scrolls up one row each step. */
+@keyframes log-shift {
+  from {
+    transform: translateY(var(--row));
+  }
+}
+.log-shift {
+  animation: log-shift 0.6s var(--ease-out) both;
+}
 
 @keyframes pulse-dot {
   50% {
@@ -560,6 +576,8 @@ body {
   .intro-lines .mask > span,
   .headline-in,
   .headline-out,
+  .log-row,
+  .log-shift,
   .intro-toast,
   .flow-line,
   .intro-rule,

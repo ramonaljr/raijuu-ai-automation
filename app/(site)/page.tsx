@@ -286,27 +286,42 @@ function Results() {
   );
 }
 
+/** The night log: a rolling feed of what the systems did while nobody was at a desk. */
 function LiveLogSection() {
   return (
-    <section className="on-dark grid bg-ink lg:grid-cols-2" aria-label="Live log">
-      <div className="relative isolate flex min-h-[460px] items-end p-8 sm:p-14">
-        <Image src={PHOTOS.couch.src} alt={PHOTOS.couch.alt} fill sizes="50vw" className="-z-10 object-cover opacity-70" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
-        <Reveal>
-          <Label dark>Live log</Label>
-          <p className="font-display mt-4 max-w-md text-[clamp(1.9rem,3.6vw,2.8rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-white">
-            While you are with customers, <span className="hl text-ink">every lead gets an answer.</span>
-          </p>
-          <Link href="/work" className="mt-6 inline-flex rounded-full border border-white/30 px-5 py-2.5 text-sm text-white hover:bg-white/10">
-            See the work
-          </Link>
-        </Reveal>
-      </div>
-      <div className="flex items-center p-6 sm:p-14">
-        <div data-reveal="" className="w-full">
+    <section className="on-dark relative isolate overflow-hidden bg-ink" aria-label="Night log">
+      <Image src={PHOTOS.couch.src} alt={PHOTOS.couch.alt} fill sizes="100vw" className="-z-10 object-cover opacity-60" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/55 to-ink/35" />
+      <Container className="grid items-center gap-12 py-24 lg:grid-cols-[1fr_530px] lg:py-32">
+        <div>
+          <Label dark>The night log</Label>
+          <h2
+            data-reveal="lines"
+            className="font-display mt-5 text-[clamp(2.4rem,4.4vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-white"
+          >
+            <span className="mask">
+              <span>While you&rsquo;re busy,</span>
+            </span>
+            <span className="mask">
+              <span className="text-volt">the work gets done.</span>
+            </span>
+          </h2>
+          <Reveal delay={150}>
+            <p className="mt-6 max-w-[525px] text-[17.5px] leading-relaxed text-white/85">
+              Every system we build writes what it did into one log. This is a normal night: leads answered, quotes chased, documents
+              collected, nobody at a desk.
+            </p>
+            <div className="mt-8">
+              <Btn href="/work" variant="white">
+                See the work
+              </Btn>
+            </div>
+          </Reveal>
+        </div>
+        <div data-reveal="">
           <LiveLog />
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

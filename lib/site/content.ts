@@ -480,12 +480,16 @@ export const VALUES = [
   { title: 'Plain words', text: 'No jargon on your site and none in our reports.' },
 ];
 
+/* One sample night across client businesses. Loops in the Night log on the homepage. */
 export const LIVE_LOG = [
-  { time: '18:02', text: 'New lead from Facebook ad', tag: 'Funnels' },
-  { time: '18:02', text: 'Reply text sent', tag: 'Automation' },
-  { time: '18:09', text: 'Call booked Thu 10:00', tag: 'Booking', highlight: true },
-  { time: '19:40', text: 'Review request sent', tag: 'Follow-up' },
-  { time: '21:15', text: 'Invoice paid', tag: 'Invoicing' },
+  { time: '23:52', text: 'New lead from the website form', tag: 'Lead routing', workflow: 'Lead reply', result: 'Texted back in 4 sec, tagged by service, owner pinged.' },
+  { time: '00:07', text: 'Proposal #318 signed', tag: 'Onboarding', workflow: 'Client onboarding', result: 'Invoice, welcome email and kickoff link sent.' },
+  { time: '00:41', text: 'Missed call from a new number', tag: 'Missed calls', workflow: 'Missed-call text back', result: 'Texted back and booked for Thu 10:00.' },
+  { time: '01:15', text: 'Cart left with 3 items', tag: 'E-commerce', workflow: 'Cart recovery', result: 'Reminder sent with the items, second nudge queued for noon.' },
+  { time: '01:48', text: 'Quote #212 viewed, not signed', tag: 'Quotes', workflow: 'Quote follow-up', result: 'Friendly nudge set for 9:00, a day before it expires.' },
+  { time: '02:14', text: 'Tax docs still missing', tag: 'Client intake', workflow: 'Document chase', result: 'Reminder two of three sent, upload link included.' },
+  { time: '02:36', text: '5-star review left on Google', tag: 'Reviews', workflow: 'Review requests', result: 'Thank-you sent, review shared in the team chat.' },
+  { time: '03:05', text: 'Monday report built', tag: 'Reporting', workflow: 'Owner report', result: 'Leads, bookings and revenue on one page, in your inbox at 7:00.' },
 ];
 
 export const TOOLS = ['Google Calendar', 'Gmail', 'Outlook', 'Stripe', 'QuickBooks', 'Shopify', 'Meta Ads', 'Google Ads', 'Slack', 'Twilio', 'OpenAI', 'Next.js'];
