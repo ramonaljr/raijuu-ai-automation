@@ -251,3 +251,91 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* ───────── Public site (light rebuild, 2026-12) ─────────
+   White canvas, black ink, volt yellow used only as a fill on white
+   (yellow text on white fails contrast; yellow text only on black or dark photos).
+   `inline` so the font vars resolve where next/font defines them (the .site wrapper). */
+@theme inline {
+  --color-volt: #FFD60A;
+  --color-volt-soft: #FFF3B0;
+  --color-ink: #0A0A0A;
+  --color-mist: #F4F4F2;
+  --color-line: #E5E5E5;
+  --color-graphite: #525252;
+  --font-display: var(--font-inter-tight), system-ui, sans-serif;
+  --font-label: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+.site {
+  background: #fff;
+  color: #0a0a0a;
+}
+
+.site *:focus-visible {
+  outline: 2px solid #0a0a0a;
+  outline-offset: 3px;
+}
+
+.site .on-dark *:focus-visible,
+.site .on-dark:focus-visible {
+  outline-color: #ffd60a;
+}
+
+/* Highlighter band behind the second headline line. */
+.hl {
+  background: linear-gradient(transparent 6%, #ffd60a 6%, #ffd60a 94%, transparent 94%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.14em;
+  margin: 0 -0.04em;
+}
+
+/* Scroll reveal, toggled by the Reveal component. */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes site-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.site-marquee {
+  animation: site-marquee 40s linear infinite;
+}
+
+@keyframes log-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.log-row {
+  animation: log-in 0.5s ease both;
+}
+
+@keyframes pulse-dot {
+  50% {
+    opacity: 0.35;
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .site-marquee {
+    animation: none;
+  }
+}
