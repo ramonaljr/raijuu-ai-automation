@@ -17,7 +17,7 @@ export type Img = { src: string; alt: string };
 const img = (name: string, alt: string): Img => ({ src: `/media/site/${name}.jpg`, alt });
 
 export const PHOTOS = {
-  hero: img('hero', 'A small team working late in a loft office with city lights outside'),
+  hero: img('hero', 'A small team talking in a sunlit office with the city skyline outside'),
   owner: img('owner', 'A business owner taking a call at his workshop desk'),
   web: img('web', 'A designer working on a website layout in a brick studio'),
   funnels: img('funnels', 'Two colleagues mapping a lead flow on a whiteboard'),
