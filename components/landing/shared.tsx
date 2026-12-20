@@ -94,13 +94,13 @@ export function SectionReveal({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false, amount: 0.12 }}
+      initial={{ opacity: 0, y: 44, scale: 0.96, filter: 'blur(6px)' }}
+      whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+      viewport={{ once: false, amount: 0.14 }}
       transition={{
-        duration: 0.55,
+        duration: 0.72,
         delay,
-        ease: [0.22, 1, 0.36, 1],
+        ease: [0.16, 1, 0.3, 1],
       }}
       className={className}
     >
@@ -117,10 +117,14 @@ interface SectionTransitionProps {
 }
 
 const TRANSITION_SPRING = {
-  stiffness: 220,
-  damping: 32,
-  mass: 0.35,
+  stiffness: 150,
+  damping: 24,
+  mass: 0.55,
 } as const;
+
+function formatBlur(blur: number): string {
+  return blur < 0.1 ? 'none' : `blur(${blur.toFixed(2)}px)`;
+}
 
 export function SectionTransition({
   children,
@@ -133,23 +137,30 @@ export function SectionTransition({
 
   const { scrollYProgress: introProgress } = useScroll({
     target: ref,
-    offset: ['start 96%', 'start 68%'],
+    offset: disableOutro
+      ? ['start 96%', 'end 100%']
+      : ['start 92%', 'start 36%'],
   });
   const { scrollYProgress: outroProgress } = useScroll({
     target: ref,
-    offset: ['end 30%', 'end 0%'],
+    offset: ['end 52%', 'end 6%'],
   });
 
   const smoothIntro = useSpring(introProgress, TRANSITION_SPRING);
   const smoothOutro = useSpring(outroProgress, TRANSITION_SPRING);
 
-  const introOpacity = useTransform(smoothIntro, [0, 1], [0, 1]);
-  const introY = useTransform(smoothIntro, [0, 1], [32, 0]);
-  const introScale = useTransform(smoothIntro, [0, 1], [0.985, 1]);
+  const introOpacity = useTransform(smoothIntro, [0, 0.25, 1], [0, 0.35, 1]);
+  const introY = useTransform(smoothIntro, [0, 1], [96, 0]);
+  const introScale = useTransform(smoothIntro, [0, 1], [0.92, 1]);
+  const introBlur = useTransform(smoothIntro, [0, 0.7, 1], [10, 2, 0]);
 
-  const outroOpacity = useTransform(smoothOutro, [0, 1], [1, 0]);
-  const outroY = useTransform(smoothOutro, [0, 1], [0, -24]);
-  const outroScale = useTransform(smoothOutro, [0, 1], [1, 0.985]);
+  const outroOpacity = useTransform(smoothOutro, [0, 0.75, 1], [1, 0.4, 0]);
+  const outroY = useTransform(smoothOutro, [0, 1], [0, -72]);
+  const outroScale = useTransform(smoothOutro, [0, 1], [1, 0.92]);
+  const outroBlur = useTransform(smoothOutro, [0, 0.3, 1], [0, 2, 8]);
+
+  const introFilter = useTransform(introBlur, formatBlur);
+  const outroFilter = useTransform(outroBlur, formatBlur);
 
   const combinedOpacity = useTransform(
     [introOpacity, outroOpacity],
@@ -163,6 +174,10 @@ export function SectionTransition({
     [introScale, outroScale],
     ([intro, outro]: number[]) => intro * outro
   );
+  const combinedFilter = useTransform(
+    [introBlur, outroBlur],
+    ([intro, outro]: number[]) => formatBlur(intro + outro)
+  );
 
   if (shouldReduceMotion) {
     return (
@@ -172,7 +187,8 @@ export function SectionTransition({
     );
   }
 
-  const wrapperClassName = `will-change-[opacity,transform] ${className}`.trim();
+  const wrapperClassName =
+    `will-change-[opacity,transform,filter] origin-center ${className}`.trim();
 
   if (disableIntro) {
     return (
@@ -181,14 +197,19 @@ export function SectionTransition({
         style={
           disableOutro
             ? undefined
-            : { opacity: outroOpacity, y: outroY, scale: outroScale }
+            : {
+                opacity: outroOpacity,
+                y: outroY,
+                scale: outroScale,
+                filter: outroFilter,
+              }
         }
         className={wrapperClassName}
       >
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0, y: 56, scale: 0.95, filter: 'blur(8px)' }}
+          animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
         >
           {children}
         </motion.div>
@@ -200,7 +221,12 @@ export function SectionTransition({
     return (
       <motion.div
         ref={ref}
-        style={{ opacity: introOpacity, y: introY, scale: introScale }}
+        style={{
+          opacity: introOpacity,
+          y: introY,
+          scale: introScale,
+          filter: introFilter,
+        }}
         className={wrapperClassName}
       >
         {children}
@@ -215,6 +241,7 @@ export function SectionTransition({
         opacity: combinedOpacity,
         y: combinedY,
         scale: combinedScale,
+        filter: combinedFilter,
       }}
       className={wrapperClassName}
     >

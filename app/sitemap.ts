@@ -1,22 +1,24 @@
 import type { MetadataRoute } from 'next';
-import { SITE_META } from '@/lib/landing/content';
+import { ARTICLES, SERVICES, SITE, WORK } from '@/lib/site/content';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = SITE_META.url.replace(/\/$/, '');
+  const base = SITE.url.replace(/\/$/, '');
   const now = new Date();
-
-  return [
-    {
-      url: baseUrl,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/demo`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
+  const paths = [
+    '',
+    '/services',
+    ...SERVICES.map((s) => `/services/${s.slug}`),
+    '/work',
+    ...WORK.map((w) => `/work/${w.slug}`),
+    '/process',
+    '/pricing',
+    '/about',
+    '/industries',
+    '/insights',
+    ...ARTICLES.map((a) => `/insights/${a.slug}`),
+    '/book',
+    '/contact',
+    '/demo',
   ];
+  return paths.map((p) => ({ url: `${base}${p}`, lastModified: now, priority: p === '' ? 1 : 0.7 }));
 }

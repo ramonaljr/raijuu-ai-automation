@@ -1,0 +1,102 @@
+.nav {
+  position: absolute;
+  top: var(--nav-top);
+  left: var(--edge);
+  right: var(--edge);
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  opacity: 0;
+}
+
+.brand {
+  height: var(--brand-height);
+  display: flex;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: var(--brand-size);
+  font-weight: var(--brand-weight);
+  letter-spacing: var(--brand-tracking);
+  line-height: 1;
+  transition: opacity var(--dur-ui) var(--ease-ui);
+}
+
+.brand:hover {
+  opacity: 0.6;
+}
+
+.glass {
+  position: relative;
+  border-radius: var(--pill-radius);
+  background: var(--glass-fill);
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: var(--border-width);
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    var(--glass-edge) 0%,
+    var(--glass-edge-soft) 22%,
+    var(--glass-edge-soft) 78%,
+    var(--glass-edge) 100%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0) border-box;
+  mask-composite: exclude;
+}
+
+.pill {
+  height: var(--nav-height);
+  padding: 0 var(--nav-pill-pad-x);
+  gap: var(--nav-pill-gap);
+  display: flex;
+  align-items: center;
+}
+
+.link {
+  font-size: var(--nav-size);
+  font-weight: var(--nav-weight);
+  letter-spacing: var(--nav-tracking);
+  line-height: 1;
+  white-space: nowrap;
+  transition: opacity var(--dur-ui) var(--ease-ui);
+}
+
+.link:hover {
+  opacity: 0.6;
+}
+
+.menu {
+  height: var(--nav-height);
+  padding: 0 var(--menu-pad-x);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--nav-size);
+  font-weight: var(--nav-weight);
+  letter-spacing: var(--nav-tracking);
+  line-height: 1;
+  transition: background-color var(--dur-ui) var(--ease-ui);
+}
+
+.menu:hover {
+  background: var(--glass-fill-strong);
+}
+
+@media (max-width: 1023px) {
+  .pill {
+    display: none;
+  }
+
+  .menu {
+    background: var(--glass-fill-strong);
+  }
+}

@@ -14,7 +14,7 @@ import { SectionTransition } from '@/components/landing/shared';
 
 export function LandingPage() {
   return (
-    <div id="top" className="min-h-screen scroll-mt-24 bg-[#FFFFFF] text-[#0A0A0A]">
+    <div id="top" className="min-h-screen scroll-mt-24 overflow-x-clip bg-[#FFFFFF] text-[#0A0A0A]">
       <Navbar />
       <main>
         <SectionTransition disableIntro>
