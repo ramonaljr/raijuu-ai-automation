@@ -15,7 +15,7 @@ export const SITE_META = {
 
 export const NAV_LINKS: ReadonlyArray<{ label: string; href: string }> = [
   { label: 'Services', href: '#services' },
-  { label: 'Case Study', href: '#case-study' },
+  { label: 'Portfolio', href: '#case-study' },
   { label: 'Pricing', href: '#pricing' },
   { label: 'Insights', href: '#insights' },
   { label: 'Portal', href: '/app' },
@@ -47,11 +47,12 @@ export const HERO_CONTENT = {
     'n8n Orchestration',
   ] as const,
   floatingCase: {
-    badge: 'Featured Result',
-    title: 'ScaleLabs Education',
-    subtitle: 'AI qualification + automated CRM follow-ups in 90 days',
-    metric: '+35%',
-    metricLabel: 'Enrollment Conversion',
+    badge: '11 Live Builds',
+    title: 'AI Invoice Processing & Approval',
+    subtitle:
+      '3-way PO & delivery match in n8n with Slack approval to QuickBooks — explore all 11 open-source builds.',
+    metric: '3-Way',
+    metricLabel: 'Invoice, PO & delivery match',
     href: '#case-study',
   },
 } as const;

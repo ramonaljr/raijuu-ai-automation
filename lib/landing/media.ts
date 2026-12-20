@@ -88,8 +88,8 @@ export const LANDING_MEDIA: {
     },
   },
   caseStudyHero: {
-    src: '/media/landing/case-study-hero.jpg',
-    alt: 'Live conversion metrics dashboard highlighting 35 percent enrollment growth',
+    src: '/media/portfolio/ai-invoice-processing-approval.webp',
+    alt: 'AI Invoice Processing and Approval workflow architecture preview',
     width: 1200,
     height: 800,
   },
