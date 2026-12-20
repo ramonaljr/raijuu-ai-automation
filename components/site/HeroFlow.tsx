@@ -5,21 +5,26 @@ import { ArrowUpRight, Check } from 'lucide-react';
 import { cn } from './ui';
 
 /**
- * The hero's live workflow. Each pill names a chore an owner still does by
- * hand; when it opens (on its turn, on hover or on click) it flips to
- * "Automated" and says what happened instead. A thin volt line draws from the
- * pill that ran before it. x/y are the pill's dot, in % of the hero.
+ * The hero's live workflow: eleven automations we have built, in the order a
+ * customer meets them, from first contact to the team that serves them. Each
+ * pill names the chore; on its turn (or on hover or click) it flips to
+ * "Automated" and says what happened instead. A volt line draws from the step
+ * before, and the steps already run keep a faint trail, so the path reads
+ * start to finish. x/y are the pill's dot, in % of the hero. The layout snakes
+ * across the top band, then down the right edge, clear of the headline.
  */
 const NODES = [
-  { task: 'Reply to new leads', time: '21:42', done: 'Texted back in 4 sec', text: 'Every form, call and DM gets an instant reply, source attached.', x: 37, y: 13, side: 'right' },
-  { task: 'Send quotes · Contractor', time: '21:44', done: 'Quote sent on site', text: 'Estimates go out from the visit form, with a nudge if they sit.', x: 60, y: 19, side: 'right' },
-  { task: 'Book the call', time: '21:47', done: 'Booked on your calendar', text: 'Leads pick a slot themselves. No back and forth.', x: 93, y: 12, side: 'left' },
-  { task: 'Call back missed calls', time: '21:52', done: 'Missed call texted back', text: 'Every missed call gets a text in seconds, day or night.', x: 37, y: 31, side: 'right' },
-  { task: 'Update orders · Store', time: '21:58', done: 'Shipping update sent', text: 'Order updates, cart nudges and restock alerts on their own.', x: 93, y: 25.5, side: 'left' },
-  { task: 'Chase client docs · CPA', time: '22:05', done: 'Tax docs collected', text: 'Reminders keep going until every document lands.', x: 60, y: 46, side: 'right' },
-  { task: 'Ask for reviews', time: '22:10', done: 'Review request sent', text: 'Happy customers get asked at the right moment.', x: 93, y: 39, side: 'left' },
-  { task: 'Onboard clients · Consulting', time: '22:18', done: 'Client onboarded', text: 'A signed proposal sends the invoice, welcome and kickoff link.', x: 93, y: 52.5, side: 'left' },
-  { task: 'Win back customers · Retail', time: '22:31', done: 'Win-back offer sent', text: 'Customers who went quiet get a timed offer to come back.', x: 93, y: 66, side: 'left' },
+  { task: 'Find new prospects · B2B', time: '21:30', done: 'Prospects researched', text: 'Decision-makers found and scored, each with a first email waiting for your OK.', x: 37, y: 12, side: 'right' },
+  { task: 'Reply to new leads · Solar', time: '21:42', done: 'Answered in under a second', text: 'Every enquiry scored and assigned, escalated if nobody follows up in 15 minutes.', x: 60, y: 17, side: 'right' },
+  { task: 'Book appointments', time: '21:47', done: 'Booked by the voice agent', text: 'Callers book, move or cancel at any hour. Your calendar stays in step.', x: 93, y: 11, side: 'left' },
+  { task: 'Move the client pipeline', time: '21:55', done: 'Pipeline moved itself', text: 'Move a card and the folder, nudges and emails happen once, on their own.', x: 93, y: 24, side: 'left' },
+  { task: 'Check stock on orders · Store', time: '22:03', done: 'Order confirmed and reserved', text: 'Every order checked before it is promised, or flagged for restock.', x: 60, y: 30, side: 'right' },
+  { task: 'Answer support chats', time: '22:11', done: 'Answered on WhatsApp', text: 'Replies come from your policies and order records. Refunds go to a person.', x: 37, y: 29, side: 'right' },
+  { task: 'File client attachments', time: '22:19', done: 'Filed and confirmed', text: 'Every attachment named, saved to Drive, logged and confirmed to the sender.', x: 60, y: 41, side: 'right' },
+  { task: 'Chase unpaid invoices', time: '22:26', done: 'Reminder sent on policy', text: 'Overdue invoices chased by your rules, and stopped the moment a customer disputes.', x: 93, y: 47, side: 'left' },
+  { task: 'Approve supplier invoices', time: '22:34', done: 'Matched, then approved', text: 'Each invoice matched to its PO before approval, then posted to the books.', x: 93, y: 55, side: 'left' },
+  { task: 'Screen job applicants', time: '22:41', done: 'Applicant screened', text: 'Every applicant scored against the job, with interviews booked for you.', x: 93, y: 63, side: 'left' },
+  { task: 'Onboard new hires · Hotel', time: '22:50', done: 'New hire set up', text: 'One form starts their tasks, documents and check-ins for the first 30 days.', x: 93, y: 71, side: 'left' },
 ] as const;
 
 const CYCLE_MS = 4200;
@@ -31,19 +36,23 @@ const subscribeRM = (cb: () => void) => {
 };
 
 function curve(a: (typeof NODES)[number], b: (typeof NODES)[number], w: number, h: number) {
-  // A loose arc that bows upward between the two dots, like the reference's connector.
-  // Drawn in real pixels so pathLength-based drawing stays exact at any hero size.
+  // A soft arc that bows to one side of the straight line: upward between pills
+  // in a row, outward between pills stacked in a column. Drawn in real pixels so
+  // pathLength-based drawing stays exact at any hero size.
   const ax = (a.x / 100) * w, ay = (a.y / 100) * h, bx = (b.x / 100) * w, by = (b.y / 100) * h;
-  const mx = (ax + bx) / 2;
-  const lift = Math.min(ay, by) - h * 0.12;
-  return `M ${ax} ${ay} C ${mx} ${lift}, ${mx} ${lift}, ${bx} ${by}`;
+  const dx = bx - ax, dy = by - ay;
+  const len = Math.hypot(dx, dy) || 1;
+  let px = dy / len, py = -dx / len;
+  if (py > 0 || (py === 0 && px < 0)) [px, py] = [-px, -py];
+  const bow = Math.min(len * 0.28, h * 0.12);
+  const cx = (ax + bx) / 2 + px * bow, cy = (ay + by) / 2 + py * bow;
+  return `M ${ax} ${ay} Q ${cx} ${cy} ${bx} ${by}`;
 }
 
 export function HeroFlow() {
   const reduced = useSyncExternalStore(subscribeRM, () => window.matchMedia(RM_QUERY).matches, () => false);
-  const [active, setActive] = useState(NODES.length - 1);
+  const [active, setActive] = useState(0);
   const [hovering, setHovering] = useState(false);
-  const prev = (active - 1 + NODES.length) % NODES.length;
   const box = useRef<HTMLDivElement>(null);
   const tag = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState<[number, number] | null>(null);
@@ -83,8 +92,10 @@ export function HeroFlow() {
 
   useEffect(() => {
     if (reduced || hovering) return;
-    // First switch waits for the intro to finish; after that, a steady beat.
-    const t = window.setTimeout(() => setActive((i) => (i + 1) % NODES.length), CYCLE_MS);
+    // A steady beat down the journey. The last step holds a little longer with
+    // the whole trail drawn, then the run starts again from the top.
+    const last = active === NODES.length - 1;
+    const t = window.setTimeout(() => setActive((i) => (i + 1) % NODES.length), last ? CYCLE_MS * 1.6 : CYCLE_MS);
     return () => window.clearTimeout(t);
   }, [active, reduced, hovering]);
 
@@ -92,31 +103,39 @@ export function HeroFlow() {
     <div ref={box} className="pointer-events-none absolute inset-0 z-10 hidden lg:block">
       {size ? (
         <svg aria-hidden viewBox={`0 0 ${size[0]} ${size[1]}`} className="intro-toast absolute inset-0 size-full" style={{ '--step': 5 } as CSSProperties}>
-          <path
-            key={active}
-            d={curve(NODES[prev], NODES[active], size[0], size[1])}
-            pathLength={1}
-            fill="none"
-            stroke="var(--color-volt)"
-            strokeWidth={1.5}
-            strokeOpacity={0.85}
-            className="flow-line"
-          />
+          {/* The trail: every step up to the open one. Earlier segments stay faint;
+              the newest one draws itself in. Keyed by step so only new ones animate. */}
+          {NODES.slice(1, active + 1).map((n, k) => {
+            const current = k + 1 === active;
+            return (
+              <path
+                key={n.task}
+                d={curve(NODES[k], n, size[0], size[1])}
+                pathLength={1}
+                fill="none"
+                stroke="var(--color-volt)"
+                strokeWidth={1.5}
+                strokeOpacity={current ? 0.9 : 0.3}
+                className={cn('transition-[stroke-opacity] duration-700', current && 'flow-line')}
+              />
+            );
+          })}
         </svg>
       ) : null}
       {NODES.map((n, i) => {
         const on = i === active;
+        const ran = i < active;
         return (
           <div
             key={n.task}
             className={cn('intro-toast absolute', on ? 'z-20' : 'z-0')}
-            style={{ left: `${n.x}%`, top: `${n.y}%`, '--step': i * 0.5 } as CSSProperties}
+            style={{ left: `${n.x}%`, top: `${n.y}%`, '--step': i * 0.35 } as CSSProperties}
           >
             <span
               aria-hidden
               className={cn(
                 'absolute top-0 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full transition-colors duration-500',
-                on ? 'bg-volt shadow-[0_0_0_6px_rgb(255_214_10/0.18)]' : 'bg-white/70',
+                on ? 'bg-volt shadow-[0_0_0_6px_rgb(255_214_10/0.18)]' : ran ? 'bg-volt/55' : 'bg-white/70',
               )}
             />
             <button
@@ -145,7 +164,7 @@ export function HeroFlow() {
                     on ? '-translate-y-2 opacity-0' : 'opacity-100',
                   )}
                 >
-                  <span aria-hidden className="size-2.5 rounded-sm border border-white/50" />
+                  <span aria-hidden className={cn('size-2.5 rounded-sm border transition-colors duration-500', ran ? 'border-volt bg-volt/80' : 'border-white/50')} />
                   {n.task}
                 </span>
                 <span
