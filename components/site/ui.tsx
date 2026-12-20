@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import type { Img } from '@/lib/site/content';
 
 export function cn(...parts: Array<string | false | null | undefined>) {
@@ -9,10 +9,12 @@ export function cn(...parts: Array<string | false | null | undefined>) {
 }
 
 /** Mono label with a yellow dot, used above every section heading. */
-export function Label({ children, className, dark }: { children: ReactNode; className?: string; dark?: boolean }) {
+export function Label({ children, className, dark, intro }: { children: ReactNode; className?: string; dark?: boolean; intro?: boolean }) {
   return (
     <p
+      data-reveal={intro ? undefined : 'fade'}
       className={cn(
+        intro && 'intro-up',
         'font-label inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.14em]',
         dark ? 'text-white/70' : 'text-graphite',
         className,
@@ -24,37 +26,83 @@ export function Label({ children, className, dark }: { children: ReactNode; clas
   );
 }
 
-/** Two-line display heading: plain first line, highlighted second line. */
+/**
+ * Two-line display heading: plain first line, highlighted second line.
+ * Each line sits in its own mask and slides up when the heading scrolls in
+ * (`intro` plays it on page load instead, for openings above the fold).
+ */
 export function Heading({
   lines,
   as: Tag = 'h2',
   className,
   dark,
+  intro,
+  id,
+  style,
 }: {
   lines: readonly [string, string] | readonly [string];
   as?: 'h1' | 'h2' | 'h3';
   className?: string;
   dark?: boolean;
+  intro?: boolean;
+  id?: string;
+  style?: CSSProperties;
 }) {
   return (
     <Tag
+      id={id}
+      style={style}
+      data-reveal={intro ? undefined : 'lines'}
       className={cn(
         'font-display font-semibold tracking-[-0.035em] text-balance leading-[1.04]',
         Tag === 'h1' ? 'text-[clamp(2.6rem,6vw,5.2rem)]' : 'text-[clamp(2rem,4vw,3.4rem)]',
         dark ? 'text-white' : 'text-ink',
+        intro && 'intro-lines',
         className,
       )}
     >
-      {lines[0]}
+      <span className="mask">
+        <span>{lines[0]}</span>
+      </span>
       {lines[1] ? (
-        <>
-          {' '}
-          <span className="hl text-ink">{lines[1]}</span>
-        </>
+        <span className="mask">
+          <span>
+            <span className="hl text-ink">{lines[1]}</span>
+          </span>
+        </span>
       ) : null}
     </Tag>
   );
 }
+
+/** Digits that roll into place like an odometer. Non-digits stay put. Wrap in a data-reveal block. */
+export function Odometer({ value, className }: { value: string; className?: string }) {
+  let col = 0;
+  return (
+    <span className={cn('tabular-nums', className)}>
+      <span className="sr-only">{value}</span>
+      <span aria-hidden>
+        {value.split('').map((ch, i) => {
+          if (!/[0-9]/.test(ch)) return <span key={i}>{ch === ' ' ? '\u00a0' : ch}</span>;
+          const d = Number(ch);
+          const c = col++;
+          return (
+            <span key={i} className="odo">
+              <span className="odo-col" style={{ '--to': `-${d}em`, '--col': c } as CSSProperties}>
+                {DIGITS.map((n) => (
+                  <span key={n} className="block h-[1em]">
+                    {n}
+                  </span>
+                ))}
+              </span>
+            </span>
+          );
+        })}
+      </span>
+    </span>
+  );
+}
+const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 type BtnVariant = 'dark' | 'outline' | 'white';
 

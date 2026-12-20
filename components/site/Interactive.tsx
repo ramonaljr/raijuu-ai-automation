@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, Minus, Plus } from 'lucide-react';
 import {
   BUSINESS_TYPES,
@@ -13,13 +13,13 @@ import {
   WORK,
   type Img,
 } from '@/lib/site/content';
-import { Btn, Chip, Toast, cn } from './ui';
+import { Btn, Chip, Container, Toast, cn } from './ui';
 
 /* Services: one row open at a time; hover or focus opens a row. */
 export function ServicesRows() {
   const [open, setOpen] = useState(0);
   return (
-    <ul className="border-t border-line">
+    <ul data-reveal="stagger" className="border-t border-line">
       {SERVICES.map((s, i) => {
         const isOpen = open === i;
         return (
@@ -69,50 +69,135 @@ export function ServicesRows() {
   );
 }
 
-/* Results: stacked cards, the front card cycles through the work samples. */
-export function ResultsStack() {
-  const items = WORK.slice(0, 3);
-  const [i, setI] = useState(0);
-  const w = items[i];
+/* Results: a pinned scroll deck, like the reference. While the section is pinned,
+   scrolling deals the cards in one by one: each arrives tilted from below, then settles
+   while the cards under it sink back. Reduced motion gets a plain grid instead. */
+const RM_QUERY = '(prefers-reduced-motion: reduce)';
+const subscribeRM = (cb: () => void) => {
+  const m = window.matchMedia(RM_QUERY);
+  m.addEventListener('change', cb);
+  return () => m.removeEventListener('change', cb);
+};
+const TILT = [-2.2, 1.8, -1.4, 2.4, -1.8, 1.4];
+const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+
+function ResultCard({ w, i, total }: { w: (typeof WORK)[number]; i: number; total: number }) {
   return (
-    <div className="relative mx-auto h-[380px] w-full max-w-[460px]">
-      {[2, 1].map((offset) => {
-        const back = items[(i + offset) % items.length];
-        return (
-          <div
-            key={offset}
-            aria-hidden
-            className="absolute inset-0 overflow-hidden rounded-2xl shadow-xl transition-transform duration-500"
-            style={{ transform: `translate(${offset * 34}px, ${-offset * 22}px) rotate(${offset * 4}deg)` }}
-          >
-            <Image src={back.photo.src} alt="" fill sizes="460px" className="object-cover" />
+    <>
+      <div className="relative h-[46%] shrink-0 overflow-hidden rounded-xl bg-ink">
+        <Image src={w.photo.src} alt={w.photo.alt} fill sizes="440px" className="object-cover" />
+        <Chip className="absolute right-3 top-3">Sample</Chip>
+      </div>
+      <p className="font-label mt-4 flex justify-between text-[10.5px] uppercase tracking-[0.12em] text-graphite">
+        <span>
+          Result {String(i + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+        </span>
+        <span>{w.industry}</span>
+      </p>
+      <div className="mt-2 flex items-center gap-3">
+        <p className="font-display text-5xl font-semibold tracking-[-0.05em]">{w.metric}</p>
+        <Chip active>{w.metricLabel}</Chip>
+      </div>
+      <p className="mt-2 font-semibold">{w.name}</p>
+      <p className="mt-1 line-clamp-2 text-sm text-graphite">{w.summary}</p>
+      <Link
+        href={`/work/${w.slug}`}
+        className="font-label mt-auto inline-flex w-fit items-center gap-2 pt-3 text-xs font-medium uppercase tracking-[0.1em]"
+      >
+        Open
+        <span className="grid size-6 place-items-center rounded-full bg-volt">
+          <ArrowRight className="size-3.5" />
+        </span>
+      </Link>
+    </>
+  );
+}
+
+export function ResultsDeck({ intro }: { intro: ReactNode }) {
+  const items = WORK;
+  const n = items.length;
+  const wrap = useRef<HTMLDivElement>(null);
+  const cards = useRef<Array<HTMLElement | null>>([]);
+  const counter = useRef<HTMLSpanElement>(null);
+  const reduced = useSyncExternalStore(subscribeRM, () => window.matchMedia(RM_QUERY).matches, () => false);
+
+  useEffect(() => {
+    if (reduced) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const el = wrap.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const span = Math.max(1, r.height - window.innerHeight);
+      const p = Math.min(1, Math.max(0, -r.top / span));
+      const pos = p * (n - 1); // 0 → first card on top, n-1 → last card on top
+      cards.current.forEach((c, i) => {
+        if (!c) return;
+        const t = easeOut(Math.min(1, Math.max(0, pos - i + 1))); // 0 waiting below, 1 settled
+        const under = Math.min(3, Math.max(0, pos - i)); // cards stacked on top of this one
+        const y = (1 - t) * 115;
+        const rot = TILT[i % TILT.length] * (0.3 + (1 - t) * 3);
+        const scale = 1 - under * 0.045;
+        c.style.transform = `translate3d(0, calc(${y.toFixed(2)}% - ${(under * 16).toFixed(1)}px), 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        c.style.filter = under > 0.01 ? `brightness(${(1 - under * 0.07).toFixed(3)})` : '';
+      });
+      if (counter.current) counter.current.textContent = String(Math.min(n, Math.round(pos) + 1)).padStart(2, '0');
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [reduced, n]);
+
+  if (reduced) {
+    return (
+      <Container className="py-24">
+        {intro}
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((w, i) => (
+            <article key={w.slug} className="flex h-[480px] flex-col rounded-2xl border border-line bg-mist p-4">
+              <ResultCard w={w} i={i} total={n} />
+            </article>
+          ))}
+        </div>
+      </Container>
+    );
+  }
+
+  return (
+    <div ref={wrap} className="relative" style={{ height: `${n * 75 + 40}vh` }}>
+      <div className="sticky top-16 flex h-[calc(100svh-4rem)] items-center overflow-hidden">
+        <Container className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+          <div>
+            {intro}
+            <p className="font-label mt-6 text-xs uppercase tracking-[0.12em] text-graphite" aria-hidden>
+              Result <span ref={counter}>01</span> / {String(n).padStart(2, '0')}
+            </p>
           </div>
-        );
-      })}
-      <article className="absolute inset-0 flex flex-col rounded-2xl border border-line bg-mist p-7 shadow-2xl">
-        <div className="flex items-center gap-3">
-          <p className="font-display text-6xl font-semibold tracking-[-0.05em]">{w.metric}</p>
-          <Chip active>{w.metricLabel}</Chip>
-        </div>
-        <p className="mt-6 text-lg font-semibold">{w.name}</p>
-        <p className="font-label mt-1 text-[11px] uppercase tracking-[0.1em] text-graphite">{w.services}</p>
-        <p className="mt-4 text-graphite">{w.summary}</p>
-        <div className="mt-auto flex items-center justify-between">
-          <Link href={`/work/${w.slug}`} className="font-label inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.1em]">
-            Open
-            <span className="grid size-6 place-items-center rounded-full bg-volt">
-              <ArrowRight className="size-3.5" />
-            </span>
-          </Link>
-          <button
-            type="button"
-            onClick={() => setI((v) => (v + 1) % items.length)}
-            className="font-label rounded-full border border-line bg-white px-3 py-1.5 text-[11px] uppercase tracking-[0.1em] text-graphite hover:border-ink hover:text-ink"
-          >
-            Sample {String(i + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')} · Next
-          </button>
-        </div>
-      </article>
+          <div className="relative mx-auto h-[min(500px,56svh)] w-full max-w-[420px]">
+            {items.map((w, i) => (
+              <article
+                key={w.slug}
+                ref={(el) => {
+                  cards.current[i] = el;
+                }}
+                className="absolute inset-0 flex flex-col rounded-2xl border border-line bg-mist p-4 shadow-[0_24px_60px_-20px_rgba(10,10,10,0.35)] will-change-transform"
+                style={{ zIndex: i + 1, transform: i === 0 ? `rotate(${TILT[0] * 0.3}deg)` : 'translate3d(0, 115%, 0)' }}
+              >
+                <ResultCard w={w} i={i} total={n} />
+              </article>
+            ))}
+          </div>
+        </Container>
+      </div>
     </div>
   );
 }
@@ -169,33 +254,63 @@ export function LiveLog() {
   );
 }
 
-/* Testimonials on the yellow band. Initials only until real clients approve their names. */
+/* Testimonials on the yellow band. Initials only until real clients approve their names.
+   Auto-advances every 7s with a filling timer bar (paused on hover or focus, off for reduced motion);
+   each new quote comes into focus word by word. */
+const QUOTE_MS = 7000;
 export function Testimonials() {
   const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [userDriven, setUserDriven] = useState(false);
+  const reduced = useSyncExternalStore(subscribeRM, () => window.matchMedia(RM_QUERY).matches, () => false);
   const t = TESTIMONIALS[i];
-  const go = (d: number) => setI((v) => (v + d + TESTIMONIALS.length) % TESTIMONIALS.length);
+  const pick = (next: number) => {
+    setUserDriven(true);
+    setI((next + TESTIMONIALS.length) % TESTIMONIALS.length);
+  };
+  const auto = !reduced && !paused;
+
+  useEffect(() => {
+    if (!auto) return;
+    const id = window.setTimeout(() => setI((v) => (v + 1) % TESTIMONIALS.length), QUOTE_MS);
+    return () => window.clearTimeout(id);
+  }, [auto, i]);
+
   return (
-    <div className="grid items-center gap-10 lg:grid-cols-[380px_1fr]">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-ink">
-        <Image key={t.photo.src} src={t.photo.src} alt={t.photo.alt} fill sizes="380px" className="object-cover" />
+    <div
+      className="grid items-center gap-10 lg:grid-cols-[380px_1fr]"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+    >
+      <div data-reveal="" className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-ink">
+        <Image key={t.photo.src} src={t.photo.src} alt={t.photo.alt} fill sizes="380px" className="intro-photo object-cover" />
         <Toast time="Client" label={t.role.split(',')[0]} className="absolute bottom-4 left-4" />
       </div>
-      <figure aria-live="polite">
+      <figure aria-live={userDriven ? 'polite' : 'off'} data-reveal="" style={{ '--delay': '120ms' } as CSSProperties}>
         <p className="font-label text-[11px] uppercase tracking-[0.14em] text-ink/70">Testimonial · Sample</p>
-        <blockquote className="font-display mt-4 text-[clamp(1.5rem,2.8vw,2.3rem)] font-semibold leading-[1.15] tracking-[-0.03em] text-ink">
-          “{t.quote}”
+        <blockquote key={i} className="font-display mt-4 text-[clamp(1.5rem,2.8vw,2.3rem)] font-semibold leading-[1.15] tracking-[-0.03em] text-ink">
+          {`“${t.quote}”`.split(' ').map((w, wi) => (
+            <span key={wi} className="blur-word" style={{ '--w': wi } as CSSProperties}>
+              {w}&nbsp;
+            </span>
+          ))}
         </blockquote>
         <figcaption className="mt-6">
           <p className="font-semibold">{t.name}</p>
           <p className="font-label text-[11px] uppercase tracking-[0.1em] text-ink/70">{t.role}</p>
         </figcaption>
-        <div className="mt-8 flex items-center justify-between">
+        <div className="relative mt-8 h-0.5 bg-ink/15" aria-hidden>
+          {auto ? <span key={i} className="timer-fill absolute inset-0 bg-ink" style={{ '--dur': `${QUOTE_MS}ms` } as CSSProperties} /> : null}
+        </div>
+        <div className="mt-6 flex items-center justify-between">
           <div className="flex gap-2">
             {TESTIMONIALS.map((_, idx) => (
               <button
                 key={idx}
                 type="button"
-                onClick={() => setI(idx)}
+                onClick={() => pick(idx)}
                 aria-label={`Show testimonial ${idx + 1}`}
                 aria-pressed={idx === i}
                 className={cn(
@@ -208,10 +323,10 @@ export function Testimonials() {
             ))}
           </div>
           <div className="flex gap-2">
-            <button type="button" onClick={() => go(-1)} aria-label="Previous testimonial" className="grid size-9 place-items-center rounded-full bg-ink text-white">
+            <button type="button" onClick={() => pick(i - 1)} aria-label="Previous testimonial" className="grid size-9 place-items-center rounded-full bg-ink text-white">
               <ArrowLeft className="size-4" />
             </button>
-            <button type="button" onClick={() => go(1)} aria-label="Next testimonial" className="grid size-9 place-items-center rounded-full bg-ink text-white">
+            <button type="button" onClick={() => pick(i + 1)} aria-label="Next testimonial" className="grid size-9 place-items-center rounded-full bg-ink text-white">
               <ArrowRight className="size-4" />
             </button>
           </div>

@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import { CtaBand } from '@/components/site/CtaBand';
-import { Chip, Container, Heading, Label, Photo, Toast } from '@/components/site/ui';
+import { Chip, Container, Heading, Label, Odometer, Photo, Toast } from '@/components/site/ui';
 import { WORK, getWork } from '@/lib/site/content';
 
 export function generateStaticParams() {
@@ -33,11 +34,20 @@ export default async function CaseStudy(props: PageProps<'/work/[slug]'>) {
   return (
     <>
       <Container className="pt-16 sm:pt-24">
-        <Label>Work / {w.name}</Label>
-        <div className="mt-5 flex flex-wrap items-center gap-5 border-b border-line pb-10">
-          <h1 className="font-display text-[clamp(4rem,11vw,9rem)] font-semibold leading-none tracking-[-0.06em]">{w.metric}</h1>
-          <Chip active className="text-xs">{w.metricLabel}</Chip>
+        <Label intro>Work / {w.name}</Label>
+        <div className="mt-5 flex flex-wrap items-center gap-5 pb-10">
+          <h1 className="intro-up font-display text-[clamp(4rem,11vw,9rem)] font-semibold leading-none tracking-[-0.06em]" style={{ '--step': 1 } as CSSProperties}>
+            <span data-reveal="fade" style={{ '--delay': '300ms' } as CSSProperties}>
+              <Odometer value={w.metric} />
+            </span>
+          </h1>
+          <span className="intro-up" style={{ '--step': 3 } as CSSProperties}>
+            <Chip active className="text-xs">
+              {w.metricLabel}
+            </Chip>
+          </span>
         </div>
+        <div aria-hidden className="intro-rule h-px bg-line" />
       </Container>
 
       <Container className="grid gap-12 py-16 lg:grid-cols-[1.6fr_1fr]">
@@ -80,8 +90,8 @@ export default async function CaseStudy(props: PageProps<'/work/[slug]'>) {
 
       <Container className="border-t border-line py-16">
         <Label>Results</Label>
-        <h2 className="font-display mt-4 text-[clamp(1.8rem,3vw,2.4rem)] font-semibold tracking-[-0.03em]">The impact in numbers.</h2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        <h2 data-reveal="" className="font-display mt-4 text-[clamp(1.8rem,3vw,2.4rem)] font-semibold tracking-[-0.03em]">The impact in numbers.</h2>
+        <div data-reveal="stagger" className="mt-8 grid gap-4 sm:grid-cols-2">
           <div className="rounded-2xl border border-line bg-mist p-7">
             <p className="font-label text-[11px] uppercase tracking-[0.1em] text-graphite">Before</p>
             <p className="font-display mt-3 text-5xl font-semibold tracking-[-0.04em]">{w.before.value}</p>

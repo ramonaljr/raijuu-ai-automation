@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { CSSProperties } from 'react';
 import { CtaBand } from '@/components/site/CtaBand';
 import { Btn, Container, Heading, Label, Photo, Toast } from '@/components/site/ui';
 import { PHOTOS, TEAM, VALUES } from '@/lib/site/content';
@@ -13,14 +14,14 @@ export default function AboutPage() {
     <>
       <Container className="grid items-center gap-12 pb-20 pt-16 sm:pt-24 lg:grid-cols-2">
         <div>
-          <Label>Remote · Since 2025</Label>
-          <Heading as="h1" lines={['A small team', 'that answers fast.']} className="mt-5" />
-          <div className="mt-6 max-w-md space-y-4 text-[17px] leading-relaxed text-graphite">
+          <Label intro>Remote · Since 2025</Label>
+          <Heading as="h1" lines={['A small team', 'that answers fast.']} intro className="mt-5" style={{ '--step': 1 } as CSSProperties} />
+          <div className="intro-up mt-6 max-w-md space-y-4 text-[17px] leading-relaxed text-graphite" style={{ '--step': 3 } as CSSProperties}>
             <p>We are a small team of designers and builders. No layers of account managers. You talk to the people who build your system.</p>
             <p>We build fast because slow replies lose leads. We ship in two weeks and keep you in the loop the whole way.</p>
           </div>
         </div>
-        <Photo img={PHOTOS.web} className="aspect-[4/3] rounded-2xl" preload>
+        <Photo img={PHOTOS.web} className="intro-photo aspect-[4/3] rounded-2xl" preload>
           <Toast time="21:42" label="First build live" className="absolute bottom-5 left-5" />
         </Photo>
       </Container>
@@ -40,7 +41,7 @@ export default function AboutPage() {
       <Container className="py-20">
         <Label>The team</Label>
         <Heading lines={['The people', 'behind the replies.']} className="mt-5" />
-        <ul className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <ul data-reveal="stagger" className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
           {TEAM.map((m) => (
             <li key={m.name} className="rounded-2xl border border-line bg-mist p-5">
               <div className="mx-auto aspect-square w-full max-w-[180px] overflow-hidden rounded-full bg-volt">

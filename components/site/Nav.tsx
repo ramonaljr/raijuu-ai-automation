@@ -19,23 +19,37 @@ export function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      setPastHero(window.scrollY > window.innerHeight - 80);
+    };
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
+
+  // On the home page the nav floats see-through over the photo hero, like the reference,
+  // and turns solid once the hero has scrolled away (or the mobile menu opens).
+  const clear = pathname === '/' && !pastHero && !open;
 
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 border-b bg-white/90 backdrop-blur-md transition-colors',
-        scrolled ? 'border-line' : 'border-transparent',
+        'sticky top-0 z-50 border-b transition-[background-color,border-color,color] duration-500',
+        clear ? 'border-transparent bg-transparent text-white' : 'bg-white/90 text-ink backdrop-blur-md',
+        !clear && (scrolled ? 'border-line' : 'border-transparent'),
       )}
     >
       <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 sm:px-8">
         <Link href="/" aria-label="Raijuu home">
-          <Wordmark />
+          <Wordmark className={clear ? 'text-white' : undefined} />
         </Link>
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex items-center gap-8 text-[15px]">
@@ -47,8 +61,10 @@ export function Nav() {
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'relative py-1 transition-colors hover:text-ink',
-                      active ? 'text-ink after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:bg-volt' : 'text-ink/70',
+                      'relative py-1 transition-colors',
+                      clear ? 'hover:text-white' : 'hover:text-ink',
+                      active && 'after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:bg-volt',
+                      active ? (clear ? 'text-white' : 'text-ink') : clear ? 'text-white/80' : 'text-ink/70',
                     )}
                   >
                     {item.label}
@@ -59,12 +75,12 @@ export function Nav() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <Btn href="/book" className="hidden sm:inline-flex">
+          <Btn href="/book" variant={clear ? 'white' : 'dark'} className="hidden sm:inline-flex">
             Book a call
           </Btn>
           <button
             type="button"
-            className="grid size-10 place-items-center rounded-full border border-line md:hidden"
+            className={cn('grid size-10 place-items-center rounded-full border md:hidden', clear ? 'border-white/40' : 'border-line')}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}

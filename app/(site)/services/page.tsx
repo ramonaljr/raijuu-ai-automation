@@ -25,7 +25,7 @@ export default function ServicesPage() {
             <Link href={`/services/${s.slug}`} className="group grid overflow-hidden bg-mist sm:rounded-2xl lg:grid-cols-2">
               <div className="flex flex-col p-7 sm:p-10">
                 <Label>Service {String(i + 1).padStart(2, '0')} / 03</Label>
-                <h2 className="font-display mt-4 text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.035em]">{s.name}</h2>
+                <h2 data-reveal="" className="font-display mt-4 text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.035em]">{s.name}</h2>
                 <p className="mt-3 max-w-sm text-graphite">{s.short}</p>
                 <div className="mt-6 flex flex-wrap gap-1.5">
                   {s.tags.map((t) => (
@@ -46,7 +46,7 @@ export default function ServicesPage() {
       </Container>
       <Container className="py-24">
         <Label>What each one fixes</Label>
-        <div className="mt-8 grid gap-8 border-t border-line pt-8 md:grid-cols-3">
+        <div data-reveal="stagger" className="mt-8 grid gap-8 border-t border-line pt-8 md:grid-cols-3">
           {SERVICES.map((s, i) => (
             <div key={s.slug}>
               <p className="text-lg font-semibold">

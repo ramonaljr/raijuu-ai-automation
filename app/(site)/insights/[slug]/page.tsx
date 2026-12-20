@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -27,14 +28,14 @@ export default async function ArticlePage(props: PageProps<'/insights/[slug]'>) 
   return (
     <article>
       <Container className="pt-16 sm:pt-24">
-        <p className="font-label text-[11px] uppercase tracking-[0.12em] text-graphite">
+        <p className="intro-up font-label text-[11px] uppercase tracking-[0.12em] text-graphite">
           <Link href="/insights" className="hover:text-ink">Insights</Link> / {a.category}
         </p>
-        <h1 className="font-display mt-5 max-w-4xl text-[clamp(2.4rem,5.4vw,4.4rem)] font-semibold leading-[1.02] tracking-[-0.045em]">{a.title}</h1>
-        <p className="font-label mt-4 text-[11px] uppercase tracking-[0.1em] text-graphite">
+        <h1 style={{ '--step': 1 } as CSSProperties} className="intro-up font-display mt-5 max-w-4xl text-[clamp(2.4rem,5.4vw,4.4rem)] font-semibold leading-[1.02] tracking-[-0.045em]">{a.title}</h1>
+        <p className="intro-up font-label mt-4 text-[11px] uppercase tracking-[0.1em] text-graphite" style={{ '--step': 2 } as CSSProperties}>
           {formatDate(a.date)} · {a.read} read · By Raijuu
         </p>
-        <Photo img={a.photo} className="mt-10 aspect-[21/9] rounded-2xl" sizes="100vw" preload />
+        <Photo img={a.photo} className="intro-photo mt-10 aspect-[21/9] rounded-2xl" sizes="100vw" preload />
       </Container>
       <Container className="grid gap-12 py-16 lg:grid-cols-[220px_1fr]">
         <nav aria-label="On this page" className="h-fit lg:sticky lg:top-24">
@@ -75,7 +76,7 @@ export default async function ArticlePage(props: PageProps<'/insights/[slug]'>) 
       </Container>
       <Container className="border-t border-line py-16">
         <h2 className="text-xl font-semibold">Keep reading</h2>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2">
+        <div data-reveal="stagger" className="mt-6 grid gap-6 sm:grid-cols-2">
           {more.map((m) => (
             <Link key={m.slug} href={`/insights/${m.slug}`} className="group">
               <div className="relative aspect-[16/9] overflow-hidden rounded-2xl">
