@@ -38,14 +38,14 @@ export function ServicesRows() {
   const activeService = SERVICES[open] ?? SERVICES[0];
 
   return (
-    <div className="relative overflow-hidden border-y border-fg/14 bg-canvas">
+    <div className="theme-dark relative overflow-hidden border-y border-fg/14 bg-canvas">
       {/* Full-bleed cross-fading background photo behind dark veil */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <AnimatePresence mode="sync">
           <motion.div
             key={activeService.slug}
-            initial={reduced ? { opacity: 0.35 } : { opacity: 0, scale: 1.07 }}
-            animate={{ opacity: 0.38, scale: 1 }}
+            initial={reduced ? { opacity: 0.8 } : { opacity: 0, scale: 1.07 }}
+            animate={{ opacity: 0.8, scale: 1 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 1.02 }}
             transition={reduced ? { duration: 0.15 } : { duration: 0.7, ease: EASE_OUT }}
             className="absolute inset-0 will-change-transform"
@@ -59,8 +59,8 @@ export function ServicesRows() {
             />
           </motion.div>
         </AnimatePresence>
-        <div className="absolute inset-0 bg-gradient-to-r from-canvas via-canvas/88 to-canvas/62" />
-        <div className="absolute inset-0 bg-gradient-to-b from-canvas/70 via-transparent to-canvas/80" />
+        <div className="absolute inset-0 bg-gradient-to-r from-canvas via-canvas/75 to-canvas/25" />
+        <div className="absolute inset-0 bg-gradient-to-b from-canvas/50 via-transparent to-canvas/50" />
       </div>
 
       <ul className="relative z-10 divide-y divide-fg/14">
@@ -83,13 +83,13 @@ export function ServicesRows() {
                         ? undefined
                         : {
                             scale: isOpen ? 1 : 0.95,
-                            opacity: isOpen ? 1 : 0.52,
+                            opacity: isOpen ? 1 : 0.8,
                           }
                     }
                     transition={reduced ? { duration: 0 } : SPRINGS.card}
                     className={cn(
                       'font-display flex origin-left items-baseline gap-4 text-[clamp(1.9rem,4vw,3.3rem)] font-semibold leading-[1.02] tracking-[-0.04em] sm:gap-6',
-                      isOpen ? 'text-fg' : 'text-fg/85 group-hover:text-fg',
+                      'text-fg',
                     )}
                   >
                     <span

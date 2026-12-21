@@ -144,7 +144,7 @@ function ProcessCardImage({
         sizes="85vw"
         className={cn(
           'object-cover transition-[opacity,transform] duration-700',
-          isActive ? 'scale-100 opacity-55' : 'scale-105 opacity-30',
+          isActive ? 'scale-100 opacity-85' : 'scale-105 opacity-50',
         )}
       />
     </motion.div>
@@ -202,7 +202,7 @@ function ProcessPinned() {
     <div ref={wrap} style={{ height: `${n * 62 + 40}vh` }} className="relative mt-12">
       <div
         ref={stage}
-        className="on-dark sticky top-20 h-[calc(100svh-5rem)] overflow-hidden border-y border-fg/14 bg-canvas"
+        className="theme-dark sticky top-20 h-[calc(100svh-5rem)] overflow-hidden border-y border-fg/14 bg-canvas"
       >
         <motion.div ref={track} style={{ x }} className="flex h-full will-change-transform">
           {PROCESS.map((step, i) => {
@@ -218,7 +218,7 @@ function ProcessPinned() {
                   isActive={isActive}
                   progress={smoothProgress}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/55 to-canvas/20" />
+                <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/50 to-transparent" />
                 <p
                   aria-hidden
                   className={cn(
@@ -302,16 +302,16 @@ function ProcessRow() {
         {PROCESS.map((step, i) => (
           <article
             key={step.title}
-            className="group relative aspect-[4/5] w-[78vw] max-w-[300px] shrink-0 snap-start overflow-hidden rounded-2xl border border-fg/14 bg-panel"
+            className="theme-dark group relative aspect-[4/5] w-[78vw] max-w-[300px] shrink-0 snap-start overflow-hidden rounded-2xl border border-fg/14 bg-panel"
           >
             <Image
               src={step.photo.src}
               alt={step.photo.alt}
               fill
               sizes="300px"
-              className="object-cover opacity-55 transition-transform duration-700 group-hover:scale-105"
+              className="object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/45 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/55 to-transparent" />
             <p
               aria-hidden
               className="font-display absolute left-5 top-3 text-[5.5rem] font-semibold leading-none tracking-[-0.06em] text-transparent [-webkit-text-stroke:1.5px_#FFD60A]"

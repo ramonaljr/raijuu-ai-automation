@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { animate, motion, useMotionTemplate, useMotionValue, useMotionValueEvent, useTransform } from 'framer-motion';
 import { Check, ChevronsLeftRight } from 'lucide-react';
 import type { Img } from '@/lib/site/content';
@@ -11,14 +11,23 @@ import { cn } from './ui';
 /**
  * The same job on both sides of the line: waiting on the left, done on the
  * right. x and y are percentages of the hero, so the pair swaps in place.
+ * `phone` gives a job its own spot on small screens; without it the job waits
+ * for md, or for lg when `lg` is set.
  */
-const JOBS = [
-  { x: 15, y: 50, todo: 'Missed call, 21:42', done: 'Texted back', wide: true },
-  { x: 28, y: 63, todo: 'Quote not sent', done: 'Quote sent' },
-  { x: 42, y: 48, todo: 'Invoice 14 days late', done: 'Reminder sent', wide: true },
-  { x: 74, y: 47, todo: 'Lead went quiet', done: 'Followed up' },
-  { x: 84, y: 62, todo: 'No-show Thursday', done: 'Rebooked', wide: true },
-] as const;
+type Job = { x: number; y: number; todo: string; done: string; phone?: [number, number]; lg?: boolean };
+
+const JOBS: readonly Job[] = [
+  { x: 11, y: 44, todo: 'Missed call, 21:42', done: 'Texted back', phone: [22, 43] },
+  { x: 26, y: 51, todo: 'Quote not sent', done: 'Quote sent', lg: true },
+  { x: 42, y: 46, todo: 'Invoice 14 days late', done: 'Reminder sent' },
+  { x: 12, y: 58, todo: 'Web form waiting', done: 'Form answered' },
+  { x: 27, y: 65, todo: '40 unread emails', done: 'Inbox sorted', phone: [21, 59] },
+  { x: 40, y: 58, todo: 'Review not asked', done: 'Review requested', lg: true },
+  { x: 65, y: 48, todo: 'Lead went quiet', done: 'Followed up', lg: true },
+  { x: 83, y: 45, todo: 'No-show Thursday', done: 'Rebooked', phone: [77, 46] },
+  { x: 66, y: 62, todo: 'Weekly report due', done: 'Report sent' },
+  { x: 87, y: 61, todo: 'Contract unsigned', done: 'Contract signed', phone: [80, 59] },
+];
 
 const MIN = 6;
 const MAX = 94;
@@ -31,10 +40,17 @@ function JobChips({ side }: { side: 'todo' | 'done' }) {
       {JOBS.map((job) => (
         <li
           key={job.todo}
-          style={{ left: `${job.x}%`, top: `${job.y}%` }}
+          style={
+            {
+              '--x': `${job.x}%`,
+              '--y': `${job.y}%`,
+              '--px': `${job.phone?.[0] ?? job.x}%`,
+              '--py': `${job.phone?.[1] ?? job.y}%`,
+            } as CSSProperties
+          }
           className={cn(
-            'absolute -translate-x-1/2 -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-medium shadow-[0_10px_24px_-10px_var(--shade)]',
-            'wide' in job ? 'hidden md:flex' : 'flex',
+            'absolute left-[var(--px)] top-[var(--py)] md:left-[var(--x)] md:top-[var(--y)] -translate-x-1/2 -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[12px] md:px-3.5 md:py-2 md:text-[13px] font-medium shadow-[0_10px_24px_-10px_var(--shade)]',
+            job.phone ? (job.phone[1] > 50 ? 'hidden min-[380px]:flex' : 'flex') : job.lg ? 'hidden lg:flex' : 'hidden md:flex',
             side === 'todo' ? 'bg-raised text-fg' : 'bg-volt text-[#0b0d10]',
           )}
         >
@@ -145,7 +161,7 @@ export function HeroCompare({
     <section
       ref={ref}
       aria-label="Introduction"
-      className="relative isolate flex min-h-[max(700px,100svh)] flex-col overflow-hidden bg-canvas"
+      className="relative isolate flex min-h-[max(800px,100svh)] md:min-h-[max(700px,100svh)] flex-col overflow-hidden bg-canvas"
     >
       {/* After: the calm desk, underneath. */}
       <div className="absolute inset-0 -z-20">

@@ -78,7 +78,7 @@ function StackCard({
           active
             ? '-translate-y-1.5 border-volt bg-panel/95 shadow-[0_0_0_1px_rgba(255,214,10,0.35),0_24px_48px_-16px_var(--shade)]'
             : dimmed
-              ? 'border-fg/10 bg-panel/70 opacity-75 brightness-90'
+              ? 'border-fg/12 bg-panel'
               : 'border-fg/14 bg-panel/82 hover:border-fg/32',
         )}
       >

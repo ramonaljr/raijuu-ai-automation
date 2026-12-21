@@ -148,7 +148,7 @@ function Hero() {
             AI automation, websites and funnels
           </p>
           <HeroHeadline
-            className="font-display mt-3 text-[clamp(2.8rem,7vw,5.9rem)] font-semibold leading-[0.94] tracking-[-0.05em] text-fg"
+            className="font-display mt-3 text-[clamp(2.8rem,min(7vw,10.5vh),5.9rem)] font-semibold leading-[0.94] tracking-[-0.05em] text-fg"
             style={step(1)}
           />
         </>
