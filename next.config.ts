@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next';
 import { withSentryConfig } from '@sentry/nextjs';
 
+const SOLAR_DEMO_ORIGIN = 'https://raijuu-solar-demo.vercel.app';
+
 const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
@@ -11,6 +13,14 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  rewrites: async () => [
+    { source: '/solar-demo', destination: `${SOLAR_DEMO_ORIGIN}/solar-demo` },
+    { source: '/solar-demo/:path*', destination: `${SOLAR_DEMO_ORIGIN}/solar-demo/:path*` },
+  ],
+  headers: async () => [
+    { source: '/solar-demo', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+    { source: '/solar-demo/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+  ],
 };
 
 // Only wrap with Sentry when a DSN is configured. Keeps local builds free of
