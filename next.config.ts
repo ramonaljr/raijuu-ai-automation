@@ -3,6 +3,7 @@ import { withSentryConfig } from '@sentry/nextjs';
 
 const SOLAR_DEMO_ORIGIN = 'https://raijuu-solar-demo.vercel.app';
 const ACCOUNTING_DEMO_ORIGIN = 'https://raijuu-accounting-demo.vercel.app';
+const DENTAL_DEMO_ORIGIN = 'https://raijuu-dental-demo.vercel.app';
 
 const nextConfig: NextConfig = {
   images: {
@@ -19,12 +20,16 @@ const nextConfig: NextConfig = {
     { source: '/solar-demo/:path*', destination: `${SOLAR_DEMO_ORIGIN}/solar-demo/:path*` },
     { source: '/accounting-demo', destination: `${ACCOUNTING_DEMO_ORIGIN}/accounting-demo` },
     { source: '/accounting-demo/:path*', destination: `${ACCOUNTING_DEMO_ORIGIN}/accounting-demo/:path*` },
+    { source: '/dental-demo', destination: `${DENTAL_DEMO_ORIGIN}/dental-demo` },
+    { source: '/dental-demo/:path*', destination: `${DENTAL_DEMO_ORIGIN}/dental-demo/:path*` },
   ],
   headers: async () => [
     { source: '/solar-demo', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
     { source: '/solar-demo/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
     { source: '/accounting-demo', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
     { source: '/accounting-demo/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+    { source: '/dental-demo', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+    { source: '/dental-demo/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
   ],
 };
 
