@@ -1,148 +1,185 @@
-import type { Metadata } from 'next';
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { BookTeaser, Faq, LiveLog, ResultsDeck, ServicesRows, Testimonials } from '@/components/site/Interactive';
-import { Reveal } from '@/components/site/Reveal';
+import { ArrowUpRight } from 'lucide-react';
+import {
+  BookTeaser,
+  Faq,
+  IndustriesIndex,
+  LiveLog,
+  ResultsDeck,
+  ServicesRows,
+  Testimonials,
+} from '@/components/site/Interactive';
 import { HeroFlow } from '@/components/site/HeroFlow';
 import { HeroHeadline } from '@/components/site/HeroHeadline';
-import { ProcessScroll, ScrollWords } from '@/components/site/ScrollScenes';
-import { Btn, Container, Heading, Label, Odometer, Photo, Toast, cn } from '@/components/site/ui';
-import { FAQ, INDUSTRIES, PHOTOS, SITE, TOOLS } from '@/lib/site/content';
+import { MediaReveal } from '@/components/site/MediaReveal';
 import { PricingCards } from '@/components/site/PricingCards';
+import { Reveal } from '@/components/site/Reveal';
+import { ProcessScroll, ScrollWords } from '@/components/site/ScrollScenes';
+import { SectionEdge } from '@/components/site/SectionEdge';
+import { StackMap } from '@/components/site/StackMap';
+import { Btn, Chip, Container, Heading, Label, Odometer, Toast, cn } from '@/components/site/ui';
+import { ARTICLES, FAQ, PHOTOS, SITE, TOOLS, formatDate } from '@/lib/site/content';
+import { createPageMetadata } from '@/lib/site/metadata';
+import { JsonLd, faqSchema } from '@/lib/site/schema';
 
-export const metadata: Metadata = {
-  title: { absolute: 'Raijuu | Websites, funnels and automation for local businesses' },
+export const metadata = createPageMetadata({
+  absoluteTitle: true,
+  title: 'Raijuu AI | AI Automation, Web Development and Funnels',
   description: SITE.description,
-  alternates: { canonical: '/' },
-};
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: SITE.legalName,
-  url: SITE.url,
-  email: SITE.email,
-  description: SITE.description,
-  priceRange: '$299 - $1,999+/mo',
-};
+  path: '/',
+});
 
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <JsonLd data={faqSchema(FAQ)} />
+
+      {/* 1. Hero */}
       <Hero />
+
+      {/* 2. Proof */}
       <Why />
+
+      {/* 3. Tools Marquee */}
       <ToolsMarquee />
-      <section className="pt-24" aria-labelledby="services-h">
+
+      {/* 4. Services */}
+      <SectionEdge variant="diagonal" from="night" to="surface" />
+      <section className="bg-[#13161b] pt-24" aria-labelledby="services-h">
         <Container>
           <div className="grid items-end gap-8 pb-12 lg:grid-cols-[1.3fr_1fr]">
             <div>
               <Label>What we build</Label>
-              <Heading lines={['The system behind', 'every booked call.']} className="mt-5" />
-              <span id="services-h" className="sr-only">Services</span>
+              <Heading id="services-h" lines={['The system behind', 'every booked call.']} className="mt-5" />
             </div>
             <Reveal delay={150}>
-              <p className="max-w-md text-graphite">
-                The website, the funnel and the automations that reply, book and follow up while you are with customers.
+              <p className="max-w-md text-[#9ea39e]">
+                Your website, your paid funnel, and the AI automations that reply, book, and follow up while you stay with customers.
               </p>
-              <Btn href="/services" variant="outline" className="mt-5">
+              <Btn href="/services" variant="outline" className="mt-6">
                 All services
               </Btn>
             </Reveal>
           </div>
         </Container>
-        <Container className="px-0 sm:px-0">
-          <ServicesRows />
-        </Container>
+        <ServicesRows />
       </section>
+
+      {/* 5. Process */}
       <ProcessStrip />
+
+      {/* 6. Hub-and-Spoke Stack Map (includes wedge SectionEdge when showCta is true) */}
+      <StackMap showCta />
+
+      {/* 7. Industries */}
+      <SectionEdge variant="diagonal" from="night" to="surface" />
       <Industries />
+
+      {/* 8. Results Deck */}
+      <SectionEdge variant="diagonal" from="surface" to="night" />
       <Results />
+
+      {/* 9. Night Log */}
       <LiveLogSection />
+
+      {/* 10. Pricing Preview */}
       <PricingPreview />
-      <section className="bg-volt py-20" aria-label="Testimonials">
+
+      {/* 11. Client Reviews (SINGLE deliberate #f2f3ee bone contrast band) */}
+      <section
+        className="reviews-light bg-[#f2f3ee] py-24 text-[#0b0d10]"
+        aria-label="Client reviews"
+      >
         <Container>
           <Testimonials />
         </Container>
       </section>
-      <section className="py-24" aria-labelledby="faq-h">
+
+      {/* 12. Insights Preview */}
+      <InsightsPreview />
+
+      {/* 13. FAQ */}
+      <section className="border-t border-[#f2f3ee]/14 bg-[#0b0d10] py-24" aria-labelledby="faq-h">
         <Container>
-          <div className="mb-10 lg:ml-[380px]">
+          <div className="mb-12 lg:ml-[396px]">
             <Label>FAQ</Label>
-            <Heading lines={['Asked before', 'every first build.']} className="mt-5" />
-            <span id="faq-h" className="sr-only">Frequently asked questions</span>
+            <Heading id="faq-h" lines={['Asked before', 'every first build.']} className="mt-5" />
           </div>
           <Reveal>
             <Faq items={FAQ} photo={PHOTOS.window} />
           </Reveal>
         </Container>
       </section>
-      <section className="border-t border-line py-24" aria-label="Book a call">
-        <Container>
-          <Label>Book a call</Label>
-          <Heading lines={['Tell us where your leads', 'go quiet.']} className="mt-5" />
-          <div data-reveal="stagger" className="mt-10 grid gap-6 lg:grid-cols-2">
-            <BookTeaser />
-            <Photo img={PHOTOS.city} className="min-h-[260px] rounded-2xl" sizes="(min-width:1024px) 600px, 100vw" />
-          </div>
-        </Container>
-      </section>
+
+      {/* 14. Full-bleed Glass BookTeaser */}
+      <BookSection />
     </>
   );
 }
 
-/** Opening scene, full height under a see-through nav. Plays once on load: the photo
- *  lifts, the copy rises in order, the stats roll, then the workflow nodes start cycling. */
+/** 1. Full-height opening scene with 6 interactive SVG-linked workflow pins. */
 function Hero() {
   const step = (n: number) => ({ '--step': n }) as CSSProperties;
   return (
-    <section className="on-dark relative isolate -mt-16 overflow-hidden bg-ink">
-      <Image src={PHOTOS.hero.src} alt={PHOTOS.hero.alt} fill preload sizes="100vw" className="intro-photo -z-10 object-cover" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/70 via-ink/25 to-transparent" />
-      <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-ink/60 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent" />
+    <section className="on-dark relative isolate overflow-hidden bg-[#0b0d10]">
+      <Image
+        src={PHOTOS.hero.src}
+        alt={PHOTOS.hero.alt}
+        fill
+        preload
+        sizes="100vw"
+        className="intro-photo -z-10 object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b0d10]/85 via-[#0b0d10]/45 to-[#0b0d10]/20" />
+      <div className="absolute inset-x-0 top-0 -z-10 h-44 bg-gradient-to-b from-[#0b0d10]/75 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-t from-[#0b0d10] via-[#0b0d10]/55 to-transparent" />
+
       <HeroFlow />
-      <Container className="relative flex min-h-[max(640px,100svh)] flex-col justify-end pb-10 pt-32 xl:min-h-[max(800px,100svh)]">
+
+      <Container className="relative flex min-h-[max(680px,100dvh)] flex-col justify-end pb-12 pt-28 xl:min-h-[max(780px,100dvh)]">
         <p
-          className="intro-up font-label inline-flex w-fit items-center gap-2.5 rounded bg-ink/65 px-2 py-1 text-[12px] font-medium uppercase tracking-[0.1em] text-white"
+          className="intro-up font-label inline-flex w-fit items-center gap-2 whitespace-nowrap rounded-md border border-[#f2f3ee]/16 bg-[#13161b]/80 px-2.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.06em] text-[#f2f3ee] backdrop-blur-md sm:gap-2.5 sm:px-3 sm:text-[11.5px] sm:tracking-[0.1em]"
           style={step(0)}
         >
-          <span aria-hidden className="size-2 rounded-full bg-volt" />
-          Websites · Funnels · Automation
+          <span aria-hidden className="size-2 rounded-full bg-volt shadow-[0_0_10px_rgba(255,214,10,0.7)]" />
+          AI Automation · Web Development · Funnels
         </p>
+
         <HeroHeadline
-          className="font-display mt-5 text-[clamp(3.2rem,8.5vw,6.8rem)] font-semibold leading-[0.9] tracking-[-0.05em] text-white"
+          className="font-display mt-5 text-[clamp(3rem,8vw,6.6rem)] font-semibold leading-[0.92] tracking-[-0.05em] text-[#f2f3ee]"
           style={step(1)}
         />
+
         <div className="mt-6 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="intro-up max-w-[470px] text-lg leading-normal text-white/85" style={step(3)}>
+            <p className="intro-up max-w-[490px] text-[17.5px] leading-relaxed text-[#f2f3ee]/82" style={step(3)}>
               {SITE.description}
             </p>
-            <div className="intro-up mt-10 flex flex-wrap gap-2.5" style={step(4)}>
-              <Btn href="/book" variant="white" className="py-2 pl-6 pr-2 text-[15px] font-semibold">
+            <div className="intro-up mt-8 flex flex-wrap gap-3" style={step(4)}>
+              <Btn href="/book" variant="volt">
                 Book a call
               </Btn>
-              <Link
-                href="/work"
-                className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-ink/45 px-6 py-4 text-[15px] font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/10"
-              >
-                <span aria-hidden className="grid size-4 place-items-center rounded-full border border-volt/60">
-                  <span className="size-2 rounded-full bg-volt" />
-                </span>
+              <Btn href="/work" variant="ghost">
                 See the work
-              </Link>
+              </Btn>
             </div>
           </div>
-          <div className="intro-up flex gap-14 lg:mr-[18%]" style={step(5)}>
+
+          <div className="intro-up flex gap-12 sm:gap-16 lg:mr-[10%]" style={step(5)}>
             {[
               ['5 sec', 'First reply'],
               ['14 days', 'To launch'],
             ].map(([v, l]) => (
               <div key={l} data-reveal="fade" className="lg:text-right" style={{ '--delay': '900ms' } as CSSProperties}>
-                <Odometer value={v} className="font-display block text-[38px] font-semibold leading-none tracking-[-0.04em] text-white" />
-                <p className="font-label mt-2 text-[12px] font-medium uppercase tracking-[0.1em] text-white/80">{l}</p>
+                <Odometer
+                  value={v}
+                  className="font-display block text-[38px] font-semibold leading-none tracking-[-0.04em] text-[#f2f3ee]"
+                />
+                <p className="font-label mt-2 text-[11.5px] font-medium uppercase tracking-[0.1em] text-[#9ea39e]">
+                  {l}
+                </p>
               </div>
             ))}
           </div>
@@ -152,39 +189,50 @@ function Hero() {
   );
 }
 
-/** The statement lights up word by word as you read down; the stats roll in after. */
+/** 2. Proof statement lighting up word by word alongside MediaReveal + 4 odometers. */
 function Why() {
   return (
-    <section className="py-24" aria-label="Why Raijuu">
+    <section className="bg-[#0b0d10] py-24" aria-label="Why Raijuu AI">
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
           <div>
-            <Label>Why Raijuu</Label>
+            <Label>Why Raijuu AI</Label>
             <ScrollWords
               text="Most leads go cold in the first hour. Yours hear back in seconds, get booked on your calendar, and"
               highlight="never wait for a callback."
-              className="font-display mt-5 text-[clamp(1.9rem,3.6vw,3rem)] font-semibold leading-[1.12] tracking-[-0.035em] text-ink"
+              className="font-display mt-5 text-[clamp(1.9rem,3.6vw,3.1rem)] font-semibold leading-[1.12] tracking-[-0.035em] text-[#f2f3ee]"
             />
           </div>
           <Reveal delay={120}>
-            <Photo img={PHOTOS.owner} className="aspect-[4/3] rounded-2xl">
+            <MediaReveal img={PHOTOS.owner} variant="up" className="aspect-[4/3] rounded-2xl border border-[#f2f3ee]/14">
               <Toast time="21:42" label="Missed call → Text sent" className="absolute bottom-5 left-5" />
-            </Photo>
+            </MediaReveal>
           </Reveal>
         </div>
-        <div data-reveal="stagger" className="mt-16 grid grid-cols-2 border-t border-line lg:grid-cols-4">
+
+        <div data-reveal="stagger" className="mt-16 grid grid-cols-2 border-t border-[#f2f3ee]/14 lg:grid-cols-4">
           {[
             ['5 sec', 'First reply'],
-            ['24/7', 'Always on'],
-            ['3', 'Services, one team'],
+            ['24/7', 'Always running'],
+            ['3', 'Core pillars, one team'],
             ['14 days', 'To launch'],
           ].map(([v, l], i) => (
-            <div key={l} className={cn('pt-6 pr-6 pb-2', i > 0 && 'lg:border-l lg:border-line lg:pl-6', i % 2 === 1 && 'border-l border-line pl-6')}>
-              <p className="font-label text-[11px] text-graphite">{String(i + 1).padStart(2, '0')}</p>
+            <div
+              key={l}
+              className={cn(
+                'pb-2 pr-6 pt-7',
+                i > 0 && 'lg:border-l lg:border-[#f2f3ee]/14 lg:pl-6',
+                i % 2 === 1 && 'border-l border-[#f2f3ee]/14 pl-6',
+              )}
+            >
+              <p className="font-label text-[11px] text-[#9ea39e]">{String(i + 1).padStart(2, '0')}</p>
               <div data-reveal="fade" style={{ '--delay': `${i * 90}ms` } as CSSProperties}>
-                <Odometer value={v} className="font-display mt-3 block text-4xl font-semibold tracking-[-0.04em]" />
+                <Odometer
+                  value={v}
+                  className="font-display mt-3 block text-4xl font-semibold tracking-[-0.04em] text-[#f2f3ee]"
+                />
               </div>
-              <p className="mt-1 text-graphite">{l}</p>
+              <p className="mt-1.5 text-sm text-[#9ea39e]">{l}</p>
             </div>
           ))}
         </div>
@@ -193,33 +241,54 @@ function Why() {
   );
 }
 
+/** 3. WORKS WITH edge-faded marquee with hover pause and volt dots. */
 function ToolsMarquee() {
   const row = [...TOOLS, ...TOOLS];
   return (
-    <section aria-label="Tools we connect" className="overflow-hidden border-y border-line bg-mist py-5">
+    <section
+      aria-label="Tools we connect"
+      className="group relative overflow-hidden border-y border-[#f2f3ee]/14 bg-[#13161b] py-5"
+    >
       <p className="sr-only">We connect the tools you already use: {TOOLS.join(', ')}.</p>
-      <div aria-hidden className="site-marquee flex w-max gap-10">
-        {row.map((t, i) => (
-          <span key={i} className="font-label flex items-center gap-10 whitespace-nowrap text-[12px] uppercase tracking-[0.14em] text-graphite">
-            {t} <span className="size-1 rounded-full bg-volt" />
-          </span>
-        ))}
+      <div className="mx-auto flex max-w-[1280px] items-center gap-6 px-5 sm:px-8">
+        <span className="font-label shrink-0 text-[11px] font-medium uppercase tracking-[0.14em] text-volt">
+          Works with
+        </span>
+        <div
+          aria-hidden
+          className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+        >
+          <div className="site-marquee flex w-max items-center gap-10 group-hover:[animation-play-state:paused]">
+            {row.map((t, i) => (
+              <span
+                key={`${t}-${i}`}
+                className="font-label flex items-center gap-10 whitespace-nowrap text-[12px] uppercase tracking-[0.14em] text-[#f2f3ee]/80"
+              >
+                {t}
+                <span className="size-1.5 rounded-full bg-volt shadow-[0_0_8px_rgba(255,214,10,0.6)]" />
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
+/** 5. Process pinned horizontal track. */
 function ProcessStrip() {
   return (
-    <section className="pt-24" aria-labelledby="process-h">
+    <section className="bg-[#0b0d10] pt-24" aria-labelledby="process-h">
       <Container className="grid items-end gap-6 lg:grid-cols-[1.3fr_1fr]">
         <div>
           <Label>Our process</Label>
           <Heading id="process-h" lines={['How we fix', 'leaky funnels.']} className="mt-5" />
         </div>
         <Reveal delay={150}>
-          <p className="max-w-md text-graphite">Five steps from first call to a system that runs on its own. Most builds go live in two weeks.</p>
-          <Btn href="/process" variant="outline" className="mt-5">
+          <p className="max-w-md text-[#9ea39e]">
+            Five steps from discovery call to a system that runs on its own. Most builds go live in two weeks.
+          </p>
+          <Btn href="/process" variant="outline" className="mt-6">
             See the full process
           </Btn>
         </Reveal>
@@ -229,36 +298,22 @@ function ProcessStrip() {
   );
 }
 
+/** 7. Industries giant display index with spring-tracked preview. */
 function Industries() {
   return (
-    <section className="border-t border-line py-24" aria-labelledby="who-h">
+    <section className="bg-[#13161b] py-24" aria-labelledby="who-h">
       <Container>
-        <Label>Who we build for</Label>
-        <Heading lines={['Local businesses,', 'the same lost leads.']} className="mt-5" />
-        <span id="who-h" className="sr-only">Industries</span>
-        <ul data-reveal="stagger" className="mt-12 border-t border-line">
-          {INDUSTRIES.slice(0, 5).map((ind, i) => (
-            <li key={ind.slug} className="group relative border-b border-line">
-              <Link
-                href={`/industries#${ind.slug}`}
-                className="relative z-10 flex items-center gap-6 px-1 py-5 transition-colors group-hover:bg-volt-soft focus-visible:bg-volt-soft"
-              >
-                <span className="font-label w-8 text-[11px] text-graphite">{String(i + 1).padStart(2, '0')}</span>
-                <span className="font-display flex-1 text-[clamp(1.6rem,3.4vw,2.6rem)] font-semibold tracking-[-0.035em]">{ind.name}</span>
-                <span className="font-label hidden text-[11px] uppercase tracking-[0.1em] sm:block">
-                  {ind.tags[0]} · {ind.tags[1]}
-                </span>
-              </Link>
-              <div
-                aria-hidden
-                className="pointer-events-none absolute right-[30%] top-1/2 z-20 hidden aspect-[4/3] w-48 -translate-y-1/2 rotate-[-4deg] scale-90 overflow-hidden rounded-xl opacity-0 shadow-2xl transition-all duration-300 group-hover:scale-100 group-hover:opacity-100 lg:block"
-              >
-                <Image src={ind.photo.src} alt="" fill sizes="192px" className="object-cover" />
-              </div>
-            </li>
-          ))}
-        </ul>
-        <Btn href="/industries" variant="outline" className="mt-8">
+        <div className="grid items-end gap-6 lg:grid-cols-[1.3fr_1fr]">
+          <div>
+            <Label>Who we build for</Label>
+            <Heading id="who-h" lines={['Local businesses,', 'the same lost leads.']} className="mt-5" />
+          </div>
+          <p className="max-w-md text-[#9ea39e]">
+            Hover any sector to preview typical workflows across websites, paid funnels, and automated follow-ups.
+          </p>
+        </div>
+        <IndustriesIndex />
+        <Btn href="/industries" variant="outline" className="mt-10">
           All industries
         </Btn>
       </Container>
@@ -266,19 +321,23 @@ function Industries() {
   );
 }
 
+/** 8. Results sticky stacking card deck. */
 function Results() {
   return (
-    <section aria-labelledby="results-h">
+    <section className="bg-[#0b0d10]" aria-labelledby="results-h">
       <ResultsDeck
         intro={
           <>
-            <Label>Results</Label>
-            <Heading lines={['Numbers the owner', 'actually checks.']} className="mt-5" />
-            <span id="results-h" className="sr-only">Results</span>
-            <p className="mt-6 hidden max-w-md text-graphite sm:block">Every result here is a sample until our first case studies ship.</p>
-            <Btn href="/work" variant="outline" className="mt-6 hidden sm:inline-flex">
-              See all work
-            </Btn>
+            <Label>Working builds</Label>
+            <Heading id="results-h" lines={['Systems the owner', 'actually checks.']} className="mt-5" />
+            <p className="mt-6 hidden max-w-md text-[#9ea39e] sm:block">
+              Explore live workflow architectures and blueprints built for real response speed, clean handoffs, and measurable bookings.
+            </p>
+            <div className="mt-6 hidden sm:block">
+              <Btn href="/work" variant="outline">
+                See all work
+              </Btn>
+            </div>
           </>
         }
       />
@@ -286,18 +345,18 @@ function Results() {
   );
 }
 
-/** The night log: a rolling feed of what the systems did while nobody was at a desk. */
+/** 9. Night log: rolling feed of automated tasks running overnight. */
 function LiveLogSection() {
   return (
-    <section className="on-dark relative isolate overflow-hidden bg-ink" aria-label="Night log">
-      <Image src={PHOTOS.couch.src} alt={PHOTOS.couch.alt} fill sizes="100vw" className="-z-10 object-cover opacity-60" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/55 to-ink/35" />
-      <Container className="grid items-center gap-12 py-24 lg:grid-cols-[1fr_530px] lg:py-32">
+    <section className="on-dark relative isolate overflow-hidden border-t border-[#f2f3ee]/14 bg-[#0b0d10]" aria-label="Night log">
+      <Image src={PHOTOS.couch.src} alt={PHOTOS.couch.alt} fill sizes="100vw" className="-z-10 object-cover opacity-35" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b0d10]/95 via-[#0b0d10]/72 to-[#0b0d10]/50" />
+      <Container className="grid items-center gap-12 py-24 lg:grid-cols-[1fr_540px] lg:py-32">
         <div>
           <Label dark>The night log</Label>
           <h2
             data-reveal="lines"
-            className="font-display mt-5 text-[clamp(2.4rem,4.4vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-white"
+            className="font-display mt-5 text-[clamp(2.4rem,4.4vw,3.6rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-[#f2f3ee]"
           >
             <span className="mask">
               <span>While you&rsquo;re busy,</span>
@@ -307,12 +366,11 @@ function LiveLogSection() {
             </span>
           </h2>
           <Reveal delay={150}>
-            <p className="mt-6 max-w-[525px] text-[17.5px] leading-relaxed text-white/85">
-              Every system we build writes what it did into one log. This is a normal night: leads answered, quotes chased, documents
-              collected, nobody at a desk.
+            <p className="mt-6 max-w-[520px] text-[17.5px] leading-relaxed text-[#f2f3ee]/82">
+              Every system we build writes what it did into one log. Leads answered, quotes chased, documents filed, and alerts routed while nobody sits at a desk.
             </p>
             <div className="mt-8">
-              <Btn href="/work" variant="white">
+              <Btn href="/work" variant="light">
                 See the work
               </Btn>
             </div>
@@ -326,22 +384,116 @@ function LiveLogSection() {
   );
 }
 
+/** 10. Pricing preview with interactive cadence toggle. */
 function PricingPreview() {
   return (
-    <section className="py-24" aria-labelledby="pricing-h">
+    <section className="border-t border-[#f2f3ee]/14 bg-[#0b0d10] py-24" aria-labelledby="pricing-h">
       <Container>
         <div className="text-center">
           <Label>Pricing</Label>
-          <Heading lines={['Three ways in.', 'One team.']} className="mx-auto mt-5 max-w-xl" />
-          <span id="pricing-h" className="sr-only">Pricing</span>
+          <Heading id="pricing-h" lines={['Three ways in.', 'One team.']} className="mx-auto mt-5 max-w-xl" />
         </div>
         <PricingCards />
-        <p data-reveal="fade" className="mt-8 text-center text-sm text-graphite">
+        <p data-reveal="fade" className="mt-9 text-center text-sm text-[#9ea39e]">
           No long-term contract.{' '}
-          <Link href="/pricing" className="font-medium text-ink underline decoration-volt decoration-2 underline-offset-4">
+          <Link
+            href="/pricing"
+            className="font-medium text-[#f2f3ee] underline decoration-volt decoration-2 underline-offset-4 transition-colors hover:text-volt"
+          >
             Compare plans
           </Link>
         </p>
+      </Container>
+    </section>
+  );
+}
+
+/** 12. Insights Preview: 4 editorial cards linking to /insights/[slug]. */
+function InsightsPreview() {
+  const featured = ARTICLES.slice(0, 4);
+  return (
+    <section className="bg-[#0b0d10] py-24" aria-labelledby="insights-h">
+      <Container>
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <Label>Insights</Label>
+            <Heading id="insights-h" lines={['Notes from', 'the night shift.']} className="mt-5" />
+          </div>
+          <Btn href="/insights" variant="outline">
+            All insights
+          </Btn>
+        </div>
+
+        <div data-reveal="stagger" className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {featured.map((article) => (
+            <Link
+              key={article.slug}
+              href={`/insights/${article.slug}`}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-[#f2f3ee]/14 bg-[#13161b] transition-all duration-300 hover:-translate-y-1 hover:border-volt/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
+            >
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0b0d10]">
+                <Image
+                  src={article.photo.src}
+                  alt={article.photo.alt}
+                  fill
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <Chip className="absolute left-3 top-3 border-[#f2f3ee]/20 bg-[#0b0d10]/82 text-[#f2f3ee] backdrop-blur-md">
+                  {article.category}
+                </Chip>
+              </div>
+
+              <div className="flex flex-1 flex-col p-5">
+                <p className="font-label text-[10.5px] uppercase tracking-[0.1em] text-[#9ea39e]">
+                  <time dateTime={article.date}>{formatDate(article.date)}</time> · {article.read}
+                </p>
+                <h3 className="font-display mt-3 text-[19px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#f2f3ee] transition-colors group-hover:text-volt">
+                  {article.title}
+                </h3>
+                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#9ea39e]">
+                  {article.excerpt}
+                </p>
+                <span className="font-label mt-auto inline-flex items-center gap-1.5 pt-5 text-[11px] uppercase tracking-[0.1em] text-[#f2f3ee] transition-colors group-hover:text-volt">
+                  Read guide
+                  <ArrowUpRight className="size-3.5" />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/** 14. Full-bleed dusk background photo with frosted obsidian dark-glass BookTeaser. */
+function BookSection() {
+  return (
+    <section
+      className="on-dark relative isolate overflow-hidden border-t border-[#f2f3ee]/14 bg-[#0b0d10] py-24 lg:py-32"
+      aria-labelledby="book-h"
+    >
+      <Image
+        src={PHOTOS.city.src}
+        alt={PHOTOS.city.alt}
+        fill
+        sizes="100vw"
+        className="-z-10 object-cover opacity-50"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b0d10]/92 via-[#0b0d10]/76 to-[#0b0d10]/65" />
+
+      <Container>
+        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+          <div>
+            <Label dark>Book a call</Label>
+            <Heading id="book-h" dark lines={['Tell us where your leads', 'go quiet.']} className="mt-5" />
+            <p className="mt-6 max-w-md text-[17px] leading-relaxed text-[#f2f3ee]/82">
+              Pick your team size and focus. In 20 minutes we map the exact website, funnel, or automation build to launch first.
+            </p>
+          </div>
+          <BookTeaser />
+        </div>
       </Container>
     </section>
   );

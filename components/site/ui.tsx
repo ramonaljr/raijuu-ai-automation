@@ -8,69 +8,100 @@ export function cn(...parts: Array<string | false | null | undefined>) {
   return parts.filter(Boolean).join(' ');
 }
 
-/** Mono label with a yellow dot, used above every section heading. */
-export function Label({ children, className, dark, intro }: { children: ReactNode; className?: string; dark?: boolean; intro?: boolean }) {
+/** Mono label with a glowing volt dot, used above every section heading. */
+export function Label({
+  children,
+  className,
+  dark,
+  light,
+  intro,
+}: {
+  children: ReactNode;
+  className?: string;
+  dark?: boolean;
+  light?: boolean;
+  intro?: boolean;
+}) {
+  const onLight = Boolean(light) && !dark;
   return (
     <p
       data-reveal={intro ? undefined : 'fade'}
       className={cn(
         intro && 'intro-up',
-        'font-label inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.14em]',
-        dark ? 'text-white/70' : 'text-graphite',
+        'font-label inline-flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.14em]',
+        onLight ? 'text-[#4d524e]' : 'text-[#9ea39e]',
         className,
       )}
     >
-      <span aria-hidden className="size-1.5 rounded-full bg-volt" />
+      <span
+        aria-hidden
+        className={cn(
+          'size-1.5 shrink-0 rounded-full',
+          onLight
+            ? 'bg-[#0b0d10]'
+            : 'bg-[#FFD60A] shadow-[0_0_10px_rgba(255,214,10,0.55)]',
+        )}
+      />
       {children}
     </p>
   );
 }
 
 /**
- * Two-line display heading: plain first line, highlighted second line.
- * Each line sits in its own mask and slides up when the heading scrolls in
- * (`intro` plays it on page load instead, for openings above the fold).
+ * Multi-line display heading: crisp first line, highlighted volt second line.
+ * Each line sits inside its own reveal mask and rises on scroll (or on mount
+ * when `intro` is true).
  */
 export function Heading({
   lines,
   as: Tag = 'h2',
   className,
   dark,
+  light,
+  plainSecond,
   intro,
   id,
   style,
 }: {
-  lines: readonly [string, string] | readonly [string];
+  lines: readonly string[];
   as?: 'h1' | 'h2' | 'h3';
   className?: string;
   dark?: boolean;
+  light?: boolean;
+  plainSecond?: boolean;
   intro?: boolean;
   id?: string;
   style?: CSSProperties;
 }) {
+  const onLight = Boolean(light) && !dark;
   return (
     <Tag
       id={id}
       style={style}
       data-reveal={intro ? undefined : 'lines'}
       className={cn(
-        'font-display font-semibold tracking-[-0.035em] text-balance leading-[1.04]',
-        Tag === 'h1' ? 'text-[clamp(2.6rem,6vw,5.2rem)]' : 'text-[clamp(2rem,4vw,3.4rem)]',
-        dark ? 'text-white' : 'text-ink',
+        'font-display font-semibold leading-[1.03] tracking-[-0.035em] text-balance',
+        Tag === 'h1'
+          ? 'text-[clamp(2.55rem,5.9vw,5.15rem)]'
+          : Tag === 'h3'
+            ? 'text-[clamp(1.55rem,2.6vw,2.2rem)]'
+            : 'text-[clamp(2rem,4.1vw,3.5rem)]',
+        onLight ? 'text-[#0b0d10]' : 'text-[#f2f3ee]',
         intro && 'intro-lines',
         className,
       )}
     >
-      <span className="mask">
-        <span>{lines[0]}</span>
-      </span>
-      {lines[1] ? (
-        <span className="mask">
+      {lines.map((line, idx) => (
+        <span className="mask" key={idx}>
           <span>
-            <span className="hl text-ink">{lines[1]}</span>
+            {idx === 1 && !plainSecond ? (
+              <span className="hl text-[#0b0d10]">{line}</span>
+            ) : (
+              line
+            )}
           </span>
         </span>
-      ) : null}
+      ))}
     </Tag>
   );
 }
@@ -104,55 +135,131 @@ export function Odometer({ value, className }: { value: string; className?: stri
 }
 const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
-type BtnVariant = 'dark' | 'outline' | 'white';
+export type BtnVariant = 'volt' | 'light' | 'ghost' | 'dark' | 'outline' | 'white';
 
+/**
+ * Runbook-grade 52px pill button with embedded circular arrow (-45deg -> 0deg),
+ * clip-path volt flood fill on hover, tactile active press, and pulsing volt lamp
+ * on the ghost variant.
+ */
 export function Btn({
   href,
   children,
-  variant = 'dark',
+  variant = 'volt',
+  light,
   className,
   type,
   onClick,
   disabled,
+  ariaLabel,
+  target,
+  rel,
 }: {
   href?: string;
   children: ReactNode;
   variant?: BtnVariant;
+  light?: boolean;
   className?: string;
   type?: 'button' | 'submit';
   onClick?: () => void;
   disabled?: boolean;
+  ariaLabel?: string;
+  target?: string;
+  rel?: string;
 }) {
-  const styles = cn(
-    'group inline-flex items-center gap-3 rounded-full py-1.5 pl-5 pr-1.5 text-sm font-medium transition-colors duration-300 disabled:opacity-60',
-    variant === 'dark' && 'bg-ink text-white hover:bg-[#262626]',
-    variant === 'outline' && 'border border-ink/80 bg-white text-ink hover:bg-mist',
-    variant === 'white' && 'bg-white text-ink hover:bg-volt',
+  const isVolt = variant === 'volt';
+  const isLight = variant === 'light' || variant === 'white';
+  const isGhost = variant === 'ghost';
+  const isDark = variant === 'dark';
+  const isOutline = variant === 'outline';
+
+  const base = cn(
+    'rb-btn group h-[52px] shrink-0 items-center justify-center gap-3 whitespace-nowrap rounded-full text-[14px] font-medium transition-[color,border-color,background-color,transform] duration-200 active:scale-[0.965] disabled:pointer-events-none disabled:opacity-55',
+    !(className && /\bhidden\b/.test(className)) && 'inline-flex',
+    isGhost ? 'px-5' : 'pl-5 pr-2',
+    isVolt && 'bg-[#FFD60A] text-[#0b0d10] hover:text-[#0b0d10]',
+    isLight && 'bg-[#f2f3ee] text-[#0b0d10] hover:text-[#0b0d10]',
+    isDark &&
+      'border border-[#f2f3ee]/18 bg-[#0b0d10] text-[#f2f3ee] hover:border-[#FFD60A] hover:text-[#0b0d10]',
+    isOutline &&
+      (light
+        ? 'border border-[#0b0d10]/30 bg-transparent text-[#0b0d10] hover:border-[#0b0d10] hover:text-[#0b0d10]'
+        : 'border border-[#f2f3ee]/28 bg-transparent text-[#f2f3ee] hover:border-[#FFD60A] hover:text-[#0b0d10]'),
+    isGhost &&
+      (light
+        ? 'border border-[#0b0d10]/16 bg-[#0b0d10]/[0.05] text-[#0b0d10] hover:border-[#0b0d10]/40 hover:bg-[#0b0d10]/[0.09]'
+        : 'border border-[#f2f3ee]/18 bg-[#13161b]/75 text-[#f2f3ee] backdrop-blur-md hover:border-[#FFD60A]/65 hover:bg-[#191d24]/90'),
     className,
   );
+
+  const floodBg = isVolt
+    ? 'bg-[#f2f3ee]'
+    : isGhost
+      ? null
+      : 'bg-[#FFD60A]';
+
+  const arrowColors = isVolt
+    ? 'bg-[#0b0d10] text-[#FFD60A]'
+    : isLight
+      ? 'bg-[#FFD60A] text-[#0b0d10] group-hover:bg-[#0b0d10] group-hover:text-[#FFD60A]'
+      : isDark
+        ? 'bg-[#FFD60A] text-[#0b0d10] group-hover:bg-[#0b0d10] group-hover:text-[#FFD60A]'
+        : isOutline
+          ? light
+            ? 'bg-[#0b0d10] text-[#FFD60A]'
+            : 'bg-[#FFD60A] text-[#0b0d10] group-hover:bg-[#0b0d10] group-hover:text-[#FFD60A]'
+          : '';
+
   const inner = (
     <>
-      <span>{children}</span>
-      <span
-        aria-hidden
-        className={cn(
-          'grid size-8 place-items-center rounded-full transition-transform duration-300 group-hover:translate-x-0.5',
-          variant === 'outline' ? 'bg-ink text-volt' : 'bg-volt text-ink',
-        )}
-      >
-        <ArrowRight className="size-4" strokeWidth={2.2} />
-      </span>
+      {floodBg ? <span aria-hidden className={cn('rb-btn-flood', floodBg)} /> : null}
+      {isGhost ? (
+        <span
+          aria-hidden
+          className={cn(
+            'pulse-dot size-2 shrink-0 rounded-full',
+            light
+              ? 'bg-[#0b0d10]'
+              : 'bg-[#FFD60A] shadow-[0_0_12px_rgba(255,214,10,0.85)]',
+          )}
+        />
+      ) : null}
+      <span className="relative z-10">{children}</span>
+      {isGhost ? (
+        <ArrowRight
+          aria-hidden
+          className="rb-btn-arrow relative z-10 size-4 shrink-0"
+          strokeWidth={2.2}
+        />
+      ) : (
+        <span
+          aria-hidden
+          className={cn(
+            'rb-btn-arrow relative z-10 grid size-9 shrink-0 place-items-center rounded-full',
+            arrowColors,
+          )}
+        >
+          <ArrowRight className="size-4" strokeWidth={2.25} />
+        </span>
+      )}
     </>
   );
+
   if (href) {
     return (
-      <Link href={href} className={styles}>
+      <Link href={href} className={base} aria-label={ariaLabel} target={target} rel={rel}>
         {inner}
       </Link>
     );
   }
   return (
-    <button type={type ?? 'button'} onClick={onClick} disabled={disabled} className={styles}>
+    <button
+      type={type ?? 'button'}
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={ariaLabel}
+      className={base}
+    >
       {inner}
     </button>
   );
@@ -163,15 +270,18 @@ export function Toast({ time, label, className }: { time: string; label: string;
   return (
     <div
       className={cn(
-        'font-label rounded-lg border border-white/10 bg-ink/80 px-3 py-2 text-[10.5px] uppercase leading-snug tracking-[0.08em] text-white shadow-lg backdrop-blur-md',
+        'font-label rounded-xl border border-[#f2f3ee]/14 bg-[#13161b]/88 px-3.5 py-2.5 text-[10.5px] uppercase leading-snug tracking-[0.09em] text-[#f2f3ee] shadow-[0_14px_30px_-10px_rgba(0,0,0,0.65)] backdrop-blur-md',
         className,
       )}
     >
-      <span className="flex items-center gap-1.5 text-white/60">
-        <span aria-hidden className="pulse-dot size-1.5 rounded-full bg-volt" />
+      <span className="flex items-center gap-2 text-[#9ea39e]">
+        <span
+          aria-hidden
+          className="pulse-dot size-1.5 rounded-full bg-[#FFD60A] shadow-[0_0_8px_rgba(255,214,10,0.75)]"
+        />
         {time}
       </span>
-      {label}
+      <span className="mt-0.5 block">{label}</span>
     </div>
   );
 }
@@ -190,7 +300,7 @@ export function Photo({
   children?: ReactNode;
 }) {
   return (
-    <div className={cn('relative overflow-hidden bg-mist', className)}>
+    <div className={cn('relative overflow-hidden bg-[#13161b]', className)}>
       <Image src={img.src} alt={img.alt} fill sizes={sizes} preload={preload} className="object-cover" />
       {children}
     </div>
@@ -198,15 +308,29 @@ export function Photo({
 }
 
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn('mx-auto w-full max-w-[1240px] px-5 sm:px-8', className)}>{children}</div>;
+  return <div className={cn('mx-auto w-full max-w-[1280px] px-5 sm:px-8', className)}>{children}</div>;
 }
 
-export function Chip({ children, active, className }: { children: ReactNode; active?: boolean; className?: string }) {
+export function Chip({
+  children,
+  active,
+  light,
+  className,
+}: {
+  children: ReactNode;
+  active?: boolean;
+  light?: boolean;
+  className?: string;
+}) {
   return (
     <span
       className={cn(
-        'font-label inline-flex items-center rounded-full border px-2.5 py-1 text-[10.5px] uppercase tracking-[0.08em]',
-        active ? 'border-volt bg-volt text-ink' : 'border-line bg-white text-graphite',
+        'font-label inline-flex items-center rounded-full border px-2.5 py-1 text-[10.5px] font-medium uppercase tracking-[0.09em]',
+        active
+          ? 'border-[#FFD60A] bg-[#FFD60A] text-[#0b0d10]'
+          : light
+            ? 'border-[#0b0d10]/16 bg-white/70 text-[#4d524e]'
+            : 'border-[#f2f3ee]/14 bg-[#13161b] text-[#9ea39e]',
         className,
       )}
     >

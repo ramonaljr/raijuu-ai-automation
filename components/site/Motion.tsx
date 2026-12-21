@@ -4,10 +4,10 @@ import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
 /**
- * One observer for the whole site. Every element with data-reveal gets
- * data-in the first time it enters the viewport; CSS in globals.css does the rest.
- * A data attribute (not a class) so React re-renders never wipe it.
- * Watches for new nodes too (filters, client-only sections) and re-scans on route change.
+ * Site-wide reveal observer. Every element with data-reveal receives data-in
+ * the first time it enters the viewport (or is already above the fold line on
+ * route change). Uses IntersectionObserver and MutationObserver only, with zero
+ * window scroll listeners.
  */
 export function MotionObserver() {
   const pathname = usePathname();
@@ -21,10 +21,24 @@ export function MotionObserver() {
           io.unobserve(entry.target);
         }
       },
-      { rootMargin: '0px 0px -10% 0px', threshold: 0.01 },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.01 },
     );
 
-    const scan = () => document.querySelectorAll('[data-reveal]:not([data-in])').forEach((el) => io.observe(el));
+    const catchUp = () => {
+      const line = window.innerHeight * 0.96;
+      document.querySelectorAll('[data-reveal]:not([data-in])').forEach((el) => {
+        if (el.getBoundingClientRect().top < line) {
+          el.setAttribute('data-in', '');
+          io.unobserve(el);
+        }
+      });
+    };
+
+    const scan = () => {
+      document.querySelectorAll('[data-reveal]:not([data-in])').forEach((el) => io.observe(el));
+      catchUp();
+    };
+
     scan();
 
     let raf = 0;
@@ -34,31 +48,17 @@ export function MotionObserver() {
     });
     mo.observe(document.body, { childList: true, subtree: true });
 
-    // A jump (anchor link, restored scroll) can skip past a block without it ever
-    // intersecting, so anything already above the fold line is revealed too.
-    let timer = 0;
-    const catchUp = () => {
-      timer = 0;
-      const line = window.innerHeight * 0.9;
-      document.querySelectorAll('[data-reveal]:not([data-in])').forEach((el) => {
-        if (el.getBoundingClientRect().top < line) {
-          el.setAttribute('data-in', '');
-          io.unobserve(el);
-        }
-      });
+    const onResize = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(catchUp);
     };
-    const onScroll = () => {
-      if (!timer) timer = window.setTimeout(catchUp, 150);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    catchUp();
+    window.addEventListener('resize', onResize, { passive: true });
 
     return () => {
       io.disconnect();
       mo.disconnect();
       cancelAnimationFrame(raf);
-      window.clearTimeout(timer);
-      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
     };
   }, [pathname]);
 

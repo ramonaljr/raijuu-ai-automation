@@ -1,178 +1,257 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { PROCESS } from '@/lib/site/content';
 import { Chip, cn } from './ui';
 
-const RM_QUERY = '(prefers-reduced-motion: reduce)';
 const WIDE_QUERY = '(min-width: 768px)';
-const clamp = (v: number) => Math.min(1, Math.max(0, v));
+const subscribeWide = (cb: () => void) => {
+  const m = window.matchMedia(WIDE_QUERY);
+  m.addEventListener('change', cb);
+  return () => m.removeEventListener('change', cb);
+};
 
-function subscribeQueries(cb: () => void) {
-  const qs = [window.matchMedia(RM_QUERY), window.matchMedia(WIDE_QUERY)];
-  qs.forEach((q) => q.addEventListener('change', cb));
-  return () => qs.forEach((q) => q.removeEventListener('change', cb));
-}
-const reducedNow = () => window.matchMedia(RM_QUERY).matches;
-/** Pinned scenes only make sense on a wide screen with motion allowed. */
-const pinnedNow = () => window.matchMedia(WIDE_QUERY).matches && !reducedNow();
+const RM_QUERY = '(prefers-reduced-motion: reduce)';
+const subscribeRM = (cb: () => void) => {
+  const m = window.matchMedia(RM_QUERY);
+  m.addEventListener('change', cb);
+  return () => m.removeEventListener('change', cb);
+};
+const useHydratedReducedMotion = () =>
+  useSyncExternalStore(subscribeRM, () => window.matchMedia(RM_QUERY).matches, () => false);
 
-/** Calls `update` at most once a frame while the page scrolls or resizes. */
-function useScrollFrame(update: () => void, enabled: boolean) {
-  const fn = useRef(update);
-  useEffect(() => {
-    fn.current = update;
-  });
-  useEffect(() => {
-    if (!enabled) return;
-    let raf = 0;
-    const tick = () => {
-      raf = 0;
-      fn.current();
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(tick);
-    };
-    tick();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, [enabled]);
+function ScrollWord({
+  word,
+  progress,
+  start,
+  end,
+  className,
+}: {
+  word: string;
+  progress: MotionValue<number>;
+  start: number;
+  end: number;
+  className?: string;
+}) {
+  const opacity = useTransform(progress, [start, end], [0.18, 1]);
+  return (
+    <motion.span style={{ opacity }} className={cn('inline', className)}>
+      {word}
+    </motion.span>
+  );
 }
 
 /**
- * A statement that lights up word by word as it scrolls through the screen,
- * like reading along. `highlight` is the closing phrase on the yellow band.
+ * Statement that lights up word by word as it scrolls through the viewport.
+ * Driven purely by framer-motion useScroll + useTransform (no window scroll listeners).
  */
-export function ScrollWords({ text, highlight, className }: { text: string; highlight: string; className?: string }) {
+export function ScrollWords({
+  text,
+  highlight,
+  className,
+}: {
+  text: string;
+  highlight: string;
+  className?: string;
+}) {
   const ref = useRef<HTMLParagraphElement>(null);
-  const last = useRef(-1);
-  const reduced = useSyncExternalStore(subscribeQueries, reducedNow, () => false);
-
-  useScrollFrame(() => {
-    const el = ref.current;
-    if (!el) return;
-    const words = el.querySelectorAll<HTMLElement>('[data-w]');
-    const r = el.getBoundingClientRect();
-    const vh = window.innerHeight;
-    // 0 when the top of the text reaches 85% down the screen, 1 when its bottom passes 45%.
-    const p = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.4));
-    const lit = p * words.length;
-    const key = Math.round(lit * 12);
-    if (key === last.current) return;
-    last.current = key;
-    words.forEach((w, i) => {
-      w.style.opacity = String(0.16 + 0.84 * clamp(lit - i));
-    });
-  }, !reduced);
+  const reduced = useHydratedReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start 0.85', 'end 0.45'],
+  });
 
   const plain = text.split(' ');
   const hl = highlight.split(' ');
+  const total = plain.length + hl.length;
+
+  if (reduced) {
+    return (
+      <p ref={ref} className={className}>
+        {text}{' '}
+        <span className="hl text-[#0b0d10]">{highlight}</span>
+      </p>
+    );
+  }
+
   return (
     <p ref={ref} className={className}>
-      {plain.map((w, i) => (
-        <span key={`p${i}`} data-w className="scroll-word">
-          {w}{' '}
-        </span>
-      ))}
-      <span className="hl text-ink">
-        {hl.map((w, i) => (
-          <span key={`h${i}`} data-w className="scroll-word">
-            {w}
-            {i < hl.length - 1 ? ' ' : ''}
+      {plain.map((w, i) => {
+        const start = i / total;
+        const end = Math.min(1, (i + 1.15) / total);
+        return (
+          <span key={`p-${i}`}>
+            <ScrollWord word={w} progress={scrollYProgress} start={start} end={end} />{' '}
           </span>
-        ))}
+        );
+      })}
+      <span className="hl text-[#0b0d10]">
+        {hl.map((w, i) => {
+          const idx = plain.length + i;
+          const start = idx / total;
+          const end = Math.min(1, (idx + 1.15) / total);
+          return (
+            <span key={`h-${i}`}>
+              <ScrollWord word={w} progress={scrollYProgress} start={start} end={end} />
+              {i < hl.length - 1 ? ' ' : ''}
+            </span>
+          );
+        })}
       </span>
     </p>
   );
 }
 
 /**
- * Homepage process: the section pins and the five steps slide past sideways as
- * you scroll, with a timeline that fills underneath. Phones and reduced motion
- * get a swipeable row of cards instead.
+ * Homepage and /process horizontal scroll scene.
+ * Desktop with motion allowed gets a pinned horizontal track driven by framer-motion
+ * useScroll + useTransform; phones and reduced-motion users get a swipeable card row.
  */
 export function ProcessScroll() {
-  const pinned = useSyncExternalStore(subscribeQueries, pinnedNow, () => false);
-  return pinned ? <ProcessPinned /> : <ProcessRow />;
+  const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE_QUERY).matches, () => false);
+  const reduced = useHydratedReducedMotion();
+  return wide && !reduced ? <ProcessPinned /> : <ProcessRow />;
 }
 
 function ProcessPinned() {
   const wrap = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
-  const fill = useRef<HTMLSpanElement>(null);
-  const steps = useRef<Array<HTMLLIElement | null>>([]);
-  const active = useRef(-1);
+  const [maxShift, setMaxShift] = useState(0);
+  const [active, setActive] = useState(0);
   const n = PROCESS.length;
 
-  useScrollFrame(() => {
-    const w = wrap.current;
+  useEffect(() => {
     const s = stage.current;
     const t = track.current;
-    if (!w || !s || !t) return;
-    const r = w.getBoundingClientRect();
-    const p = clamp(-r.top / (r.height - s.clientHeight));
-    t.style.transform = `translate3d(${-p * (t.scrollWidth - s.clientWidth)}px,0,0)`;
-    if (fill.current) fill.current.style.transform = `scaleX(${p})`;
-    const a = Math.min(n - 1, Math.round(p * (n - 1)));
-    if (a !== active.current) {
-      active.current = a;
-      steps.current.forEach((el, i) => el?.toggleAttribute('data-active', i === a));
-    }
-  }, true);
+    if (!s || !t) return;
+    const measure = () => {
+      setMaxShift(Math.max(0, t.scrollWidth - s.clientWidth));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(s);
+    ro.observe(t);
+    return () => ro.disconnect();
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: wrap,
+    offset: ['start start', 'end end'],
+  });
+
+  const x = useTransform(scrollYProgress, [0, 1], [0, -maxShift]);
+
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    const clamped = Math.min(1, Math.max(0, latest));
+    const idx = Math.min(n - 1, Math.round(clamped * (n - 1)));
+    setActive((prev) => (prev === idx ? prev : idx));
+  });
+
+  const jumpToStep = (i: number) => {
+    const w = wrap.current;
+    const s = stage.current;
+    if (!w || !s) return;
+    const rect = w.getBoundingClientRect();
+    const top = window.scrollY + rect.top;
+    const scrollable = Math.max(1, w.offsetHeight - s.clientHeight);
+    const targetY = top + (i / (n - 1)) * scrollable;
+    window.scrollTo({ top: targetY, behavior: 'smooth' });
+  };
 
   return (
-    <div ref={wrap} style={{ height: `${n * 65 + 40}vh` }} className="relative mt-12">
-      <div ref={stage} className="on-dark sticky top-16 h-[calc(100svh-4rem)] overflow-hidden bg-ink">
-        <div ref={track} className="flex h-full will-change-transform">
-          {PROCESS.map((step, i) => (
-            <article key={step.title} className="relative h-full w-[min(78vw,1000px)] shrink-0 overflow-hidden border-r border-white/10">
-              <Image src={step.photo.src} alt="" fill sizes="78vw" className="object-cover opacity-60" />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/10" />
-              <p
-                aria-hidden
-                className="font-display absolute right-8 top-6 text-[clamp(8rem,17vw,15rem)] font-semibold leading-none tracking-[-0.06em] text-transparent [-webkit-text-stroke:1.5px_#FFD60A]"
+    <div ref={wrap} style={{ height: `${n * 62 + 40}vh` }} className="relative mt-12">
+      <div
+        ref={stage}
+        className="on-dark sticky top-20 h-[calc(100svh-5rem)] overflow-hidden border-y border-[#f2f3ee]/14 bg-[#0b0d10]"
+      >
+        <motion.div ref={track} style={{ x }} className="flex h-full will-change-transform">
+          {PROCESS.map((step, i) => {
+            const isActive = i === active;
+            return (
+              <article
+                key={step.title}
+                className="relative h-full w-[min(78vw,980px)] shrink-0 overflow-hidden border-r border-[#f2f3ee]/12 bg-[#0b0d10]"
               >
-                {String(i + 1).padStart(2, '0')}
-              </p>
-              <div className="absolute bottom-28 left-8 max-w-md sm:left-12">
-                <div className="flex items-center gap-3">
-                  <Chip active>{step.week}</Chip>
-                  <span className="font-label text-[11px] uppercase tracking-[0.12em] text-white/60">
-                    Step {String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
-                  </span>
+                <Image
+                  src={step.photo.src}
+                  alt={step.photo.alt}
+                  fill
+                  sizes="78vw"
+                  className={cn(
+                    'object-cover transition-[opacity,transform] duration-700',
+                    isActive ? 'scale-100 opacity-55' : 'scale-105 opacity-30',
+                  )}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d10] via-[#0b0d10]/55 to-[#0b0d10]/20" />
+                <p
+                  aria-hidden
+                  className={cn(
+                    'font-display absolute right-8 top-6 text-[clamp(8rem,17vw,15rem)] font-semibold leading-none tracking-[-0.06em] text-transparent transition-all duration-500',
+                    isActive
+                      ? '[-webkit-text-stroke:1.75px_#FFD60A] drop-shadow-[0_0_24px_rgba(255,214,10,0.22)]'
+                      : '[-webkit-text-stroke:1.25px_rgba(242,243,238,0.22)]',
+                  )}
+                >
+                  {String(i + 1).padStart(2, '0')}
+                </p>
+                <div className="absolute bottom-28 left-8 max-w-md sm:left-12">
+                  <div className="flex items-center gap-3">
+                    <Chip active={isActive}>{step.week}</Chip>
+                    <span className="font-label text-[11px] uppercase tracking-[0.12em] text-[#9ea39e]">
+                      Step {String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <h3 className="font-display mt-4 text-[clamp(2.4rem,4.6vw,4rem)] font-semibold leading-none tracking-[-0.04em] text-[#f2f3ee]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-4 text-[17px] leading-relaxed text-[#f2f3ee]/80">{step.text}</p>
                 </div>
-                <h3 className="font-display mt-4 text-[clamp(2.4rem,4.6vw,4rem)] font-semibold leading-none tracking-[-0.04em] text-white">{step.title}</h3>
-                <p className="mt-4 text-[17px] leading-relaxed text-white/75">{step.text}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="absolute inset-x-0 bottom-0 px-8 pb-7 sm:px-12">
-          <div className="relative h-px bg-white/20">
-            <span ref={fill} className="absolute inset-0 origin-left scale-x-0 bg-volt" />
+              </article>
+            );
+          })}
+        </motion.div>
+
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b0d10] via-[#0b0d10]/90 to-transparent px-8 pb-7 pt-10 sm:px-12">
+          <div className="relative h-px bg-[#f2f3ee]/18">
+            <motion.span
+              style={{ scaleX: scrollYProgress }}
+              className="absolute inset-0 origin-left bg-volt"
+            />
           </div>
-          <ol className="mt-4 grid grid-cols-5">
-            {PROCESS.map((s, i) => (
-              <li
-                key={s.title}
-                ref={(el) => {
-                  steps.current[i] = el;
-                }}
-                className="group/step"
-              >
-                <span className="font-label inline-block rounded-full px-2 py-0.5 text-[10.5px] uppercase tracking-[0.1em] text-white/50 transition-colors group-data-[active]/step:bg-volt group-data-[active]/step:text-ink">
-                  {s.week}
-                </span>
-                <p className="mt-1 text-sm font-medium text-white/60 transition-colors group-data-[active]/step:text-white">{s.title}</p>
-              </li>
-            ))}
+          <ol className="mt-4 grid grid-cols-5 gap-2">
+            {PROCESS.map((s, i) => {
+              const isActive = i === active;
+              return (
+                <li key={s.title}>
+                  <button
+                    type="button"
+                    onClick={() => jumpToStep(i)}
+                    aria-current={isActive ? 'step' : undefined}
+                    className="group flex w-full cursor-pointer flex-col items-start rounded-lg px-2 py-1 text-left transition-colors hover:bg-[#f2f3ee]/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
+                  >
+                    <span
+                      className={cn(
+                        'font-label inline-block rounded-full px-2 py-0.5 text-[10.5px] uppercase tracking-[0.1em] transition-colors',
+                        isActive ? 'bg-volt text-[#0b0d10]' : 'text-[#9ea39e] group-hover:text-[#f2f3ee]',
+                      )}
+                    >
+                      {s.week}
+                    </span>
+                    <span
+                      className={cn(
+                        'mt-1 text-sm font-medium transition-colors',
+                        isActive ? 'text-[#f2f3ee]' : 'text-[#9ea39e] group-hover:text-[#f2f3ee]',
+                      )}
+                    >
+                      {s.title}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
           </ol>
         </div>
       </div>
@@ -188,9 +267,18 @@ function ProcessRow() {
         className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:px-8 lg:px-[max(2rem,calc((100vw-1240px)/2+2rem))]"
       >
         {PROCESS.map((step, i) => (
-          <article key={step.title} className="group relative aspect-[4/5] w-[78vw] max-w-[300px] shrink-0 snap-start overflow-hidden rounded-2xl bg-ink">
-            <Image src={step.photo.src} alt="" fill sizes="300px" className="object-cover opacity-75 transition-transform duration-700 group-hover:scale-105" />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
+          <article
+            key={step.title}
+            className="group relative aspect-[4/5] w-[78vw] max-w-[300px] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#f2f3ee]/14 bg-[#13161b]"
+          >
+            <Image
+              src={step.photo.src}
+              alt={step.photo.alt}
+              fill
+              sizes="300px"
+              className="object-cover opacity-55 transition-transform duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d10] via-[#0b0d10]/45 to-transparent" />
             <p
               aria-hidden
               className="font-display absolute left-5 top-3 text-[5.5rem] font-semibold leading-none tracking-[-0.06em] text-transparent [-webkit-text-stroke:1.5px_#FFD60A]"
@@ -199,17 +287,17 @@ function ProcessRow() {
             </p>
             <div className="absolute inset-x-5 bottom-5">
               <Chip active>{step.week}</Chip>
-              <h3 className="mt-3 text-2xl font-semibold text-white">{step.title}</h3>
-              <p className="mt-1 text-sm text-white/75">{step.text}</p>
+              <h3 className="mt-3 text-2xl font-semibold text-[#f2f3ee]">{step.title}</h3>
+              <p className="mt-1 text-sm text-[#f2f3ee]/80">{step.text}</p>
             </div>
           </article>
         ))}
       </div>
-      <ol className={cn('mx-auto mt-6 grid max-w-[1240px] grid-cols-5 border-t border-line px-5 sm:px-8')}>
+      <ol className="mx-auto mt-6 grid max-w-[1240px] grid-cols-5 gap-2 border-t border-[#f2f3ee]/14 px-5 sm:px-8">
         {PROCESS.map((s) => (
           <li key={s.title} className="pt-4">
-            <p className="font-label text-[10.5px] uppercase tracking-[0.1em] text-graphite">{s.week}</p>
-            <p className="text-sm font-medium">{s.title}</p>
+            <p className="font-label text-[10.5px] uppercase tracking-[0.1em] text-[#9ea39e]">{s.week}</p>
+            <p className="text-sm font-medium text-[#f2f3ee]">{s.title}</p>
           </li>
         ))}
       </ol>

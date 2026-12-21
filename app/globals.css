@@ -240,7 +240,7 @@ body {
   outline-offset: 2px;
 }
 
-/* Reduced motion — accessibility hard gate */
+/* Reduced motion - accessibility hard gate */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -252,52 +252,139 @@ body {
   }
 }
 
-/* ───────── Public site (light rebuild, 2026-12) ─────────
-   White canvas, black ink, volt yellow used only as a fill on white
-   (yellow text on white fails contrast; yellow text only on black or dark photos).
-   `inline` so the font vars resolve where next/font defines them (the .site wrapper). */
+/* ───────── Public site (Runbook Obsidian Dark + Raijuu Volt) ─────────
+   Strictly scoped under .site so /app/*, /admin/*, /sign-in, /sign-up,
+   and /demo keep their existing palettes and styles untouched. */
 @theme inline {
+  --color-night: #0b0d10;
+  --color-surface: #13161b;
+  --color-surface-elevated: #191d24;
+  --color-cloud: #f2f3ee;
+  --color-bone: #f2f3ee;
   --color-volt: #FFD60A;
-  --color-volt-soft: #FFF3B0;
-  --color-ink: #0A0A0A;
-  --color-mist: #F4F4F2;
-  --color-line: #E5E5E5;
-  --color-graphite: #525252;
-  --font-display: var(--font-inter-tight), system-ui, sans-serif;
+  --color-volt-glow: rgba(255, 214, 10, 0.18);
+  --color-volt-soft: rgba(255, 214, 10, 0.12);
+  --color-ink: #0b0d10;
+  --color-mist: #13161b;
+  --color-line: rgba(242, 243, 238, 0.14);
+  --color-hair: rgba(242, 243, 238, 0.14);
+  --color-hair-strong: rgba(242, 243, 238, 0.28);
+  --color-graphite: #9ea39e;
+  --font-display: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
   --font-label: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 .site {
-  background: #fff;
-  color: #0a0a0a;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.7, 0, 0.2, 1);
+  --site-bg: #0b0d10;
+  --site-surface: #13161b;
+  --site-fg: #f2f3ee;
+  --site-muted: #9ea39e;
+  --site-line: rgba(242, 243, 238, 0.14);
+  --site-line-strong: rgba(242, 243, 238, 0.28);
+  background: #0b0d10;
+  color: #f2f3ee;
+  font-family: var(--font-inter), system-ui, sans-serif;
 }
 
 .site *:focus-visible {
-  outline: 2px solid #0a0a0a;
+  outline: 2px solid #FFD60A;
   outline-offset: 3px;
 }
 
-.site .on-dark *:focus-visible,
-.site .on-dark:focus-visible {
-  outline-color: #ffd60a;
+/* Single deliberate light contrast band (Client Reviews). */
+.site .reviews-light {
+  --color-line: rgba(11, 13, 16, 0.14);
+  --color-hair-strong: rgba(11, 13, 16, 0.28);
+  --color-graphite: #4d524e;
+  --site-bg: #f2f3ee;
+  --site-fg: #0b0d10;
+  --site-muted: #4d524e;
+  background: #f2f3ee;
+  color: #0b0d10;
 }
 
-/* Highlighter band behind the second headline line. */
-.hl {
-  background: linear-gradient(transparent 6%, #ffd60a 6%, #ffd60a 94%, transparent 94%);
+.site .reviews-light *:focus-visible {
+  outline-color: #0b0d10;
+}
+
+/* Frosted obsidian glass helper. */
+.site .glass-obsidian {
+  background: rgba(19, 22, 27, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(242, 243, 238, 0.14);
+}
+
+/* Highlighter band behind accented headline phrases. */
+.site .hl {
+  background: linear-gradient(transparent 6%, #FFD60A 6%, #FFD60A 94%, transparent 94%);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
   padding: 0 0.14em;
   margin: 0 -0.04em;
+  color: #0b0d10;
 }
 
-/* ── Motion system (matched to the reference's entrance and scroll motion) ──
-   Everything marked data-reveal waits hidden until the MotionObserver
-   (components/site/Motion.tsx) adds data-in. The hiding rules sit inside
-   @media (scripting: enabled), so pages without JS show everything at once,
-   and reduced-motion users get the end state (see the media block below). */
-.site {
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+/* Runbook pill button with clip-path volt flood fill on hover. */
+.site .rb-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.site .rb-btn-flood {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: inset(0 100% 0 0 round 9999px);
+  transition: clip-path 0.42s var(--ease-out);
+}
+.site .rb-btn:hover .rb-btn-flood,
+.site .rb-btn:focus-visible .rb-btn-flood {
+  clip-path: inset(0 0% 0 0 round 9999px);
+}
+.site .rb-btn-arrow {
+  transform: rotate(-45deg);
+  transition: transform 0.36s var(--ease-out), background-color 0.32s var(--ease-out), color 0.32s var(--ease-out);
+}
+.site .rb-btn:hover .rb-btn-arrow,
+.site .rb-btn:focus-visible .rb-btn-arrow {
+  transform: rotate(0deg);
+}
+
+/* Footer animated 2px volt underline wipe. */
+.site .ft-link {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 2px;
+}
+.site .ft-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: #FFD60A;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.32s var(--ease-out);
+}
+.site .ft-link:hover::after,
+.site .ft-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Outlined display numeral helper (404 backdrop, process index). */
+.site .text-stroke-cloud {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(242, 243, 238, 0.14);
+}
+.site .text-stroke-volt {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #FFD60A;
 }
 
 /* Always-on structure for masked lines and odometer digits. */
@@ -421,13 +508,6 @@ body {
     transform: translateY(125%);
   }
 }
-/* Hero: the "Automate this" tag stands in for the cursor across the whole section (HeroFlow). */
-@media (pointer: fine) and (min-width: 1280px) {
-  .hero-cursor,
-  .hero-cursor * {
-    cursor: none !important;
-  }
-}
 /* Rotating hero headline: each line leaves up through its mask, the next rises in. */
 @keyframes headline-out {
   to {
@@ -485,14 +565,6 @@ body {
   animation-delay: 500ms;
 }
 
-/* Statement words light up as they scroll past (ScrollWords). */
-@media (scripting: enabled) {
-  .site .scroll-word {
-    opacity: 0.16;
-    transition: opacity 0.25s linear;
-  }
-}
-
 /* Quote words come into focus one after another. */
 @keyframes blur-word {
   from {
@@ -527,6 +599,9 @@ body {
 .site-marquee {
   animation: site-marquee 40s linear infinite;
 }
+.site-marquee-wrap:hover .site-marquee {
+  animation-play-state: paused;
+}
 
 @keyframes log-in {
   from {
@@ -548,12 +623,25 @@ body {
 }
 
 @keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
   50% {
-    opacity: 0.35;
+    opacity: 0.45;
+    transform: scale(0.86);
   }
 }
 .pulse-dot {
-  animation: pulse-dot 1.6s ease-in-out infinite;
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+/* MediaReveal curtain transitions. */
+.site .media-reveal-clip {
+  transition: clip-path 1.05s var(--ease-out);
+}
+.site .media-reveal-img {
+  transition: transform 1.25s var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -571,6 +659,19 @@ body {
   .site .scroll-word {
     opacity: 1 !important;
   }
+  .site .rb-btn-flood,
+  .site .rb-btn-arrow,
+  .site .ft-link::after,
+  .site .media-reveal-clip,
+  .site .media-reveal-img {
+    transition: none !important;
+  }
+  .site .media-reveal-clip {
+    clip-path: inset(0% 0% 0% 0%) !important;
+  }
+  .site .media-reveal-img {
+    transform: none !important;
+  }
   .intro-photo,
   .intro-up,
   .intro-lines .mask > span,
@@ -582,10 +683,9 @@ body {
   .flow-line,
   .intro-rule,
   .blur-word,
-  .timer-fill {
-    animation: none;
-  }
+  .timer-fill,
+  .pulse-dot,
   .site-marquee {
-    animation: none;
+    animation: none !important;
   }
 }

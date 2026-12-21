@@ -1,63 +1,152 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { CtaBand } from '@/components/site/CtaBand';
+import { MediaReveal } from '@/components/site/MediaReveal';
 import { PageIntro } from '@/components/site/PageIntro';
-import { Reveal } from '@/components/site/Reveal';
-import { Chip, Container, Label, Photo, Toast } from '@/components/site/ui';
-import { SERVICES } from '@/lib/site/content';
+import { Chip, Container, Label, Toast } from '@/components/site/ui';
+import { PHOTOS, SERVICES } from '@/lib/site/content';
+import { createPageMetadata } from '@/lib/site/metadata';
+import { JsonLd, breadcrumbSchema, webPageSchema } from '@/lib/site/schema';
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: 'Services',
-  description: 'Web development, funnels and automation, built by one team so they work as one system.',
-};
+  description: 'Web development, funnels, and AI automation built by one remote team so every lead gets captured, qualified, booked, and followed up.',
+  path: '/services',
+});
 
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd
+        data={webPageSchema({
+          name: 'Raijuu AI Services',
+          description: 'Three connected services: Next.js web development, conversion funnels, and AI automation workflows with human-in-the-loop failsafes.',
+          path: '/services',
+          type: 'CollectionPage',
+        })}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
+        ])}
+      />
+
       <PageIntro
         label="Services"
-        lines={['Three things we build.', 'One system.']}
-        intro="We do not sell a dozen disconnected things. We build and connect the three systems that turn strangers into booked calls."
+        lines={['Three core builds.', 'One connected system.']}
+        intro="We skip bloated service menus and focus on the three layers that turn searchers and ad clicks into booked revenue."
+        photo={PHOTOS.hero}
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Services' },
+        ]}
+        specs={[
+          { value: '03', label: 'Core pillars' },
+          { value: '14 days', label: 'Typical launch' },
+          { value: '24/7', label: 'Automated capture' },
+        ]}
+        ctas={[
+          { label: 'Book a call', href: '/book', variant: 'volt' },
+          { label: 'Explore tools', href: '/tools', variant: 'ghost' },
+        ]}
       />
-      <Container className="space-y-4 px-0 sm:px-8">
-        {SERVICES.map((s, i) => (
-          <Reveal key={s.slug}>
-            <Link href={`/services/${s.slug}`} className="group grid overflow-hidden bg-mist sm:rounded-2xl lg:grid-cols-2">
-              <div className="flex flex-col p-7 sm:p-10">
-                <Label>Service {String(i + 1).padStart(2, '0')} / 03</Label>
-                <h2 data-reveal="" className="font-display mt-4 text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.035em]">{s.name}</h2>
-                <p className="mt-3 max-w-sm text-graphite">{s.short}</p>
-                <div className="mt-6 flex flex-wrap gap-1.5">
+
+      <div className="sticky top-[80px] z-20 border-b border-white/14 bg-[#0b0d10]/90 backdrop-blur-md">
+        <Container className="no-scrollbar flex items-center justify-between gap-4 overflow-x-auto py-3.5">
+          <div className="flex items-center gap-2">
+            {SERVICES.map((s, i) => (
+              <a
+                key={s.slug}
+                href={`#${s.slug}`}
+                className="font-label inline-flex shrink-0 items-center gap-2 rounded-full border border-white/14 bg-[#13161b] px-4 py-1.5 text-[11px] uppercase tracking-[0.1em] text-[#9ea39e] transition-colors hover:border-[#FFD60A] hover:text-[#FFD60A]"
+              >
+                <span className="text-[#FFD60A]">0{i + 1}</span>
+                {s.name}
+              </a>
+            ))}
+          </div>
+          <Link
+            href="/pricing"
+            className="hidden shrink-0 font-label text-[11px] uppercase tracking-[0.1em] text-[#f2f3ee] hover:text-[#FFD60A] sm:inline-flex"
+          >
+            See pricing →
+          </Link>
+        </Container>
+      </div>
+
+      <section className="bg-[#0b0d10] py-16 sm:py-24">
+        <Container className="space-y-8">
+          {SERVICES.map((s, i) => (
+            <article
+              key={s.slug}
+              id={s.slug}
+              className="scroll-mt-40 overflow-hidden rounded-3xl border border-white/14 bg-[#13161b] lg:grid lg:grid-cols-2"
+            >
+              <div className="flex flex-col p-7 sm:p-10 lg:p-12">
+                <div className="flex items-center justify-between gap-3">
+                  <Label>Service 0{i + 1} / 03</Label>
+                  <span className="font-label text-[11px] uppercase tracking-[0.1em] text-[#FFD60A]">
+                    {s.stats[0].value} {s.stats[0].label}
+                  </span>
+                </div>
+                <h2 className="font-display mt-5 text-[clamp(2rem,4vw,3.1rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-[#f2f3ee]">
+                  {s.name}
+                </h2>
+                <p className="mt-4 text-[16px] leading-relaxed text-[#9ea39e]">{s.intro}</p>
+
+                <div className="mt-6 flex flex-wrap gap-2">
                   {s.tags.map((t) => (
                     <Chip key={t}>{t}</Chip>
                   ))}
                 </div>
-                <span className="mt-auto inline-flex items-center gap-2 pt-10 text-sm font-medium">
-                  See how it works
-                  <span className="grid size-7 place-items-center rounded-full bg-volt transition-transform group-hover:translate-x-1">→</span>
-                </span>
+
+                <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-white/12 pt-6">
+                  {s.stats.map((st) => (
+                    <div key={st.label}>
+                      <dt className="font-label text-[10px] uppercase tracking-[0.1em] text-[#9ea39e]">{st.label}</dt>
+                      <dd className="font-display mt-1 text-xl font-semibold text-[#f2f3ee] sm:text-2xl">{st.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <Link
+                  href={`/services/${s.slug}`}
+                  className="mt-8 inline-flex w-fit items-center gap-3 rounded-full bg-[#FFD60A] py-2 pl-5 pr-2 text-sm font-semibold text-[#0b0d10] transition-colors hover:bg-[#f2f3ee]"
+                >
+                  Explore {s.name}
+                  <span className="grid size-8 place-items-center rounded-full bg-[#0b0d10] text-[#FFD60A]">
+                    <ArrowRight className="size-4" aria-hidden />
+                  </span>
+                </Link>
               </div>
-              <Photo img={s.photo} className="min-h-[280px]">
+
+              <MediaReveal img={s.photo} variant={i % 2 === 0 ? 'up' : 'center'} className="min-h-[300px] lg:min-h-full">
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0d10]/70 via-transparent to-transparent" />
                 <Toast time={s.toast.time} label={s.toast.label} className="absolute bottom-5 left-5" />
-              </Photo>
-            </Link>
-          </Reveal>
-        ))}
-      </Container>
-      <Container className="py-24">
-        <Label>What each one fixes</Label>
-        <div data-reveal="stagger" className="mt-8 grid gap-8 border-t border-line pt-8 md:grid-cols-3">
-          {SERVICES.map((s, i) => (
-            <div key={s.slug}>
-              <p className="text-lg font-semibold">
-                <span className="mr-2 text-graphite">{String(i + 1).padStart(2, '0')}</span>
-                {s.name}
-              </p>
-              <p className="mt-2 text-graphite">Fixes {s.fixes.charAt(0).toLowerCase() + s.fixes.slice(1)}</p>
-            </div>
+              </MediaReveal>
+            </article>
           ))}
-        </div>
-      </Container>
+        </Container>
+      </section>
+
+      <section className="border-t border-white/14 bg-[#13161b] py-20">
+        <Container>
+          <Label>What each layer fixes</Label>
+          <div className="mt-8 grid gap-8 md:grid-cols-3">
+            {SERVICES.map((s, i) => (
+              <div key={s.slug} className="rounded-2xl border border-white/12 bg-[#0b0d10] p-6">
+                <p className="font-label text-[11px] uppercase tracking-[0.12em] text-[#FFD60A]">0{i + 1}</p>
+                <p className="font-display mt-3 text-xl font-semibold text-[#f2f3ee]">{s.name}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#9ea39e]">
+                  Fixes {s.fixes}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
       <CtaBand />
     </>
   );

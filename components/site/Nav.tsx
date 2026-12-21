@@ -2,110 +2,243 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { NAV } from '@/lib/site/content';
 import { Btn, cn } from './ui';
 
-export function Wordmark({ className }: { className?: string }) {
+export function Wordmark({ className, hoverSwell = false }: { className?: string; hoverSwell?: boolean }) {
   return (
-    <span className={cn('font-display text-[1.35rem] font-semibold tracking-[-0.04em]', className)}>
-      Raijuu<span className="text-volt">.</span>
+    <span
+      className={cn(
+        'font-display inline-flex items-baseline gap-1 text-[1.4rem] font-semibold tracking-[-0.04em] text-[#f2f3ee]',
+        className,
+      )}
+    >
+      <span>Raijuu</span>
+      <span
+        aria-hidden
+        className={cn(
+          'inline-block size-2.5 -translate-y-[1px] rounded-full bg-[#FFD60A] shadow-[0_0_12px_rgba(255,214,10,0.75)] transition-transform duration-300',
+          hoverSwell && 'group-hover:scale-[1.35]',
+        )}
+      />
     </span>
   );
 }
 
+const MOBILE_EXTRA = [
+  { label: 'Insights', href: '/insights' },
+  { label: 'FAQ', href: '/faq' },
+  { label: 'Contact', href: '/contact' },
+];
+
 export function Nav() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const reduced = useReducedMotion();
+  const { scrollY } = useScroll();
+  const lastY = useRef(0);
+
+  const [openPath, setOpenPath] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [pastHero, setPastHero] = useState(false);
+  const [hiddenState, setHiddenState] = useState<{ hidden: boolean; path: string }>({
+    hidden: false,
+    path: pathname,
+  });
+  const [focusWithin, setFocusWithin] = useState(false);
+
+  const open = openPath === pathname;
+  const hidden = hiddenState.path === pathname ? hiddenState.hidden : false;
+  const setOpen = (next: boolean | ((v: boolean) => boolean)) => {
+    setOpenPath((cur) => {
+      const isOpen = cur === pathname;
+      const value = typeof next === 'function' ? next(isOpen) : next;
+      return value ? pathname : null;
+    });
+  };
+  const setHidden = (value: boolean) => {
+    setHiddenState((cur) =>
+      cur.path === pathname && cur.hidden === value ? cur : { hidden: value, path: pathname },
+    );
+  };
+
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    const prev = lastY.current;
+    lastY.current = latest;
+    const isScrolled = latest > 32;
+    setScrolled((cur) => (cur === isScrolled ? cur : isScrolled));
+
+    if (open || focusWithin || reduced) {
+      setHidden(false);
+      return;
+    }
+
+    if (latest <= 140) {
+      setHidden(false);
+    } else if (latest > prev + 6) {
+      setHidden(true);
+    } else if (latest < prev - 6) {
+      setHidden(false);
+    }
+  });
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 8);
-      setPastHero(window.scrollY > window.innerHeight - 80);
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpenPath(null);
     };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    window.addEventListener('keydown', onKey);
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
     };
-  }, []);
+  }, [open]);
 
-  // On the home page the nav floats see-through over the photo hero, like the reference,
-  // and turns solid once the hero has scrolled away (or the mobile menu opens).
-  const clear = pathname === '/' && !pastHero && !open;
+  const showBar = open || focusWithin || !hidden;
+  const mobileLinks = [
+    ...NAV,
+    ...MOBILE_EXTRA.filter((extra) => !NAV.some((item) => item.href === extra.href)),
+  ];
 
   return (
-    <header
-      className={cn(
-        'sticky top-0 z-50 border-b transition-[background-color,border-color,color] duration-500',
-        clear ? 'border-transparent bg-transparent text-white' : 'bg-white/90 text-ink backdrop-blur-md',
-        !clear && (scrolled ? 'border-line' : 'border-transparent'),
-      )}
-    >
-      <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 sm:px-8">
-        <Link href="/" aria-label="Raijuu home">
-          <Wordmark className={clear ? 'text-white' : undefined} />
-        </Link>
-        <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-8 text-[15px]">
-            {NAV.map((item) => {
-              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? 'page' : undefined}
-                    className={cn(
-                      'relative py-1 transition-colors',
-                      clear ? 'hover:text-white' : 'hover:text-ink',
-                      active && 'after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:bg-volt',
-                      active ? (clear ? 'text-white' : 'text-ink') : clear ? 'text-white/80' : 'text-ink/70',
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-        <div className="flex items-center gap-2">
-          <Btn href="/book" variant={clear ? 'white' : 'dark'} className="hidden sm:inline-flex">
-            Book a call
-          </Btn>
-          <button
-            type="button"
-            className={cn('grid size-10 place-items-center rounded-full border md:hidden', clear ? 'border-white/40' : 'border-line')}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            onClick={() => setOpen((v) => !v)}
+    <>
+      <header
+        onFocusCapture={() => {
+          setFocusWithin(true);
+          setHidden(false);
+        }}
+        onBlurCapture={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+            setFocusWithin(false);
+          }
+        }}
+        className={cn(
+          'fixed inset-x-0 top-0 z-50 h-20 transition-[transform,background-color,border-color,backdrop-filter] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]',
+          showBar ? 'translate-y-0' : '-translate-y-[104%]',
+          scrolled || open
+            ? 'border-b border-[#f2f3ee]/14 bg-[#13161b]/82 backdrop-blur-md'
+            : 'bg-gradient-to-b from-[#0b0d10]/85 via-[#0b0d10]/45 to-transparent',
+        )}
+      >
+        <div className="mx-auto flex h-full w-full max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-8">
+          <Link
+            href="/"
+            aria-label="Raijuu home"
+            className="group relative z-50 inline-flex shrink-0 items-center py-2"
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
+            <Wordmark hoverSwell />
+          </Link>
+
+          <nav aria-label="Main" className="hidden lg:block">
+            <ul className="flex items-center gap-1">
+              {NAV.map((item) => {
+                const active =
+                  item.href === '/'
+                    ? pathname === '/'
+                    : pathname === item.href || pathname.startsWith(`${item.href}/`);
+                return (
+                  <li key={item.href} className="relative flex flex-col items-center">
+                    <Link
+                      href={item.href}
+                      aria-current={active ? 'page' : undefined}
+                      className={cn(
+                        'whitespace-nowrap rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors duration-200 hover:bg-[#f2f3ee] hover:text-[#0b0d10]',
+                        active ? 'text-[#f2f3ee]' : 'text-[#f2f3ee]/76',
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                    {active ? (
+                      <span
+                        aria-hidden
+                        className="pointer-events-none absolute -bottom-1 size-[5px] rounded-full bg-[#FFD60A] shadow-[0_0_9px_rgba(255,214,10,0.9)]"
+                      />
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="flex shrink-0 items-center gap-2.5">
+            <div className="hidden lg:block">
+              <Btn href="/book" variant="light">
+                Book a call
+              </Btn>
+            </div>
+            <button
+              type="button"
+              className="relative z-50 grid size-11 place-items-center rounded-full border border-[#f2f3ee]/20 bg-[#13161b]/75 text-[#f2f3ee] backdrop-blur-md transition-colors hover:border-[#FFD60A] hover:text-[#FFD60A] lg:hidden"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            </button>
+          </div>
         </div>
-      </div>
-      {open ? (
-        <nav id="mobile-menu" aria-label="Mobile" className="border-t border-line bg-white px-5 pb-6 md:hidden">
-          <ul className="divide-y divide-line">
-            {[...NAV, { label: 'Insights', href: '/insights' }].map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} onClick={() => setOpen(false)} className="font-display block py-4 text-2xl font-medium tracking-tight">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Btn href="/book" className="mt-4">
-            Book a call
-          </Btn>
-        </nav>
-      ) : null}
-    </header>
+      </header>
+
+      <AnimatePresence>
+        {open ? (
+          <motion.nav
+            id="mobile-menu"
+            aria-label="Mobile"
+            initial={reduced ? { opacity: 1 } : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={reduced ? { opacity: 0 } : { opacity: 0 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#0b0d10]/96 px-6 pb-10 pt-28 backdrop-blur-xl lg:hidden"
+          >
+            <ul className="divide-y divide-[#f2f3ee]/12 border-y border-[#f2f3ee]/12">
+              {mobileLinks.map((item, idx) => {
+                const active =
+                  pathname === item.href || pathname.startsWith(`${item.href}/`);
+                return (
+                  <motion.li
+                    key={item.href}
+                    initial={reduced ? false : { opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.35,
+                      delay: reduced ? 0 : idx * 0.035,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                  >
+                    <Link
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      aria-current={active ? 'page' : undefined}
+                      className="font-display flex items-center justify-between py-4 text-[clamp(1.7rem,6vw,2.3rem)] font-semibold tracking-[-0.03em] text-[#f2f3ee] transition-colors hover:text-[#FFD60A]"
+                    >
+                      <span>{item.label}</span>
+                      {active ? (
+                        <span
+                          aria-hidden
+                          className="size-2.5 rounded-full bg-[#FFD60A] shadow-[0_0_10px_rgba(255,214,10,0.8)]"
+                        />
+                      ) : null}
+                    </Link>
+                  </motion.li>
+                );
+              })}
+            </ul>
+
+            <div className="mt-8 flex flex-col gap-4">
+              <Btn href="/book" variant="volt" className="w-full justify-between" onClick={() => setOpen(false)}>
+                Book a call
+              </Btn>
+              <p className="font-label text-center text-[11px] uppercase tracking-[0.14em] text-[#9ea39e]">
+                AI Automation · Web Development · Funnels
+              </p>
+            </div>
+          </motion.nav>
+        ) : null}
+      </AnimatePresence>
+    </>
   );
 }

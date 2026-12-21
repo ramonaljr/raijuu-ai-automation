@@ -1,36 +1,162 @@
-import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { CtaBand } from '@/components/site/CtaBand';
+import { MediaReveal } from '@/components/site/MediaReveal';
 import { PageIntro } from '@/components/site/PageIntro';
-import { Chip, Container, Photo } from '@/components/site/ui';
-import { INDUSTRIES } from '@/lib/site/content';
+import { Chip, Container, Label } from '@/components/site/ui';
+import { INDUSTRIES, PHOTOS, SERVICES, WORK } from '@/lib/site/content';
+import { createPageMetadata } from '@/lib/site/metadata';
+import { JsonLd, breadcrumbSchema, webPageSchema } from '@/lib/site/schema';
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: 'Industries',
-  description: 'Home services, clinics, salons, contractors, consultants, CPAs, e-commerce and retail.',
-};
+  description: 'See how Raijuu AI builds websites, funnels, and AI automations for home services, clinics, contractors, salons, CPAs, consultants, and e-commerce.',
+  path: '/industries',
+});
 
 export default function IndustriesPage() {
   return (
     <>
-      <PageIntro label="Who we build for" lines={['Different trades,', 'the same lost leads.']} intro="Every business here loses leads the same way: slow replies, no follow-up, and a site that does not ask for the booking." />
-      <Container className="pb-12">
-        <ul data-reveal="stagger" className="border-t border-line">
-          {INDUSTRIES.map((ind, i) => (
-            <li key={ind.slug} id={ind.slug} className="grid scroll-mt-24 items-center gap-6 border-b border-line py-8 md:grid-cols-[60px_1.2fr_1fr_220px]">
-              <span className="font-label text-[11px] text-graphite">{String(i + 1).padStart(2, '0')}</span>
-              <h2 className="font-display text-[clamp(1.8rem,3.4vw,2.6rem)] font-semibold tracking-[-0.035em]">{ind.name}</h2>
-              <div>
-                <p className="text-graphite">{ind.text}</p>
-                <div className="mt-3 flex gap-1.5">
-                  {ind.tags.map((t) => <Chip key={t}>{t}</Chip>)}
-                </div>
-              </div>
-              <Photo img={ind.photo} className="aspect-[4/3] rounded-xl" sizes="220px" />
-            </li>
-          ))}
-        </ul>
-      </Container>
-      <CtaBand lines={['Do not see your trade?', 'Ask us anyway.']} />
+      <JsonLd
+        data={webPageSchema({
+          name: 'Industries Served by Raijuu AI',
+          description: 'Sector breakdown showing common lead leaks and automation workflows across service businesses and online stores.',
+          path: '/industries',
+          type: 'CollectionPage',
+        })}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Industries', path: '/industries' },
+        ])}
+      />
+
+      <PageIntro
+        label="Who we build for"
+        lines={['Different trades,', 'the same lost leads.']}
+        intro="Most service teams lose bookings in the same three places: slow replies, disconnected tools, and zero structured follow-up."
+        photo={PHOTOS.roofing}
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Industries' },
+        ]}
+        specs={[
+          { value: String(INDUSTRIES.length).padStart(2, '0'), label: 'Core sectors' },
+          { value: '14 days', label: 'Build launch target' },
+          { value: '24/7', label: 'Coverage' },
+        ]}
+        ctas={[
+          { label: 'Book a call', href: '/book', variant: 'volt' },
+          { label: 'See working builds', href: '/work', variant: 'ghost' },
+        ]}
+      />
+
+      <section className="bg-[#0b0d10] py-16 sm:py-24">
+        <Container>
+          <ul className="space-y-6">
+            {INDUSTRIES.map((ind, i) => {
+              const relatedServices = SERVICES.filter((s) => ind.serviceSlugs.includes(s.slug));
+              const matchingWork = WORK.filter((w) => w.industry === ind.name);
+              return (
+                <li
+                  key={ind.slug}
+                  id={ind.slug}
+                  className="scroll-mt-28 overflow-hidden rounded-2xl border border-white/14 bg-[#13161b] lg:grid lg:grid-cols-[1.35fr_0.9fr]"
+                >
+                  <div className="flex flex-col p-6 sm:p-8 lg:p-10">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex items-center gap-2.5">
+                        <span className="font-label text-xs text-[#FFD60A]">{String(i + 1).padStart(2, '0')}</span>
+                        <span className="font-label text-[11px] uppercase tracking-[0.12em] text-[#9ea39e]">{ind.share}</span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {ind.tags.map((t) => (
+                          <Chip key={t}>{t}</Chip>
+                        ))}
+                      </div>
+                    </div>
+
+                    <h2 className="font-display mt-4 text-[clamp(1.85rem,3.4vw,2.75rem)] font-semibold tracking-[-0.035em] text-[#f2f3ee]">
+                      {ind.name}
+                    </h2>
+                    <p className="mt-2.5 max-w-xl text-[15.5px] leading-relaxed text-[#9ea39e]">{ind.text}</p>
+
+                    <div className="mt-6 border-t border-white/12 pt-5">
+                      <p className="font-label text-[10.5px] uppercase tracking-[0.12em] text-[#9ea39e]">Typical systems</p>
+                      <ul className="mt-3 flex flex-wrap gap-2">
+                        {ind.typicalWorkflows.map((wf) => (
+                          <li key={wf} className="rounded-full border border-white/12 bg-[#0b0d10] px-3 py-1 text-xs text-[#f2f3ee]">
+                            {wf}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="mt-auto flex flex-wrap items-center gap-4 pt-7">
+                      {relatedServices.map((s) => (
+                        <Link
+                          key={s.slug}
+                          href={`/services/${s.slug}`}
+                          className="inline-flex items-center gap-1.5 font-label text-[11px] uppercase tracking-[0.1em] text-[#FFD60A] hover:underline"
+                        >
+                          {s.name} <ArrowRight className="size-3.5" aria-hidden />
+                        </Link>
+                      ))}
+                      {matchingWork[0] ? (
+                        <Link
+                          href={`/work/${matchingWork[0].slug}`}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0b0d10] px-3 py-1 font-label text-[10.5px] uppercase tracking-[0.1em] text-[#f2f3ee] transition-colors hover:border-[#FFD60A] hover:text-[#FFD60A]"
+                        >
+                          See blueprint: {matchingWork[0].name}
+                        </Link>
+                      ) : null}
+                    </div>
+                  </div>
+
+                  <MediaReveal img={ind.photo} variant={i % 2 === 0 ? 'up' : 'side'} className="min-h-[240px] lg:min-h-full" />
+                </li>
+              );
+            })}
+          </ul>
+        </Container>
+      </section>
+
+      <section className="border-t border-white/14 bg-[#13161b] py-20">
+        <Container>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <Label>Reference builds</Label>
+              <h2 className="font-display mt-3 text-[clamp(1.8rem,3vw,2.4rem)] font-semibold tracking-[-0.03em] text-[#f2f3ee]">
+                Inspect working blueprints.
+              </h2>
+            </div>
+            <Link href="/work" className="font-label text-[11px] uppercase tracking-[0.12em] text-[#FFD60A] hover:underline">
+              All {WORK.length} builds →
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {WORK.slice(0, 3).map((w) => (
+              <Link
+                key={w.slug}
+                href={`/work/${w.slug}`}
+                className="group rounded-2xl border border-white/14 bg-[#0b0d10] p-6 transition-colors hover:border-[#FFD60A]/65"
+              >
+                <Chip active={w.statusLabel === 'Working build'}>{w.statusLabel}</Chip>
+                <p className="font-display mt-4 text-lg font-semibold text-[#f2f3ee]">{w.title}</p>
+                <p className="mt-2 font-label text-[11px] uppercase tracking-[0.1em] text-[#FFD60A]">
+                  {w.metric} · {w.metricLabel}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <CtaBand
+        lines={['Do not see your sector?', 'Ask us anyway.']}
+        body="If your business receives inquiries, sends quotes, or handles repeat admin, we can map the workflow in 20 minutes."
+      />
     </>
   );
 }
