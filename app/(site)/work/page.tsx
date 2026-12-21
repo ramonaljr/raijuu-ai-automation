@@ -56,13 +56,13 @@ export default function WorkPage() {
         ]}
       />
 
-      <section className="bg-[#0b0d10] py-16 sm:py-24">
+      <section className="bg-canvas py-16 sm:py-24">
         <Container>
           <WorkGrid />
-          <p className="mt-8 flex items-start gap-3 rounded-xl border border-white/14 bg-[#13161b] px-5 py-4 text-sm leading-relaxed text-[#9ea39e]">
+          <p className="mt-8 flex items-start gap-3 rounded-xl border border-fg/14 bg-panel px-5 py-4 text-sm leading-relaxed text-dim">
             <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full bg-[#FFD60A]" />
             <span>
-              Transparency note: items marked <strong className="text-[#f2f3ee]">Working build</strong> link to real automation code and test logic created for demonstration scenarios. Items marked <strong className="text-[#f2f3ee]">Blueprint</strong> represent our standard delivery architecture.
+              Transparency note: items marked <strong className="text-fg">Working build</strong> link to real automation code and test logic created for demonstration scenarios. Items marked <strong className="text-fg">Blueprint</strong> represent our standard delivery architecture.
             </span>
           </p>
         </Container>

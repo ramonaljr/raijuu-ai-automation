@@ -64,15 +64,15 @@ export function LegalLayout({
   }));
 
   return (
-    <div className="bg-[#0b0d10] text-[#f2f3ee]">
+    <div className="bg-canvas text-fg">
       <PageIntro label="The small print" lines={titleLines} intro={intro}>
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-[#9ea39e]">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#f2f3ee]/14 bg-[#13161b] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2f3ee]">
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-dim">
+          <span className="inline-flex items-center gap-2 rounded-full border border-fg/14 bg-panel px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-fg">
             <span aria-hidden className="size-1.5 rounded-full bg-[#FFD60A]" />
             Effective {effectiveDateFormatted}
           </span>
           <span>Entity: {companyLegalName}</span>
-          <span className="hidden text-[#f2f3ee]/25 sm:inline">/</span>
+          <span aria-hidden className="hidden text-fg/40 sm:inline">/</span>
           <span>{jurisdiction}</span>
         </div>
       </PageIntro>
@@ -81,14 +81,14 @@ export function LegalLayout({
         <div className="grid gap-12 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-16">
           {/* Sticky left TOC */}
           <aside className="lg:sticky lg:top-28 lg:self-start">
-            <div className="rounded-2xl border border-[#f2f3ee]/14 bg-[#13161b] p-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FFD60A]">
+            <div className="rounded-2xl border border-fg/14 bg-panel p-5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
                 On this page
               </p>
               <ScrollSpyNav items={tocItems} variant="list" className="mt-4" />
 
-              <div className="mt-6 border-t border-[#f2f3ee]/12 pt-5">
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9ea39e]">
+              <div className="mt-6 border-t border-fg/12 pt-5">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                   Legal documents
                 </p>
                 <ul className="mt-3 space-y-1.5">
@@ -103,7 +103,7 @@ export function LegalLayout({
                             'flex items-center justify-between rounded-lg px-2.5 py-2 text-sm transition-colors',
                             isCurrent
                               ? 'bg-[#FFD60A] font-medium text-[#0b0d10]'
-                              : 'text-[#f2f3ee]/80 hover:bg-[#f2f3ee]/[0.06] hover:text-[#f2f3ee]',
+                              : 'text-fg/80 hover:bg-fg/[0.06] hover:text-fg',
                           )}
                         >
                           <span>{doc.label}</span>
@@ -126,17 +126,17 @@ export function LegalLayout({
                 <section
                   key={section.id}
                   id={section.id}
-                  className="scroll-mt-28 border-b border-[#f2f3ee]/12 pb-12 last:border-b-0 last:pb-0"
+                  className="scroll-mt-28 border-b border-fg/12 pb-12 last:border-b-0 last:pb-0"
                 >
                   <div className="flex items-baseline gap-3.5">
-                    <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#FFD60A]">
+                    <span className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
                       {section.number}
                     </span>
-                    <h2 className="font-display text-2xl font-semibold tracking-[-0.025em] text-[#f2f3ee] sm:text-[1.75rem]">
+                    <h2 className="font-display text-2xl font-semibold tracking-[-0.025em] text-fg sm:text-[1.75rem]">
                       {section.title}
                     </h2>
                   </div>
-                  <div className="mt-5 space-y-4 text-[16px] leading-[1.72] text-[#f2f3ee]/84 [&_a]:text-[#FFD60A] [&_a]:underline [&_a]:decoration-[#FFD60A]/45 [&_a]:underline-offset-4 hover:[&_a]:decoration-[#FFD60A] [&_li]:pl-1 [&_strong]:font-semibold [&_strong]:text-[#f2f3ee] [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
+                  <div className="mt-5 space-y-4 text-[16px] leading-[1.72] text-fg/84 [&_a]:text-accent [&_a]:underline [&_a]:decoration-[#FFD60A]/45 [&_a]:underline-offset-4 hover:[&_a]:decoration-[#FFD60A] [&_li]:pl-1 [&_strong]:font-semibold [&_strong]:text-fg [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
                     {section.content}
                   </div>
                 </section>
@@ -144,19 +144,19 @@ export function LegalLayout({
             </div>
 
             {/* Direct contact box */}
-            <div className="mt-16 rounded-2xl border border-[#FFD60A]/30 bg-[#13161b] p-6 sm:p-8">
+            <div className="mt-16 rounded-2xl border border-[#FFD60A]/30 bg-panel p-6 sm:p-8">
               <div className="flex items-start gap-4">
                 <div className="grid size-10 shrink-0 place-items-center rounded-full bg-[#FFD60A] text-[#0b0d10]">
                   <ShieldCheck className="size-5" aria-hidden />
                 </div>
                 <div className="min-w-0">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FFD60A]">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
                     Questions or data requests
                   </p>
-                  <h3 className="font-display mt-1.5 text-xl font-semibold tracking-[-0.02em] text-[#f2f3ee]">
+                  <h3 className="font-display mt-1.5 text-xl font-semibold tracking-[-0.02em] text-fg">
                     Talk directly to {companyLegalName}
                   </h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-[#9ea39e]">
+                  <p className="mt-2 text-[15px] leading-relaxed text-dim">
                     Email us for privacy rights requests, data deletion, security questions, or terms clarification. We reply within two business days.
                   </p>
                   <div className="mt-5 flex flex-wrap gap-3">
@@ -169,7 +169,7 @@ export function LegalLayout({
                     </a>
                     <a
                       href={`mailto:${contactEmail}`}
-                      className="inline-flex items-center gap-2 rounded-full border border-[#f2f3ee]/20 bg-[#0b0d10] px-4 py-2 text-sm font-medium text-[#f2f3ee] transition-colors hover:border-[#f2f3ee]/45"
+                      className="inline-flex items-center gap-2 rounded-full border border-fg/20 bg-canvas px-4 py-2 text-sm font-medium text-fg transition-colors hover:border-fg/45"
                     >
                       <Mail className="size-4" aria-hidden />
                       {contactEmail}
@@ -185,21 +185,21 @@ export function LegalLayout({
                 <Link
                   key={doc.slug}
                   href={doc.href}
-                  className="group rounded-2xl border border-[#f2f3ee]/14 bg-[#13161b] p-5 transition-colors hover:border-[#FFD60A]/55"
+                  className="group rounded-2xl border border-fg/14 bg-panel p-5 transition-colors hover:border-[#FFD60A]/55"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9ea39e]">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
                       Related document
                     </span>
                     <ArrowUpRight
-                      className="size-4 text-[#FFD60A] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      className="size-4 text-accent transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                       aria-hidden
                     />
                   </div>
-                  <p className="font-display mt-2 text-lg font-semibold text-[#f2f3ee]">
+                  <p className="font-display mt-2 text-lg font-semibold text-fg">
                     {doc.label}
                   </p>
-                  <p className="mt-1 text-sm leading-relaxed text-[#9ea39e]">{doc.summary}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-dim">{doc.summary}</p>
                 </Link>
               ))}
             </div>

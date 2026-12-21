@@ -45,23 +45,23 @@ export default function PricingPage() {
         ]}
       />
 
-      <section className="bg-[#0b0d10] py-14 sm:py-20">
+      <section className="bg-canvas py-14 sm:py-20">
         <Container>
           <PricingCards />
         </Container>
       </section>
 
-      <section className="border-t border-white/14 bg-[#13161b] py-20">
+      <section className="border-t border-fg/14 bg-panel py-20">
         <Container>
           <Label>Comparison matrix</Label>
-          <h2 className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-[#f2f3ee]">
+          <h2 className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-fg">
             What each plan covers.
           </h2>
-          <div className="mt-8 overflow-x-auto rounded-2xl border border-white/14 bg-[#0b0d10]">
+          <div className="mt-8 overflow-x-auto rounded-2xl border border-fg/14 bg-canvas">
             <table className="w-full min-w-[600px] border-collapse text-left text-[15px]">
               <thead>
-                <tr className="border-b border-white/14">
-                  <th scope="col" className="px-6 py-4 font-label text-[11px] uppercase tracking-[0.12em] text-[#9ea39e]">
+                <tr className="border-b border-fg/14">
+                  <th scope="col" className="px-6 py-4 font-label text-[11px] uppercase tracking-[0.12em] text-dim">
                     Capability
                   </th>
                   {TIERS.map((t) => (
@@ -70,7 +70,7 @@ export default function PricingPage() {
                       scope="col"
                       className={cn(
                         'w-36 px-4 py-4 text-center font-display text-base font-semibold',
-                        t.featured ? 'bg-[#FFD60A]/12 text-[#FFD60A]' : 'text-[#f2f3ee]',
+                        t.featured ? 'bg-[#FFD60A]/12 text-accent' : 'text-fg',
                       )}
                     >
                       {t.name}
@@ -80,8 +80,8 @@ export default function PricingPage() {
               </thead>
               <tbody>
                 {COMPARE.map((r) => (
-                  <tr key={r.row} className="border-b border-white/10 last:border-b-0">
-                    <th scope="row" className="px-6 py-4 font-normal text-[#f2f3ee]">
+                  <tr key={r.row} className="border-b border-fg/10 last:border-b-0">
+                    <th scope="row" className="px-6 py-4 font-normal text-fg">
                       {r.row}
                     </th>
                     {r.tiers.map((on, i) => (
@@ -90,9 +90,9 @@ export default function PricingPage() {
                         className={cn('px-4 py-4 text-center', TIERS[i].featured && 'bg-[#FFD60A]/8')}
                       >
                         {on ? (
-                          <Check className={cn('mx-auto size-4', TIERS[i].featured ? 'text-[#FFD60A]' : 'text-[#f2f3ee]')} aria-label="Included" />
+                          <Check className={cn('mx-auto size-4', TIERS[i].featured ? 'text-accent' : 'text-fg')} aria-label="Included" />
                         ) : (
-                          <Minus className="mx-auto size-4 text-white/25" aria-label="Not included" />
+                          <Minus className="mx-auto size-4 text-dim" aria-label="Not included" />
                         )}
                       </td>
                     ))}
@@ -104,19 +104,19 @@ export default function PricingPage() {
         </Container>
       </section>
 
-      <section className="border-t border-white/14 bg-[#0b0d10] py-20">
+      <section className="border-t border-fg/14 bg-canvas py-20">
         <Container>
           <Label>Add-ons</Label>
-          <h2 className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-[#f2f3ee]">
+          <h2 className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-fg">
             Scope extras when you need them.
           </h2>
           <StaggerGrid className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {ADDONS.map((addon) => (
               <StaggerItem key={addon.title}>
-                <SpotlightCard className="h-full rounded-2xl border border-white/14 bg-[#13161b] p-6">
-                  <p className="font-display text-lg font-semibold text-[#f2f3ee]">{addon.title}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-[#9ea39e]">{addon.text}</p>
-                  <p className="font-label mt-4 text-[10.5px] uppercase tracking-[0.12em] text-[#FFD60A]">Quoted on the call</p>
+                <SpotlightCard className="h-full rounded-2xl border border-fg/14 bg-panel p-6">
+                  <p className="font-display text-lg font-semibold text-fg">{addon.title}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-dim">{addon.text}</p>
+                  <p className="font-label mt-4 text-[10.5px] uppercase tracking-[0.12em] text-accent">Quoted on the call</p>
                 </SpotlightCard>
               </StaggerItem>
             ))}
@@ -124,14 +124,14 @@ export default function PricingPage() {
         </Container>
       </section>
 
-      <section className="border-t border-white/14 bg-[#0b0d10] py-20">
+      <section className="border-t border-fg/14 bg-canvas py-20">
         <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.6fr]">
           <div>
             <Label>FAQ</Label>
-            <h2 className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-[#f2f3ee]">
+            <h2 className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-fg">
               Pricing questions.
             </h2>
-            <Link href="/faq" className="mt-4 inline-block font-label text-[11px] uppercase tracking-[0.12em] text-[#FFD60A] hover:underline">
+            <Link href="/faq" className="mt-4 inline-block font-label text-[11px] uppercase tracking-[0.12em] text-accent hover:underline">
               Browse all 15 FAQs →
             </Link>
           </div>

@@ -66,31 +66,31 @@ export default function AboutPage() {
       />
 
       {/* Why Raijuu lightning manifesto band */}
-      <section className="relative overflow-hidden border-b border-white/14 bg-[#13161b] py-20 sm:py-24" aria-label="Why the name Raijuu">
+      <section className="relative overflow-hidden border-b border-fg/14 bg-panel py-20 sm:py-24" aria-label="Why the name Raijuu">
         <LightningPath className="pointer-events-none absolute inset-x-0 top-1/2 h-48 w-full -translate-y-1/2 opacity-55" />
         <Container className="relative grid gap-10 lg:grid-cols-[1.3fr_0.9fr] lg:items-center">
           <div>
             <Label>Why Raijuu</Label>
-            <p className="font-display mt-5 text-[clamp(1.85rem,3.8vw,3.1rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-[#f2f3ee]">
+            <p className="font-display mt-5 text-[clamp(1.85rem,3.8vw,3.1rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-fg">
               Raijuu is the thunder beast of Japanese folklore. We build systems that move at the speed of the strike, with brakes you control.
             </p>
           </div>
-          <MediaReveal img={PHOTOS.web} variant="center" className="aspect-[4/3] rounded-2xl border border-white/14">
+          <MediaReveal img={PHOTOS.web} variant="center" className="aspect-[4/3] rounded-2xl border border-fg/14">
             <Toast time="21:42" label="First build shipped" className="absolute bottom-4 left-4" />
           </MediaReveal>
         </Container>
       </section>
 
       {/* 4 Odometer KPIs */}
-      <section className="bg-[#0b0d10] py-16">
+      <section className="bg-canvas py-16">
         <Container>
-          <dl className="grid grid-cols-2 gap-6 rounded-2xl border border-white/14 bg-[#13161b] p-7 sm:p-9 lg:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-6 rounded-2xl border border-fg/14 bg-panel p-7 sm:p-9 lg:grid-cols-4">
             {KPIS.map((kpi) => (
               <div key={kpi.label}>
-                <dd className="font-display text-[clamp(2rem,3.8vw,3rem)] font-semibold leading-none tracking-[-0.04em] text-[#FFD60A]">
+                <dd className="font-display text-[clamp(2rem,3.8vw,3rem)] font-semibold leading-none tracking-[-0.04em] text-accent">
                   <Odometer value={kpi.value} />
                 </dd>
-                <dt className="mt-2 font-label text-[11px] uppercase tracking-[0.12em] text-[#9ea39e]">{kpi.label}</dt>
+                <dt className="mt-2 font-label text-[11px] uppercase tracking-[0.12em] text-dim">{kpi.label}</dt>
               </div>
             ))}
           </dl>
@@ -98,10 +98,10 @@ export default function AboutPage() {
       </section>
 
       {/* Timeline */}
-      <section className="border-t border-white/14 bg-[#0b0d10] py-20">
+      <section className="border-t border-fg/14 bg-canvas py-20">
         <Container>
           <Label>Milestones</Label>
-          <h2 className="font-display mt-4 text-[clamp(1.9rem,3.4vw,2.8rem)] font-semibold tracking-[-0.035em] text-[#f2f3ee]">
+          <h2 className="font-display mt-4 text-[clamp(1.9rem,3.4vw,2.8rem)] font-semibold tracking-[-0.035em] text-fg">
             Built from real workflows.
           </h2>
           <StaggerGrid as="ol" className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -109,16 +109,16 @@ export default function AboutPage() {
               <StaggerItem
                 as="li"
                 key={item.year}
-                className="group relative flex flex-col rounded-2xl border border-white/14 bg-[#13161b] p-6 transition-colors hover:border-[#FFD60A]/65"
+                className="group relative flex flex-col rounded-2xl border border-fg/14 bg-panel p-6 transition-colors hover:border-[#FFD60A]/65"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-label rounded-full border border-[#FFD60A]/50 bg-[#FFD60A]/12 px-3 py-1 text-[11px] font-medium text-[#FFD60A]">
+                  <span className="font-label rounded-full border border-[#FFD60A]/50 bg-[#FFD60A]/12 px-3 py-1 text-[11px] font-medium text-accent">
                     {item.year}
                   </span>
-                  <span className="font-label text-[11px] text-[#9ea39e]">0{i + 1}</span>
+                  <span className="font-label text-[11px] text-dim">0{i + 1}</span>
                 </div>
-                <h3 className="font-display mt-5 text-xl font-semibold text-[#f2f3ee]">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#9ea39e]">{item.text}</p>
+                <h3 className="font-display mt-5 text-xl font-semibold text-fg">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-dim">{item.text}</p>
               </StaggerItem>
             ))}
           </StaggerGrid>
@@ -126,11 +126,11 @@ export default function AboutPage() {
       </section>
 
       {/* Founder Spotlight */}
-      <section className="border-t border-white/14 bg-[#13161b] py-20 sm:py-24" aria-labelledby="founder-spotlight-h">
+      <section className="border-t border-fg/14 bg-panel py-20 sm:py-24" aria-labelledby="founder-spotlight-h">
         <Container>
           <div className="grid items-center gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
-            <div className="relative mx-auto w-full max-w-[440px] overflow-hidden rounded-2xl border border-white/14 bg-[#0b0d10] lg:mx-0">
-              <ParallaxFrame distance={22} className="aspect-[4/4.5] w-full bg-[#13161b]">
+            <div className="relative mx-auto w-full max-w-[440px] overflow-hidden rounded-2xl border border-fg/14 bg-canvas lg:mx-0">
+              <ParallaxFrame distance={22} className="aspect-[4/4.5] w-full bg-panel">
                 <Image
                   src={FOUNDER.photo.src}
                   alt={FOUNDER.photo.alt}
@@ -140,15 +140,15 @@ export default function AboutPage() {
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0d10]/82 via-transparent to-transparent" />
               </ParallaxFrame>
-              <div className="flex items-center justify-between gap-3 border-t border-white/12 p-5">
+              <div className="flex items-center justify-between gap-3 border-t border-fg/12 p-5">
                 <div>
-                  <p className="font-display text-lg font-semibold text-[#f2f3ee]">{FOUNDER.name}</p>
-                  <p className="font-label mt-1 inline-flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.11em] text-[#FFD60A]">
+                  <p className="font-display text-lg font-semibold text-fg">{FOUNDER.name}</p>
+                  <p className="font-label mt-1 inline-flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.11em] text-accent">
                     <span aria-hidden className="size-1.5 rounded-full bg-[#FFD60A]" />
                     {FOUNDER.role}
                   </p>
                 </div>
-                <span className="font-label shrink-0 rounded-full border border-white/16 bg-[#13161b] px-2.5 py-1 text-[10px] uppercase tracking-[0.1em] text-[#9ea39e]">
+                <span className="font-label shrink-0 rounded-full border border-fg/16 bg-panel px-2.5 py-1 text-[10px] uppercase tracking-[0.1em] text-dim">
                   Solo Founder
                 </span>
               </div>
@@ -158,27 +158,27 @@ export default function AboutPage() {
               <Label>Leadership</Label>
               <h2
                 id="founder-spotlight-h"
-                className="font-display mt-4 text-[clamp(1.9rem,3.4vw,2.9rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-[#f2f3ee]"
+                className="font-display mt-4 text-[clamp(1.9rem,3.4vw,2.9rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-fg"
               >
                 Who leads Raijuu AI.
               </h2>
-              <p className="mt-5 max-w-xl text-[16.5px] leading-relaxed text-[#f2f3ee]/84">
+              <p className="mt-5 max-w-xl text-[16.5px] leading-relaxed text-fg/84">
                 {FOUNDER.summary}
               </p>
-              <p className="mt-4 max-w-xl text-[15.5px] leading-relaxed text-[#9ea39e]">
+              <p className="mt-4 max-w-xl text-[15.5px] leading-relaxed text-dim">
                 {FOUNDER.bio}
               </p>
 
-              <StaggerGrid as="ul" className="mt-8 border-t border-white/14">
+              <StaggerGrid as="ul" className="mt-8 border-t border-fg/14">
                 {FOUNDER.highlights.map((item, idx) => (
                   <StaggerItem
                     as="li"
                     key={item.label}
-                    className="grid gap-1.5 border-b border-white/14 py-4 sm:grid-cols-[44px_180px_1fr] sm:items-baseline"
+                    className="grid gap-1.5 border-b border-fg/14 py-4 sm:grid-cols-[44px_180px_1fr] sm:items-baseline"
                   >
-                    <span className="font-label text-[11px] text-[#FFD60A]">0{idx + 1}</span>
-                    <span className="font-display text-[17px] font-semibold text-[#f2f3ee]">{item.label}</span>
-                    <span className="text-[14.5px] leading-relaxed text-[#9ea39e]">{item.detail}</span>
+                    <span className="font-label text-[11px] text-accent">0{idx + 1}</span>
+                    <span className="font-display text-[17px] font-semibold text-fg">{item.label}</span>
+                    <span className="text-[14.5px] leading-relaxed text-dim">{item.detail}</span>
                   </StaggerItem>
                 ))}
               </StaggerGrid>
@@ -191,7 +191,7 @@ export default function AboutPage() {
                   href={FOUNDER.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-[52px] items-center gap-2 rounded-full border border-white/18 bg-[#0b0d10]/70 px-5 font-label text-[11px] uppercase tracking-[0.12em] text-[#f2f3ee] transition-colors hover:border-[#FFD60A] hover:text-[#FFD60A]"
+                  className="inline-flex h-[52px] items-center gap-2 rounded-full border border-fg/18 bg-canvas/70 px-5 font-label text-[11px] uppercase tracking-[0.12em] text-fg transition-colors hover:border-[#FFD60A] hover:text-accent"
                 >
                   GitHub builds
                   <ArrowUpRight className="size-4" aria-hidden />
@@ -203,15 +203,15 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="border-t border-white/14 bg-[#0b0d10] py-20">
+      <section className="border-t border-fg/14 bg-canvas py-20">
         <Container>
           <Label>Values</Label>
-          <StaggerGrid as="ul" className="mt-6 border-t border-white/14">
+          <StaggerGrid as="ul" className="mt-6 border-t border-fg/14">
             {VALUES.map((v, i) => (
-              <StaggerItem as="li" key={v.title} className="grid gap-3 border-b border-white/14 py-7 sm:grid-cols-[72px_1fr_1.2fr] sm:items-center">
-                <span className="font-label text-xs text-[#FFD60A]">0{i + 1}</span>
-                <p className="font-display text-[clamp(1.6rem,3vw,2.35rem)] font-semibold tracking-[-0.03em] text-[#f2f3ee]">{v.title}</p>
-                <p className="text-[15.5px] leading-relaxed text-[#9ea39e]">{v.text}</p>
+              <StaggerItem as="li" key={v.title} className="grid gap-3 border-b border-fg/14 py-7 sm:grid-cols-[72px_1fr_1.2fr] sm:items-center">
+                <span className="font-label text-xs text-accent">0{i + 1}</span>
+                <p className="font-display text-[clamp(1.6rem,3vw,2.35rem)] font-semibold tracking-[-0.03em] text-fg">{v.title}</p>
+                <p className="text-[15.5px] leading-relaxed text-dim">{v.text}</p>
               </StaggerItem>
             ))}
           </StaggerGrid>
@@ -224,7 +224,7 @@ export default function AboutPage() {
       <SectionEdge variant="diagonal" from="night" to="bone" />
 
       <SectionCurtain className="reviews-light bg-[#f2f3ee] py-20 text-[#0b0d10] sm:py-24">
-        <section aria-label="Client testimonials">
+        <section aria-label="Sample testimonials">
           <Container>
             <div className="mb-10">
               <Label light>Client words</Label>

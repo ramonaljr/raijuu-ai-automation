@@ -46,7 +46,7 @@ export default function FaqPage() {
         ]}
       />
 
-      <div className="sticky top-[80px] z-20 border-b border-white/14 bg-[#0b0d10]/90 backdrop-blur-md">
+      <div className="sticky top-[80px] z-20 border-b border-fg/14 bg-canvas/90 backdrop-blur-md">
         <Container className="no-scrollbar overflow-x-auto py-3">
           <ScrollSpyNav
             variant="pills"
@@ -56,18 +56,18 @@ export default function FaqPage() {
         </Container>
       </div>
 
-      <section className="bg-[#0b0d10] py-16 sm:py-24">
+      <section className="bg-canvas py-16 sm:py-24">
         <Container>
           <StaggerGrid className="space-y-20">
             {FAQ_GROUPS.map((group) => (
               <StaggerItem key={group.id}>
                 <div
                   id={group.id}
-                  className="grid scroll-mt-40 gap-8 border-t border-white/14 pt-10 lg:grid-cols-[0.85fr_1.65fr]"
+                  className="grid scroll-mt-40 gap-8 border-t border-fg/14 pt-10 lg:grid-cols-[0.85fr_1.65fr]"
                 >
                   <div>
                     <Label>Category {group.num}</Label>
-                    <h2 className="font-display mt-4 text-[clamp(1.75rem,3vw,2.4rem)] font-semibold tracking-[-0.03em] text-[#f2f3ee]">
+                    <h2 className="font-display mt-4 text-[clamp(1.75rem,3vw,2.4rem)] font-semibold tracking-[-0.03em] text-fg">
                       {group.title}
                     </h2>
                   </div>

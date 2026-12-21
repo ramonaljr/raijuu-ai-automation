@@ -52,7 +52,7 @@ export function PageIntro({
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden border-b border-[#f2f3ee]/14 bg-[#0b0d10] pb-14 pt-32 text-[#f2f3ee] sm:pb-16 sm:pt-36"
+      className="relative overflow-hidden border-b border-fg/14 bg-canvas pb-14 pt-32 text-fg sm:pb-16 sm:pt-36"
     >
       {photo ? (
         <motion.div
@@ -68,7 +68,7 @@ export function PageIntro({
             sizes="100vw"
             className="intro-photo object-cover opacity-32"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0b0d10]/85 via-[#0b0d10]/74 to-[#0b0d10]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-canvas/85 via-canvas/74 to-canvas" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,214,10,0.12),transparent_55%)]" />
         </motion.div>
       ) : (
@@ -86,25 +86,25 @@ export function PageIntro({
               backgroundSize: '72px 72px',
             }}
           />
-          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0b0d10] to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-canvas to-transparent" />
         </motion.div>
       )}
 
       <Container className="relative">
         {breadcrumbs && breadcrumbs.length > 0 ? (
           <nav aria-label="Breadcrumb" className="intro-up mb-8" style={{ '--step': 0 } as CSSProperties}>
-            <ol className="font-label flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[#9ea39e]">
+            <ol className="font-label flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-dim">
               {breadcrumbs.map((crumb, idx) => {
                 const isLast = idx === breadcrumbs.length - 1;
                 return (
                   <li key={`${crumb.label}-${idx}`} className="inline-flex items-center gap-2">
-                    {idx > 0 ? <span aria-hidden className="text-[#f2f3ee]/28">/</span> : null}
+                    {idx > 0 ? <span aria-hidden className="text-fg/28">/</span> : null}
                     {crumb.href && !isLast ? (
-                      <Link href={crumb.href} className="transition-colors hover:text-[#FFD60A]">
+                      <Link href={crumb.href} className="transition-colors hover:text-accent">
                         {crumb.label}
                       </Link>
                     ) : (
-                      <span className={isLast ? 'text-[#f2f3ee]' : undefined}>{crumb.label}</span>
+                      <span className={isLast ? 'text-fg' : undefined}>{crumb.label}</span>
                     )}
                   </li>
                 );
@@ -139,7 +139,7 @@ export function PageIntro({
 
           {intro ? (
             <p
-              className="intro-up max-w-md text-[17px] leading-[1.6] text-[#9ea39e]"
+              className="intro-up max-w-md text-[17px] leading-[1.6] text-dim"
               style={{ '--step': 2 } as CSSProperties}
             >
               {intro}
@@ -150,17 +150,17 @@ export function PageIntro({
         {specs && specs.length > 0 ? (
           <dl
             data-reveal=""
-            className="intro-up mt-12 grid grid-cols-2 gap-6 border-t border-[#f2f3ee]/14 pt-8 sm:grid-cols-3 lg:grid-cols-4"
+            className="intro-up mt-12 grid grid-cols-2 gap-6 border-t border-fg/14 pt-8 sm:grid-cols-3 lg:grid-cols-4"
             style={{ '--step': 3 } as CSSProperties}
           >
             {specs.map((spec) => {
               const hasDigits = /[0-9]/.test(spec.value);
               return (
                 <div key={`${spec.label}-${spec.value}`}>
-                  <dt className="font-label text-[11px] uppercase tracking-[0.12em] text-[#9ea39e]">
+                  <dt className="font-label text-[11px] uppercase tracking-[0.12em] text-dim">
                     {spec.label}
                   </dt>
-                  <dd className="font-display mt-1.5 text-[clamp(1.4rem,2.4vw,1.95rem)] font-semibold tracking-[-0.03em] text-[#f2f3ee] tabular-nums">
+                  <dd className="font-display mt-1.5 text-[clamp(1.4rem,2.4vw,1.95rem)] font-semibold tracking-[-0.03em] text-fg tabular-nums">
                     {hasDigits ? <Odometer value={spec.value} /> : spec.value}
                   </dd>
                 </div>
@@ -168,7 +168,7 @@ export function PageIntro({
             })}
           </dl>
         ) : (
-          <div aria-hidden className="intro-rule mt-12 h-px bg-[#f2f3ee]/14" />
+          <div aria-hidden className="intro-rule mt-12 h-px bg-fg/14" />
         )}
 
         {children}

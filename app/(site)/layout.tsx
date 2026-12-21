@@ -1,3 +1,4 @@
+import type { Viewport } from 'next';
 import { Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google';
 import { Nav } from '@/components/site/Nav';
 import { Footer } from '@/components/site/Footer';
@@ -26,10 +27,13 @@ const label = JetBrains_Mono({
   weight: ['400', '500'],
 });
 
+export const viewport: Viewport = { themeColor: '#fcfcf9' };
+
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <div
-      className={`${display.variable} ${body.variable} ${label.variable} site font-body min-h-screen bg-[#0b0d10] text-[#f2f3ee] antialiased selection:bg-[#FFD60A] selection:text-[#0b0d10]`}
+      data-theme="light"
+      className={`${display.variable} ${body.variable} ${label.variable} site font-body min-h-screen bg-canvas text-fg antialiased selection:bg-[#FFD60A] selection:text-[#0b0d10]`}
     >
       <JsonLd data={organizationGraphSchema()} />
       <SmoothScroll />
@@ -41,7 +45,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         Skip to content
       </a>
       <Nav />
-      <main id="main" className="min-h-screen bg-[#0b0d10] text-[#f2f3ee]">
+      <main id="main" className="min-h-screen bg-canvas text-fg">
         <PageTransition>{children}</PageTransition>
       </main>
       <Footer />

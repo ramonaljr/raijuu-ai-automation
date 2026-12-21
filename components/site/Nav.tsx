@@ -13,7 +13,7 @@ export function Wordmark({ className, hoverSwell = false }: { className?: string
   return (
     <span
       className={cn(
-        'font-display inline-flex items-baseline gap-1 text-[1.4rem] font-semibold tracking-[-0.04em] text-[#f2f3ee]',
+        'font-display inline-flex items-baseline gap-1 text-[1.4rem] font-semibold tracking-[-0.04em] text-fg',
         className,
       )}
     >
@@ -120,8 +120,8 @@ export function Nav() {
           'fixed inset-x-0 top-0 z-50 h-20 transition-[transform,background-color,border-color,backdrop-filter] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]',
           showBar ? 'translate-y-0' : '-translate-y-[104%]',
           scrolled || open
-            ? 'border-b border-[#f2f3ee]/14 bg-[#13161b]/82 backdrop-blur-md'
-            : 'bg-gradient-to-b from-[#0b0d10]/85 via-[#0b0d10]/45 to-transparent',
+            ? 'border-b border-fg/14 bg-panel/82 backdrop-blur-md'
+            : 'bg-gradient-to-b from-canvas/85 via-canvas/45 to-transparent',
         )}
       >
         <div className="mx-auto flex h-full w-full max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-8">
@@ -146,8 +146,8 @@ export function Nav() {
                       href={item.href}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'whitespace-nowrap rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors duration-200 hover:bg-[#f2f3ee] hover:text-[#0b0d10]',
-                        active ? 'text-[#f2f3ee]' : 'text-[#f2f3ee]/76',
+                        'whitespace-nowrap rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors duration-200 hover:bg-fg hover:text-canvas',
+                        active ? 'text-fg' : 'text-fg/76',
                       )}
                     >
                       {item.label}
@@ -172,7 +172,7 @@ export function Nav() {
             </div>
             <button
               type="button"
-              className="relative z-50 grid size-11 place-items-center rounded-full border border-[#f2f3ee]/20 bg-[#13161b]/75 text-[#f2f3ee] backdrop-blur-md transition-colors hover:border-[#FFD60A] hover:text-[#FFD60A] lg:hidden"
+              className="relative z-50 grid size-11 place-items-center rounded-full border border-fg/20 bg-panel/75 text-fg backdrop-blur-md transition-colors hover:border-[#FFD60A] hover:text-accent lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
@@ -193,9 +193,9 @@ export function Nav() {
             animate={{ opacity: 1 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#0b0d10]/96 px-6 pb-10 pt-28 backdrop-blur-xl lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-canvas/96 px-6 pb-10 pt-28 backdrop-blur-xl lg:hidden"
           >
-            <ul className="divide-y divide-[#f2f3ee]/12 border-y border-[#f2f3ee]/12">
+            <ul className="divide-y divide-fg/12 border-y border-fg/12">
               {mobileLinks.map((item, idx) => {
                 const active =
                   pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -214,7 +214,7 @@ export function Nav() {
                       href={item.href}
                       onClick={() => setOpen(false)}
                       aria-current={active ? 'page' : undefined}
-                      className="font-display flex items-center justify-between py-4 text-[clamp(1.7rem,6vw,2.3rem)] font-semibold tracking-[-0.03em] text-[#f2f3ee] transition-colors hover:text-[#FFD60A]"
+                      className="font-display flex items-center justify-between py-4 text-[clamp(1.7rem,6vw,2.3rem)] font-semibold tracking-[-0.03em] text-fg transition-colors hover:text-accent"
                     >
                       <span>{item.label}</span>
                       {active ? (
@@ -233,7 +233,7 @@ export function Nav() {
               <Btn href="/book" variant="volt" className="w-full justify-between" onClick={() => setOpen(false)}>
                 Book a call
               </Btn>
-              <p className="font-label text-center text-[11px] uppercase tracking-[0.14em] text-[#9ea39e]">
+              <p className="font-label text-center text-[11px] uppercase tracking-[0.14em] text-dim">
                 AI Automation · Web Development · Funnels
               </p>
             </div>

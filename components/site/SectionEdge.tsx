@@ -3,8 +3,8 @@ import { cn } from './ui';
 type EdgeSurface = 'night' | 'bone' | 'surface';
 
 const FILL: Record<EdgeSurface, string> = {
-  night: '#0b0d10',
-  surface: '#13161b',
+  night: 'var(--color-canvas)',
+  surface: 'var(--color-panel)',
   bone: '#f2f3ee',
 };
 

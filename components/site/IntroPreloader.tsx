@@ -117,7 +117,7 @@ export function IntroPreloader() {
           setPhase('done');
         }
       }}
-      className="fixed inset-0 z-[10000] flex flex-col justify-between overflow-hidden border-r-[3px] border-[#FFD60A] bg-[#0b0d10] px-6 py-7 text-[#f2f3ee] shadow-[0_0_24px_rgba(255,214,10,0.85)] sm:px-10 sm:py-9"
+      className="fixed inset-0 z-[10000] flex flex-col justify-between overflow-hidden border-r-[3px] border-[#FFD60A] bg-canvas px-6 py-7 text-fg shadow-[0_0_24px_rgba(255,214,10,0.85)] sm:px-10 sm:py-9"
     >
       <div
         aria-hidden
@@ -126,7 +126,7 @@ export function IntroPreloader() {
 
       {/* Top status bar */}
       <div className="relative flex items-center justify-between gap-4">
-        <p className="font-label inline-flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#9ea39e]">
+        <p className="font-label inline-flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-dim">
           <span
             aria-hidden
             className="pulse-dot size-2 rounded-full bg-[#FFD60A] shadow-[0_0_12px_rgba(255,214,10,0.85)]"
@@ -137,7 +137,7 @@ export function IntroPreloader() {
         <button
           type="button"
           onClick={dismiss}
-          className="font-label rounded-full border border-[#f2f3ee]/20 bg-[#13161b]/80 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#f2f3ee] transition-colors hover:border-[#FFD60A] hover:text-[#FFD60A]"
+          className="font-label rounded-full border border-fg/20 bg-panel/80 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-fg transition-colors hover:border-[#FFD60A] hover:text-accent"
         >
           SKIP
         </button>
@@ -146,7 +146,7 @@ export function IntroPreloader() {
       {/* Center Raijuu wordmark + orb halo */}
       <div className="relative flex flex-col items-center text-center">
         <div className="inline-flex items-baseline gap-2.5">
-          <span className="font-display text-[clamp(3.6rem,11vw,7.5rem)] font-semibold leading-none tracking-[-0.055em] text-[#f2f3ee]">
+          <span className="font-display text-[clamp(3.6rem,11vw,7.5rem)] font-semibold leading-none tracking-[-0.055em] text-fg">
             Raijuu
           </span>
           <motion.span
@@ -157,7 +157,7 @@ export function IntroPreloader() {
             className="inline-block size-4 rounded-full bg-[#FFD60A] shadow-[0_0_28px_rgba(255,214,10,0.9),0_0_0_10px_rgba(255,214,10,0.14)] sm:size-6"
           />
         </div>
-        <p className="font-label mt-5 text-[11px] uppercase tracking-[0.18em] text-[#9ea39e] sm:text-[12px]">
+        <p className="font-label mt-5 text-[11px] uppercase tracking-[0.18em] text-dim sm:text-[12px]">
           AI AUTOMATION · WEB DEVELOPMENT · FUNNELS
         </p>
       </div>
@@ -166,19 +166,19 @@ export function IntroPreloader() {
       <div className="relative mx-auto w-full max-w-[1280px]">
         <div className="flex flex-wrap items-end justify-between gap-4 pb-4">
           <div>
-            <p className="font-display text-[clamp(2rem,4.5vw,3.4rem)] font-semibold leading-none tracking-[-0.04em] text-[#f2f3ee] tabular-nums">
+            <p className="font-display text-[clamp(2rem,4.5vw,3.4rem)] font-semibold leading-none tracking-[-0.04em] text-fg tabular-nums">
               {count.toLocaleString('en-US')}
             </p>
-            <p className="font-label mt-2 text-[11px] uppercase tracking-[0.14em] text-[#9ea39e]">
+            <p className="font-label mt-2 text-[11px] uppercase tracking-[0.14em] text-dim">
               TASKS RUN TONIGHT
             </p>
           </div>
-          <p className="font-label text-[11px] uppercase tracking-[0.14em] text-[#FFD60A]">
+          <p className="font-label text-[11px] uppercase tracking-[0.14em] text-accent">
             Systems active
           </p>
         </div>
 
-        <div className="h-[2px] w-full overflow-hidden rounded-full bg-[#f2f3ee]/14">
+        <div className="h-[2px] w-full overflow-hidden rounded-full bg-fg/14">
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}

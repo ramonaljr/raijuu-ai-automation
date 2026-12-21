@@ -29,7 +29,7 @@ export function Label({
       className={cn(
         intro && 'intro-up',
         'font-label inline-flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.14em]',
-        onLight ? 'text-[#4d524e]' : 'text-[#9ea39e]',
+        onLight ? 'text-[#4d524e]' : 'text-dim',
         className,
       )}
     >
@@ -59,6 +59,8 @@ export function Heading({
   dark,
   light,
   plainSecond,
+  tone = 'band',
+  enter = 'lines',
   intro,
   id,
   style,
@@ -69,6 +71,10 @@ export function Heading({
   dark?: boolean;
   light?: boolean;
   plainSecond?: boolean;
+  /** Second line: volt highlighter band (key moments only) or volt text. */
+  tone?: 'band' | 'text';
+  /** Scroll entrance: rise from a mask, sharpen from a blur, or wipe in. */
+  enter?: 'lines' | 'focus' | 'wipe';
   intro?: boolean;
   id?: string;
   style?: CSSProperties;
@@ -78,24 +84,25 @@ export function Heading({
     <Tag
       id={id}
       style={style}
-      data-reveal={intro ? undefined : 'lines'}
+      data-reveal={intro ? undefined : enter}
       className={cn(
-        'font-display font-semibold leading-[1.03] tracking-[-0.035em] text-balance',
+        'font-display isolate font-semibold leading-[1.03] tracking-[-0.035em] text-balance',
         Tag === 'h1'
           ? 'text-[clamp(2.55rem,5.9vw,5.15rem)]'
           : Tag === 'h3'
             ? 'text-[clamp(1.55rem,2.6vw,2.2rem)]'
             : 'text-[clamp(2rem,4.1vw,3.5rem)]',
-        onLight ? 'text-[#0b0d10]' : 'text-[#f2f3ee]',
+        onLight ? 'text-[#0b0d10]' : 'text-fg',
         intro && 'intro-lines',
         className,
       )}
     >
+      {/* Earlier lines stack on top so the band never covers their descenders. */}
       {lines.map((line, idx) => (
-        <span className="mask" key={idx}>
+        <span className="mask relative" style={{ zIndex: lines.length - idx }} key={idx}>
           <span>
             {idx === 1 && !plainSecond ? (
-              <span className="hl text-[#0b0d10]">{line}</span>
+              <span className={tone === 'band' ? 'hl text-[#0b0d10]' : 'hl-line'}>{line}</span>
             ) : (
               line
             )}
@@ -178,22 +185,22 @@ export function Btn({
     !(className && /\bhidden\b/.test(className)) && 'inline-flex',
     isGhost ? 'px-5' : 'pl-5 pr-2',
     isVolt && 'bg-[#FFD60A] text-[#0b0d10] hover:text-[#0b0d10]',
-    isLight && 'bg-[#f2f3ee] text-[#0b0d10] hover:text-[#0b0d10]',
+    isLight && 'bg-fg text-canvas hover:text-[#0b0d10]',
     isDark &&
-      'border border-[#f2f3ee]/18 bg-[#0b0d10] text-[#f2f3ee] hover:border-[#FFD60A] hover:text-[#0b0d10]',
+      'border border-fg/18 bg-canvas text-fg hover:border-[#FFD60A] hover:text-[#0b0d10]',
     isOutline &&
       (light
         ? 'border border-[#0b0d10]/30 bg-transparent text-[#0b0d10] hover:border-[#0b0d10] hover:text-[#0b0d10]'
-        : 'border border-[#f2f3ee]/28 bg-transparent text-[#f2f3ee] hover:border-[#FFD60A] hover:text-[#0b0d10]'),
+        : 'border border-fg/28 bg-transparent text-fg hover:border-[#FFD60A] hover:text-[#0b0d10]'),
     isGhost &&
       (light
         ? 'border border-[#0b0d10]/16 bg-[#0b0d10]/[0.05] text-[#0b0d10] hover:border-[#0b0d10]/40 hover:bg-[#0b0d10]/[0.09]'
-        : 'border border-[#f2f3ee]/18 bg-[#13161b]/75 text-[#f2f3ee] backdrop-blur-md hover:border-[#FFD60A]/65 hover:bg-[#191d24]/90'),
+        : 'border border-fg/18 bg-panel/75 text-fg backdrop-blur-md hover:border-[#FFD60A]/65 hover:bg-raised/90'),
     className,
   );
 
   const floodBg = isVolt
-    ? 'bg-[#f2f3ee]'
+    ? 'bg-flood'
     : isGhost
       ? null
       : 'bg-[#FFD60A]';
@@ -270,11 +277,11 @@ export function Toast({ time, label, className }: { time: string; label: string;
   return (
     <div
       className={cn(
-        'font-label rounded-xl border border-[#f2f3ee]/14 bg-[#13161b]/88 px-3.5 py-2.5 text-[10.5px] uppercase leading-snug tracking-[0.09em] text-[#f2f3ee] shadow-[0_14px_30px_-10px_rgba(0,0,0,0.65)] backdrop-blur-md',
+        'font-label rounded-xl border border-fg/14 bg-panel/88 px-3.5 py-2.5 text-[10.5px] uppercase leading-snug tracking-[0.09em] text-fg shadow-[0_14px_30px_-10px_var(--shade)] backdrop-blur-md',
         className,
       )}
     >
-      <span className="flex items-center gap-2 text-[#9ea39e]">
+      <span className="flex items-center gap-2 text-dim">
         <span
           aria-hidden
           className="pulse-dot size-1.5 rounded-full bg-[#FFD60A] shadow-[0_0_8px_rgba(255,214,10,0.75)]"
@@ -300,7 +307,7 @@ export function Photo({
   children?: ReactNode;
 }) {
   return (
-    <div className={cn('relative overflow-hidden bg-[#13161b]', className)}>
+    <div className={cn('relative overflow-hidden bg-panel', className)}>
       <Image src={img.src} alt={img.alt} fill sizes={sizes} preload={preload} className="object-cover" />
       {children}
     </div>
@@ -330,7 +337,7 @@ export function Chip({
           ? 'border-[#FFD60A] bg-[#FFD60A] text-[#0b0d10]'
           : light
             ? 'border-[#0b0d10]/16 bg-white/70 text-[#4d524e]'
-            : 'border-[#f2f3ee]/14 bg-[#13161b] text-[#9ea39e]',
+            : 'border-fg/14 bg-panel text-dim',
         className,
       )}
     >

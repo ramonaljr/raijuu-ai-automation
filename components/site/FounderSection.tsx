@@ -25,7 +25,7 @@ export function FounderSection() {
   return (
     <section
       ref={sectionRef}
-      className="border-t border-[#f2f3ee]/14 bg-[#13161b] py-24"
+      className="border-t border-fg/14 bg-panel py-24"
       aria-labelledby="founder-h"
     >
       <Container>
@@ -33,7 +33,7 @@ export function FounderSection() {
           <div className="relative mx-auto w-full max-w-[440px] lg:mx-0">
             <ParallaxFrame
               distance={24}
-              className="aspect-[4/4.5] rounded-2xl border border-[#f2f3ee]/14 bg-[#0b0d10]"
+              className="aspect-[4/4.5] rounded-2xl border border-fg/14 bg-canvas"
             >
               <MediaReveal
                 img={FOUNDER.photo}
@@ -43,7 +43,7 @@ export function FounderSection() {
               >
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0d10]/85 via-[#0b0d10]/15 to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-canvas/85 via-canvas/15 to-transparent"
                 />
               </MediaReveal>
             </ParallaxFrame>
@@ -51,18 +51,18 @@ export function FounderSection() {
             {/* Counter-drifting founder identity badge */}
             <motion.div
               style={reduced ? undefined : { y: badgeY }}
-              className="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between gap-3 rounded-xl border border-[#f2f3ee]/16 bg-[#13161b]/90 px-4 py-3 shadow-[0_20px_40px_-14px_rgba(0,0,0,0.75)] backdrop-blur-md will-change-transform"
+              className="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between gap-3 rounded-xl border border-fg/16 bg-panel/90 px-4 py-3 shadow-[0_20px_40px_-14px_var(--shade)] backdrop-blur-md will-change-transform"
             >
               <div className="min-w-0">
-                <p className="font-display truncate text-[15px] font-semibold text-[#f2f3ee]">
+                <p className="font-display truncate text-[15px] font-semibold text-fg">
                   {FOUNDER.name}
                 </p>
-                <p className="font-label mt-0.5 flex items-center gap-1.5 text-[10px] uppercase tracking-[0.11em] text-volt">
+                <p className="font-label mt-0.5 flex items-center gap-1.5 text-[10px] uppercase tracking-[0.11em] text-accent">
                   <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-volt" />
                   {FOUNDER.role}
                 </p>
               </div>
-              <span className="font-label shrink-0 rounded-full border border-[#f2f3ee]/16 bg-[#0b0d10]/70 px-2.5 py-1 text-[10px] uppercase tracking-[0.1em] text-[#9ea39e]">
+              <span className="font-label shrink-0 rounded-full border border-fg/16 bg-canvas/70 px-2.5 py-1 text-[10px] uppercase tracking-[0.1em] text-dim">
                 Raijuu AI
               </span>
             </motion.div>
@@ -70,25 +70,25 @@ export function FounderSection() {
 
           <div>
             <Label>Leadership</Label>
-            <Heading id="founder-h" lines={FOUNDER.headline} className="mt-5" />
-            <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-[#f2f3ee]/82">
+            <Heading id="founder-h" lines={FOUNDER.headline} tone="text" className="mt-5" />
+            <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-fg/82">
               {FOUNDER.summary}
             </p>
 
-            <StaggerGrid as="ul" className="mt-8 border-t border-[#f2f3ee]/14">
+            <StaggerGrid as="ul" className="mt-8 border-t border-fg/14">
               {FOUNDER.highlights.map((item, idx) => (
                 <StaggerItem
                   as="li"
                   key={item.label}
-                  className="grid gap-1.5 border-b border-[#f2f3ee]/14 py-4 sm:grid-cols-[44px_180px_1fr] sm:items-baseline"
+                  className="grid gap-1.5 border-b border-fg/14 py-4 sm:grid-cols-[44px_180px_1fr] sm:items-baseline"
                 >
-                  <span className="font-label text-[11px] text-volt">
+                  <span className="font-label text-[11px] text-accent">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <span className="font-display text-[17px] font-semibold tracking-[-0.02em] text-[#f2f3ee]">
+                  <span className="font-display text-[17px] font-semibold tracking-[-0.02em] text-fg">
                     {item.label}
                   </span>
-                  <span className="text-[14.5px] leading-relaxed text-[#9ea39e]">
+                  <span className="text-[14.5px] leading-relaxed text-dim">
                     {item.detail}
                   </span>
                 </StaggerItem>
@@ -106,7 +106,7 @@ export function FounderSection() {
                 href={FOUNDER.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-label ml-1 inline-flex items-center gap-1.5 py-2 text-[11px] uppercase tracking-[0.12em] text-[#9ea39e] transition-colors hover:text-volt"
+                className="font-label ml-1 inline-flex items-center gap-1.5 py-2 text-[11px] uppercase tracking-[0.12em] text-dim transition-colors hover:text-accent"
               >
                 GitHub builds
                 <ArrowUpRight className="size-3.5" aria-hidden />

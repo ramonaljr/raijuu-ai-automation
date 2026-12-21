@@ -51,7 +51,7 @@ export function HeroHeadline({ className, style }: { className?: string; style?:
         </span>
         <span className="mask">
           <span className={phase} style={{ animationDelay: '90ms' }}>
-            {b} <span className="text-volt">{hl}</span>
+            {b} <span className="hl-line">{hl}</span>
           </span>
         </span>
       </span>

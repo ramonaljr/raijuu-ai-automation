@@ -202,7 +202,7 @@ function ProcessPinned() {
     <div ref={wrap} style={{ height: `${n * 62 + 40}vh` }} className="relative mt-12">
       <div
         ref={stage}
-        className="on-dark sticky top-20 h-[calc(100svh-5rem)] overflow-hidden border-y border-[#f2f3ee]/14 bg-[#0b0d10]"
+        className="on-dark sticky top-20 h-[calc(100svh-5rem)] overflow-hidden border-y border-fg/14 bg-canvas"
       >
         <motion.div ref={track} style={{ x }} className="flex h-full will-change-transform">
           {PROCESS.map((step, i) => {
@@ -210,7 +210,7 @@ function ProcessPinned() {
             return (
               <article
                 key={step.title}
-                className="relative h-full w-[min(78vw,980px)] shrink-0 overflow-hidden border-r border-[#f2f3ee]/12 bg-[#0b0d10]"
+                className="relative h-full w-[min(78vw,980px)] shrink-0 overflow-hidden border-r border-fg/12 bg-canvas"
               >
                 <ProcessCardImage
                   src={step.photo.src}
@@ -218,14 +218,14 @@ function ProcessPinned() {
                   isActive={isActive}
                   progress={smoothProgress}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d10] via-[#0b0d10]/55 to-[#0b0d10]/20" />
+                <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/55 to-canvas/20" />
                 <p
                   aria-hidden
                   className={cn(
                     'font-display absolute right-8 top-6 text-[clamp(8rem,17vw,15rem)] font-semibold leading-none tracking-[-0.06em] text-transparent transition-all duration-500',
                     isActive
                       ? '[-webkit-text-stroke:1.75px_#FFD60A] drop-shadow-[0_0_24px_rgba(255,214,10,0.22)]'
-                      : '[-webkit-text-stroke:1.25px_rgba(242,243,238,0.22)]',
+                      : '[-webkit-text-stroke:1.25px_color-mix(in_srgb,var(--color-fg)_22%,transparent)]',
                   )}
                 >
                   {String(i + 1).padStart(2, '0')}
@@ -233,22 +233,22 @@ function ProcessPinned() {
                 <div className="absolute bottom-28 left-8 max-w-md sm:left-12">
                   <div className="flex items-center gap-3">
                     <Chip active={isActive}>{step.week}</Chip>
-                    <span className="font-label text-[11px] uppercase tracking-[0.12em] text-[#9ea39e]">
+                    <span className="font-label text-[11px] uppercase tracking-[0.12em] text-dim">
                       Step {String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
                     </span>
                   </div>
-                  <h3 className="font-display mt-4 text-[clamp(2.4rem,4.6vw,4rem)] font-semibold leading-none tracking-[-0.04em] text-[#f2f3ee]">
+                  <h3 className="font-display mt-4 text-[clamp(2.4rem,4.6vw,4rem)] font-semibold leading-none tracking-[-0.04em] text-fg">
                     {step.title}
                   </h3>
-                  <p className="mt-4 text-[17px] leading-relaxed text-[#f2f3ee]/80">{step.text}</p>
+                  <p className="mt-4 text-[17px] leading-relaxed text-fg/80">{step.text}</p>
                 </div>
               </article>
             );
           })}
         </motion.div>
 
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b0d10] via-[#0b0d10]/90 to-transparent px-8 pb-7 pt-10 sm:px-12">
-          <div className="relative h-px bg-[#f2f3ee]/18">
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-canvas via-canvas/90 to-transparent px-8 pb-7 pt-10 sm:px-12">
+          <div className="relative h-px bg-fg/18">
             <motion.span
               style={{ scaleX: smoothProgress }}
               className="absolute inset-0 origin-left bg-volt"
@@ -263,12 +263,12 @@ function ProcessPinned() {
                     type="button"
                     onClick={() => jumpToStep(i)}
                     aria-current={isActive ? 'step' : undefined}
-                    className="group flex w-full cursor-pointer flex-col items-start rounded-lg px-2 py-1 text-left transition-colors hover:bg-[#f2f3ee]/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
+                    className="group flex w-full cursor-pointer flex-col items-start rounded-lg px-2 py-1 text-left transition-colors hover:bg-fg/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     <span
                       className={cn(
                         'font-label inline-block rounded-full px-2 py-0.5 text-[10.5px] uppercase tracking-[0.1em] transition-colors',
-                        isActive ? 'bg-volt text-[#0b0d10]' : 'text-[#9ea39e] group-hover:text-[#f2f3ee]',
+                        isActive ? 'bg-volt text-[#0b0d10]' : 'text-dim group-hover:text-fg',
                       )}
                     >
                       {s.week}
@@ -276,7 +276,7 @@ function ProcessPinned() {
                     <span
                       className={cn(
                         'mt-1 text-sm font-medium transition-colors',
-                        isActive ? 'text-[#f2f3ee]' : 'text-[#9ea39e] group-hover:text-[#f2f3ee]',
+                        isActive ? 'text-fg' : 'text-dim group-hover:text-fg',
                       )}
                     >
                       {s.title}
@@ -302,7 +302,7 @@ function ProcessRow() {
         {PROCESS.map((step, i) => (
           <article
             key={step.title}
-            className="group relative aspect-[4/5] w-[78vw] max-w-[300px] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#f2f3ee]/14 bg-[#13161b]"
+            className="group relative aspect-[4/5] w-[78vw] max-w-[300px] shrink-0 snap-start overflow-hidden rounded-2xl border border-fg/14 bg-panel"
           >
             <Image
               src={step.photo.src}
@@ -311,7 +311,7 @@ function ProcessRow() {
               sizes="300px"
               className="object-cover opacity-55 transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d10] via-[#0b0d10]/45 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/45 to-transparent" />
             <p
               aria-hidden
               className="font-display absolute left-5 top-3 text-[5.5rem] font-semibold leading-none tracking-[-0.06em] text-transparent [-webkit-text-stroke:1.5px_#FFD60A]"
@@ -320,17 +320,17 @@ function ProcessRow() {
             </p>
             <div className="absolute inset-x-5 bottom-5">
               <Chip active>{step.week}</Chip>
-              <h3 className="mt-3 text-2xl font-semibold text-[#f2f3ee]">{step.title}</h3>
-              <p className="mt-1 text-sm text-[#f2f3ee]/80">{step.text}</p>
+              <h3 className="mt-3 text-2xl font-semibold text-fg">{step.title}</h3>
+              <p className="mt-1 text-sm text-fg/80">{step.text}</p>
             </div>
           </article>
         ))}
       </div>
-      <ol className="mx-auto mt-6 grid max-w-[1240px] grid-cols-5 gap-2 border-t border-[#f2f3ee]/14 px-5 sm:px-8">
+      <ol className="mx-auto mt-6 grid max-w-[1240px] grid-cols-5 gap-2 border-t border-fg/14 px-5 sm:px-8">
         {PROCESS.map((s) => (
           <li key={s.title} className="pt-4">
-            <p className="font-label text-[10.5px] uppercase tracking-[0.1em] text-[#9ea39e]">{s.week}</p>
-            <p className="text-sm font-medium text-[#f2f3ee]">{s.title}</p>
+            <p className="font-label text-[10.5px] uppercase tracking-[0.1em] text-dim">{s.week}</p>
+            <p className="text-sm font-medium text-fg">{s.title}</p>
           </li>
         ))}
       </ol>

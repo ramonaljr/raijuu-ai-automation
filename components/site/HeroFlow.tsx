@@ -211,7 +211,7 @@ export function HeroFlow() {
                     ? 'bg-volt shadow-[0_0_0_6px_rgba(255,214,10,0.22),0_0_20px_rgba(255,214,10,0.55)]'
                     : ran
                       ? 'bg-volt/65'
-                      : 'bg-[#f2f3ee]/60',
+                      : 'bg-fg/60',
                 )}
               >
                 {on && !reduced ? (
@@ -224,8 +224,8 @@ export function HeroFlow() {
                   'pointer-events-auto absolute -top-[18px] overflow-hidden rounded-lg border backdrop-blur-md transition-[border-color,width,background-color,box-shadow] duration-500',
                   n.side === 'right' ? 'left-6' : 'right-6',
                   on
-                    ? 'w-[308px] border-volt/65 bg-[#0b0d10]/95 shadow-[0_24px_56px_-16px_rgba(0,0,0,0.72),0_0_0_1px_rgba(255,214,10,0.16)]'
-                    : 'w-max border-[#f2f3ee]/16 bg-[#13161b]/82 hover:border-[#f2f3ee]/32 hover:bg-[#13161b]/95',
+                    ? 'w-[308px] border-volt/65 bg-canvas/95 shadow-[0_24px_56px_-16px_var(--shade),0_0_0_1px_rgba(255,214,10,0.16)]'
+                    : 'w-max border-fg/16 bg-panel/82 hover:border-fg/32 hover:bg-panel/95',
                 )}
               >
                 <button
@@ -238,12 +238,12 @@ export function HeroFlow() {
                     setHovering(true);
                   }}
                   onBlur={() => setHovering(false)}
-                  className="block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-volt"
+                  className="block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
                 >
                   <p className="font-label grid whitespace-nowrap px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.08em]">
                     <span
                       className={cn(
-                        'col-start-1 row-start-1 flex items-center gap-2 text-[#f2f3ee] transition-[opacity,translate] duration-400',
+                        'col-start-1 row-start-1 flex items-center gap-2 text-fg transition-[opacity,translate] duration-400',
                         on ? '-translate-y-2 opacity-0' : 'opacity-100',
                       )}
                     >
@@ -251,14 +251,14 @@ export function HeroFlow() {
                         aria-hidden
                         className={cn(
                           'size-2 rounded-sm border transition-colors duration-500',
-                          ran ? 'border-volt bg-volt/80' : 'border-[#f2f3ee]/45',
+                          ran ? 'border-volt bg-volt/80' : 'border-fg/45',
                         )}
                       />
                       {n.task}
                     </span>
                     <span
                       className={cn(
-                        'col-start-1 row-start-1 flex items-center gap-2 text-volt transition-[opacity,translate] duration-400',
+                        'col-start-1 row-start-1 flex items-center gap-2 text-accent transition-[opacity,translate] duration-400',
                         on ? 'opacity-100' : 'translate-y-2 opacity-0',
                       )}
                     >
@@ -277,10 +277,10 @@ export function HeroFlow() {
                   <div className={cn('overflow-hidden', on ? 'w-[306px]' : 'w-0')}>
                     <div className="flex items-center gap-3 px-3.5 pb-3 pt-0.5">
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[15.5px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#f2f3ee]">
+                        <p className="truncate text-[15.5px] font-semibold leading-[1.2] tracking-[-0.02em] text-fg">
                           {n.done}
                         </p>
-                        <p className="mt-0.5 truncate text-[12.5px] leading-[1.35] text-[#9ea39e]">
+                        <p className="mt-0.5 truncate text-[12.5px] leading-[1.35] text-dim">
                           {n.text}
                         </p>
                       </div>
@@ -288,7 +288,7 @@ export function HeroFlow() {
                         href={n.href}
                         tabIndex={on ? 0 : -1}
                         aria-label={`Explore ${n.pillar}: ${n.done}`}
-                        className="grid size-8 shrink-0 place-items-center rounded-full bg-volt text-[#0b0d10] transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f2f3ee]"
+                        className="grid size-8 shrink-0 place-items-center rounded-full bg-volt text-[#0b0d10] transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg"
                       >
                         <ArrowUpRight className="size-4" strokeWidth={2.2} />
                       </Link>
@@ -305,7 +305,7 @@ export function HeroFlow() {
       <div className="pointer-events-none absolute inset-x-0 top-24 z-20 px-5 sm:px-8 xl:hidden">
         <Link
           href={current.href}
-          className="pointer-events-auto inline-flex max-w-full items-center gap-3 rounded-full border border-[#f2f3ee]/16 bg-[#13161b]/82 px-3.5 py-2 backdrop-blur-md transition-colors hover:border-volt/50"
+          className="pointer-events-auto inline-flex max-w-full items-center gap-3 rounded-full border border-fg/16 bg-panel/82 px-3.5 py-2 backdrop-blur-md transition-colors hover:border-volt/50"
         >
           <span aria-hidden className="relative flex size-2 shrink-0">
             {!reduced ? (
@@ -313,13 +313,13 @@ export function HeroFlow() {
             ) : null}
             <span className="relative inline-flex size-2 rounded-full bg-volt" />
           </span>
-          <span className="font-label shrink-0 text-[10.5px] font-medium uppercase tracking-[0.1em] text-volt">
+          <span className="font-label shrink-0 text-[10.5px] font-medium uppercase tracking-[0.1em] text-accent">
             {current.time}
           </span>
-          <span className="min-w-0 truncate text-[12.5px] font-medium text-[#f2f3ee]">
+          <span className="min-w-0 truncate text-[12.5px] font-medium text-fg">
             {current.done}
           </span>
-          <ArrowUpRight aria-hidden className="size-3.5 shrink-0 text-volt" />
+          <ArrowUpRight aria-hidden className="size-3.5 shrink-0 text-accent" />
         </Link>
       </div>
     </>

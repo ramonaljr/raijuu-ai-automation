@@ -74,12 +74,12 @@ function StackCard({
         onFocus={onEnter}
         onBlur={onLeave}
         className={cn(
-          'group relative w-full cursor-pointer rounded-xl border p-5 text-left transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt',
+          'group relative w-full cursor-pointer rounded-xl border p-5 text-left transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
           active
-            ? '-translate-y-1.5 border-volt bg-[#13161b]/95 shadow-[0_0_0_1px_rgba(255,214,10,0.35),0_24px_48px_-16px_rgba(0,0,0,0.75)]'
+            ? '-translate-y-1.5 border-volt bg-panel/95 shadow-[0_0_0_1px_rgba(255,214,10,0.35),0_24px_48px_-16px_var(--shade)]'
             : dimmed
-              ? 'border-[#f2f3ee]/10 bg-[#13161b]/70 opacity-75 brightness-90'
-              : 'border-[#f2f3ee]/14 bg-[#13161b]/82 hover:border-[#f2f3ee]/32',
+              ? 'border-fg/10 bg-panel/70 opacity-75 brightness-90'
+              : 'border-fg/14 bg-panel/82 hover:border-fg/32',
         )}
       >
         {/* Port dot connecting to center hub (desktop lg+) */}
@@ -91,7 +91,7 @@ function StackCard({
             node.side === 'left' ? '-right-[5px]' : '-left-[5px]',
             active
               ? 'border-volt bg-volt shadow-[0_0_0_5px_rgba(255,214,10,0.22),0_0_14px_rgba(255,214,10,0.75)]'
-              : 'border-[#f2f3ee]/35 bg-[#0b0d10]',
+              : 'border-fg/35 bg-canvas',
           )}
         />
 
@@ -101,7 +101,7 @@ function StackCard({
               'font-label rounded-full border px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] transition-colors duration-300',
               active
                 ? 'border-volt bg-volt text-[#0b0d10]'
-                : 'border-[#f2f3ee]/16 bg-[#0b0d10]/65 text-[#9ea39e]',
+                : 'border-fg/16 bg-canvas/65 text-dim',
             )}
           >
             {node.category}
@@ -109,23 +109,23 @@ function StackCard({
           <span
             className={cn(
               'font-label text-[11px] uppercase tracking-[0.1em] transition-colors',
-              active ? 'text-volt' : 'text-[#9ea39e]',
+              active ? 'text-accent' : 'text-dim',
             )}
           >
             {node.num}
           </span>
         </div>
 
-        <h3 className="font-display mt-3.5 text-[19px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#f2f3ee]">
+        <h3 className="font-display mt-3.5 text-[19px] font-semibold leading-[1.2] tracking-[-0.025em] text-fg">
           {node.title}
         </h3>
-        <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#9ea39e]">
+        <p className="mt-1.5 text-[13.5px] leading-relaxed text-dim">
           {node.description}
         </p>
 
-        <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#f2f3ee]/10 pt-3 font-label text-[10px] uppercase tracking-[0.1em] text-[#9ea39e]">
+        <div className="mt-4 flex items-center justify-between gap-2 border-t border-fg/10 pt-3 font-label text-[10px] uppercase tracking-[0.1em] text-dim">
           <span className="truncate">{node.connectsTo}</span>
-          <span className={cn('shrink-0', active && 'text-volt')}>
+          <span className={cn('shrink-0', active && 'text-accent')}>
             {node.workflowsCount} flows
           </span>
         </div>
@@ -234,12 +234,12 @@ export function StackMap({ showCta = true }: { showCta?: boolean }) {
   };
 
   return (
-    <div className="relative bg-[#0b0d10]">
+    <div className="relative bg-canvas">
       {showCta ? <SectionEdge variant="wedge" from="night" to="night" /> : null}
 
       <section
         ref={sectionRef}
-        className="on-dark relative isolate overflow-hidden bg-[#0b0d10] py-24 lg:py-32"
+        className="on-dark relative isolate overflow-hidden bg-canvas py-24 lg:py-32"
         aria-labelledby="stack-map-h"
       >
         {/* Dimmed dusk background photo with vertical scroll parallax + radial dark scrim */}
@@ -273,16 +273,16 @@ export function StackMap({ showCta = true }: { showCta?: boolean }) {
         </motion.div>
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(11,13,16,0.55)_0%,rgba(11,13,16,0.9)_65%,#0b0d10_100%)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--color-canvas)_55%,transparent)_0%,color-mix(in_srgb,var(--color-canvas)_90%,transparent)_65%,var(--color-canvas)_100%)]"
         />
 
         <Container>
           <div className="grid items-end gap-8 pb-14 lg:grid-cols-[1.2fr_1fr]">
             <div>
               <Label dark>Your stack</Label>
-              <Heading id="stack-map-h" dark lines={['Your stack,', 'wired.']} className="mt-5" />
+              <Heading id="stack-map-h" dark lines={['Your stack,', 'wired.']} tone="text" enter="focus" className="mt-5" />
             </div>
-            <p className="max-w-md text-[16.5px] leading-relaxed text-[#9ea39e]">
+            <p className="max-w-md text-[16.5px] leading-relaxed text-dim">
               One automation layer connecting your website, ad funnels, CRM, inbox, and reporting so nothing sits in a silo or waits on a manual copy-paste.
             </p>
           </div>
@@ -314,7 +314,7 @@ export function StackMap({ showCta = true }: { showCta?: boolean }) {
                       <path
                         d={p.d}
                         fill="none"
-                        stroke="rgba(242,243,238,0.16)"
+                        stroke="color-mix(in srgb, var(--color-fg) 16%, transparent)"
                         strokeWidth={1.25}
                         strokeDasharray="4 7"
                       />
@@ -357,7 +357,7 @@ export function StackMap({ showCta = true }: { showCta?: boolean }) {
                         <circle
                           r={2.8}
                           fill="#f2f3ee"
-                          className="drop-shadow-[0_0_6px_rgba(242,243,238,0.85)]"
+                          className="drop-shadow-[0_0_6px_color-mix(in_srgb,var(--color-fg)_85%,transparent)]"
                         >
                           <animateMotion
                             dur="2.2s"
@@ -407,7 +407,7 @@ export function StackMap({ showCta = true }: { showCta?: boolean }) {
                 initial={reduced ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.92 }}
                 animate={inView || reduced ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.92 }}
                 transition={reduced ? { duration: 0 } : SPRINGS.cinematic}
-                className="relative flex w-full max-w-[310px] flex-col items-center rounded-xl border border-volt/60 bg-[#13161b]/92 px-6 py-7 text-center shadow-[0_0_0_6px_rgba(255,214,10,0.08),0_30px_60px_-20px_rgba(0,0,0,0.65)] backdrop-blur-md"
+                className="relative flex w-full max-w-[310px] flex-col items-center rounded-xl border border-volt/60 bg-panel/92 px-6 py-7 text-center shadow-[0_0_0_6px_rgba(255,214,10,0.08),0_30px_60px_-20px_var(--shade)] backdrop-blur-md"
               >
                 <span aria-hidden className="relative flex size-3.5 items-center justify-center">
                   {!reduced ? (
@@ -416,15 +416,15 @@ export function StackMap({ showCta = true }: { showCta?: boolean }) {
                   <span className="relative inline-flex size-3.5 rounded-full bg-volt shadow-[0_0_18px_rgba(255,214,10,0.8)]" />
                 </span>
 
-                <p className="font-display mt-5 text-[28px] font-semibold leading-none tracking-[-0.04em] text-[#f2f3ee]">
+                <p className="font-display mt-5 text-[28px] font-semibold leading-none tracking-[-0.04em] text-fg">
                   Raijuu AI
                 </p>
-                <p className="font-label mt-3 max-w-[210px] text-[10.5px] font-medium uppercase leading-relaxed tracking-[0.14em] text-volt">
+                <p className="font-label mt-3 max-w-[210px] text-[10.5px] font-medium uppercase leading-relaxed tracking-[0.14em] text-accent">
                   Runs the systems between them
                 </p>
 
                 {/* Live active-node telemetry readout */}
-                <div className="mt-5 w-full overflow-hidden rounded-lg border border-[#f2f3ee]/12 bg-[#0b0d10]/75 px-3 py-2.5">
+                <div className="mt-5 w-full overflow-hidden rounded-lg border border-fg/12 bg-canvas/75 px-3 py-2.5">
                   <AnimatePresence mode="wait">
                     <motion.p
                       key={activeNode.id}
@@ -432,9 +432,9 @@ export function StackMap({ showCta = true }: { showCta?: boolean }) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={reduced ? { opacity: 1 } : { opacity: 0, y: -6 }}
                       transition={reduced ? { duration: 0 } : { duration: 0.22, ease: EASE_OUT }}
-                      className="font-label truncate text-[9.5px] font-medium uppercase tracking-[0.1em] text-[#f2f3ee]/85"
+                      className="font-label truncate text-[9.5px] font-medium uppercase tracking-[0.1em] text-fg/85"
                     >
-                      <span className="text-volt">ACTIVE</span> · {activeNode.title.toUpperCase()} · {activeNode.workflowsCount} FLOWS
+                      <span className="text-accent">ACTIVE</span> · {activeNode.title.toUpperCase()} · {activeNode.workflowsCount} FLOWS
                     </motion.p>
                   </AnimatePresence>
                 </div>

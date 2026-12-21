@@ -84,7 +84,7 @@ export function HeroScene({
       ref={heroRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="on-dark relative isolate overflow-hidden bg-[#0b0d10]"
+      className="on-dark relative isolate overflow-hidden bg-canvas"
     >
       {/* Plane 1: Dusk background photo */}
       <motion.div
@@ -109,9 +109,9 @@ export function HeroScene({
         className="pointer-events-none absolute inset-0 -z-10 will-change-transform"
       >
         <div className="absolute -right-[12%] -top-[18%] h-[62vh] w-[58vw] rounded-full bg-[radial-gradient(circle,rgba(255,214,10,0.12)_0%,transparent_66%)]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0b0d10]/86 via-[#0b0d10]/48 to-[#0b0d10]/22" />
-        <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#0b0d10]/78 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#0b0d10] via-[#0b0d10]/58 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-canvas/86 via-canvas/48 to-canvas/22" />
+        <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-canvas/78 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-canvas via-canvas/58 to-transparent" />
       </motion.div>
 
       {/* Plane 3: Midground 6-pin HeroFlow conduit web */}

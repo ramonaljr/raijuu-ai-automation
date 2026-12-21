@@ -11,8 +11,8 @@ import { EASE_OUT, SPRINGS, useHydratedReducedMotion } from '@/lib/site/motion';
 import { Btn, Chip, cn } from './ui';
 
 const field =
-  'w-full rounded-xl border border-white/15 bg-[#0b0d10] px-4 py-3 text-[15px] text-[#f2f3ee] outline-none transition-colors placeholder:text-[#9ea39e]/60 focus:border-[#FFD60A] focus:ring-2 focus:ring-[#FFD60A]/30';
-const labelCls = 'font-label mb-2 block text-[11px] uppercase tracking-[0.12em] text-[#9ea39e]';
+  'w-full rounded-xl border border-fg/15 bg-canvas px-4 py-3 text-[15px] text-fg outline-none transition-colors placeholder:text-dim/60 focus:border-[#FFD60A] focus:ring-2 focus:ring-accent/30';
+const labelCls = 'font-label mb-2 block text-[11px] uppercase tracking-[0.12em] text-dim';
 
 function useSubmit() {
   const [pending, start] = useTransition();
@@ -53,10 +53,10 @@ function DarkChoiceRow({
               animate={reduced ? undefined : { scale: active ? 1.03 : 1 }}
               transition={reduced ? { duration: 0 } : SPRINGS.snappy}
               className={cn(
-                'rounded-full border px-3.5 py-2 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD60A]',
+                'rounded-full border px-3.5 py-2 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                 active
                   ? 'border-[#FFD60A] bg-[#FFD60A] text-[#0b0d10]'
-                  : 'border-white/15 bg-[#0b0d10] text-[#f2f3ee] hover:border-[#FFD60A]/60 hover:text-[#FFD60A]',
+                  : 'border-fg/15 bg-canvas text-fg hover:border-[#FFD60A]/60 hover:text-accent',
               )}
             >
               {opt}
@@ -70,21 +70,21 @@ function DarkChoiceRow({
 
 function Consent({ checked, set }: { checked: boolean; set: (v: boolean) => void }) {
   return (
-    <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-[#9ea39e]">
+    <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-dim">
       <input
         type="checkbox"
         checked={checked}
         onChange={(e) => set(e.target.checked)}
-        className="mt-1 size-4 shrink-0 rounded border-white/25 bg-[#0b0d10] accent-[#FFD60A] focus-visible:ring-2 focus-visible:ring-[#FFD60A]"
+        className="mt-1 size-4 shrink-0 rounded border-fg/25 bg-canvas accent-[#FFD60A] focus-visible:ring-2 focus-visible:ring-accent"
         required
       />
       <span>
         OK to reply by email about this request. See our{' '}
-        <Link href="/privacy" className="text-[#f2f3ee] underline decoration-[#FFD60A]/70 underline-offset-4 hover:text-[#FFD60A]">
+        <Link href="/privacy" className="text-fg underline decoration-[#FFD60A]/70 underline-offset-4 hover:text-accent">
           privacy policy
         </Link>
         . Quick questions first? Check the{' '}
-        <Link href="/faq" className="text-[#f2f3ee] underline decoration-[#FFD60A]/70 underline-offset-4 hover:text-[#FFD60A]">
+        <Link href="/faq" className="text-fg underline decoration-[#FFD60A]/70 underline-offset-4 hover:text-accent">
           FAQ
         </Link>
         .
@@ -95,12 +95,12 @@ function Consent({ checked, set }: { checked: boolean; set: (v: boolean) => void
 
 function Done({ title, text }: { title: string; text: string }) {
   return (
-    <div role="status" className="rounded-2xl border border-[#FFD60A]/45 bg-[#13161b] p-8 text-[#f2f3ee]">
-      <p className="font-label inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-[#FFD60A]">
+    <div role="status" className="rounded-2xl border border-[#FFD60A]/45 bg-panel p-8 text-fg">
+      <p className="font-label inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-accent">
         <CheckCircle2 className="size-4" aria-hidden /> Received
       </p>
       <p className="font-display mt-4 text-3xl font-semibold tracking-[-0.03em]">{title}</p>
-      <p className="mt-3 max-w-lg text-[15.5px] leading-relaxed text-[#9ea39e]">{text}</p>
+      <p className="mt-3 max-w-lg text-[15.5px] leading-relaxed text-dim">{text}</p>
       <div className="mt-7 flex flex-wrap gap-3">
         <Btn href="/work" variant="ghost">
           Browse working builds
@@ -163,48 +163,48 @@ export function BookForm({
           transition={reduced ? { duration: 0 } : { duration: 0.25, ease: EASE_OUT }}
           className="grid gap-8 lg:grid-cols-[0.9fr_1.25fr]"
         >
-          <aside className="h-fit rounded-2xl border border-white/15 bg-[#13161b] p-6 sm:p-7 lg:sticky lg:top-28">
-            <p className="font-label flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.14em] text-[#f2f3ee]">
+          <aside className="h-fit rounded-2xl border border-fg/15 bg-panel p-6 sm:p-7 lg:sticky lg:top-28">
+            <p className="font-label flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.14em] text-fg">
               <span className="inline-flex items-center gap-2">
                 <span aria-hidden className="size-1.5 rounded-full bg-[#FFD60A] shadow-[0_0_8px_rgba(255,214,10,0.8)]" />
                 Your brief
               </span>
-              <span className="text-[#9ea39e]">
+              <span className="text-dim">
                 {brief.filter(([, v]) => v).length} / {brief.length} picked
               </span>
             </p>
-            <dl className="mt-5 divide-y divide-white/12">
+            <dl className="mt-5 divide-y divide-fg/12">
               {brief.map(([k, v]) => (
                 <div key={k} className="flex items-center justify-between gap-4 py-3.5 text-sm">
-                  <dt className="font-label text-[11px] uppercase tracking-[0.1em] text-[#9ea39e]">{k}</dt>
-                  <dd className={v ? 'font-medium text-[#FFD60A]' : 'text-[#9ea39e]/70'}>{v ?? 'Not picked'}</dd>
+                  <dt className="font-label text-[11px] uppercase tracking-[0.1em] text-dim">{k}</dt>
+                  <dd className={v ? 'font-medium text-accent' : 'text-dim'}>{v ?? 'Not picked'}</dd>
                 </div>
               ))}
             </dl>
 
-            <div className="mt-8 border-t border-white/12 pt-6">
-              <p className="font-label text-[11px] uppercase tracking-[0.12em] text-[#9ea39e]">What happens next</p>
-              <ol className="mt-4 space-y-3.5 text-sm text-[#f2f3ee]">
+            <div className="mt-8 border-t border-fg/12 pt-6">
+              <p className="font-label text-[11px] uppercase tracking-[0.12em] text-dim">What happens next</p>
+              <ol className="mt-4 space-y-3.5 text-sm text-fg">
                 {[
                   'We read your brief and inspect your current website.',
                   'We email times for a focused 20-minute call.',
                   'You leave with a clear 14-day build plan.',
                 ].map((step, i) => (
                   <li key={step} className="flex gap-3">
-                    <span className="font-label pt-0.5 text-[11px] text-[#FFD60A]">0{i + 1}</span>
-                    <span className="text-[#9ea39e]">{step}</span>
+                    <span className="font-label pt-0.5 text-[11px] text-accent">0{i + 1}</span>
+                    <span className="text-dim">{step}</span>
                   </li>
                 ))}
               </ol>
             </div>
 
-            <p className="mt-7 border-t border-white/12 pt-5 text-xs leading-relaxed text-[#9ea39e]">
+            <p className="mt-7 border-t border-fg/12 pt-5 text-xs leading-relaxed text-dim">
               Prefer answers before booking? Read our{' '}
-              <Link href="/faq" className="text-[#f2f3ee] underline decoration-[#FFD60A]/70 underline-offset-4 hover:text-[#FFD60A]">
+              <Link href="/faq" className="text-fg underline decoration-[#FFD60A]/70 underline-offset-4 hover:text-accent">
                 full FAQ
               </Link>{' '}
               or{' '}
-              <Link href="/pricing" className="text-[#f2f3ee] underline decoration-[#FFD60A]/70 underline-offset-4 hover:text-[#FFD60A]">
+              <Link href="/pricing" className="text-fg underline decoration-[#FFD60A]/70 underline-offset-4 hover:text-accent">
                 compare plans
               </Link>
               .
@@ -212,7 +212,7 @@ export function BookForm({
           </aside>
 
           <form
-            className="space-y-6 rounded-2xl border border-white/15 bg-[#13161b] p-6 sm:p-8"
+            className="space-y-6 rounded-2xl border border-fg/15 bg-panel p-6 sm:p-8"
             onSubmit={(e) => {
               e.preventDefault();
               const f = new FormData(e.currentTarget);
@@ -265,7 +265,7 @@ export function BookForm({
             </div>
             <Consent checked={consent} set={setConsent} />
             {state && !state.ok ? (
-              <p role="alert" className="rounded-xl border border-[#fca5a5]/30 bg-[#fca5a5]/10 px-4 py-3 text-sm text-[#fca5a5]">
+              <p role="alert" className="rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger">
                 {state.message}
               </p>
             ) : null}
@@ -310,7 +310,7 @@ export function ContactForm() {
           initial={false}
           exit={reduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
           transition={reduced ? { duration: 0 } : { duration: 0.25, ease: EASE_OUT }}
-          className="space-y-5 rounded-2xl border border-white/15 bg-[#13161b] p-6 sm:p-8"
+          className="space-y-5 rounded-2xl border border-fg/15 bg-panel p-6 sm:p-8"
           onSubmit={(e) => {
             e.preventDefault();
             const f = new FormData(e.currentTarget);
@@ -324,7 +324,7 @@ export function ContactForm() {
             });
           }}
         >
-          <p className="font-label inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-[#f2f3ee]">
+          <p className="font-label inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-fg">
             <span aria-hidden className="size-1.5 rounded-full bg-[#FFD60A] shadow-[0_0_8px_rgba(255,214,10,0.8)]" />
             Send a message
           </p>
@@ -345,7 +345,7 @@ export function ContactForm() {
           </div>
           <Consent checked={consent} set={setConsent} />
           {state && !state.ok ? (
-            <p role="alert" className="rounded-xl border border-[#fca5a5]/30 bg-[#fca5a5]/10 px-4 py-3 text-sm text-[#fca5a5]">
+            <p role="alert" className="rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger">
               {state.message}
             </p>
           ) : null}
@@ -372,7 +372,7 @@ export function NewsletterForm() {
           initial={reduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={reduced ? { duration: 0 } : { duration: 0.3, ease: EASE_OUT }}
-          className="inline-flex items-center gap-2 rounded-full border border-[#FFD60A]/45 bg-[#FFD60A]/10 px-5 py-2.5 text-sm font-medium text-[#FFD60A]"
+          className="inline-flex items-center gap-2 rounded-full border border-[#FFD60A]/45 bg-[#FFD60A]/10 px-5 py-2.5 text-sm font-medium text-accent"
         >
           <CheckCircle2 className="size-4" aria-hidden /> You are subscribed. One practical note a month.
         </motion.p>
@@ -395,17 +395,17 @@ export function NewsletterForm() {
             type="email"
             required
             placeholder="you@company.com"
-            className={cn(field, 'flex-1 rounded-full bg-[#0b0d10] px-5')}
+            className={cn(field, 'flex-1 rounded-full bg-canvas px-5')}
           />
           <button
             type="submit"
             disabled={pending}
-            className="inline-flex h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#FFD60A] px-6 text-sm font-semibold text-[#0b0d10] transition-transform hover:bg-[#f2f3ee] active:scale-[0.97] disabled:opacity-60"
+            className="inline-flex h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#FFD60A] px-6 text-sm font-semibold text-[#0b0d10] transition-transform hover:bg-flood active:scale-[0.97] disabled:opacity-60"
           >
             {pending ? 'Joining...' : 'Subscribe'} <ArrowRight className="size-4" aria-hidden />
           </button>
           {state && !state.ok ? (
-            <p role="alert" className="w-full text-sm text-[#fca5a5]">
+            <p role="alert" className="w-full text-sm text-danger">
               {state.message}
             </p>
           ) : null}
@@ -470,12 +470,12 @@ export function ChatDemo() {
   }, [started, count, reduced]);
 
   return (
-    <div ref={ref} className="rounded-2xl border border-white/15 bg-[#13161b] p-6 sm:p-7">
-      <p className="font-label inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-[#FFD60A]">
+    <div ref={ref} className="rounded-2xl border border-fg/15 bg-panel p-6 sm:p-7">
+      <p className="font-label inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-accent">
         <span aria-hidden className="pulse-dot size-1.5 rounded-full bg-[#FFD60A]" />
         Site chat replay
       </p>
-      <p className="mt-1.5 text-sm text-[#9ea39e]">A scripted example of the booking chat we embed on client sites.</p>
+      <p className="mt-1.5 text-sm text-dim">A scripted example of the booking chat we embed on client sites.</p>
       <ul className="mt-6 space-y-3" aria-live="polite">
         <AnimatePresence initial={false}>
           {SCRIPT.slice(0, count).map((m, i) => (
@@ -492,7 +492,7 @@ export function ChatDemo() {
                   'max-w-[84%] rounded-2xl px-4 py-2.5 text-[14.5px] leading-snug',
                   m.from === 'you'
                     ? 'rounded-br-sm bg-[#FFD60A] font-medium text-[#0b0d10]'
-                    : 'rounded-bl-sm border border-white/12 bg-[#0b0d10] text-[#f2f3ee]',
+                    : 'rounded-bl-sm border border-fg/12 bg-canvas text-fg',
                 )}
               >
                 {m.text}
@@ -509,7 +509,7 @@ export function ChatDemo() {
               className="flex justify-start"
               aria-label="Assistant typing"
             >
-              <span className="inline-flex items-center gap-1.5 rounded-2xl rounded-bl-sm border border-white/12 bg-[#0b0d10] px-4 py-3">
+              <span className="inline-flex items-center gap-1.5 rounded-2xl rounded-bl-sm border border-fg/12 bg-canvas px-4 py-3">
                 {[0, 1, 2].map((dot) => (
                   <motion.span
                     key={dot}
@@ -528,7 +528,7 @@ export function ChatDemo() {
           ) : null}
         </AnimatePresence>
       </ul>
-      <p className="font-label mt-6 text-[10.5px] uppercase tracking-[0.12em] text-[#9ea39e]">
+      <p className="font-label mt-6 text-[10.5px] uppercase tracking-[0.12em] text-dim">
         Replay demo · Target reply under 10s
       </p>
     </div>
@@ -547,7 +547,7 @@ export function WorkGrid() {
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/14 pb-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-fg/14 pb-6">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter working builds and blueprints">
           {WORK_FILTERS.map((f) => {
             const n = f === 'All' ? WORK.length : WORK.filter((w) => w.services.toLowerCase().includes(f.toLowerCase())).length;
@@ -559,10 +559,10 @@ export function WorkGrid() {
                 aria-pressed={active}
                 onClick={() => setFilter(f)}
                 className={cn(
-                  'relative inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-label text-[10.5px] font-medium uppercase tracking-[0.09em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD60A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0d10]',
+                  'relative inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-label text-[10.5px] font-medium uppercase tracking-[0.09em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas',
                   active
                     ? 'border-[#FFD60A] text-[#0b0d10]'
-                    : 'border-[#f2f3ee]/14 bg-[#13161b] text-[#9ea39e] hover:border-[#FFD60A]/60 hover:text-[#f2f3ee]',
+                    : 'border-fg/14 bg-panel text-dim hover:border-[#FFD60A]/60 hover:text-fg',
                 )}
               >
                 {active ? (
@@ -579,8 +579,8 @@ export function WorkGrid() {
             );
           })}
         </div>
-        <p aria-live="polite" className="font-label text-[11px] uppercase tracking-[0.12em] text-[#9ea39e]">
-          Showing <span className="text-[#FFD60A]">{list.length}</span> of {WORK.length} builds
+        <p aria-live="polite" className="font-label text-[11px] uppercase tracking-[0.12em] text-dim">
+          Showing <span className="text-accent">{list.length}</span> of {WORK.length} builds
         </p>
       </div>
 
@@ -599,7 +599,7 @@ export function WorkGrid() {
               <Link
                 href={`/work/${w.slug}`}
                 className={cn(
-                  'group relative isolate flex h-full min-h-[320px] flex-col overflow-hidden rounded-2xl border border-white/14 bg-[#13161b] p-6 transition-colors duration-300 hover:border-[#FFD60A]/65 sm:p-8',
+                  'theme-dark group relative isolate flex h-full min-h-[320px] flex-col overflow-hidden rounded-2xl border border-fg/14 bg-panel p-6 transition-colors duration-300 hover:border-[#FFD60A]/65 sm:p-8',
                   i === 0 && filter === 'All' && 'md:min-h-[420px]',
                 )}
               >
@@ -610,32 +610,32 @@ export function WorkGrid() {
                   sizes={i === 0 && filter === 'All' ? '100vw' : '(min-width: 768px) 50vw, 100vw'}
                   className="-z-10 object-cover opacity-35 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-45"
                 />
-                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b0d10] via-[#0b0d10]/72 to-[#0b0d10]/25" />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-canvas via-canvas/72 to-canvas/25" />
 
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <Chip active={w.statusLabel === 'Working build'}>{w.statusLabel}</Chip>
                     <Chip>{w.industry}</Chip>
                   </div>
-                  <span className="font-label text-[11px] uppercase tracking-[0.1em] text-[#9ea39e]">{w.year}</span>
+                  <span className="font-label text-[11px] uppercase tracking-[0.1em] text-dim">{w.year}</span>
                 </div>
 
                 <div className="mt-auto flex flex-col justify-between gap-6 pt-16 sm:flex-row sm:items-end">
                   <div className="max-w-xl">
                     <div className="flex flex-wrap items-baseline gap-3">
-                      <p className={cn('font-display font-semibold leading-none tracking-[-0.045em] text-[#f2f3ee]', i === 0 && filter === 'All' ? 'text-5xl sm:text-6xl' : 'text-4xl')}>
+                      <p className={cn('font-display font-semibold leading-none tracking-[-0.045em] text-fg', i === 0 && filter === 'All' ? 'text-5xl sm:text-6xl' : 'text-4xl')}>
                         {w.metric}
                       </p>
-                      <span className="font-label text-[11px] uppercase tracking-[0.12em] text-[#FFD60A]">{w.metricLabel}</span>
+                      <span className="font-label text-[11px] uppercase tracking-[0.12em] text-accent">{w.metricLabel}</span>
                     </div>
-                    <h2 className="font-display mt-3 text-xl font-semibold tracking-[-0.025em] text-[#f2f3ee] sm:text-2xl">
+                    <h2 className="font-display mt-3 text-xl font-semibold tracking-[-0.025em] text-fg sm:text-2xl">
                       {w.title}
                     </h2>
-                    <p className="mt-2 line-clamp-2 text-[14.5px] leading-relaxed text-[#9ea39e]">{w.summary}</p>
-                    <p className="font-label mt-3 text-[11px] uppercase tracking-[0.1em] text-[#9ea39e]">{w.services}</p>
+                    <p className="mt-2 line-clamp-2 text-[14.5px] leading-relaxed text-dim">{w.summary}</p>
+                    <p className="font-label mt-3 text-[11px] uppercase tracking-[0.1em] text-dim">{w.services}</p>
                   </div>
 
-                  <span className="inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-full border border-white/18 bg-[#0b0d10]/85 px-4 text-xs font-medium text-[#f2f3ee] transition-colors group-hover:border-[#FFD60A] group-hover:bg-[#FFD60A] group-hover:text-[#0b0d10] sm:self-end">
+                  <span className="inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-full border border-fg/18 bg-canvas/85 px-4 text-xs font-medium text-fg transition-colors group-hover:border-[#FFD60A] group-hover:bg-[#FFD60A] group-hover:text-[#0b0d10] sm:self-end">
                     Inspect
                     <ArrowUpRight className="size-3.5" aria-hidden />
                   </span>
@@ -661,7 +661,7 @@ export function InsightsGrid() {
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/14 pb-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-fg/14 pb-6">
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter articles">
           {ART_FILTERS.map((f) => {
             const n = f === 'All' ? ARTICLES.length : ARTICLES.filter((a) => a.category === f).length;
@@ -673,10 +673,10 @@ export function InsightsGrid() {
                 aria-pressed={active}
                 onClick={() => setFilter(f)}
                 className={cn(
-                  'relative inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-label text-[10.5px] font-medium uppercase tracking-[0.09em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD60A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0d10]',
+                  'relative inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-label text-[10.5px] font-medium uppercase tracking-[0.09em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas',
                   active
                     ? 'border-[#FFD60A] text-[#0b0d10]'
-                    : 'border-[#f2f3ee]/14 bg-[#13161b] text-[#9ea39e] hover:border-[#FFD60A]/60 hover:text-[#f2f3ee]',
+                    : 'border-fg/14 bg-panel text-dim hover:border-[#FFD60A]/60 hover:text-fg',
                 )}
               >
                 {active ? (
@@ -693,8 +693,8 @@ export function InsightsGrid() {
             );
           })}
         </div>
-        <p aria-live="polite" className="font-label text-[11px] uppercase tracking-[0.12em] text-[#9ea39e]">
-          Showing <span className="text-[#FFD60A]">{list.length}</span> of {ARTICLES.length} guides
+        <p aria-live="polite" className="font-label text-[11px] uppercase tracking-[0.12em] text-dim">
+          Showing <span className="text-accent">{list.length}</span> of {ARTICLES.length} guides
         </p>
       </div>
 
@@ -713,7 +713,7 @@ export function InsightsGrid() {
               <Link
                 href={`/insights/${a.slug}`}
                 className={cn(
-                  'group relative isolate flex h-full min-h-[320px] flex-col overflow-hidden rounded-2xl border border-white/14 bg-[#13161b] p-6 transition-colors duration-300 hover:border-[#FFD60A]/65 sm:p-8',
+                  'theme-dark group relative isolate flex h-full min-h-[320px] flex-col overflow-hidden rounded-2xl border border-fg/14 bg-panel p-6 transition-colors duration-300 hover:border-[#FFD60A]/65 sm:p-8',
                   i === 0 && filter === 'All' && 'md:min-h-[420px]',
                 )}
               >
@@ -724,28 +724,28 @@ export function InsightsGrid() {
                   sizes={i === 0 && filter === 'All' ? '100vw' : '(min-width: 768px) 50vw, 100vw'}
                   className="-z-10 object-cover opacity-35 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-45"
                 />
-                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b0d10] via-[#0b0d10]/70 to-[#0b0d10]/25" />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-canvas via-canvas/70 to-canvas/25" />
 
                 <div className="flex items-center justify-between gap-2">
                   <Chip active>{a.category}</Chip>
-                  <span className="font-label text-[11px] uppercase tracking-[0.1em] text-[#9ea39e]">
+                  <span className="font-label text-[11px] uppercase tracking-[0.1em] text-dim">
                     <time dateTime={a.date}>{formatDate(a.date)}</time> · {a.read} read
                   </span>
                 </div>
 
                 <div className="mt-auto pt-16">
-                  <h2 className={cn('font-display max-w-2xl font-semibold leading-[1.08] tracking-[-0.03em] text-[#f2f3ee]', i === 0 && filter === 'All' ? 'text-3xl sm:text-5xl' : 'text-2xl sm:text-3xl')}>
+                  <h2 className={cn('font-display max-w-2xl font-semibold leading-[1.08] tracking-[-0.03em] text-fg', i === 0 && filter === 'All' ? 'text-3xl sm:text-5xl' : 'text-2xl sm:text-3xl')}>
                     {a.title}
                   </h2>
-                  <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#9ea39e]">{a.excerpt}</p>
-                  <div className="mt-5 flex items-center justify-between gap-4 border-t border-white/12 pt-4">
+                  <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-dim">{a.excerpt}</p>
+                  <div className="mt-5 flex items-center justify-between gap-4 border-t border-fg/12 pt-4">
                     <div className="flex items-center gap-2.5">
-                      <div className="relative size-7 overflow-hidden rounded-full border border-white/15">
+                      <div className="relative size-7 overflow-hidden rounded-full border border-fg/15">
                         <Image src={a.author.photo} alt={a.author.name} fill sizes="28px" className="object-cover" />
                       </div>
-                      <span className="text-xs font-medium text-[#f2f3ee]">{a.author.name}</span>
+                      <span className="text-xs font-medium text-fg">{a.author.name}</span>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 font-label text-[11px] uppercase tracking-[0.1em] text-[#FFD60A]">
+                    <span className="inline-flex items-center gap-1.5 font-label text-[11px] uppercase tracking-[0.1em] text-accent">
                       Read guide <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" aria-hidden />
                     </span>
                   </div>

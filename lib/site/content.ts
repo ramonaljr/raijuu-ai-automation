@@ -32,6 +32,8 @@ const portfolioImg = (name: string, alt: string): Img => ({ src: `/media/portfol
 
 export const PHOTOS = {
   hero: siteImg('hero', 'A small team collaborating in an office with the city skyline outside'),
+  deskBefore: siteImg('desk-before', 'A work desk buried in folders, invoices, sticky notes and a phone off the hook'),
+  deskAfter: siteImg('desk-after', 'The same desk, clear and tidy'),
   owner: siteImg('owner', 'A business owner taking a customer call at a workshop desk'),
   web: siteImg('web', 'A developer building a custom website layout inside a brick studio'),
   funnels: siteImg('funnels', 'Two strategists mapping a lead conversion funnel on a whiteboard'),
@@ -251,7 +253,7 @@ export const SERVICES: Service[] = [
       'Raijuu AI automation connects your CRM, inbox, calendar, Slack, and accounting tools using n8n, Make, Zapier, and grounded AI models. We build missed-call text back, lead scoring, AI voice and WhatsApp agents, invoice approval, and onboarding flows with strict human-in-the-loop failsafes and full audit logging.',
     photo: PHOTOS.automation,
     toast: { time: '21:42', label: 'Workflow completed · 0 errors' },
-    tags: ['n8n & Make', 'AI Agents', 'CRM Sync', 'Failsafes'],
+    tags: ['Workflows', 'AI Agents', 'CRM Sync', 'Failsafes'],
     toolIds: ['ai-chat-voice', 'workflows-invoicing'],
     relatedWorkSlugs: [
       'ai-invoice-processing-approval',
@@ -361,8 +363,8 @@ export const STACK_NODES: StackNode[] = [
     side: 'left',
     category: 'OPS',
     title: 'Workflows & Invoicing',
-    description: 'n8n, Make, and Zapier jobs for three-way invoice checks, dispute-safe reminders, Drive filing, and onboarding.',
-    connectsTo: 'n8n, Stripe, QuickBooks, DocuSign',
+    description: 'Automated three-way invoice checks, dispute-safe reminders, Drive filing, and onboarding.',
+    connectsTo: 'Stripe, QuickBooks, DocuSign, Drive',
     workflowsCount: 11,
     since: 'Ops layer',
     toolAnchor: '#t-workflows-invoicing',
@@ -938,7 +940,7 @@ export const TIERS: readonly Tier[] = [
     featured: false,
     features: [
       'Everything in Grow',
-      'Custom n8n, Make, or Zapier flows',
+      'Custom workflows across your tools',
       'AI support, voice, or invoice agents',
       'Human approval gates and logging',
       'Scales with workflow volume',
@@ -1036,7 +1038,7 @@ export const FAQ = [
   },
   {
     q: 'Which tools do you use to build automations?',
-    a: 'We use n8n for complex multi-step AI and webhook systems, Make for visual finance and ops routing, Zapier for quick SaaS triggers, and OpenAI or Gemini for grounded text and document tasks.',
+    a: 'We pick the automation engine that fits the job, then connect it to the tools you already use, such as your calendar, inbox, and accounting software. OpenAI or Gemini handles grounded text and document tasks.',
   },
 ];
 
@@ -1127,9 +1129,9 @@ export const FOUNDER = {
   headline: ['Built directly', 'with the founder.'] as const,
   summary:
     'Raijuu AI is founder-led. When you book a call or launch a system, you work straight with Ramon from discovery to deployment across AI automation, Next.js web development, and conversion funnels, with zero account-manager relay.',
-  bio: 'Architects production AI workflows in n8n, fast Next.js marketing sites, and paid-traffic booking funnels with human-in-the-loop safety gates and full client ownership.',
+  bio: 'Architects production AI workflows, fast Next.js marketing sites, and paid-traffic booking funnels with human-in-the-loop safety gates and full client ownership.',
   highlights: [
-    { label: 'AI Automation', detail: 'n8n workflows, voice and chat agents, CRM and invoice pipelines' },
+    { label: 'AI Automation', detail: 'Custom workflows, voice and chat agents, CRM and invoice pipelines' },
     { label: 'Web Development', detail: 'High-speed Next.js sites engineered for SEO, AEO, and conversions' },
     { label: 'Funnels & Capture', detail: 'Offer pages, qualification forms, instant replies, and calendar booking' },
   ],
@@ -1165,7 +1167,6 @@ export const LIVE_LOG = [
 
 export const TOOLS = [
   'Next.js',
-  'n8n',
   'Make',
   'Zapier',
   'OpenAI',

@@ -45,20 +45,20 @@ export default function InsightsPage() {
         ]}
       />
 
-      <section className="bg-[#0b0d10] py-16 sm:py-24">
+      <section className="bg-canvas py-16 sm:py-24">
         <Container>
           <InsightsGrid />
         </Container>
       </section>
 
-      <section className="border-t border-white/14 bg-[#13161b] py-16" aria-label="Newsletter signup">
+      <section className="border-t border-fg/14 bg-panel py-16" aria-label="Newsletter signup">
         <Container className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
           <div>
             <Label>Monthly note</Label>
-            <h2 className="font-display mt-3 text-[clamp(1.65rem,3vw,2.35rem)] font-semibold tracking-[-0.03em] text-[#f2f3ee]">
+            <h2 className="font-display mt-3 text-[clamp(1.65rem,3vw,2.35rem)] font-semibold tracking-[-0.03em] text-fg">
               One practical workflow note a month.
             </h2>
-            <p className="mt-2 text-sm text-[#9ea39e]">Zero spam. Unsubscribe in one click anytime.</p>
+            <p className="mt-2 text-sm text-dim">Zero spam. Unsubscribe in one click anytime.</p>
           </div>
           <NewsletterForm />
         </Container>

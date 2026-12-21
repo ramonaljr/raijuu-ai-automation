@@ -67,7 +67,7 @@ export function ScrollTimeline({
     <div ref={ref} className={cn('relative pl-8', className)}>
       <span
         aria-hidden="true"
-        className="absolute bottom-2 left-0 top-2 w-px bg-white/15"
+        className="absolute bottom-2 left-0 top-2 w-px bg-fg/15"
       />
       <motion.span
         aria-hidden="true"

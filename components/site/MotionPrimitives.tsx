@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useMotionTemplate, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
 import { EASE_OUT, SPRINGS, scrollToPosition, useHydratedReducedMotion } from '@/lib/site/motion';
 import { cn } from './ui';
 
@@ -34,6 +34,25 @@ export function SectionCurtain({
       style={reduced ? undefined : { y }}
       className={cn(className)}
     >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Closing scene that opens from an inset rounded card to full bleed as it
+ * scrolls in. Clip-path only, so layout never shifts.
+ */
+export function ExpandScene({ children, className }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useHydratedReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 0.2'] });
+  const side = useTransform(scrollYProgress, [0, 1], [9, 0]);
+  const radius = useTransform(scrollYProgress, [0, 1], [40, 0]);
+  const clipPath = useMotionTemplate`inset(0% ${side}% 0% ${side}% round ${radius}px)`;
+
+  return (
+    <motion.div ref={ref} style={{ clipPath: reduced ? 'none' : clipPath }} className={className}>
       {children}
     </motion.div>
   );
@@ -288,7 +307,7 @@ export function ScrollSpyNav({
                 'relative inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-3.5 py-2 text-[12.5px] font-medium transition-colors',
                 active
                   ? 'border-[#FFD60A] text-[#0b0d10]'
-                  : 'border-[#f2f3ee]/14 bg-[#13161b]/80 text-[#9ea39e] hover:border-[#f2f3ee]/32 hover:text-[#f2f3ee]',
+                  : 'border-fg/14 bg-panel/80 text-dim hover:border-fg/32 hover:text-fg',
               )}
             >
               {active ? (
@@ -302,7 +321,7 @@ export function ScrollSpyNav({
                 <span
                   className={cn(
                     'font-label relative z-10 text-[10.5px] tabular-nums',
-                    active ? 'text-[#0b0d10]/75' : 'text-[#9ea39e]',
+                    active ? 'text-[#0b0d10]/75' : 'text-dim',
                   )}
                 >
                   {item.num}
@@ -329,8 +348,8 @@ export function ScrollSpyNav({
             className={cn(
               'group relative flex items-baseline gap-3 rounded-lg py-2 pl-3.5 pr-2 text-[14px] transition-colors',
               active
-                ? 'bg-[#FFD60A]/[0.06] text-[#f2f3ee]'
-                : 'text-[#9ea39e] hover:text-[#f2f3ee]',
+                ? 'bg-[#FFD60A]/[0.06] text-fg'
+                : 'text-dim hover:text-fg',
             )}
           >
             {active ? (
@@ -343,14 +362,14 @@ export function ScrollSpyNav({
             ) : (
               <span
                 aria-hidden
-                className="absolute bottom-1.5 left-0 top-1.5 w-[2px] rounded-full bg-transparent transition-colors group-hover:bg-[#f2f3ee]/20"
+                className="absolute bottom-1.5 left-0 top-1.5 w-[2px] rounded-full bg-transparent transition-colors group-hover:bg-fg/20"
               />
             )}
             {item.num ? (
               <span
                 className={cn(
                   'font-label shrink-0 text-[11px] tabular-nums transition-colors',
-                  active ? 'text-[#FFD60A]' : 'text-[#9ea39e]/75 group-hover:text-[#f2f3ee]/80',
+                  active ? 'text-accent' : 'text-dim group-hover:text-fg/80',
                 )}
               >
                 {item.num}

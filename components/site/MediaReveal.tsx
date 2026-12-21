@@ -72,7 +72,7 @@ export function MediaReveal({
   return (
     <div
       ref={ref}
-      className={cn('relative overflow-hidden bg-[#13161b]', className)}
+      className={cn('relative overflow-hidden bg-panel', className)}
     >
       <div
         className="media-reveal-clip absolute inset-0"

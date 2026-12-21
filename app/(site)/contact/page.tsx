@@ -51,42 +51,42 @@ export default function ContactPage() {
         ]}
       />
 
-      <section className="bg-[#0b0d10] py-14 sm:py-20">
+      <section className="bg-canvas py-14 sm:py-20">
         <Container className="grid gap-10 lg:grid-cols-[0.95fr_1.15fr]">
           <StaggerGrid className="space-y-8">
-            <StaggerItem className="rounded-2xl border border-white/14 bg-[#13161b] p-6 sm:p-7">
+            <StaggerItem className="rounded-2xl border border-fg/14 bg-panel p-6 sm:p-7">
               <Label>Direct email</Label>
               <a
                 href={`mailto:${SITE.email}`}
-                className="font-display mt-3 block text-[clamp(1.65rem,3vw,2.35rem)] font-semibold tracking-[-0.03em] text-[#f2f3ee] underline decoration-[#FFD60A] decoration-2 underline-offset-8 transition-colors hover:text-[#FFD60A]"
+                className="font-display mt-3 block text-[clamp(1.65rem,3vw,2.35rem)] font-semibold tracking-[-0.03em] text-fg underline decoration-[#FFD60A] decoration-2 underline-offset-8 transition-colors hover:text-accent"
               >
                 {SITE.email}
               </a>
-              <p className="mt-4 text-sm text-[#9ea39e]">{SITE.location}</p>
+              <p className="mt-4 text-sm text-dim">{SITE.location}</p>
             </StaggerItem>
 
-            <StaggerItem className="rounded-2xl border border-white/14 bg-[#13161b] p-6 sm:p-7">
+            <StaggerItem className="rounded-2xl border border-fg/14 bg-panel p-6 sm:p-7">
               <Label>Good to know</Label>
-              <ul className="mt-4 divide-y divide-white/12">
+              <ul className="mt-4 divide-y divide-fg/12">
                 {[
                   'Ramon reads and replies personally.',
                   'Standard reply time is within one working day.',
                   'Building something new? Start on the Book page for faster scoping.',
                 ].map((item, i) => (
-                  <li key={item} className="flex gap-4 py-3.5 text-sm text-[#f2f3ee]">
-                    <span className="font-label text-[11px] text-[#FFD60A]">0{i + 1}</span>
+                  <li key={item} className="flex gap-4 py-3.5 text-sm text-fg">
+                    <span className="font-label text-[11px] text-accent">0{i + 1}</span>
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
-              <div className="mt-5 flex flex-wrap gap-4 border-t border-white/12 pt-4 font-label text-[11px] uppercase tracking-[0.1em]">
-                <Link href="/faq" className="text-[#FFD60A] hover:underline">Read FAQ →</Link>
-                <Link href="/privacy" className="text-[#9ea39e] hover:text-[#f2f3ee]">Privacy policy</Link>
+              <div className="mt-5 flex flex-wrap gap-4 border-t border-fg/12 pt-4 font-label text-[11px] uppercase tracking-[0.1em]">
+                <Link href="/faq" className="text-accent hover:underline">Read FAQ →</Link>
+                <Link href="/privacy" className="text-dim hover:text-fg">Privacy policy</Link>
               </div>
             </StaggerItem>
 
             <StaggerItem>
-              <MediaReveal img={PHOTOS.automation} variant="side" className="aspect-[16/10] rounded-2xl border border-white/14" />
+              <MediaReveal img={PHOTOS.automation} variant="side" className="aspect-[16/10] rounded-2xl border border-fg/14" />
             </StaggerItem>
           </StaggerGrid>
 

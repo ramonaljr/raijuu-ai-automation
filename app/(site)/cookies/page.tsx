@@ -39,31 +39,31 @@ export default function CookiesPage() {
           <p>
             These cookies are required for the site and authenticated client portal to function safely. They cannot be switched off without breaking sign-in, security checks, or form submissions:
           </p>
-          <div className="overflow-x-auto rounded-xl border border-[#f2f3ee]/14 bg-[#13161b]">
+          <div className="overflow-x-auto rounded-xl border border-fg/14 bg-panel">
             <table className="w-full min-w-[520px] border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-[#f2f3ee]/12 font-mono text-[11px] uppercase tracking-[0.1em] text-[#FFD60A]">
+                <tr className="border-b border-fg/12 font-mono text-[11px] uppercase tracking-[0.1em] text-accent">
                   <th className="px-4 py-3 font-medium">Category</th>
                   <th className="px-4 py-3 font-medium">Provider</th>
                   <th className="px-4 py-3 font-medium">Purpose</th>
                   <th className="px-4 py-3 font-medium">Duration</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#f2f3ee]/10 text-[#f2f3ee]/82">
+              <tbody className="divide-y divide-fg/10 text-fg/82">
                 <tr>
-                  <td className="px-4 py-3 font-medium text-[#f2f3ee]">Auth session</td>
+                  <td className="px-4 py-3 font-medium text-fg">Auth session</td>
                   <td className="px-4 py-3">Clerk</td>
                   <td className="px-4 py-3">Keeps signed-in users authenticated inside /app and /admin portal routes.</td>
                   <td className="px-4 py-3">Session / up to 7 days</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 font-medium text-[#f2f3ee]">CSRF &amp; bot guard</td>
+                  <td className="px-4 py-3 font-medium text-fg">CSRF &amp; bot guard</td>
                   <td className="px-4 py-3">Clerk / Next.js</td>
                   <td className="px-4 py-3">Prevents cross-site request forgery and verifies legitimate form requests.</td>
                   <td className="px-4 py-3">Session</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 font-medium text-[#f2f3ee]">Routing &amp; edge</td>
+                  <td className="px-4 py-3 font-medium text-fg">Routing &amp; edge</td>
                   <td className="px-4 py-3">Vercel</td>
                   <td className="px-4 py-3">Ensures consistent routing, load balancing, and security protection.</td>
                   <td className="px-4 py-3">Session</td>

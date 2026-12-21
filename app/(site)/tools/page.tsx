@@ -54,7 +54,7 @@ export default function ToolsPage() {
         ]}
       />
 
-      <div className="sticky top-[80px] z-20 border-b border-white/14 bg-[#0b0d10]/90 backdrop-blur-md">
+      <div className="sticky top-[80px] z-20 border-b border-fg/14 bg-canvas/90 backdrop-blur-md">
         <Container className="no-scrollbar overflow-x-auto py-3">
           <ScrollSpyNav
             variant="pills"
@@ -64,7 +64,7 @@ export default function ToolsPage() {
         </Container>
       </div>
 
-      <section className="bg-[#0b0d10] py-16 sm:py-24">
+      <section className="bg-canvas py-16 sm:py-24">
         <Container className="space-y-8">
           {TOOL_GROUPS.map((group) => {
             const service = SERVICES.find((s) => s.slug === group.relatedServiceSlug);
@@ -72,23 +72,23 @@ export default function ToolsPage() {
               <article
                 key={group.id}
                 id={`t-${group.id}`}
-                className="scroll-mt-40 rounded-2xl border border-white/14 bg-[#13161b] p-6 sm:p-9"
+                className="scroll-mt-40 rounded-2xl border border-fg/14 bg-panel p-6 sm:p-9"
               >
-                <div className="flex flex-col justify-between gap-6 border-b border-white/12 pb-6 lg:flex-row lg:items-end">
+                <div className="flex flex-col justify-between gap-6 border-b border-fg/12 pb-6 lg:flex-row lg:items-end">
                   <div className="max-w-2xl">
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="font-label text-xs font-medium text-[#FFD60A]">{group.num}</span>
+                      <span className="font-label text-xs font-medium text-accent">{group.num}</span>
                       <Chip active>{group.category}</Chip>
                     </div>
-                    <h2 className="font-display mt-3 text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-[-0.03em] text-[#f2f3ee]">
+                    <h2 className="font-display mt-3 text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-[-0.03em] text-fg">
                       {group.title}
                     </h2>
-                    <p className="mt-2.5 text-[15.5px] leading-relaxed text-[#9ea39e]">{group.summary}</p>
+                    <p className="mt-2.5 text-[15.5px] leading-relaxed text-dim">{group.summary}</p>
                   </div>
                   {service ? (
                     <Link
                       href={`/services/${service.slug}`}
-                      className="inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-full border border-white/18 px-4 font-label text-[11px] uppercase tracking-[0.1em] text-[#f2f3ee] transition-colors hover:border-[#FFD60A] hover:text-[#FFD60A] lg:self-end"
+                      className="inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-full border border-fg/18 px-4 font-label text-[11px] uppercase tracking-[0.1em] text-fg transition-colors hover:border-[#FFD60A] hover:text-accent lg:self-end"
                     >
                       Related: {service.name}
                       <ArrowUpRight className="size-3.5" aria-hidden />
@@ -101,10 +101,10 @@ export default function ToolsPage() {
                     <StaggerItem
                       as="li"
                       key={tool.name}
-                      className="rounded-xl border border-white/10 bg-[#0b0d10] p-4 transition-colors hover:border-[#FFD60A]/45"
+                      className="rounded-xl border border-fg/10 bg-canvas p-4 transition-colors hover:border-[#FFD60A]/45"
                     >
-                      <p className="font-semibold text-[#f2f3ee]">{tool.name}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-[#9ea39e]">{tool.role}</p>
+                      <p className="font-semibold text-fg">{tool.name}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-dim">{tool.role}</p>
                     </StaggerItem>
                   ))}
                 </StaggerGrid>
@@ -116,7 +116,7 @@ export default function ToolsPage() {
 
       <SectionEdge variant="wedge" from="night" to="night" />
 
-      <div className="bg-[#0b0d10]">
+      <div className="bg-canvas">
         <Container className="pt-8">
           <Label>Interactive map</Label>
         </Container>

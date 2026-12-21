@@ -49,7 +49,7 @@ export default async function BookPage(props: PageProps<'/book'>) {
         ]}
       />
 
-      <section className="bg-[#0b0d10] py-14 sm:py-20">
+      <section className="bg-canvas py-14 sm:py-20">
         <Container>
           <BookForm
             initial={{
@@ -60,7 +60,7 @@ export default async function BookPage(props: PageProps<'/book'>) {
               team: one(sp.team),
             }}
           />
-          <ParallaxFrame distance={20} className="mt-12 aspect-[21/9] rounded-2xl border border-white/14">
+          <ParallaxFrame distance={20} className="mt-12 aspect-[21/9] rounded-2xl border border-fg/14">
             <MediaReveal img={PHOTOS.team} variant="center" className="h-full w-full" sizes="100vw" />
           </ParallaxFrame>
         </Container>
