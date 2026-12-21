@@ -2,6 +2,7 @@ import type { NextConfig } from 'next';
 import { withSentryConfig } from '@sentry/nextjs';
 
 const SOLAR_DEMO_ORIGIN = 'https://raijuu-solar-demo.vercel.app';
+const ACCOUNTING_DEMO_ORIGIN = 'https://raijuu-accounting-demo.vercel.app';
 
 const nextConfig: NextConfig = {
   images: {
@@ -16,10 +17,14 @@ const nextConfig: NextConfig = {
   rewrites: async () => [
     { source: '/solar-demo', destination: `${SOLAR_DEMO_ORIGIN}/solar-demo` },
     { source: '/solar-demo/:path*', destination: `${SOLAR_DEMO_ORIGIN}/solar-demo/:path*` },
+    { source: '/accounting-demo', destination: `${ACCOUNTING_DEMO_ORIGIN}/accounting-demo` },
+    { source: '/accounting-demo/:path*', destination: `${ACCOUNTING_DEMO_ORIGIN}/accounting-demo/:path*` },
   ],
   headers: async () => [
     { source: '/solar-demo', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
     { source: '/solar-demo/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+    { source: '/accounting-demo', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+    { source: '/accounting-demo/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
   ],
 };
 
