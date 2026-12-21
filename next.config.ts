@@ -6,6 +6,7 @@ const ACCOUNTING_DEMO_ORIGIN = 'https://raijuu-accounting-demo.vercel.app';
 const DENTAL_DEMO_ORIGIN = 'https://raijuu-dental-demo.vercel.app';
 const MEDSPA_DEMO_ORIGIN = 'https://raijuu-medspa-demo.vercel.app';
 const SALON_DEMO_ORIGIN = 'https://raijuu-salon-demo.vercel.app';
+const RETAIL_DEMO_ORIGIN = 'https://raijuu-retail-demo.vercel.app';
 
 const nextConfig: NextConfig = {
   images: {
@@ -28,6 +29,8 @@ const nextConfig: NextConfig = {
     { source: '/medspa-demo/:path*', destination: `${MEDSPA_DEMO_ORIGIN}/medspa-demo/:path*` },
     { source: '/salon-demo', destination: `${SALON_DEMO_ORIGIN}/salon-demo` },
     { source: '/salon-demo/:path*', destination: `${SALON_DEMO_ORIGIN}/salon-demo/:path*` },
+    { source: '/retail-demo', destination: `${RETAIL_DEMO_ORIGIN}/retail-demo` },
+    { source: '/retail-demo/:path*', destination: `${RETAIL_DEMO_ORIGIN}/retail-demo/:path*` },
   ],
   headers: async () => [
     { source: '/solar-demo', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
@@ -40,6 +43,8 @@ const nextConfig: NextConfig = {
     { source: '/medspa-demo/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
     { source: '/salon-demo', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
     { source: '/salon-demo/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+    { source: '/retail-demo', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+    { source: '/retail-demo/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
   ],
 };
 
