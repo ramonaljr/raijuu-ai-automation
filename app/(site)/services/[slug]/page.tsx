@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { CtaBand } from '@/components/site/CtaBand';
 import { Faq } from '@/components/site/Interactive';
 import { MediaReveal } from '@/components/site/MediaReveal';
+import { StaggerGrid, StaggerItem } from '@/components/site/MotionPrimitives';
 import { PageIntro } from '@/components/site/PageIntro';
 import { Chip, Container, Label, Toast } from '@/components/site/ui';
 import { SERVICES, TOOL_GROUPS, WORK, getService } from '@/lib/site/content';
@@ -98,17 +99,17 @@ export default async function ServicePage(props: PageProps<'/services/[slug]'>) 
             </h2>
             <p className="mt-3 text-[15.5px] leading-relaxed text-[#9ea39e]">Fixes {s.fixes}</p>
           </div>
-          <ul className="grid gap-3.5 sm:grid-cols-2">
+          <StaggerGrid as="ul" className="grid gap-3.5 sm:grid-cols-2">
             {s.included.map((item) => (
-              <li key={item.title} className="flex gap-3.5 rounded-xl border border-white/12 bg-[#13161b] p-5">
+              <StaggerItem as="li" key={item.title} className="flex gap-3.5 rounded-xl border border-white/12 bg-[#13161b] p-5">
                 <Check className="mt-0.5 size-4 shrink-0 text-[#FFD60A]" aria-hidden />
                 <span>
                   <span className="block font-semibold text-[#f2f3ee]">{item.title}</span>
                   <span className="mt-1 block text-sm leading-relaxed text-[#9ea39e]">{item.text}</span>
                 </span>
-              </li>
+              </StaggerItem>
             ))}
-          </ul>
+          </StaggerGrid>
         </Container>
       </section>
 
@@ -119,9 +120,9 @@ export default async function ServicePage(props: PageProps<'/services/[slug]'>) 
           <h2 className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-[#f2f3ee]">
             How it runs: {s.flowTitle}
           </h2>
-          <ol className="mt-10 grid gap-4 md:grid-cols-5">
+          <StaggerGrid as="ol" className="mt-10 grid gap-4 md:grid-cols-5">
             {s.flow.map((step, i) => (
-              <li key={step.title} className="relative flex flex-col rounded-2xl border border-white/14 bg-[#0b0d10] p-5">
+              <StaggerItem as="li" key={step.title} className="relative flex flex-col rounded-2xl border border-white/14 bg-[#0b0d10] p-5">
                 <Chip active className="w-fit">
                   {step.time} · {step.event}
                 </Chip>
@@ -132,9 +133,9 @@ export default async function ServicePage(props: PageProps<'/services/[slug]'>) 
                     →
                   </span>
                 ) : null}
-              </li>
+              </StaggerItem>
             ))}
-          </ol>
+          </StaggerGrid>
         </Container>
       </section>
 
@@ -152,29 +153,30 @@ export default async function ServicePage(props: PageProps<'/services/[slug]'>) 
               Browse full stack →
             </Link>
           </div>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <StaggerGrid className="mt-8 grid gap-5 md:grid-cols-2">
             {toolGroups.map((group) => (
-              <Link
-                key={group.id}
-                href={`/tools#t-${group.id}`}
-                className="group rounded-2xl border border-white/14 bg-[#13161b] p-6 transition-colors hover:border-[#FFD60A]/65"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <Chip active>{group.category}</Chip>
-                  <ArrowUpRight className="size-4 text-[#9ea39e] transition-colors group-hover:text-[#FFD60A]" aria-hidden />
-                </div>
-                <p className="font-display mt-4 text-2xl font-semibold text-[#f2f3ee]">{group.title}</p>
-                <p className="mt-2 text-sm leading-relaxed text-[#9ea39e]">{group.summary}</p>
-                <div className="mt-5 flex flex-wrap gap-1.5">
-                  {group.tools.map((tool) => (
-                    <span key={tool.name} className="rounded-full border border-white/12 bg-[#0b0d10] px-3 py-1 text-xs text-[#f2f3ee]">
-                      {tool.name}
-                    </span>
-                  ))}
-                </div>
-              </Link>
+              <StaggerItem key={group.id}>
+                <Link
+                  href={`/tools#t-${group.id}`}
+                  className="group block h-full rounded-2xl border border-white/14 bg-[#13161b] p-6 transition-colors hover:border-[#FFD60A]/65"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <Chip active>{group.category}</Chip>
+                    <ArrowUpRight className="size-4 text-[#9ea39e] transition-colors group-hover:text-[#FFD60A]" aria-hidden />
+                  </div>
+                  <p className="font-display mt-4 text-2xl font-semibold text-[#f2f3ee]">{group.title}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#9ea39e]">{group.summary}</p>
+                  <div className="mt-5 flex flex-wrap gap-1.5">
+                    {group.tools.map((tool) => (
+                      <span key={tool.name} className="rounded-full border border-white/12 bg-[#0b0d10] px-3 py-1 text-xs text-[#f2f3ee]">
+                        {tool.name}
+                      </span>
+                    ))}
+                  </div>
+                </Link>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </Container>
       </section>
 
@@ -192,28 +194,29 @@ export default async function ServicePage(props: PageProps<'/services/[slug]'>) 
               All work →
             </Link>
           </div>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <StaggerGrid className="mt-8 grid gap-5 md:grid-cols-2">
             {relatedWork.map((w) => (
-              <Link
-                key={w.slug}
-                href={`/work/${w.slug}`}
-                className="group flex flex-col rounded-2xl border border-white/14 bg-[#0b0d10] p-6 transition-colors hover:border-[#FFD60A]/65"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <Chip active={w.statusLabel === 'Working build'}>{w.statusLabel}</Chip>
-                  <span className="font-label text-[11px] uppercase tracking-[0.1em] text-[#9ea39e]">{w.industry}</span>
-                </div>
-                <p className="font-display mt-4 text-xl font-semibold text-[#f2f3ee]">{w.title}</p>
-                <p className="mt-2 text-sm leading-relaxed text-[#9ea39e]">{w.summary}</p>
-                <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-5 text-sm">
-                  <span className="font-semibold text-[#FFD60A]">
-                    {w.metric} <span className="font-normal text-[#9ea39e]">{w.metricLabel}</span>
-                  </span>
-                  <ArrowRight className="size-4 text-[#f2f3ee] transition-transform group-hover:translate-x-1" aria-hidden />
-                </div>
-              </Link>
+              <StaggerItem key={w.slug}>
+                <Link
+                  href={`/work/${w.slug}`}
+                  className="group flex h-full flex-col rounded-2xl border border-white/14 bg-[#0b0d10] p-6 transition-colors hover:border-[#FFD60A]/65"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <Chip active={w.statusLabel === 'Working build'}>{w.statusLabel}</Chip>
+                    <span className="font-label text-[11px] uppercase tracking-[0.1em] text-[#9ea39e]">{w.industry}</span>
+                  </div>
+                  <p className="font-display mt-4 text-xl font-semibold text-[#f2f3ee]">{w.title}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#9ea39e]">{w.summary}</p>
+                  <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-5 text-sm">
+                    <span className="font-semibold text-[#FFD60A]">
+                      {w.metric} <span className="font-normal text-[#9ea39e]">{w.metricLabel}</span>
+                    </span>
+                    <ArrowRight className="size-4 text-[#f2f3ee] transition-transform group-hover:translate-x-1" aria-hidden />
+                  </div>
+                </Link>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </Container>
       </section>
 

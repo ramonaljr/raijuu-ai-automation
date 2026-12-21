@@ -1,17 +1,25 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
-import type { CSSProperties, ReactNode } from 'react';
+import { useRef, type CSSProperties, type ReactNode } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import type { Img } from '@/lib/site/content';
-import { Btn, Container, Heading, Label, type BtnVariant } from './ui';
+import { useHydratedReducedMotion } from '@/lib/site/motion';
+import { Btn, Container, Heading, Label, Odometer, type BtnVariant } from './ui';
 
 export type PageIntroBreadcrumb = { label: string; href?: string };
 export type PageIntroSpec = { value: string; label: string };
-export type PageIntroCta = { label: string; href: string; variant?: Extract<BtnVariant, 'white' | 'ghost' | 'outline' | 'volt' | 'light'> };
+export type PageIntroCta = {
+  label: string;
+  href: string;
+  variant?: Extract<BtnVariant, 'white' | 'ghost' | 'outline' | 'volt' | 'light'>;
+};
 
 /**
  * Full-bleed dark obsidian subpage hero matching the Runbook architecture:
- * optional ambient background photo, breadcrumbs, mono label, masked display
- * H1, concise intro, optional CTAs, and optional specs strip.
+ * scroll-linked parallax backdrop, breadcrumbs, mono label, masked display H1,
+ * concise intro, optional CTAs, and Odometer-rolled specs strip.
  */
 export function PageIntro({
   label,
@@ -32,10 +40,26 @@ export function PageIntro({
   ctas?: readonly PageIntroCta[];
   children?: ReactNode;
 }) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduced = useHydratedReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], [0, 40]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.08]);
+
   return (
-    <section className="relative overflow-hidden border-b border-[#f2f3ee]/14 bg-[#0b0d10] pb-14 pt-32 text-[#f2f3ee] sm:pb-16 sm:pt-36">
+    <section
+      ref={sectionRef}
+      className="relative overflow-hidden border-b border-[#f2f3ee]/14 bg-[#0b0d10] pb-14 pt-32 text-[#f2f3ee] sm:pb-16 sm:pt-36"
+    >
       {photo ? (
-        <div aria-hidden className="pointer-events-none absolute inset-0">
+        <motion.div
+          aria-hidden
+          style={reduced ? undefined : { y: bgY, scale: bgScale }}
+          className="pointer-events-none absolute inset-0 will-change-transform"
+        >
           <Image
             src={photo.src}
             alt=""
@@ -46,9 +70,13 @@ export function PageIntro({
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0b0d10]/85 via-[#0b0d10]/74 to-[#0b0d10]" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,214,10,0.12),transparent_55%)]" />
-        </div>
+        </motion.div>
       ) : (
-        <div aria-hidden className="pointer-events-none absolute inset-0">
+        <motion.div
+          aria-hidden
+          style={reduced ? undefined : { y: bgY, scale: bgScale }}
+          className="pointer-events-none absolute inset-0 will-change-transform"
+        >
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_18%,rgba(255,214,10,0.09),transparent_52%)]" />
           <div
             className="absolute inset-0 opacity-[0.04]"
@@ -59,7 +87,7 @@ export function PageIntro({
             }}
           />
           <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0b0d10] to-transparent" />
-        </div>
+        </motion.div>
       )}
 
       <Container className="relative">
@@ -121,19 +149,23 @@ export function PageIntro({
 
         {specs && specs.length > 0 ? (
           <dl
+            data-reveal=""
             className="intro-up mt-12 grid grid-cols-2 gap-6 border-t border-[#f2f3ee]/14 pt-8 sm:grid-cols-3 lg:grid-cols-4"
             style={{ '--step': 3 } as CSSProperties}
           >
-            {specs.map((spec) => (
-              <div key={`${spec.label}-${spec.value}`}>
-                <dt className="font-label text-[11px] uppercase tracking-[0.12em] text-[#9ea39e]">
-                  {spec.label}
-                </dt>
-                <dd className="font-display mt-1.5 text-[clamp(1.4rem,2.4vw,1.95rem)] font-semibold tracking-[-0.03em] text-[#f2f3ee] tabular-nums">
-                  {spec.value}
-                </dd>
-              </div>
-            ))}
+            {specs.map((spec) => {
+              const hasDigits = /[0-9]/.test(spec.value);
+              return (
+                <div key={`${spec.label}-${spec.value}`}>
+                  <dt className="font-label text-[11px] uppercase tracking-[0.12em] text-[#9ea39e]">
+                    {spec.label}
+                  </dt>
+                  <dd className="font-display mt-1.5 text-[clamp(1.4rem,2.4vw,1.95rem)] font-semibold tracking-[-0.03em] text-[#f2f3ee] tabular-nums">
+                    {hasDigits ? <Odometer value={spec.value} /> : spec.value}
+                  </dd>
+                </div>
+              );
+            })}
           </dl>
         ) : (
           <div aria-hidden className="intro-rule mt-12 h-px bg-[#f2f3ee]/14" />

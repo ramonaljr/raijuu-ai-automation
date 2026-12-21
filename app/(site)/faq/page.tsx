@@ -1,5 +1,6 @@
 import { CtaBand } from '@/components/site/CtaBand';
 import { Faq } from '@/components/site/Interactive';
+import { ScrollSpyNav, StaggerGrid, StaggerItem } from '@/components/site/MotionPrimitives';
 import { PageIntro } from '@/components/site/PageIntro';
 import { Container, Label } from '@/components/site/ui';
 import { FAQ_GROUPS, PHOTOS } from '@/lib/site/content';
@@ -46,37 +47,35 @@ export default function FaqPage() {
       />
 
       <div className="sticky top-[80px] z-20 border-b border-white/14 bg-[#0b0d10]/90 backdrop-blur-md">
-        <Container className="no-scrollbar flex items-center gap-2 overflow-x-auto py-3.5">
-          {FAQ_GROUPS.map((g) => (
-            <a
-              key={g.id}
-              href={`#${g.id}`}
-              className="font-label inline-flex shrink-0 items-center gap-2 rounded-full border border-white/14 bg-[#13161b] px-3.5 py-1.5 text-[11px] uppercase tracking-[0.1em] text-[#9ea39e] transition-colors hover:border-[#FFD60A] hover:text-[#FFD60A]"
-            >
-              <span className="text-[#FFD60A]">{g.num}</span>
-              {g.title}
-            </a>
-          ))}
+        <Container className="no-scrollbar overflow-x-auto py-3">
+          <ScrollSpyNav
+            variant="pills"
+            className="flex-nowrap"
+            items={FAQ_GROUPS.map((g) => ({ id: g.id, num: g.num, label: g.title }))}
+          />
         </Container>
       </div>
 
       <section className="bg-[#0b0d10] py-16 sm:py-24">
-        <Container className="space-y-20">
-          {FAQ_GROUPS.map((group) => (
-            <div
-              key={group.id}
-              id={group.id}
-              className="grid scroll-mt-40 gap-8 border-t border-white/14 pt-10 lg:grid-cols-[0.85fr_1.65fr]"
-            >
-              <div>
-                <Label>Category {group.num}</Label>
-                <h2 className="font-display mt-4 text-[clamp(1.75rem,3vw,2.4rem)] font-semibold tracking-[-0.03em] text-[#f2f3ee]">
-                  {group.title}
-                </h2>
-              </div>
-              <Faq items={group.items} />
-            </div>
-          ))}
+        <Container>
+          <StaggerGrid className="space-y-20">
+            {FAQ_GROUPS.map((group) => (
+              <StaggerItem key={group.id}>
+                <div
+                  id={group.id}
+                  className="grid scroll-mt-40 gap-8 border-t border-white/14 pt-10 lg:grid-cols-[0.85fr_1.65fr]"
+                >
+                  <div>
+                    <Label>Category {group.num}</Label>
+                    <h2 className="font-display mt-4 text-[clamp(1.75rem,3vw,2.4rem)] font-semibold tracking-[-0.03em] text-[#f2f3ee]">
+                      {group.title}
+                    </h2>
+                  </div>
+                  <Faq items={group.items} />
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerGrid>
         </Container>
       </section>
 

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { CtaBand } from '@/components/site/CtaBand';
+import { ScrollSpyNav, StaggerGrid, StaggerItem } from '@/components/site/MotionPrimitives';
 import { PageIntro } from '@/components/site/PageIntro';
 import { SectionEdge } from '@/components/site/SectionEdge';
 import { StackMap } from '@/components/site/StackMap';
@@ -54,17 +55,12 @@ export default function ToolsPage() {
       />
 
       <div className="sticky top-[80px] z-20 border-b border-white/14 bg-[#0b0d10]/90 backdrop-blur-md">
-        <Container className="no-scrollbar flex items-center gap-2 overflow-x-auto py-3.5">
-          {TOOL_GROUPS.map((g) => (
-            <a
-              key={g.id}
-              href={`#t-${g.id}`}
-              className="font-label inline-flex shrink-0 items-center gap-2 rounded-full border border-white/14 bg-[#13161b] px-3.5 py-1.5 text-[11px] uppercase tracking-[0.1em] text-[#9ea39e] transition-colors hover:border-[#FFD60A] hover:text-[#FFD60A]"
-            >
-              <span className="text-[#FFD60A]">{g.num}</span>
-              {g.title}
-            </a>
-          ))}
+        <Container className="no-scrollbar overflow-x-auto py-3">
+          <ScrollSpyNav
+            variant="pills"
+            className="flex-nowrap"
+            items={TOOL_GROUPS.map((g) => ({ id: `t-${g.id}`, num: g.num, label: g.title }))}
+          />
         </Container>
       </div>
 
@@ -100,17 +96,18 @@ export default function ToolsPage() {
                   ) : null}
                 </div>
 
-                <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <StaggerGrid as="ul" className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {group.tools.map((tool) => (
-                    <li
+                    <StaggerItem
+                      as="li"
                       key={tool.name}
                       className="rounded-xl border border-white/10 bg-[#0b0d10] p-4 transition-colors hover:border-[#FFD60A]/45"
                     >
                       <p className="font-semibold text-[#f2f3ee]">{tool.name}</p>
                       <p className="mt-1 text-sm leading-relaxed text-[#9ea39e]">{tool.role}</p>
-                    </li>
+                    </StaggerItem>
                   ))}
-                </ul>
+                </StaggerGrid>
               </article>
             );
           })}

@@ -1,5 +1,6 @@
 import { BookForm } from '@/components/site/Forms';
 import { MediaReveal } from '@/components/site/MediaReveal';
+import { ParallaxFrame } from '@/components/site/MotionPrimitives';
 import { PageIntro } from '@/components/site/PageIntro';
 import { Container } from '@/components/site/ui';
 import { PHOTOS } from '@/lib/site/content';
@@ -59,7 +60,9 @@ export default async function BookPage(props: PageProps<'/book'>) {
               team: one(sp.team),
             }}
           />
-          <MediaReveal img={PHOTOS.team} variant="center" className="mt-12 aspect-[21/9] rounded-2xl border border-white/14" sizes="100vw" />
+          <ParallaxFrame distance={20} className="mt-12 aspect-[21/9] rounded-2xl border border-white/14">
+            <MediaReveal img={PHOTOS.team} variant="center" className="h-full w-full" sizes="100vw" />
+          </ParallaxFrame>
         </Container>
       </section>
     </>

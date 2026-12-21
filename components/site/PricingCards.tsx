@@ -1,21 +1,13 @@
 'use client';
 
-import { useState, useSyncExternalStore } from 'react';
-import { motion } from 'framer-motion';
+import { useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { TIERS } from '@/lib/site/content';
+import { SPRINGS, useHydratedReducedMotion } from '@/lib/site/motion';
 import { Btn, Chip, Odometer, cn } from './ui';
 
 type Cadence = 'monthly' | 'annual';
-
-const RM_QUERY = '(prefers-reduced-motion: reduce)';
-const subscribeRM = (cb: () => void) => {
-  const m = window.matchMedia(RM_QUERY);
-  m.addEventListener('change', cb);
-  return () => m.removeEventListener('change', cb);
-};
-const useHydratedReducedMotion = () =>
-  useSyncExternalStore(subscribeRM, () => window.matchMedia(RM_QUERY).matches, () => false);
 
 function getAnnualFallback(monthly: string): string {
   const numeric = Number(monthly.replace(/[^0-9]/g, ''));
@@ -23,6 +15,13 @@ function getAnnualFallback(monthly: string): string {
   const discounted = Math.round((numeric * 0.85) / 10) * 10 - 1;
   const suffix = monthly.includes('+') ? '+' : '';
   return `$${discounted.toLocaleString('en-US')}${suffix}`;
+}
+
+/** Zero-rerender pointer sheen writing --mx/--my straight to the DOM node. */
+function handleSpotlightMove(e: ReactPointerEvent<HTMLElement>) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+  e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
 }
 
 export function PricingCards() {
@@ -59,11 +58,7 @@ export function PricingCards() {
                 {active ? (
                   <motion.span
                     layoutId="pricing-cadence-pill"
-                    transition={
-                      reduced
-                        ? { duration: 0 }
-                        : { type: 'spring', stiffness: 420, damping: 34 }
-                    }
+                    transition={reduced ? { duration: 0 } : SPRINGS.snappy}
                     className="absolute inset-0 rounded-full bg-volt"
                   />
                 ) : null}
@@ -84,40 +79,51 @@ export function PricingCards() {
           return (
             <article
               key={t.id}
+              onPointerMove={handleSpotlightMove}
               className={cn(
-                'relative flex flex-col rounded-2xl border p-7 transition-colors duration-300',
+                'spotlight-card relative flex flex-col rounded-2xl border p-7 transition-colors duration-300',
                 t.featured
                   ? 'border-volt/80 bg-[#13161b] text-[#f2f3ee] shadow-[0_0_0_1px_rgba(255,214,10,0.3),0_28px_72px_-24px_rgba(255,214,10,0.2)] lg:-translate-y-3'
                   : 'border-[#f2f3ee]/14 bg-[#13161b]/85 text-[#f2f3ee] hover:border-[#f2f3ee]/28',
               )}
             >
               {t.featured ? (
-                <Chip active className="absolute -top-3 left-7 shadow-[0_8px_24px_-6px_rgba(255,214,10,0.45)]">
+                <Chip active className="absolute -top-3 left-7 z-10 shadow-[0_8px_24px_-6px_rgba(255,214,10,0.45)]">
                   Most chosen
                 </Chip>
               ) : null}
 
-              <p className="font-label flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[#f2f3ee]">
+              <p className="font-label relative z-10 flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[#f2f3ee]">
                 <span aria-hidden className="size-1.5 rounded-full bg-volt" />
                 {t.name}
               </p>
 
-              <div className="mt-5 flex items-baseline gap-1.5">
-                <span key={`${t.id}-${cadence}`} data-in="">
-                  <Odometer
-                    value={displayPrice}
-                    className="font-display block text-5xl font-semibold tracking-[-0.04em] text-[#f2f3ee]"
-                  />
-                </span>
+              <div className="relative z-10 mt-5 flex items-baseline gap-1.5 overflow-hidden">
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.span
+                    key={`${t.id}-${cadence}`}
+                    data-in=""
+                    initial={reduced ? { opacity: 1 } : { opacity: 0, y: 10, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={reduced ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.96 }}
+                    transition={reduced ? { duration: 0 } : SPRINGS.snappy}
+                    className="inline-block"
+                  >
+                    <Odometer
+                      value={displayPrice}
+                      className="font-display block text-5xl font-semibold tracking-[-0.04em] text-[#f2f3ee]"
+                    />
+                  </motion.span>
+                </AnimatePresence>
                 <span className="text-sm text-[#9ea39e]">{t.period}</span>
               </div>
 
-              <p className="font-label mt-1.5 text-[11px] uppercase tracking-[0.1em] text-[#9ea39e]">
+              <p className="font-label relative z-10 mt-1.5 text-[11px] uppercase tracking-[0.1em] text-[#9ea39e]">
                 {t.sub}
                 {cadence === 'annual' ? ' · billed annually' : ''}
               </p>
 
-              <ul className="mt-7 space-y-3 text-[15px] text-[#f2f3ee]/90">
+              <ul className="relative z-10 mt-7 space-y-3 text-[15px] text-[#f2f3ee]/90">
                 {t.features.map((f) => (
                   <li key={f} className="flex gap-2.5">
                     <Check
@@ -132,13 +138,15 @@ export function PricingCards() {
                 ))}
               </ul>
 
-              <Btn
-                href={`/book?plan=${t.id}&billing=${cadence}`}
-                variant={t.featured ? 'volt' : 'outline'}
-                className="mt-8 w-full justify-between"
-              >
-                {t.cta}
-              </Btn>
+              <div className="relative z-10 mt-8">
+                <Btn
+                  href={`/book?plan=${t.id}&billing=${cadence}`}
+                  variant={t.featured ? 'volt' : 'outline'}
+                  className="w-full justify-between"
+                >
+                  {t.cta}
+                </Btn>
+              </div>
             </article>
           );
         })}

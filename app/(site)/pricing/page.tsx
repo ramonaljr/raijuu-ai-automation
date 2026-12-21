@@ -2,8 +2,10 @@ import Link from 'next/link';
 import { Check, Minus } from 'lucide-react';
 import { CtaBand } from '@/components/site/CtaBand';
 import { Faq } from '@/components/site/Interactive';
+import { StaggerGrid, StaggerItem } from '@/components/site/MotionPrimitives';
 import { PageIntro } from '@/components/site/PageIntro';
 import { PricingCards } from '@/components/site/PricingCards';
+import { SpotlightCard } from '@/components/site/SubpageMotion';
 import { Container, Label, cn } from '@/components/site/ui';
 import { ADDONS, COMPARE, FAQ, PHOTOS, PRICING_NOTE, TIERS } from '@/lib/site/content';
 import { createPageMetadata } from '@/lib/site/metadata';
@@ -108,15 +110,17 @@ export default function PricingPage() {
           <h2 className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-[#f2f3ee]">
             Scope extras when you need them.
           </h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerGrid className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {ADDONS.map((addon) => (
-              <div key={addon.title} className="rounded-2xl border border-white/14 bg-[#13161b] p-6">
-                <p className="font-display text-lg font-semibold text-[#f2f3ee]">{addon.title}</p>
-                <p className="mt-2 text-sm leading-relaxed text-[#9ea39e]">{addon.text}</p>
-                <p className="font-label mt-4 text-[10.5px] uppercase tracking-[0.12em] text-[#FFD60A]">Quoted on the call</p>
-              </div>
+              <StaggerItem key={addon.title}>
+                <SpotlightCard className="h-full rounded-2xl border border-white/14 bg-[#13161b] p-6">
+                  <p className="font-display text-lg font-semibold text-[#f2f3ee]">{addon.title}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#9ea39e]">{addon.text}</p>
+                  <p className="font-label mt-4 text-[10.5px] uppercase tracking-[0.12em] text-[#FFD60A]">Quoted on the call</p>
+                </SpotlightCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </Container>
       </section>
 

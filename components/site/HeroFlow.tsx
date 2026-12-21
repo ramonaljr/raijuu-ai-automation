@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Check } from 'lucide-react';
+import { EASE_OUT, useHydratedReducedMotion } from '@/lib/site/motion';
 import { cn } from './ui';
 
 type HeroNode = {
@@ -94,15 +95,6 @@ const NODES: readonly HeroNode[] = [
 
 const CYCLE_MS = 4000;
 
-const RM_QUERY = '(prefers-reduced-motion: reduce)';
-const subscribeRM = (cb: () => void) => {
-  const m = window.matchMedia(RM_QUERY);
-  m.addEventListener('change', cb);
-  return () => m.removeEventListener('change', cb);
-};
-const useHydratedReducedMotion = () =>
-  useSyncExternalStore(subscribeRM, () => window.matchMedia(RM_QUERY).matches, () => false);
-
 function curve(a: HeroNode, b: HeroNode, w: number, h: number) {
   const ax = (a.x / 100) * w;
   const ay = (a.y / 100) * h;
@@ -190,7 +182,7 @@ export function HeroFlow() {
                 strokeOpacity={0.95}
                 initial={reduced ? { pathLength: 1 } : { pathLength: 0 }}
                 animate={{ pathLength: 1 }}
-                transition={reduced ? { duration: 0 } : { duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
+                transition={reduced ? { duration: 0 } : { duration: 1.05, ease: EASE_OUT }}
               />
             ) : null}
           </svg>
@@ -310,7 +302,7 @@ export function HeroFlow() {
       </div>
 
       {/* Mobile & Tablet: compact active-workflow telemetry pill */}
-      <div className="pointer-events-none absolute inset-x-0 top-24 z-10 px-5 sm:px-8 xl:hidden">
+      <div className="pointer-events-none absolute inset-x-0 top-24 z-20 px-5 sm:px-8 xl:hidden">
         <Link
           href={current.href}
           className="pointer-events-auto inline-flex max-w-full items-center gap-3 rounded-full border border-[#f2f3ee]/16 bg-[#13161b]/82 px-3.5 py-2 backdrop-blur-md transition-colors hover:border-volt/50"

@@ -2,6 +2,10 @@ import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { FounderSection } from '@/components/site/FounderSection';
+import { HeroFlow } from '@/components/site/HeroFlow';
+import { HeroHeadline } from '@/components/site/HeroHeadline';
+import { HeroScene } from '@/components/site/HeroScene';
 import {
   BookTeaser,
   Faq,
@@ -11,10 +15,14 @@ import {
   ServicesRows,
   Testimonials,
 } from '@/components/site/Interactive';
-import { FounderSection } from '@/components/site/FounderSection';
-import { HeroFlow } from '@/components/site/HeroFlow';
-import { HeroHeadline } from '@/components/site/HeroHeadline';
 import { MediaReveal } from '@/components/site/MediaReveal';
+import {
+  MagneticWrap,
+  ParallaxFrame,
+  SectionCurtain,
+  StaggerGrid,
+  StaggerItem,
+} from '@/components/site/MotionPrimitives';
 import { PricingCards } from '@/components/site/PricingCards';
 import { Reveal } from '@/components/site/Reveal';
 import { ProcessScroll, ScrollWords } from '@/components/site/ScrollScenes';
@@ -37,7 +45,7 @@ export default function Home() {
     <>
       <JsonLd data={faqSchema(FAQ)} />
 
-      {/* 1. Hero */}
+      {/* 1. Dimensional 4-Plane Hero */}
       <Hero />
 
       {/* 2. Proof */}
@@ -71,7 +79,7 @@ export default function Home() {
       {/* 5. Process */}
       <ProcessStrip />
 
-      {/* 6. Hub-and-Spoke Stack Map (includes wedge SectionEdge when showCta is true) */}
+      {/* 6. Hub-and-Spoke Stack Map (engineered peak) */}
       <StackMap showCta />
 
       {/* 7. Industries */}
@@ -89,14 +97,16 @@ export default function Home() {
       <PricingPreview />
 
       {/* 11. Client Reviews (SINGLE deliberate #f2f3ee bone contrast band) */}
-      <section
-        className="reviews-light bg-[#f2f3ee] py-24 text-[#0b0d10]"
-        aria-label="Client reviews"
-      >
-        <Container>
-          <Testimonials />
-        </Container>
-      </section>
+      <SectionCurtain>
+        <section
+          className="reviews-light bg-[#f2f3ee] py-24 text-[#0b0d10]"
+          aria-label="Client reviews"
+        >
+          <Container>
+            <Testimonials />
+          </Container>
+        </section>
+      </SectionCurtain>
 
       {/* 12. Insights Preview */}
       <InsightsPreview />
@@ -111,37 +121,21 @@ export default function Home() {
             <Label>FAQ</Label>
             <Heading id="faq-h" lines={['Asked before', 'every first build.']} className="mt-5" />
           </div>
-          <Reveal>
-            <Faq items={FAQ} photo={PHOTOS.window} />
-          </Reveal>
+          <Faq items={FAQ} photo={PHOTOS.window} />
         </Container>
       </section>
 
-      {/* 14. Full-bleed Glass BookTeaser */}
+      {/* 15. Full-bleed Glass BookTeaser */}
       <BookSection />
     </>
   );
 }
 
-/** 1. Full-height opening scene with 6 interactive SVG-linked workflow pins. */
+/** 1. Dimensional 4-plane scroll-craft hero with 6 interactive SVG-linked workflow pins. */
 function Hero() {
   const step = (n: number) => ({ '--step': n }) as CSSProperties;
   return (
-    <section className="on-dark relative isolate overflow-hidden bg-[#0b0d10]">
-      <Image
-        src={PHOTOS.hero.src}
-        alt={PHOTOS.hero.alt}
-        fill
-        preload
-        sizes="100vw"
-        className="intro-photo -z-10 object-cover"
-      />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b0d10]/85 via-[#0b0d10]/45 to-[#0b0d10]/20" />
-      <div className="absolute inset-x-0 top-0 -z-10 h-44 bg-gradient-to-b from-[#0b0d10]/75 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-t from-[#0b0d10] via-[#0b0d10]/55 to-transparent" />
-
-      <HeroFlow />
-
+    <HeroScene photo={PHOTOS.hero} midground={<HeroFlow />}>
       <Container className="relative flex min-h-[max(680px,100dvh)] flex-col justify-end pb-12 pt-28 xl:min-h-[max(780px,100dvh)]">
         <p
           className="intro-up font-label inline-flex w-fit items-center gap-2 whitespace-nowrap rounded-md border border-[#f2f3ee]/16 bg-[#13161b]/80 px-2.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.06em] text-[#f2f3ee] backdrop-blur-md sm:gap-2.5 sm:px-3 sm:text-[11.5px] sm:tracking-[0.1em]"
@@ -162,9 +156,11 @@ function Hero() {
               {SITE.description}
             </p>
             <div className="intro-up mt-8 flex flex-wrap gap-3" style={step(4)}>
-              <Btn href="/book" variant="volt">
-                Book a call
-              </Btn>
+              <MagneticWrap>
+                <Btn href="/book" variant="volt">
+                  Book a call
+                </Btn>
+              </MagneticWrap>
               <Btn href="/work" variant="ghost">
                 See the work
               </Btn>
@@ -189,11 +185,11 @@ function Hero() {
           </div>
         </div>
       </Container>
-    </section>
+    </HeroScene>
   );
 }
 
-/** 2. Proof statement lighting up word by word alongside MediaReveal + 4 odometers. */
+/** 2. Proof statement lighting up word by word alongside ParallaxFrame portrait + 4 odometers. */
 function Why() {
   return (
     <section className="bg-[#0b0d10] py-24" aria-label="Why Raijuu AI">
@@ -208,9 +204,19 @@ function Why() {
             />
           </div>
           <Reveal delay={120}>
-            <MediaReveal img={PHOTOS.owner} variant="up" className="aspect-[4/3] rounded-2xl border border-[#f2f3ee]/14">
-              <Toast time="21:42" label="Missed call → Text sent" className="absolute bottom-5 left-5" />
-            </MediaReveal>
+            <div className="relative">
+              <ParallaxFrame
+                distance={24}
+                className="aspect-[4/3] rounded-2xl border border-[#f2f3ee]/14 bg-[#13161b]"
+              >
+                <MediaReveal img={PHOTOS.owner} variant="up" className="size-full" />
+              </ParallaxFrame>
+              <Toast
+                time="21:42"
+                label="Missed call → Text sent"
+                className="absolute bottom-5 left-5 z-10"
+              />
+            </div>
           </Reveal>
         </div>
 
@@ -251,7 +257,7 @@ function ToolsMarquee() {
   return (
     <section
       aria-label="Tools we connect"
-      className="group relative overflow-hidden border-y border-[#f2f3ee]/14 bg-[#13161b] py-5"
+      className="site-marquee-wrap group relative overflow-hidden border-y border-[#f2f3ee]/14 bg-[#13161b] py-5"
     >
       <p className="sr-only">We connect the tools you already use: {TOOLS.join(', ')}.</p>
       <div className="mx-auto flex max-w-[1280px] items-center gap-6 px-5 sm:px-8">
@@ -302,7 +308,7 @@ function ProcessStrip() {
   );
 }
 
-/** 7. Industries giant display index with spring-tracked preview. */
+/** 7. Industries giant display index with velocity-tilted preview. */
 function Industries() {
   return (
     <section className="bg-[#13161b] py-24" aria-labelledby="who-h">
@@ -349,11 +355,17 @@ function Results() {
   );
 }
 
-/** 9. Night log: rolling feed of automated tasks running overnight. */
+/** 9. Night log: rolling feed of automated tasks running overnight with ParallaxFrame backdrop. */
 function LiveLogSection() {
   return (
     <section className="on-dark relative isolate overflow-hidden border-t border-[#f2f3ee]/14 bg-[#0b0d10]" aria-label="Night log">
-      <Image src={PHOTOS.couch.src} alt={PHOTOS.couch.alt} fill sizes="100vw" className="-z-10 object-cover opacity-35" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">
+        <ParallaxFrame distance={32} className="size-full">
+          <div className="relative size-full">
+            <Image src={PHOTOS.couch.src} alt={PHOTOS.couch.alt} fill sizes="100vw" className="object-cover opacity-38" />
+          </div>
+        </ParallaxFrame>
+      </div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b0d10]/95 via-[#0b0d10]/72 to-[#0b0d10]/50" />
       <Container className="grid items-center gap-12 py-24 lg:grid-cols-[1fr_540px] lg:py-32">
         <div>
@@ -388,7 +400,7 @@ function LiveLogSection() {
   );
 }
 
-/** 10. Pricing preview with interactive cadence toggle. */
+/** 10. Pricing preview with interactive cadence toggle & spotlight cards. */
 function PricingPreview() {
   return (
     <section className="border-t border-[#f2f3ee]/14 bg-[#0b0d10] py-24" aria-labelledby="pricing-h">
@@ -412,7 +424,7 @@ function PricingPreview() {
   );
 }
 
-/** 12. Insights Preview: 4 editorial cards linking to /insights/[slug]. */
+/** 12. Insights Preview: 4 staggered editorial cards linking to /insights/[slug]. */
 function InsightsPreview() {
   const featured = ARTICLES.slice(0, 4);
   return (
@@ -428,63 +440,70 @@ function InsightsPreview() {
           </Btn>
         </div>
 
-        <div data-reveal="stagger" className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <StaggerGrid className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {featured.map((article) => (
-            <Link
-              key={article.slug}
-              href={`/insights/${article.slug}`}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-[#f2f3ee]/14 bg-[#13161b] transition-all duration-300 hover:-translate-y-1 hover:border-volt/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
-            >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0b0d10]">
-                <Image
-                  src={article.photo.src}
-                  alt={article.photo.alt}
-                  fill
-                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <Chip className="absolute left-3 top-3 border-[#f2f3ee]/20 bg-[#0b0d10]/82 text-[#f2f3ee] backdrop-blur-md">
-                  {article.category}
-                </Chip>
-              </div>
+            <StaggerItem key={article.slug} className="flex">
+              <Link
+                href={`/insights/${article.slug}`}
+                className="group flex w-full flex-col overflow-hidden rounded-2xl border border-[#f2f3ee]/14 bg-[#13161b] transition-all duration-300 hover:-translate-y-1 hover:border-volt/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0b0d10]">
+                  <Image
+                    src={article.photo.src}
+                    alt={article.photo.alt}
+                    fill
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <Chip className="absolute left-3 top-3 border-[#f2f3ee]/20 bg-[#0b0d10]/82 text-[#f2f3ee] backdrop-blur-md">
+                    {article.category}
+                  </Chip>
+                </div>
 
-              <div className="flex flex-1 flex-col p-5">
-                <p className="font-label text-[10.5px] uppercase tracking-[0.1em] text-[#9ea39e]">
-                  <time dateTime={article.date}>{formatDate(article.date)}</time> · {article.read}
-                </p>
-                <h3 className="font-display mt-3 text-[19px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#f2f3ee] transition-colors group-hover:text-volt">
-                  {article.title}
-                </h3>
-                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#9ea39e]">
-                  {article.excerpt}
-                </p>
-                <span className="font-label mt-auto inline-flex items-center gap-1.5 pt-5 text-[11px] uppercase tracking-[0.1em] text-[#f2f3ee] transition-colors group-hover:text-volt">
-                  Read guide
-                  <ArrowUpRight className="size-3.5" />
-                </span>
-              </div>
-            </Link>
+                <div className="flex flex-1 flex-col p-5">
+                  <p className="font-label text-[10.5px] uppercase tracking-[0.1em] text-[#9ea39e]">
+                    <time dateTime={article.date}>{formatDate(article.date)}</time> · {article.read}
+                  </p>
+                  <h3 className="font-display mt-3 text-[19px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#f2f3ee] transition-colors group-hover:text-volt">
+                    {article.title}
+                  </h3>
+                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#9ea39e]">
+                    {article.excerpt}
+                  </p>
+                  <span className="font-label mt-auto inline-flex items-center gap-1.5 pt-5 text-[11px] uppercase tracking-[0.1em] text-[#f2f3ee] transition-colors group-hover:text-volt">
+                    Read guide
+                    <ArrowUpRight className="size-3.5" />
+                  </span>
+                </div>
+              </Link>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
       </Container>
     </section>
   );
 }
 
-/** 14. Full-bleed dusk background photo with frosted obsidian dark-glass BookTeaser. */
+/** 15. Full-bleed dusk background photo with ParallaxFrame + frosted obsidian BookTeaser. */
 function BookSection() {
   return (
     <section
       className="on-dark relative isolate overflow-hidden border-t border-[#f2f3ee]/14 bg-[#0b0d10] py-24 lg:py-32"
       aria-labelledby="book-h"
     >
-      <Image
-        src={PHOTOS.city.src}
-        alt={PHOTOS.city.alt}
-        fill
-        sizes="100vw"
-        className="-z-10 object-cover opacity-50"
-      />
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">
+        <ParallaxFrame distance={32} className="size-full">
+          <div className="relative size-full">
+            <Image
+              src={PHOTOS.city.src}
+              alt={PHOTOS.city.alt}
+              fill
+              sizes="100vw"
+              className="object-cover opacity-52"
+            />
+          </div>
+        </ParallaxFrame>
+      </div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b0d10]/92 via-[#0b0d10]/76 to-[#0b0d10]/65" />
 
       <Container>

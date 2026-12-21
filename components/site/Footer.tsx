@@ -2,35 +2,28 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRef, useSyncExternalStore } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { FOOTER_COLUMNS } from '@/lib/site/content';
+import { SPRINGS, useHydratedReducedMotion } from '@/lib/site/motion';
 import { Btn } from './ui';
 
-const RM_QUERY = '(prefers-reduced-motion: reduce)';
-const subscribeRM = (cb: () => void) => {
-  const m = window.matchMedia(RM_QUERY);
-  m.addEventListener('change', cb);
-  return () => m.removeEventListener('change', cb);
-};
-const getRM = () => window.matchMedia(RM_QUERY).matches;
-const getServerRM = () => false;
-
 /**
- * Shared dark obsidian footer with a subtle scroll-linked curtain reveal,
+ * Shared dark obsidian footer with a spring-smoothed scroll-linked curtain reveal,
  * atmospheric night-office status photo beside the giant Raijuu. wordmark,
  * 3 link columns with 2px volt underline wipe, and legal bottom bar.
  */
 export function Footer() {
   const ref = useRef<HTMLElement>(null);
-  const reduced = useSyncExternalStore(subscribeRM, getRM, getServerRM);
+  const reduced = useHydratedReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end end'],
   });
+  const smoothProgress = useSpring(scrollYProgress, SPRINGS.scroll);
 
-  const y = useTransform(scrollYProgress, [0, 1], [-40, 0]);
-  const opacity = useTransform(scrollYProgress, [0, 0.75, 1], [0.72, 0.96, 1]);
+  const y = useTransform(smoothProgress, [0, 1], [-40, 0]);
+  const opacity = useTransform(smoothProgress, [0, 0.75, 1], [0.72, 0.96, 1]);
 
   return (
     <footer

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ChatDemo, ContactForm } from '@/components/site/Forms';
 import { MediaReveal } from '@/components/site/MediaReveal';
+import { StaggerGrid, StaggerItem } from '@/components/site/MotionPrimitives';
 import { PageIntro } from '@/components/site/PageIntro';
 import { Container, Label } from '@/components/site/ui';
 import { PHOTOS, SITE } from '@/lib/site/content';
@@ -52,8 +53,8 @@ export default function ContactPage() {
 
       <section className="bg-[#0b0d10] py-14 sm:py-20">
         <Container className="grid gap-10 lg:grid-cols-[0.95fr_1.15fr]">
-          <div className="space-y-8">
-            <div className="rounded-2xl border border-white/14 bg-[#13161b] p-6 sm:p-7">
+          <StaggerGrid className="space-y-8">
+            <StaggerItem className="rounded-2xl border border-white/14 bg-[#13161b] p-6 sm:p-7">
               <Label>Direct email</Label>
               <a
                 href={`mailto:${SITE.email}`}
@@ -62,9 +63,9 @@ export default function ContactPage() {
                 {SITE.email}
               </a>
               <p className="mt-4 text-sm text-[#9ea39e]">{SITE.location}</p>
-            </div>
+            </StaggerItem>
 
-            <div className="rounded-2xl border border-white/14 bg-[#13161b] p-6 sm:p-7">
+            <StaggerItem className="rounded-2xl border border-white/14 bg-[#13161b] p-6 sm:p-7">
               <Label>Good to know</Label>
               <ul className="mt-4 divide-y divide-white/12">
                 {[
@@ -82,10 +83,12 @@ export default function ContactPage() {
                 <Link href="/faq" className="text-[#FFD60A] hover:underline">Read FAQ →</Link>
                 <Link href="/privacy" className="text-[#9ea39e] hover:text-[#f2f3ee]">Privacy policy</Link>
               </div>
-            </div>
+            </StaggerItem>
 
-            <MediaReveal img={PHOTOS.automation} variant="side" className="aspect-[16/10] rounded-2xl border border-white/14" />
-          </div>
+            <StaggerItem>
+              <MediaReveal img={PHOTOS.automation} variant="side" className="aspect-[16/10] rounded-2xl border border-white/14" />
+            </StaggerItem>
+          </StaggerGrid>
 
           <div className="space-y-6">
             <ContactForm />

@@ -1,9 +1,10 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useInView, useScroll, useTransform } from 'framer-motion';
 import { PHOTOS, STACK_NODES, type StackNode } from '@/lib/site/content';
+import { EASE_OUT, SPRINGS, useHydratedReducedMotion } from '@/lib/site/motion';
 import { SectionEdge } from './SectionEdge';
 import { Btn, Container, Heading, Label, cn } from './ui';
 
@@ -14,15 +15,6 @@ type MeasuredPath = {
 };
 
 const CYCLE_MS = 3800;
-
-const RM_QUERY = '(prefers-reduced-motion: reduce)';
-const subscribeRM = (cb: () => void) => {
-  const m = window.matchMedia(RM_QUERY);
-  m.addEventListener('change', cb);
-  return () => m.removeEventListener('change', cb);
-};
-const useHydratedReducedMotion = () =>
-  useSyncExternalStore(subscribeRM, () => window.matchMedia(RM_QUERY).matches, () => false);
 
 function computeBezier(
   sx: number,
@@ -43,6 +35,9 @@ function StackCard({
   active,
   dimmed,
   locked,
+  delayIdx,
+  inView,
+  reduced,
   onEnter,
   onLeave,
   onToggleLock,
@@ -52,91 +47,101 @@ function StackCard({
   active: boolean;
   dimmed: boolean;
   locked: boolean;
+  delayIdx: number;
+  inView: boolean;
+  reduced: boolean;
   onEnter: () => void;
   onLeave: () => void;
   onToggleLock: () => void;
   portRef: (el: HTMLSpanElement | null) => void;
 }) {
   return (
-    <button
-      type="button"
-      aria-pressed={locked}
-      onClick={onToggleLock}
-      onMouseEnter={onEnter}
-      onMouseLeave={onLeave}
-      onFocus={onEnter}
-      onBlur={onLeave}
-      className={cn(
-        'group relative w-full cursor-pointer rounded-xl border p-5 text-left transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt',
-        active
-          ? '-translate-y-1.5 border-volt bg-[#13161b]/95 shadow-[0_0_0_1px_rgba(255,214,10,0.35),0_24px_48px_-16px_rgba(0,0,0,0.75)]'
-          : dimmed
-            ? 'border-[#f2f3ee]/10 bg-[#13161b]/70 opacity-75 brightness-90'
-            : 'border-[#f2f3ee]/14 bg-[#13161b]/82 hover:border-[#f2f3ee]/32',
-      )}
+    <motion.div
+      initial={reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
+      animate={inView || reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
+      transition={
+        reduced
+          ? { duration: 0 }
+          : { ...SPRINGS.card, delay: 0.35 + delayIdx * 0.06 }
+      }
     >
-      {/* Port dot connecting to center hub (desktop lg+) */}
-      <span
-        ref={portRef}
-        aria-hidden
+      <button
+        type="button"
+        aria-pressed={locked}
+        onClick={onToggleLock}
+        onMouseEnter={onEnter}
+        onMouseLeave={onLeave}
+        onFocus={onEnter}
+        onBlur={onLeave}
         className={cn(
-          'pointer-events-none absolute top-1/2 hidden size-2.5 -translate-y-1/2 rounded-full border transition-all duration-300 lg:block',
-          node.side === 'left' ? '-right-[5px]' : '-left-[5px]',
+          'group relative w-full cursor-pointer rounded-xl border p-5 text-left transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt',
           active
-            ? 'border-volt bg-volt shadow-[0_0_0_5px_rgba(255,214,10,0.22),0_0_14px_rgba(255,214,10,0.75)]'
-            : 'border-[#f2f3ee]/35 bg-[#0b0d10]',
+            ? '-translate-y-1.5 border-volt bg-[#13161b]/95 shadow-[0_0_0_1px_rgba(255,214,10,0.35),0_24px_48px_-16px_rgba(0,0,0,0.75)]'
+            : dimmed
+              ? 'border-[#f2f3ee]/10 bg-[#13161b]/70 opacity-75 brightness-90'
+              : 'border-[#f2f3ee]/14 bg-[#13161b]/82 hover:border-[#f2f3ee]/32',
         )}
-      />
-
-      <div className="flex items-center justify-between gap-3">
+      >
+        {/* Port dot connecting to center hub (desktop lg+) */}
         <span
+          ref={portRef}
+          aria-hidden
           className={cn(
-            'font-label rounded-full border px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] transition-colors duration-300',
+            'pointer-events-none absolute top-1/2 hidden size-2.5 -translate-y-1/2 rounded-full border transition-all duration-300 lg:block',
+            node.side === 'left' ? '-right-[5px]' : '-left-[5px]',
             active
-              ? 'border-volt bg-volt text-[#0b0d10]'
-              : 'border-[#f2f3ee]/16 bg-[#0b0d10]/65 text-[#9ea39e]',
+              ? 'border-volt bg-volt shadow-[0_0_0_5px_rgba(255,214,10,0.22),0_0_14px_rgba(255,214,10,0.75)]'
+              : 'border-[#f2f3ee]/35 bg-[#0b0d10]',
           )}
-        >
-          {node.category}
-        </span>
-        <span
-          className={cn(
-            'font-label text-[11px] uppercase tracking-[0.1em] transition-colors',
-            active ? 'text-volt' : 'text-[#9ea39e]',
-          )}
-        >
-          {node.num}
-        </span>
-      </div>
+        />
 
-      <h3 className="font-display mt-3.5 text-[19px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#f2f3ee]">
-        {node.title}
-      </h3>
-      <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#9ea39e]">
-        {node.description}
-      </p>
-
-      <div className="mt-4 flex items-end justify-between gap-3 border-t border-[#f2f3ee]/10 pt-3">
-        <div className="min-w-0">
-          <p className="font-label text-[9.5px] uppercase tracking-[0.12em] text-[#9ea39e]/75">
-            Connects to
-          </p>
-          <p className="mt-0.5 truncate font-label text-[10.5px] tracking-[0.04em] text-[#f2f3ee]/85">
-            {node.connectsTo}
-          </p>
+        <div className="flex items-center justify-between gap-3">
+          <span
+            className={cn(
+              'font-label rounded-full border px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] transition-colors duration-300',
+              active
+                ? 'border-volt bg-volt text-[#0b0d10]'
+                : 'border-[#f2f3ee]/16 bg-[#0b0d10]/65 text-[#9ea39e]',
+            )}
+          >
+            {node.category}
+          </span>
+          <span
+            className={cn(
+              'font-label text-[11px] uppercase tracking-[0.1em] transition-colors',
+              active ? 'text-volt' : 'text-[#9ea39e]',
+            )}
+          >
+            {node.num}
+          </span>
         </div>
-        <span className={cn('shrink-0 font-label text-[10px] uppercase tracking-[0.1em] text-[#9ea39e]', active && 'text-volt')}>
-          {node.workflowsCount} flows
-        </span>
-      </div>
-    </button>
+
+        <h3 className="font-display mt-3.5 text-[19px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#f2f3ee]">
+          {node.title}
+        </h3>
+        <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#9ea39e]">
+          {node.description}
+        </p>
+
+        <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#f2f3ee]/10 pt-3 font-label text-[10px] uppercase tracking-[0.1em] text-[#9ea39e]">
+          <span className="truncate">{node.connectsTo}</span>
+          <span className={cn('shrink-0', active && 'text-volt')}>
+            {node.workflowsCount} flows
+          </span>
+        </div>
+      </button>
+    </motion.div>
   );
 }
 
 /**
- * Runbook Hub-and-Spoke Stack Map.
- * Dynamically measures card port dots and center hub anchors via ResizeObserver
- * so cubic bezier SVG connectors stay pixel-aligned at every desktop viewport width.
+ * Runbook Hub-and-Spoke Stack Map (engineered peak).
+ * Sequenced entrance choreography:
+ *   1. Center Raijuu AI Hub powers on (scale 0.92 -> 1, opacity 0 -> 1)
+ *   2. Six bezier volt conduits draw outward (delay 0.25 + idx * 0.08)
+ *   3. Six cards rise in with spring stagger (delay 0.35 + idx * 0.06)
+ * Includes scroll-linked backdrop parallax, live active-node telemetry readout
+ * inside the center Hub, and a subtle return signal orb on hovered/locked conduits.
  */
 export function StackMap({ showCta = true }: { showCta?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -146,6 +151,12 @@ export function StackMap({ showCta = true }: { showCta?: boolean }) {
 
   const reduced = useHydratedReducedMotion();
   const inView = useInView(sectionRef, { once: true, amount: 0.2 });
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], [-36, 36]);
 
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [lockedId, setLockedId] = useState<string | null>(null);
@@ -158,6 +169,8 @@ export function StackMap({ showCta = true }: { showCta?: boolean }) {
 
   const isIdle = hoveredId === null && lockedId === null;
   const activeId = hoveredId ?? lockedId ?? STACK_NODES[cycleIdx]?.id ?? null;
+  const activeNode = STACK_NODES.find((n) => n.id === activeId) ?? STACK_NODES[0];
+  const isUserEngaged = hoveredId !== null || lockedId !== null;
 
   useEffect(() => {
     if (reduced || !isIdle) return;
@@ -229,29 +242,34 @@ export function StackMap({ showCta = true }: { showCta?: boolean }) {
         className="on-dark relative isolate overflow-hidden bg-[#0b0d10] py-24 lg:py-32"
         aria-labelledby="stack-map-h"
       >
-        {/* Dimmed dusk background photo with center-out clip-path reveal + radial dark scrim */}
+        {/* Dimmed dusk background photo with vertical scroll parallax + radial dark scrim */}
         <motion.div
           aria-hidden
-          initial={
-            reduced
-              ? { opacity: 0.22 }
-              : { clipPath: 'inset(0% 50% 0% 50%)', opacity: 0.28, scale: 1.04 }
-          }
-          animate={
-            inView || reduced
-              ? { clipPath: 'inset(0% 0% 0% 0%)', opacity: 0.22, scale: 1 }
-              : undefined
-          }
-          transition={{ duration: reduced ? 0 : 1.1, ease: [0.16, 1, 0.3, 1] }}
-          className="pointer-events-none absolute inset-0 -z-20"
+          style={reduced ? undefined : { y: bgY, scale: 1.08 }}
+          className="pointer-events-none absolute inset-0 -z-20 will-change-transform"
         >
-          <Image
-            src={PHOTOS.hero.src}
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
+          <motion.div
+            initial={
+              reduced
+                ? { opacity: 0.22 }
+                : { clipPath: 'inset(0% 50% 0% 50%)', opacity: 0.28 }
+            }
+            animate={
+              inView || reduced
+                ? { clipPath: 'inset(0% 0% 0% 0%)', opacity: 0.22 }
+                : undefined
+            }
+            transition={{ duration: reduced ? 0 : 1.05, ease: EASE_OUT }}
+            className="relative size-full"
+          >
+            <Image
+              src={PHOTOS.hero.src}
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover"
+            />
+          </motion.div>
         </motion.div>
         <div
           aria-hidden
@@ -272,7 +290,7 @@ export function StackMap({ showCta = true }: { showCta?: boolean }) {
           {/* Hub-and-Spoke Grid */}
           <div
             ref={gridRef}
-            className="relative grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(230px,0.72fr)_minmax(0,1fr)] lg:items-center lg:gap-10 xl:gap-14"
+            className="relative grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(250px,0.78fr)_minmax(0,1fr)] lg:items-center lg:gap-10 xl:gap-14"
           >
             {/* Dynamic SVG bezier connectors (desktop lg+) */}
             {svgSize && paths.length > 0 ? (
@@ -300,7 +318,7 @@ export function StackMap({ showCta = true }: { showCta?: boolean }) {
                         strokeWidth={1.25}
                         strokeDasharray="4 7"
                       />
-                      {/* 2. Solid volt bezier curve with staggered draw-in */}
+                      {/* 2. Solid volt bezier curve with sequenced outward draw-in */}
                       <motion.path
                         d={p.d}
                         fill="none"
@@ -313,13 +331,13 @@ export function StackMap({ showCta = true }: { showCta?: boolean }) {
                           reduced
                             ? { duration: 0 }
                             : {
-                                duration: 0.9,
-                                delay: idx * 0.1,
-                                ease: [0.16, 1, 0.3, 1],
+                                duration: 0.85,
+                                delay: 0.25 + idx * 0.08,
+                                ease: EASE_OUT,
                               }
                         }
                       />
-                      {/* 3. Glowing volt pulse orb traveling smoothly along the curve */}
+                      {/* 3. Glowing volt forward pulse orb traveling smoothly along the curve */}
                       {!reduced ? (
                         <circle
                           r={isActive ? 4 : 3}
@@ -334,6 +352,23 @@ export function StackMap({ showCta = true }: { showCta?: boolean }) {
                           />
                         </circle>
                       ) : null}
+                      {/* 4. Subtle return signal orb when hovered or locked */}
+                      {!reduced && isActive && isUserEngaged ? (
+                        <circle
+                          r={2.8}
+                          fill="#f2f3ee"
+                          className="drop-shadow-[0_0_6px_rgba(242,243,238,0.85)]"
+                        >
+                          <animateMotion
+                            dur="2.2s"
+                            keyPoints="1;0"
+                            keyTimes="0;1"
+                            calcMode="linear"
+                            repeatCount="indefinite"
+                            path={p.d}
+                          />
+                        </circle>
+                      ) : null}
                     </g>
                   );
                 })}
@@ -342,7 +377,7 @@ export function StackMap({ showCta = true }: { showCta?: boolean }) {
 
             {/* Left Column (01, 03, 05) */}
             <div className="relative z-10 order-2 grid gap-4 md:grid-cols-2 lg:order-1 lg:grid-cols-1 lg:gap-5">
-              {leftNodes.map((node) => {
+              {leftNodes.map((node, idx) => {
                 const active = activeId === node.id;
                 return (
                   <StackCard
@@ -351,6 +386,9 @@ export function StackMap({ showCta = true }: { showCta?: boolean }) {
                     active={active}
                     dimmed={activeId !== null && !active}
                     locked={lockedId === node.id}
+                    delayIdx={idx * 2}
+                    inView={inView}
+                    reduced={reduced}
                     onEnter={() => setHoveredId(node.id)}
                     onLeave={() => setHoveredId(null)}
                     onToggleLock={() => toggleLock(node.id)}
@@ -362,11 +400,14 @@ export function StackMap({ showCta = true }: { showCta?: boolean }) {
               })}
             </div>
 
-            {/* Center Hub Card */}
+            {/* Center Hub Card (powers on first!) */}
             <div className="relative z-20 order-1 flex justify-center lg:order-2">
-              <div
+              <motion.div
                 ref={hubRef}
-                className="relative flex w-full max-w-[300px] flex-col items-center rounded-xl border border-volt/60 bg-[#13161b]/90 px-6 py-7 text-center shadow-[0_0_0_6px_rgba(255,214,10,0.08),0_30px_60px_-20px_rgba(0,0,0,0.65)] backdrop-blur-md"
+                initial={reduced ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.92 }}
+                animate={inView || reduced ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.92 }}
+                transition={reduced ? { duration: 0 } : SPRINGS.cinematic}
+                className="relative flex w-full max-w-[310px] flex-col items-center rounded-xl border border-volt/60 bg-[#13161b]/92 px-6 py-7 text-center shadow-[0_0_0_6px_rgba(255,214,10,0.08),0_30px_60px_-20px_rgba(0,0,0,0.65)] backdrop-blur-md"
               >
                 <span aria-hidden className="relative flex size-3.5 items-center justify-center">
                   {!reduced ? (
@@ -378,15 +419,31 @@ export function StackMap({ showCta = true }: { showCta?: boolean }) {
                 <p className="font-display mt-5 text-[28px] font-semibold leading-none tracking-[-0.04em] text-[#f2f3ee]">
                   Raijuu AI
                 </p>
-                <p className="font-label mt-3 max-w-[200px] text-[10.5px] font-medium uppercase leading-relaxed tracking-[0.14em] text-volt">
+                <p className="font-label mt-3 max-w-[210px] text-[10.5px] font-medium uppercase leading-relaxed tracking-[0.14em] text-volt">
                   Runs the systems between them
                 </p>
-              </div>
+
+                {/* Live active-node telemetry readout */}
+                <div className="mt-5 w-full overflow-hidden rounded-lg border border-[#f2f3ee]/12 bg-[#0b0d10]/75 px-3 py-2.5">
+                  <AnimatePresence mode="wait">
+                    <motion.p
+                      key={activeNode.id}
+                      initial={reduced ? { opacity: 1 } : { opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reduced ? { opacity: 1 } : { opacity: 0, y: -6 }}
+                      transition={reduced ? { duration: 0 } : { duration: 0.22, ease: EASE_OUT }}
+                      className="font-label truncate text-[9.5px] font-medium uppercase tracking-[0.1em] text-[#f2f3ee]/85"
+                    >
+                      <span className="text-volt">ACTIVE</span> · {activeNode.title.toUpperCase()} · {activeNode.workflowsCount} FLOWS
+                    </motion.p>
+                  </AnimatePresence>
+                </div>
+              </motion.div>
             </div>
 
             {/* Right Column (02, 04, 06) */}
             <div className="relative z-10 order-3 grid gap-4 md:grid-cols-2 lg:grid-cols-1 lg:gap-5">
-              {rightNodes.map((node) => {
+              {rightNodes.map((node, idx) => {
                 const active = activeId === node.id;
                 return (
                   <StackCard
@@ -395,6 +452,9 @@ export function StackMap({ showCta = true }: { showCta?: boolean }) {
                     active={active}
                     dimmed={activeId !== null && !active}
                     locked={lockedId === node.id}
+                    delayIdx={idx * 2 + 1}
+                    inView={inView}
+                    reduced={reduced}
                     onEnter={() => setHoveredId(node.id)}
                     onLeave={() => setHoveredId(null)}
                     onToggleLock={() => toggleLock(node.id)}

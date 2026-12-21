@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { Check } from 'lucide-react';
 import { Faq } from '@/components/site/Interactive';
 import { MediaReveal } from '@/components/site/MediaReveal';
+import { ScrollSpyNav, StaggerGrid, StaggerItem } from '@/components/site/MotionPrimitives';
 import { Btn, Chip, Container, Label } from '@/components/site/ui';
 import { ARTICLES, formatDate, getArticle } from '@/lib/site/content';
 import { createPageMetadata } from '@/lib/site/metadata';
@@ -95,33 +96,17 @@ export default async function ArticlePage(props: PageProps<'/insights/[slug]'>) 
       </header>
 
       <Container className="grid gap-12 py-16 lg:grid-cols-[240px_1fr]">
-        <nav aria-label="On this page" className="h-fit rounded-2xl border border-white/12 bg-[#13161b] p-5 lg:sticky lg:top-28">
+        <aside className="h-fit rounded-2xl border border-white/12 bg-[#13161b] p-5 lg:sticky lg:top-28">
           <p className="font-label mb-3 text-[10.5px] uppercase tracking-[0.12em] text-[#FFD60A]">Contents</p>
-          <ol className="space-y-2.5 text-[13px] leading-snug text-[#9ea39e]">
-            <li>
-              <a href="#tldr" className="flex gap-2 transition-colors hover:text-[#f2f3ee]">
-                <span className="font-label text-[11px] text-[#FFD60A]">00</span>
-                TL;DR Summary
-              </a>
-            </li>
-            {a.sections.map((s, i) => (
-              <li key={s.heading}>
-                <a href={`#${anchorId(s.heading)}`} className="flex gap-2 transition-colors hover:text-[#f2f3ee]">
-                  <span className="font-label text-[11px] text-[#9ea39e]">0{i + 1}</span>
-                  {s.heading}
-                </a>
-              </li>
-            ))}
-            {a.faqs && a.faqs.length > 0 ? (
-              <li>
-                <a href="#article-faq" className="flex gap-2 transition-colors hover:text-[#f2f3ee]">
-                  <span className="font-label text-[11px] text-[#9ea39e]">?</span>
-                  Questions
-                </a>
-              </li>
-            ) : null}
-          </ol>
-        </nav>
+          <ScrollSpyNav
+            variant="list"
+            items={[
+              { id: 'tldr', num: '00', label: 'TL;DR Summary' },
+              ...a.sections.map((s, i) => ({ id: anchorId(s.heading), num: `0${i + 1}`, label: s.heading })),
+              ...(a.faqs && a.faqs.length > 0 ? [{ id: 'article-faq', num: '?', label: 'Questions' }] : []),
+            ]}
+          />
+        </aside>
 
         <div className="max-w-2xl text-[16.5px] leading-[1.78] text-[#9ea39e]">
           {/* TL;DR Answer Capsule */}
@@ -183,14 +168,14 @@ export default async function ArticlePage(props: PageProps<'/insights/[slug]'>) 
               {i === a.sections.length - 1 && a.tryThis ? (
                 <div className="my-9 rounded-2xl border border-white/14 bg-[#13161b] p-6 sm:p-7">
                   <Chip active>Try this checklist</Chip>
-                  <ul className="mt-4 space-y-3">
+                  <StaggerGrid as="ul" className="mt-4 space-y-3">
                     {a.tryThis.map((item) => (
-                      <li key={item} className="flex gap-3 text-[#f2f3ee]">
+                      <StaggerItem as="li" key={item} className="flex gap-3 text-[#f2f3ee]">
                         <Check className="mt-1 size-4 shrink-0 text-[#FFD60A]" aria-hidden />
                         <span>{item}</span>
-                      </li>
+                      </StaggerItem>
                     ))}
-                  </ul>
+                  </StaggerGrid>
                 </div>
               ) : null}
             </section>
@@ -227,26 +212,27 @@ export default async function ArticlePage(props: PageProps<'/insights/[slug]'>) 
               All guides →
             </Link>
           </div>
-          <div className="mt-7 grid gap-5 sm:grid-cols-2">
+          <StaggerGrid className="mt-7 grid gap-5 sm:grid-cols-2">
             {more.map((m) => (
-              <Link
-                key={m.slug}
-                href={`/insights/${m.slug}`}
-                className="group overflow-hidden rounded-2xl border border-white/14 bg-[#13161b] transition-colors hover:border-[#FFD60A]/65"
-              >
-                <div className="relative aspect-[16/9] overflow-hidden bg-[#0b0d10]">
-                  <Image src={m.photo.src} alt="" fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover opacity-80 transition-transform duration-700 group-hover:scale-105" />
-                </div>
-                <div className="p-5">
-                  <Chip active>{m.category}</Chip>
-                  <p className="font-display mt-3 text-xl font-semibold text-[#f2f3ee]">{m.title}</p>
-                  <p className="mt-1.5 font-label text-[11px] uppercase tracking-[0.1em] text-[#9ea39e]">
-                    <time dateTime={m.date}>{formatDate(m.date)}</time> · {m.read} read
-                  </p>
-                </div>
-              </Link>
+              <StaggerItem key={m.slug}>
+                <Link
+                  href={`/insights/${m.slug}`}
+                  className="group block h-full overflow-hidden rounded-2xl border border-white/14 bg-[#13161b] transition-colors hover:border-[#FFD60A]/65"
+                >
+                  <div className="relative aspect-[16/9] overflow-hidden bg-[#0b0d10]">
+                    <Image src={m.photo.src} alt="" fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover opacity-80 transition-transform duration-700 group-hover:scale-105" />
+                  </div>
+                  <div className="p-5">
+                    <Chip active>{m.category}</Chip>
+                    <p className="font-display mt-3 text-xl font-semibold text-[#f2f3ee]">{m.title}</p>
+                    <p className="mt-1.5 font-label text-[11px] uppercase tracking-[0.1em] text-[#9ea39e]">
+                      <time dateTime={m.date}>{formatDate(m.date)}</time> · {m.read} read
+                    </p>
+                  </div>
+                </Link>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </Container>
       </section>
     </article>

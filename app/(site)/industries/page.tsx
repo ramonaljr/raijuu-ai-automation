@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { CtaBand } from '@/components/site/CtaBand';
 import { MediaReveal } from '@/components/site/MediaReveal';
+import { StaggerGrid, StaggerItem } from '@/components/site/MotionPrimitives';
 import { PageIntro } from '@/components/site/PageIntro';
 import { Chip, Container, Label } from '@/components/site/ui';
 import { INDUSTRIES, PHOTOS, SERVICES, WORK } from '@/lib/site/content';
@@ -54,17 +55,17 @@ export default function IndustriesPage() {
 
       <section className="bg-[#0b0d10] py-16 sm:py-24">
         <Container>
-          <ul className="space-y-6">
+          <StaggerGrid as="ul" className="space-y-6">
             {INDUSTRIES.map((ind, i) => {
               const relatedServices = SERVICES.filter((s) => ind.serviceSlugs.includes(s.slug));
               const matchingWork = WORK.filter((w) => w.industry === ind.name);
               return (
-                <li
+                <StaggerItem
+                  as="li"
                   key={ind.slug}
-                  id={ind.slug}
-                  className="scroll-mt-28 overflow-hidden rounded-2xl border border-white/14 bg-[#13161b] lg:grid lg:grid-cols-[1.35fr_0.9fr]"
+                  className="overflow-hidden rounded-2xl border border-white/14 bg-[#13161b] lg:grid lg:grid-cols-[1.35fr_0.9fr]"
                 >
-                  <div className="flex flex-col p-6 sm:p-8 lg:p-10">
+                  <div id={ind.slug} className="flex scroll-mt-28 flex-col p-6 sm:p-8 lg:p-10">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-2.5">
                         <span className="font-label text-xs text-[#FFD60A]">{String(i + 1).padStart(2, '0')}</span>
@@ -115,10 +116,10 @@ export default function IndustriesPage() {
                   </div>
 
                   <MediaReveal img={ind.photo} variant={i % 2 === 0 ? 'up' : 'side'} className="min-h-[240px] lg:min-h-full" />
-                </li>
+                </StaggerItem>
               );
             })}
-          </ul>
+          </StaggerGrid>
         </Container>
       </section>
 
@@ -135,21 +136,22 @@ export default function IndustriesPage() {
               All {WORK.length} builds →
             </Link>
           </div>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <StaggerGrid className="mt-8 grid gap-4 md:grid-cols-3">
             {WORK.slice(0, 3).map((w) => (
-              <Link
-                key={w.slug}
-                href={`/work/${w.slug}`}
-                className="group rounded-2xl border border-white/14 bg-[#0b0d10] p-6 transition-colors hover:border-[#FFD60A]/65"
-              >
-                <Chip active={w.statusLabel === 'Working build'}>{w.statusLabel}</Chip>
-                <p className="font-display mt-4 text-lg font-semibold text-[#f2f3ee]">{w.title}</p>
-                <p className="mt-2 font-label text-[11px] uppercase tracking-[0.1em] text-[#FFD60A]">
-                  {w.metric} · {w.metricLabel}
-                </p>
-              </Link>
+              <StaggerItem key={w.slug}>
+                <Link
+                  href={`/work/${w.slug}`}
+                  className="group block h-full rounded-2xl border border-white/14 bg-[#0b0d10] p-6 transition-colors hover:border-[#FFD60A]/65"
+                >
+                  <Chip active={w.statusLabel === 'Working build'}>{w.statusLabel}</Chip>
+                  <p className="font-display mt-4 text-lg font-semibold text-[#f2f3ee]">{w.title}</p>
+                  <p className="mt-2 font-label text-[11px] uppercase tracking-[0.1em] text-[#FFD60A]">
+                    {w.metric} · {w.metricLabel}
+                  </p>
+                </Link>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </Container>
       </section>
 

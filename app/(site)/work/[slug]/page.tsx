@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { CtaBand } from '@/components/site/CtaBand';
 import { MediaReveal } from '@/components/site/MediaReveal';
+import { StaggerGrid, StaggerItem } from '@/components/site/MotionPrimitives';
+import { ScrollTimeline } from '@/components/site/SubpageMotion';
 import { Chip, Container, Heading, Label, Odometer, Toast } from '@/components/site/ui';
 import { WORK, getWork } from '@/lib/site/content';
 import { createPageMetadata } from '@/lib/site/metadata';
@@ -120,13 +122,15 @@ export default async function CaseStudy(props: PageProps<'/work/[slug]'>) {
           </div>
 
           <aside className="space-y-5">
-            <dl className="divide-y divide-white/12 rounded-2xl border border-white/14 bg-[#13161b] px-6">
-              {facts.map(([k, v]) => (
-                <div key={k} className="flex items-center justify-between gap-4 py-4 text-sm">
-                  <dt className="font-label text-[11px] uppercase tracking-[0.1em] text-[#9ea39e]">{k}</dt>
-                  <dd className="text-right font-medium text-[#f2f3ee]">{v}</dd>
-                </div>
-              ))}
+            <dl className="rounded-2xl border border-white/14 bg-[#13161b] px-6">
+              <StaggerGrid className="divide-y divide-white/12">
+                {facts.map(([k, v]) => (
+                  <StaggerItem key={k} className="flex items-center justify-between gap-4 py-4 text-sm">
+                    <dt className="font-label text-[11px] uppercase tracking-[0.1em] text-[#9ea39e]">{k}</dt>
+                    <dd className="text-right font-medium text-[#f2f3ee]">{v}</dd>
+                  </StaggerItem>
+                ))}
+              </StaggerGrid>
             </dl>
 
             {w.failsafe ? (
@@ -151,15 +155,17 @@ export default async function CaseStudy(props: PageProps<'/work/[slug]'>) {
               <Toast time={w.timeline[0].time} label={w.timeline[0].label} className="absolute bottom-5 left-5" />
             </MediaReveal>
 
-            <ol className="relative space-y-7 border-l border-white/18 pl-8">
-              {w.timeline.map((step) => (
-                <li key={step.time + step.label} className="relative">
-                  <span aria-hidden className="absolute -left-[37px] top-1.5 size-2.5 rounded-full bg-[#FFD60A] ring-4 ring-[#13161b]" />
-                  <p className="font-label text-[11px] uppercase tracking-[0.1em] text-[#FFD60A]">{step.time}</p>
-                  <p className="mt-1 font-display text-xl font-semibold text-[#f2f3ee]">{step.label}</p>
-                </li>
-              ))}
-            </ol>
+            <ScrollTimeline>
+              <ol className="space-y-7">
+                {w.timeline.map((step) => (
+                  <li key={step.time + step.label} className="relative">
+                    <span aria-hidden className="absolute -left-[37px] top-1.5 size-2.5 rounded-full bg-[#FFD60A] ring-4 ring-[#13161b]" />
+                    <p className="font-label text-[11px] uppercase tracking-[0.1em] text-[#FFD60A]">{step.time}</p>
+                    <p className="mt-1 font-display text-xl font-semibold text-[#f2f3ee]">{step.label}</p>
+                  </li>
+                ))}
+              </ol>
+            </ScrollTimeline>
           </div>
         </Container>
       </section>
@@ -170,18 +176,18 @@ export default async function CaseStudy(props: PageProps<'/work/[slug]'>) {
           <h2 className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-[#f2f3ee]">
             What changes once live.
           </h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-white/14 bg-[#13161b] p-7 sm:p-8">
+          <StaggerGrid className="mt-8 grid gap-4 sm:grid-cols-2">
+            <StaggerItem className="rounded-2xl border border-white/14 bg-[#13161b] p-7 sm:p-8">
               <p className="font-label text-[11px] uppercase tracking-[0.12em] text-[#9ea39e]">Before</p>
               <p className="font-display mt-3 text-4xl font-semibold tracking-[-0.04em] text-[#f2f3ee] sm:text-5xl">{w.before.value}</p>
               <p className="mt-2 text-[#9ea39e]">{w.before.label}</p>
-            </div>
-            <div className="rounded-2xl border border-[#FFD60A]/50 bg-[#13161b] p-7 sm:p-8 shadow-[0_0_40px_rgba(255,214,10,0.06)]">
+            </StaggerItem>
+            <StaggerItem className="rounded-2xl border border-[#FFD60A]/50 bg-[#13161b] p-7 sm:p-8 shadow-[0_0_40px_rgba(255,214,10,0.06)]">
               <p className="font-label text-[11px] uppercase tracking-[0.12em] text-[#FFD60A]">After</p>
               <p className="font-display mt-3 text-4xl font-semibold tracking-[-0.04em] text-[#FFD60A] sm:text-5xl">{w.after.value}</p>
               <p className="mt-2 text-[#f2f3ee]">{w.after.label}</p>
-            </div>
-          </div>
+            </StaggerItem>
+          </StaggerGrid>
 
           <figure className="mt-14 max-w-3xl rounded-2xl border border-white/12 bg-[#13161b] p-7 sm:p-9">
             <p className="font-label text-[11px] uppercase tracking-[0.12em] text-[#FFD60A]">Builder note</p>

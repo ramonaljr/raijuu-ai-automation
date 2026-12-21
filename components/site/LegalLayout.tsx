@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowUpRight, Mail, ShieldCheck } from 'lucide-react';
 import { PageIntro } from '@/components/site/PageIntro';
+import { ScrollSpyNav } from '@/components/site/MotionPrimitives';
 import { Container, cn } from '@/components/site/ui';
 
 export type LegalSection = {
@@ -56,6 +57,11 @@ export function LegalLayout({
   sections: LegalSection[];
 }) {
   const otherDocs = LEGAL_NAV.filter((doc) => doc.slug !== active);
+  const tocItems = sections.map((section) => ({
+    id: section.id,
+    num: section.number,
+    label: section.title,
+  }));
 
   return (
     <div className="bg-[#0b0d10] text-[#f2f3ee]">
@@ -79,23 +85,7 @@ export function LegalLayout({
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FFD60A]">
                 On this page
               </p>
-              <nav aria-label="Document sections" className="mt-4">
-                <ol className="space-y-1">
-                  {sections.map((section) => (
-                    <li key={section.id}>
-                      <a
-                        href={`#${section.id}`}
-                        className="group flex items-baseline gap-2.5 rounded-lg px-2 py-1.5 text-[13.5px] leading-snug text-[#9ea39e] transition-colors hover:bg-[#f2f3ee]/[0.06] hover:text-[#f2f3ee]"
-                      >
-                        <span className="font-mono text-[11px] text-[#FFD60A]/80 transition-colors group-hover:text-[#FFD60A]">
-                          {section.number}
-                        </span>
-                        <span>{section.title}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
+              <ScrollSpyNav items={tocItems} variant="list" className="mt-4" />
 
               <div className="mt-6 border-t border-[#f2f3ee]/12 pt-5">
                 <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9ea39e]">

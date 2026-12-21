@@ -1,7 +1,9 @@
 import { Check, ShieldCheck } from 'lucide-react';
 import { CtaBand } from '@/components/site/CtaBand';
+import { StaggerGrid, StaggerItem } from '@/components/site/MotionPrimitives';
 import { PageIntro } from '@/components/site/PageIntro';
 import { ProcessScroll } from '@/components/site/ScrollScenes';
+import { SpotlightCard } from '@/components/site/SubpageMotion';
 import { Container, Label } from '@/components/site/ui';
 import { DELIVERABLES, PHOTOS, SLA_GUARANTEES, WE_DO, YOU_DO } from '@/lib/site/content';
 import { createPageMetadata } from '@/lib/site/metadata';
@@ -54,8 +56,8 @@ export default function ProcessPage() {
           <h2 className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-[#f2f3ee]">
             What you do vs what we do.
           </h2>
-          <div className="mt-8 grid overflow-hidden rounded-2xl border border-white/14 bg-[#13161b] md:grid-cols-2">
-            <div className="p-7 sm:p-8">
+          <StaggerGrid className="mt-8 grid overflow-hidden rounded-2xl border border-white/14 bg-[#13161b] md:grid-cols-2">
+            <StaggerItem className="p-7 sm:p-8">
               <p className="font-label inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[#9ea39e]">
                 <span aria-hidden className="size-1.5 rounded-full bg-[#9ea39e]" /> You do
               </p>
@@ -67,8 +69,8 @@ export default function ProcessPage() {
                   </li>
                 ))}
               </ol>
-            </div>
-            <div className="border-t border-white/14 bg-[#0b0d10]/55 p-7 sm:p-8 md:border-l md:border-t-0">
+            </StaggerItem>
+            <StaggerItem className="border-t border-white/14 bg-[#0b0d10]/55 p-7 sm:p-8 md:border-l md:border-t-0">
               <p className="font-label inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[#FFD60A]">
                 <span aria-hidden className="size-1.5 rounded-full bg-[#FFD60A]" /> We do
               </p>
@@ -80,8 +82,8 @@ export default function ProcessPage() {
                   </li>
                 ))}
               </ul>
-            </div>
-          </div>
+            </StaggerItem>
+          </StaggerGrid>
         </Container>
       </section>
 
@@ -91,15 +93,17 @@ export default function ProcessPage() {
           <h2 className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-[#f2f3ee]">
             What ships in week two.
           </h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerGrid className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {DELIVERABLES.map((d) => (
-              <div key={d.title} className="rounded-2xl border border-white/14 bg-[#0b0d10] p-6">
-                <p className="font-label text-[11px] uppercase tracking-[0.12em] text-[#FFD60A]">{d.kind}</p>
-                <p className="font-display mt-3 text-xl font-semibold text-[#f2f3ee]">{d.title}</p>
-                <p className="mt-2 text-sm leading-relaxed text-[#9ea39e]">{d.text}</p>
-              </div>
+              <StaggerItem key={d.title}>
+                <SpotlightCard className="h-full rounded-2xl border border-white/14 bg-[#0b0d10] p-6">
+                  <p className="font-label text-[11px] uppercase tracking-[0.12em] text-[#FFD60A]">{d.kind}</p>
+                  <p className="font-display mt-3 text-xl font-semibold text-[#f2f3ee]">{d.title}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#9ea39e]">{d.text}</p>
+                </SpotlightCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </Container>
       </section>
 
@@ -109,18 +113,20 @@ export default function ProcessPage() {
           <h2 className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-[#f2f3ee]">
             How we protect every build.
           </h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
+          <StaggerGrid className="mt-8 grid gap-5 md:grid-cols-3">
             {SLA_GUARANTEES.map((g) => (
-              <article key={g.num} className="rounded-2xl border border-white/14 bg-[#13161b] p-7">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-label text-xs text-[#FFD60A]">{g.num}</span>
-                  <ShieldCheck className="size-4 text-[#FFD60A]" aria-hidden />
-                </div>
-                <h3 className="font-display mt-4 text-2xl font-semibold tracking-[-0.025em] text-[#f2f3ee]">{g.title}</h3>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-[#9ea39e]">{g.text}</p>
-              </article>
+              <StaggerItem as="article" key={g.num}>
+                <SpotlightCard className="h-full rounded-2xl border border-white/14 bg-[#13161b] p-7">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-label text-xs text-[#FFD60A]">{g.num}</span>
+                    <ShieldCheck className="size-4 text-[#FFD60A]" aria-hidden />
+                  </div>
+                  <h3 className="font-display mt-4 text-2xl font-semibold tracking-[-0.025em] text-[#f2f3ee]">{g.title}</h3>
+                  <p className="mt-2.5 text-[15px] leading-relaxed text-[#9ea39e]">{g.text}</p>
+                </SpotlightCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </Container>
       </section>
 

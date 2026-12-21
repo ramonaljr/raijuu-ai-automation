@@ -1,18 +1,10 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Img } from '@/lib/site/content';
+import { useHydratedReducedMotion } from '@/lib/site/motion';
 import { cn } from './ui';
-
-const RM_QUERY = '(prefers-reduced-motion: reduce)';
-const subscribeRM = (cb: () => void) => {
-  const m = window.matchMedia(RM_QUERY);
-  m.addEventListener('change', cb);
-  return () => m.removeEventListener('change', cb);
-};
-const getRM = () => window.matchMedia(RM_QUERY).matches;
-const getServerRM = () => false;
 
 type RevealVariant = 'up' | 'center' | 'side' | 'diag';
 
@@ -50,7 +42,7 @@ export function MediaReveal({
   children?: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduced = useSyncExternalStore(subscribeRM, getRM, getServerRM);
+  const reduced = useHydratedReducedMotion();
   const [shown, setShown] = useState(Boolean(preload));
 
   useEffect(() => {

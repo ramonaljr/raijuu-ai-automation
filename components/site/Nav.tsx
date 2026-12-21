@@ -3,9 +3,10 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { NAV } from '@/lib/site/content';
+import { useHydratedReducedMotion } from '@/lib/site/motion';
 import { Btn, cn } from './ui';
 
 export function Wordmark({ className, hoverSwell = false }: { className?: string; hoverSwell?: boolean }) {
@@ -36,7 +37,7 @@ const MOBILE_EXTRA = [
 
 export function Nav() {
   const pathname = usePathname();
-  const reduced = useReducedMotion();
+  const reduced = useHydratedReducedMotion();
   const { scrollY } = useScroll();
   const lastY = useRef(0);
 

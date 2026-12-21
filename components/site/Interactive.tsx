@@ -6,7 +6,6 @@ import {
   useEffect,
   useRef,
   useState,
-  useSyncExternalStore,
   type CSSProperties,
   type ReactNode,
 } from 'react';
@@ -18,6 +17,7 @@ import {
   useScroll,
   useSpring,
   useTransform,
+  useVelocity,
   type MotionValue,
 } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Minus, Plus } from 'lucide-react';
@@ -29,16 +29,9 @@ import {
   WORK,
   type Img,
 } from '@/lib/site/content';
+import { EASE_OUT, SPRINGS, useHydratedReducedMotion } from '@/lib/site/motion';
+import { MagneticWrap } from './MotionPrimitives';
 import { Btn, Chip, Container, Odometer, Toast, cn } from './ui';
-
-const RM_QUERY = '(prefers-reduced-motion: reduce)';
-const subscribeRM = (cb: () => void) => {
-  const m = window.matchMedia(RM_QUERY);
-  m.addEventListener('change', cb);
-  return () => m.removeEventListener('change', cb);
-};
-const useHydratedReducedMotion = () =>
-  useSyncExternalStore(subscribeRM, () => window.matchMedia(RM_QUERY).matches, () => false);
 
 /* ───────── Services: full-bleed cross-fading obsidian rows ───────── */
 
@@ -54,11 +47,11 @@ export function ServicesRows() {
         <AnimatePresence mode="sync">
           <motion.div
             key={activeService.slug}
-            initial={reduced ? { opacity: 0.35 } : { opacity: 0, scale: 1.08 }}
+            initial={reduced ? { opacity: 0.35 } : { opacity: 0, scale: 1.07 }}
             animate={{ opacity: 0.38, scale: 1 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 1.02 }}
-            transition={{ duration: reduced ? 0.15 : 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute inset-0"
+            transition={reduced ? { duration: 0.15 } : { duration: 0.7, ease: EASE_OUT }}
+            className="absolute inset-0 will-change-transform"
           >
             <Image
               src={activeService.photo.src}
@@ -73,15 +66,11 @@ export function ServicesRows() {
         <div className="absolute inset-0 bg-gradient-to-b from-[#0b0d10]/70 via-transparent to-[#0b0d10]/80" />
       </div>
 
-      <ul data-reveal="stagger" className="relative z-10 divide-y divide-[#f2f3ee]/14">
+      <ul className="relative z-10 divide-y divide-[#f2f3ee]/14">
         {SERVICES.map((s, i) => {
           const isOpen = open === i;
           return (
-            <li
-              key={s.slug}
-              onMouseEnter={() => setOpen(i)}
-              className="relative"
-            >
+            <li key={s.slug} onMouseEnter={() => setOpen(i)} className="relative">
               <Link
                 href={`/services/${s.slug}`}
                 onFocus={() => setOpen(i)}
@@ -91,12 +80,19 @@ export function ServicesRows() {
                 )}
               >
                 <div className="relative z-10 min-w-0 pr-14">
-                  <p
+                  <motion.p
+                    animate={
+                      reduced
+                        ? undefined
+                        : {
+                            scale: isOpen ? 1 : 0.95,
+                            opacity: isOpen ? 1 : 0.52,
+                          }
+                    }
+                    transition={reduced ? { duration: 0 } : SPRINGS.card}
                     className={cn(
-                      'font-display flex origin-left items-baseline gap-4 text-[clamp(1.9rem,4vw,3.3rem)] font-semibold leading-[1.02] tracking-[-0.04em] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:gap-6',
-                      isOpen
-                        ? 'scale-100 text-[#f2f3ee]'
-                        : 'scale-[0.95] text-[#f2f3ee]/50 group-hover:text-[#f2f3ee]/85',
+                      'font-display flex origin-left items-baseline gap-4 text-[clamp(1.9rem,4vw,3.3rem)] font-semibold leading-[1.02] tracking-[-0.04em] sm:gap-6',
+                      isOpen ? 'text-[#f2f3ee]' : 'text-[#f2f3ee]/85 group-hover:text-[#f2f3ee]',
                     )}
                   >
                     <span
@@ -108,51 +104,65 @@ export function ServicesRows() {
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <span className="truncate">{s.name}</span>
-                  </p>
+                  </motion.p>
 
-                  <div
-                    className={cn(
-                      'grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
-                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
-                    )}
-                  >
-                    <div className="overflow-hidden pl-9 sm:pl-12">
-                      <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-[#f2f3ee]/80">
-                        {s.short}
-                      </p>
-                      <div className="mt-5 flex flex-wrap items-center gap-2">
-                        {s.tags.map((t) => (
-                          <Chip key={t}>{t}</Chip>
-                        ))}
-                        <span className="font-label ml-2 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.1em] text-volt">
-                          Explore service
-                          <ArrowRight className="size-3.5" />
-                        </span>
-                      </div>
-                    </div>
-                  </div>
+                  <AnimatePresence initial={false}>
+                    {isOpen ? (
+                      <motion.div
+                        key="body"
+                        initial={reduced ? { opacity: 1, height: 'auto' } : { opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={reduced ? { opacity: 0, height: 0 } : { opacity: 0, height: 0 }}
+                        transition={reduced ? { duration: 0 } : SPRINGS.card}
+                        className="overflow-hidden"
+                      >
+                        <div className="pl-9 sm:pl-12">
+                          <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-[#f2f3ee]/80">
+                            {s.short}
+                          </p>
+                          <div className="mt-5 flex flex-wrap items-center gap-2">
+                            {s.tags.map((t) => (
+                              <Chip key={t}>{t}</Chip>
+                            ))}
+                            <span className="font-label ml-2 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.1em] text-volt">
+                              Explore service
+                              <ArrowRight className="size-3.5" />
+                            </span>
+                          </div>
+                        </div>
+                      </motion.div>
+                    ) : null}
+                  </AnimatePresence>
                 </div>
 
-                <div
-                  className={cn(
-                    'relative hidden items-end justify-end pr-16 transition-all duration-500 lg:flex',
-                    isOpen ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0',
-                  )}
+                <motion.div
+                  animate={
+                    reduced
+                      ? undefined
+                      : {
+                          opacity: isOpen ? 1 : 0,
+                          y: isOpen ? 0 : 8,
+                        }
+                  }
+                  transition={reduced ? { duration: 0 } : SPRINGS.card}
+                  className="relative hidden items-end justify-end pr-16 lg:flex"
                 >
                   <Toast time={s.toast.time} label={s.toast.label} />
-                </div>
+                </motion.div>
 
-                <span
+                <motion.span
                   aria-hidden
+                  animate={reduced ? undefined : { rotate: isOpen ? 45 : -45 }}
+                  transition={reduced ? { duration: 0 } : SPRINGS.card}
                   className={cn(
-                    'absolute right-5 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:right-8 lg:right-10',
+                    'absolute right-5 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border transition-colors duration-300 sm:right-8 lg:right-10',
                     isOpen
-                      ? 'rotate-90 border-volt bg-volt text-[#0b0d10]'
-                      : 'rotate-0 border-[#f2f3ee]/24 bg-[#13161b]/80 text-[#f2f3ee]',
+                      ? 'border-volt bg-volt text-[#0b0d10]'
+                      : 'border-[#f2f3ee]/24 bg-[#13161b]/80 text-[#f2f3ee]',
                   )}
                 >
-                  <ArrowUpRight className="size-4.5" strokeWidth={2.2} />
-                </span>
+                  <ArrowRight className="size-4.5" strokeWidth={2.2} />
+                </motion.span>
               </Link>
             </li>
           );
@@ -162,7 +172,7 @@ export function ServicesRows() {
   );
 }
 
-/* ───────── IndustriesIndex: giant display rows + spring-tracked photo preview ───────── */
+/* ───────── IndustriesIndex: giant display rows + velocity-tilted preview ───────── */
 
 export function IndustriesIndex() {
   const [hovered, setHovered] = useState<number | null>(null);
@@ -173,6 +183,11 @@ export function IndustriesIndex() {
   const mouseY = useMotionValue(0);
   const springX = useSpring(mouseX, { stiffness: 260, damping: 28, mass: 0.45 });
   const springY = useSpring(mouseY, { stiffness: 260, damping: 28, mass: 0.45 });
+
+  // Velocity-driven subtle tilt (±5deg) as the pointer sweeps across rows
+  const velX = useVelocity(springX);
+  const rawRotate = useTransform(velX, [-900, 900], [-5, 5]);
+  const smoothRotate = useSpring(rawRotate, { stiffness: 180, damping: 20 });
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (reduced || e.pointerType !== 'mouse') return;
@@ -197,7 +212,7 @@ export function IndustriesIndex() {
       onPointerLeave={() => setHovered(null)}
       className="relative mt-12 border-t border-[#f2f3ee]/14"
     >
-      <ul data-reveal="stagger" className="divide-y divide-[#f2f3ee]/14">
+      <ul className="divide-y divide-[#f2f3ee]/14">
         {items.map((ind, i) => {
           const isHovered = hovered === i;
           const isDimmed = hovered !== null && hovered !== i;
@@ -225,14 +240,17 @@ export function IndustriesIndex() {
                   {String(i + 1).padStart(2, '0')}
                 </span>
 
-                <span
-                  className={cn(
-                    'font-display flex-1 text-[clamp(2.4rem,5.8vw,5.6rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-[#f2f3ee] transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)]',
-                    isHovered && !reduced ? 'translate-x-[18px]' : 'translate-x-0',
-                  )}
+                <motion.span
+                  animate={
+                    reduced
+                      ? undefined
+                      : { x: isHovered ? 18 : 0 }
+                  }
+                  transition={reduced ? { duration: 0 } : SPRINGS.snappy}
+                  className="font-display flex-1 text-[clamp(2.4rem,5.8vw,5.6rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-[#f2f3ee]"
                 >
                   {ind.name}
-                </span>
+                </motion.span>
 
                 <div className="flex items-center justify-between gap-4 sm:justify-end">
                   <span className="font-label text-[11px] uppercase tracking-[0.1em] text-[#9ea39e] sm:text-right">
@@ -256,30 +274,42 @@ export function IndustriesIndex() {
         })}
       </ul>
 
-      {/* Pointer-tracking floating photo preview (desktop mouse only, pure MotionValues) */}
+      {/* Pointer-tracking velocity-tilted floating preview (desktop mouse only) */}
       {!reduced ? (
         <motion.div
           aria-hidden
-          style={{ x: springX, y: springY }}
-          className="pointer-events-none absolute left-0 top-0 z-30 hidden w-[300px] overflow-hidden rounded-2xl border border-[#f2f3ee]/18 bg-[#13161b] shadow-[0_32px_70px_-16px_rgba(0,0,0,0.8)] lg:block"
+          style={{ x: springX, y: springY, rotate: smoothRotate }}
+          className="pointer-events-none absolute left-0 top-0 z-30 hidden w-[300px] overflow-hidden rounded-2xl border border-[#f2f3ee]/18 bg-[#13161b] shadow-[0_32px_70px_-16px_rgba(0,0,0,0.8)] will-change-transform lg:block"
           initial={false}
           animate={{
             opacity: activeInd ? 1 : 0,
             scale: activeInd ? 1 : 0.9,
           }}
-          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          transition={SPRINGS.snappy}
         >
-          {activeInd ? (
-            <div className="relative aspect-[4/3] w-full">
-              <Image
-                key={activeInd.slug}
-                src={activeInd.photo.src}
-                alt=""
-                fill
-                sizes="300px"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d10]/85 via-[#0b0d10]/15 to-transparent" />
+          <div className="relative aspect-[4/3] w-full overflow-hidden">
+            <AnimatePresence mode="sync">
+              {activeInd ? (
+                <motion.div
+                  key={activeInd.slug}
+                  initial={{ opacity: 0, scale: 1.06 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 1.02 }}
+                  transition={{ duration: 0.28, ease: EASE_OUT }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={activeInd.photo.src}
+                    alt=""
+                    fill
+                    sizes="300px"
+                    className="object-cover"
+                  />
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0d10]/88 via-[#0b0d10]/15 to-transparent" />
+            {activeInd ? (
               <div className="absolute inset-x-3 bottom-3 rounded-lg border border-[#f2f3ee]/16 bg-[#13161b]/82 px-3 py-2 backdrop-blur-md">
                 <p className="font-label text-[10px] uppercase tracking-[0.1em] text-volt">
                   Typical systems
@@ -288,24 +318,39 @@ export function IndustriesIndex() {
                   {typicalText}
                 </p>
               </div>
-            </div>
-          ) : null}
+            ) : null}
+          </div>
         </motion.div>
       ) : null}
     </div>
   );
 }
 
-/* ───────── ResultsDeck: sticky stacking pile powered by framer-motion useScroll ───────── */
+/* ───────── ResultsDeck: sticky stacking pile with smooth spring scroll & image zoom ───────── */
 
 const TILT = [-2.1, 1.7, -1.3, 2.2, -1.6, 1.3];
 
-function ResultCard({ w, i, total }: { w: (typeof WORK)[number]; i: number; total: number }) {
+function ResultCard({
+  w,
+  i,
+  total,
+  imgScale,
+}: {
+  w: (typeof WORK)[number];
+  i: number;
+  total: number;
+  imgScale?: MotionValue<number>;
+}) {
   const statusLabel = (w as (typeof WORK)[number] & { statusLabel?: string }).statusLabel ?? 'Blueprint';
   return (
     <>
       <div className="relative h-[46%] shrink-0 overflow-hidden rounded-xl border border-[#f2f3ee]/10 bg-[#0b0d10]">
-        <Image src={w.photo.src} alt={w.photo.alt} fill sizes="440px" className="object-cover" />
+        <motion.div
+          style={imgScale ? { scale: imgScale } : undefined}
+          className="relative size-full will-change-transform"
+        >
+          <Image src={w.photo.src} alt={w.photo.alt} fill sizes="440px" className="object-cover" />
+        </motion.div>
         <Chip className="absolute right-3 top-3 border-[#f2f3ee]/20 bg-[#0b0d10]/80 text-[#f2f3ee] backdrop-blur-md">
           {statusLabel}
         </Chip>
@@ -374,6 +419,13 @@ function ResultDeckCard({
     return 1 - under * 0.042;
   });
 
+  const imgScale = useTransform(progress, (p) => {
+    const pos = p * denom;
+    const raw = Math.min(1, Math.max(0, pos - i + 1));
+    const under = Math.min(2, Math.max(0, pos - i));
+    return 1 + (1 - raw) * 0.08 + under * 0.03;
+  });
+
   const contentOpacity = useTransform(progress, (p) => {
     const pos = p * denom;
     const under = Math.min(2, Math.max(0, pos - i));
@@ -386,7 +438,7 @@ function ResultDeckCard({
       className="absolute inset-0 flex flex-col rounded-2xl border border-[#f2f3ee]/16 bg-[#13161b] p-4 shadow-[0_28px_64px_-20px_rgba(0,0,0,0.72)] will-change-transform"
     >
       <motion.div style={{ opacity: contentOpacity }} className="flex h-full flex-col">
-        <ResultCard w={w} i={i} total={total} />
+        <ResultCard w={w} i={i} total={total} imgScale={imgScale} />
       </motion.div>
     </motion.article>
   );
@@ -421,8 +473,9 @@ export function ResultsDeck({ intro }: { intro: ReactNode }) {
     target: wrap,
     offset: ['start start', 'end end'],
   });
+  const smoothProgress = useSpring(scrollYProgress, SPRINGS.scroll);
 
-  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+  useMotionValueEvent(smoothProgress, 'change', (latest) => {
     const clamped = Math.min(1, Math.max(0, latest));
     const idx = Math.min(n, Math.round(clamped * (n - 1)) + 1);
     setActiveIdx((prev) => (prev === idx ? prev : idx));
@@ -470,7 +523,7 @@ export function ResultsDeck({ intro }: { intro: ReactNode }) {
                   w={w}
                   i={i}
                   total={n}
-                  progress={scrollYProgress}
+                  progress={smoothProgress}
                 />
               ))}
             </div>
@@ -482,7 +535,7 @@ export function ResultsDeck({ intro }: { intro: ReactNode }) {
   );
 }
 
-/* ───────── LiveLog: obsidian glass overnight feed ───────── */
+/* ───────── LiveLog: AnimatePresence + layout spring row slide & crossfade ───────── */
 
 const LOG_MS = 3000;
 const LOG_ROWS = 6;
@@ -566,94 +619,104 @@ export function LiveLog() {
       </div>
 
       <div
-        className="overflow-hidden px-3 pt-2"
+        className="relative overflow-hidden px-3 pt-2"
         aria-live="off"
         style={{ height: LOG_ROWS * LOG_ROW_H + 8 }}
       >
-        <ul
-          key={step}
-          className={cn(!reduced && 'log-shift')}
-          style={{ '--row': `${LOG_ROW_H}px` } as CSSProperties}
-        >
-          {Array.from({ length: LOG_ROWS }, (_, k) => first + k).map((n, k) => {
-            const row = logAt(n);
-            const on = n === activeStep;
-            return (
-              <li
-                key={n}
-                className={cn(k === LOG_ROWS - 1 && !reduced && 'log-row')}
-                style={{ height: LOG_ROW_H }}
-              >
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPaused(true);
-                    setPick(n);
-                  }}
-                  className="flex size-full cursor-pointer items-center gap-4 rounded-lg px-3 text-left transition-colors hover:bg-[#f2f3ee]/[0.05] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-volt"
+        <ul className="flex flex-col">
+          <AnimatePresence initial={false} mode="popLayout">
+            {Array.from({ length: LOG_ROWS }, (_, k) => first + k).map((n) => {
+              const row = logAt(n);
+              const on = n === activeStep;
+              return (
+                <motion.li
+                  key={n}
+                  layout={!reduced}
+                  initial={reduced ? { opacity: 1 } : { opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduced ? { opacity: 0 } : { opacity: 0, y: -18 }}
+                  transition={reduced ? { duration: 0 } : SPRINGS.snappy}
+                  style={{ height: LOG_ROW_H }}
                 >
-                  <span
-                    aria-hidden
-                    className={cn(
-                      'size-2 shrink-0 rounded-full transition-colors',
-                      on
-                        ? 'bg-volt shadow-[0_0_0_5px_rgba(255,214,10,0.2)]'
-                        : 'bg-[#f2f3ee]/40',
-                    )}
-                  />
-                  <span className="font-label text-[12px] font-medium text-volt/90">
-                    {row.time}
-                  </span>
-                  <span
-                    className={cn(
-                      'min-w-0 flex-1 truncate text-[15px] font-medium',
-                      on ? 'text-volt' : 'text-[#f2f3ee]/90',
-                    )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPaused(true);
+                      setPick(n);
+                    }}
+                    className="flex size-full cursor-pointer items-center gap-4 rounded-lg px-3 text-left transition-colors hover:bg-[#f2f3ee]/[0.05] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-volt"
                   >
-                    {row.text}
-                  </span>
-                  <span
-                    className={cn(
-                      'font-label hidden text-[11px] uppercase tracking-[0.1em] sm:block',
-                      on ? 'text-volt' : 'text-[#9ea39e]',
-                    )}
-                  >
-                    {row.tag}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
+                    <span
+                      aria-hidden
+                      className={cn(
+                        'size-2 shrink-0 rounded-full transition-colors',
+                        on
+                          ? 'bg-volt shadow-[0_0_0_5px_rgba(255,214,10,0.2)]'
+                          : 'bg-[#f2f3ee]/40',
+                      )}
+                    />
+                    <span className="font-label text-[12px] font-medium text-volt/90">
+                      {row.time}
+                    </span>
+                    <span
+                      className={cn(
+                        'min-w-0 flex-1 truncate text-[15px] font-medium',
+                        on ? 'text-volt' : 'text-[#f2f3ee]/90',
+                      )}
+                    >
+                      {row.text}
+                    </span>
+                    <span
+                      className={cn(
+                        'font-label hidden text-[11px] uppercase tracking-[0.1em] sm:block',
+                        on ? 'text-volt' : 'text-[#9ea39e]',
+                      )}
+                    >
+                      {row.tag}
+                    </span>
+                  </button>
+                </motion.li>
+              );
+            })}
+          </AnimatePresence>
         </ul>
       </div>
 
-      <div
-        key={activeStep}
-        className="log-row mx-3 mt-1 flex items-center gap-4 rounded-xl border border-volt/45 bg-volt/[0.06] p-4"
-      >
-        <span
-          aria-hidden
-          className="size-2.5 shrink-0 rounded-full bg-volt shadow-[0_0_0_5px_rgba(255,214,10,0.2)]"
-        />
-        <div className="min-w-0 flex-1">
-          <p className="font-label text-[11px] uppercase tracking-[0.12em] text-[#9ea39e]">
-            <span className="mr-2 text-volt">{active.time}</span>{' '}Workflow
-          </p>
-          <p className="mt-1 text-[21px] font-semibold tracking-[-0.02em] text-[#f2f3ee]">
-            {active.workflow}
-          </p>
-          <p className="font-label mt-1 text-[10.5px] uppercase tracking-[0.12em] text-[#9ea39e]">
-            Result
-          </p>
-          <p className="text-[14px] leading-snug text-[#f2f3ee]/85">{active.result}</p>
-        </div>
-        <Link
-          href="/services/automation"
-          aria-label={`How ${active.workflow.toLowerCase()} works`}
-          className="grid size-10 shrink-0 place-items-center rounded-full bg-volt text-[#0b0d10] transition-transform hover:scale-105"
-        >
-          <ArrowUpRight className="size-4" strokeWidth={2.2} />
-        </Link>
+      <div className="mx-3 mt-1 overflow-hidden rounded-xl border border-volt/45 bg-volt/[0.06]">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeStep}
+            initial={reduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduced ? { opacity: 1 } : { opacity: 0, y: -8 }}
+            transition={reduced ? { duration: 0 } : { duration: 0.24, ease: EASE_OUT }}
+            className="flex items-center gap-4 p-4"
+          >
+            <span
+              aria-hidden
+              className="size-2.5 shrink-0 rounded-full bg-volt shadow-[0_0_0_5px_rgba(255,214,10,0.2)]"
+            />
+            <div className="min-w-0 flex-1">
+              <p className="font-label text-[11px] uppercase tracking-[0.12em] text-[#9ea39e]">
+                <span className="mr-2 text-volt">{active.time}</span>Workflow
+              </p>
+              <p className="mt-1 text-[21px] font-semibold tracking-[-0.02em] text-[#f2f3ee]">
+                {active.workflow}
+              </p>
+              <p className="font-label mt-1 text-[10.5px] uppercase tracking-[0.12em] text-[#9ea39e]">
+                Result
+              </p>
+              <p className="text-[14px] leading-snug text-[#f2f3ee]/85">{active.result}</p>
+            </div>
+            <Link
+              href="/services/automation"
+              aria-label={`How ${active.workflow.toLowerCase()} works`}
+              className="grid size-10 shrink-0 place-items-center rounded-full bg-volt text-[#0b0d10] transition-transform hover:scale-105"
+            >
+              <ArrowUpRight className="size-4" strokeWidth={2.2} />
+            </Link>
+          </motion.div>
+        </AnimatePresence>
       </div>
 
       <div className="flex items-center justify-between gap-4 px-3 pb-4 pt-3">
@@ -701,7 +764,7 @@ export function LiveLog() {
 const QUOTE_MS = 7000;
 
 export function Testimonials() {
-  const [i, setI] = useState(0);
+  const [[i, dir], setSlide] = useState<[number, number]>([0, 1]);
   const [paused, setPaused] = useState(false);
   const [userDriven, setUserDriven] = useState(false);
   const reduced = useHydratedReducedMotion();
@@ -710,13 +773,17 @@ export function Testimonials() {
 
   const pick = (next: number) => {
     setUserDriven(true);
-    setI((next + total) % total);
+    const target = ((next % total) + total) % total;
+    const nextDir = next > i ? 1 : next < i ? -1 : 1;
+    setSlide([target, nextDir]);
   };
 
   const auto = !reduced && !paused;
   useEffect(() => {
     if (!auto) return;
-    const id = window.setTimeout(() => setI((v) => (v + 1) % total), QUOTE_MS);
+    const id = window.setTimeout(() => {
+      setSlide(([prev]) => [(prev + 1) % total, 1]);
+    }, QUOTE_MS);
     return () => window.clearTimeout(id);
   }, [auto, i, total]);
 
@@ -731,27 +798,35 @@ export function Testimonials() {
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
     >
-      {/* Vertical portrait curtain wipe */}
+      {/* Direction-aware vertical portrait curtain wipe */}
       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#0b0d10] sm:aspect-[4/3] lg:aspect-[4/5]">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" custom={dir}>
           <motion.div
             key={t.photo.src + i}
-            initial={
-              reduced
-                ? { opacity: 0 }
-                : { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.06 }
-            }
-            animate={
-              reduced
+            custom={dir}
+            variants={{
+              enter: (d: number) =>
+                reduced
+                  ? { opacity: 0 }
+                  : {
+                      clipPath: d >= 0 ? 'inset(100% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)',
+                      scale: 1.06,
+                    },
+              center: reduced
                 ? { opacity: 1 }
-                : { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 }
-            }
-            exit={
-              reduced
-                ? { opacity: 0 }
-                : { clipPath: 'inset(0% 0% 100% 0%)', scale: 1.02 }
-            }
-            transition={{ duration: reduced ? 0.15 : 0.65, ease: [0.16, 1, 0.3, 1] }}
+                : { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 },
+              exit: (d: number) =>
+                reduced
+                  ? { opacity: 0 }
+                  : {
+                      clipPath: d >= 0 ? 'inset(0% 0% 100% 0%)' : 'inset(100% 0% 0% 0%)',
+                      scale: 1.02,
+                    },
+            }}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ duration: reduced ? 0.15 : 0.62, ease: EASE_OUT }}
             className="absolute inset-0"
           >
             <Image
@@ -788,13 +863,21 @@ export function Testimonials() {
           </span>
         </div>
 
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" custom={dir}>
           <motion.div
             key={i}
-            initial={reduced ? { opacity: 0 } : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
-            transition={{ duration: reduced ? 0.15 : 0.45, ease: [0.16, 1, 0.3, 1] }}
+            custom={dir}
+            variants={{
+              enter: (d: number) =>
+                reduced ? { opacity: 0 } : { opacity: 0, y: d >= 0 ? 16 : -16 },
+              center: { opacity: 1, y: 0 },
+              exit: (d: number) =>
+                reduced ? { opacity: 0 } : { opacity: 0, y: d >= 0 ? -12 : 12 },
+            }}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ duration: reduced ? 0.15 : 0.42, ease: EASE_OUT }}
           >
             <blockquote className="font-display mt-6 text-[clamp(1.6rem,3vw,2.55rem)] font-semibold leading-[1.14] tracking-[-0.035em] text-[#0b0d10]">
               &ldquo;{t.quote}&rdquo;
@@ -814,7 +897,12 @@ export function Testimonials() {
             <span
               key={i}
               className="timer-fill absolute inset-0 bg-volt"
-              style={{ '--dur': `${QUOTE_MS}ms` } as CSSProperties}
+              style={
+                {
+                  '--dur': `${QUOTE_MS}ms`,
+                  transformOrigin: dir >= 0 ? 'left' : 'right',
+                } as CSSProperties
+              }
             />
           ) : (
             <span
@@ -868,10 +956,11 @@ export function Testimonials() {
   );
 }
 
-/* ───────── FAQ: sticky left column with counter, moody desk photo & Ask us CTA ───────── */
+/* ───────── FAQ: AnimatePresence accordion + vertical rolling counter ───────── */
 
 export function Faq({ items, photo }: { items: { q: string; a: string }[]; photo?: Img }) {
   const [open, setOpen] = useState<number | null>(0);
+  const reduced = useHydratedReducedMotion();
   const shown = (open ?? 0) + 1;
 
   return (
@@ -887,9 +976,20 @@ export function Faq({ items, photo }: { items: { q: string; a: string }[]; photo
               className="object-cover opacity-70"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d10] via-[#0b0d10]/35 to-transparent" />
-            <p className="font-display absolute bottom-12 left-6 text-[7rem] font-semibold leading-none tracking-[-0.06em] text-[#f2f3ee]">
-              {String(shown).padStart(2, '0')}
-            </p>
+            <div className="absolute bottom-12 left-6 h-[7rem] overflow-hidden">
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.p
+                  key={shown}
+                  initial={reduced ? { opacity: 1 } : { y: '100%', opacity: 0 }}
+                  animate={{ y: '0%', opacity: 1 }}
+                  exit={reduced ? { opacity: 0 } : { y: '-100%', opacity: 0 }}
+                  transition={reduced ? { duration: 0 } : SPRINGS.snappy}
+                  className="font-display text-[7rem] font-semibold leading-none tracking-[-0.06em] text-[#f2f3ee]"
+                >
+                  {String(shown).padStart(2, '0')}
+                </motion.p>
+              </AnimatePresence>
+            </div>
             <p className="font-label absolute bottom-6 left-6 text-[11px] uppercase tracking-[0.12em] text-[#9ea39e]">
               {String(shown).padStart(2, '0')} / {String(items.length).padStart(2, '0')} · Question
             </p>
@@ -941,17 +1041,23 @@ export function Faq({ items, photo }: { items: { q: string; a: string }[]; photo
                   </span>
                 </button>
               </h3>
-              <div
-                id={id}
-                className={cn(
-                  'grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]',
-                  isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
-                )}
-              >
-                <p className="overflow-hidden pl-11 pr-12 text-[15.5px] leading-relaxed text-[#9ea39e]">
-                  <span className="block pb-6">{item.a}</span>
-                </p>
-              </div>
+              <AnimatePresence initial={false}>
+                {isOpen ? (
+                  <motion.div
+                    id={id}
+                    key={id}
+                    initial={reduced ? { height: 'auto', opacity: 1 } : { height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={reduced ? { height: 0, opacity: 0 } : { height: 0, opacity: 0 }}
+                    transition={reduced ? { duration: 0 } : SPRINGS.snappy}
+                    className="overflow-hidden"
+                  >
+                    <p className="pb-6 pl-11 pr-12 text-[15.5px] leading-relaxed text-[#9ea39e]">
+                      {item.a}
+                    </p>
+                  </motion.div>
+                ) : null}
+              </AnimatePresence>
             </li>
           );
         })}
@@ -969,7 +1075,7 @@ export function Faq({ items, photo }: { items: { q: string; a: string }[]; photo
   );
 }
 
-/* ───────── ChoiceRow: shared obsidian pill selector (BookTeaser & Forms) ───────── */
+/* ───────── ChoiceRow: shared obsidian pill selector with spring feedback ───────── */
 
 export function ChoiceRow({
   label,
@@ -982,6 +1088,7 @@ export function ChoiceRow({
   value: string | null;
   set: (v: string) => void;
 }) {
+  const reduced = useHydratedReducedMotion();
   return (
     <div className="flex flex-wrap items-center gap-2">
       <span className="font-label mr-1 w-full text-[10.5px] uppercase tracking-[0.1em] text-[#9ea39e] sm:w-32">
@@ -990,11 +1097,14 @@ export function ChoiceRow({
       {options.map((o) => {
         const active = value === o;
         return (
-          <button
+          <motion.button
             key={o}
             type="button"
             aria-pressed={active}
             onClick={() => set(o)}
+            whileTap={reduced ? undefined : { scale: 0.94 }}
+            animate={reduced ? undefined : { scale: active ? 1.03 : 1 }}
+            transition={reduced ? { duration: 0 } : SPRINGS.snappy}
             className={cn(
               'cursor-pointer rounded-full border px-3.5 py-1.5 text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt',
               active
@@ -1003,14 +1113,14 @@ export function ChoiceRow({
             )}
           >
             {o}
-          </button>
+          </motion.button>
         );
       })}
     </div>
   );
 }
 
-/* ───────── BookTeaser: full-bleed dusk photo + frosted dark-glass configurator ───────── */
+/* ───────── BookTeaser: frosted dark-glass configurator + MagneticWrap CTA ───────── */
 
 const TEAM_SIZES = ['1-5', '6-20', '21-100', '100+'] as const;
 const FOCUS_OPTIONS = ['AI Automation', 'Web Development', 'Funnels', 'All three'] as const;
@@ -1041,9 +1151,11 @@ export function BookTeaser() {
         <ChoiceRow label="Focus" options={FOCUS_OPTIONS} value={focus} set={setFocus} />
       </div>
 
-      <Btn href={href} variant="volt" className="mt-8 w-full justify-between">
-        Book a 20-minute call
-      </Btn>
+      <MagneticWrap className="mt-8 w-full">
+        <Btn href={href} variant="volt" className="w-full justify-between">
+          Book a 20-minute call
+        </Btn>
+      </MagneticWrap>
       <p className="font-label mt-4 text-[10.5px] uppercase tracking-[0.1em] text-[#9ea39e]">
         No long-term contract · Live in 14 days
       </p>

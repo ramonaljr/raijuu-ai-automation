@@ -3,8 +3,10 @@ import { ArrowUpRight } from 'lucide-react';
 import { CtaBand } from '@/components/site/CtaBand';
 import { Testimonials } from '@/components/site/Interactive';
 import { MediaReveal } from '@/components/site/MediaReveal';
+import { ParallaxFrame, SectionCurtain, StaggerGrid, StaggerItem } from '@/components/site/MotionPrimitives';
 import { PageIntro } from '@/components/site/PageIntro';
 import { SectionEdge } from '@/components/site/SectionEdge';
+import { LightningPath } from '@/components/site/SubpageMotion';
 import { Btn, Container, Label, Odometer, Toast } from '@/components/site/ui';
 import { FOUNDER, PHOTOS, TIMELINE, VALUES } from '@/lib/site/content';
 import { createPageMetadata } from '@/lib/site/metadata';
@@ -65,19 +67,7 @@ export default function AboutPage() {
 
       {/* Why Raijuu lightning manifesto band */}
       <section className="relative overflow-hidden border-b border-white/14 bg-[#13161b] py-20 sm:py-24" aria-label="Why the name Raijuu">
-        <svg
-          aria-hidden
-          viewBox="0 0 1200 220"
-          className="pointer-events-none absolute inset-x-0 top-1/2 h-48 w-full -translate-y-1/2 opacity-40"
-          preserveAspectRatio="none"
-        >
-          <path
-            d="M0 130 L340 130 L395 55 L445 165 L505 32 L560 122 L1200 122"
-            fill="none"
-            stroke="#FFD60A"
-            strokeWidth="1.75"
-          />
-        </svg>
+        <LightningPath className="pointer-events-none absolute inset-x-0 top-1/2 h-48 w-full -translate-y-1/2 opacity-55" />
         <Container className="relative grid gap-10 lg:grid-cols-[1.3fr_0.9fr] lg:items-center">
           <div>
             <Label>Why Raijuu</Label>
@@ -114,9 +104,10 @@ export default function AboutPage() {
           <h2 className="font-display mt-4 text-[clamp(1.9rem,3.4vw,2.8rem)] font-semibold tracking-[-0.035em] text-[#f2f3ee]">
             Built from real workflows.
           </h2>
-          <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <StaggerGrid as="ol" className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {TIMELINE.map((item, i) => (
-              <li
+              <StaggerItem
+                as="li"
                 key={item.year}
                 className="group relative flex flex-col rounded-2xl border border-white/14 bg-[#13161b] p-6 transition-colors hover:border-[#FFD60A]/65"
               >
@@ -128,9 +119,9 @@ export default function AboutPage() {
                 </div>
                 <h3 className="font-display mt-5 text-xl font-semibold text-[#f2f3ee]">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#9ea39e]">{item.text}</p>
-              </li>
+              </StaggerItem>
             ))}
-          </ol>
+          </StaggerGrid>
         </Container>
       </section>
 
@@ -139,7 +130,7 @@ export default function AboutPage() {
         <Container>
           <div className="grid items-center gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
             <div className="relative mx-auto w-full max-w-[440px] overflow-hidden rounded-2xl border border-white/14 bg-[#0b0d10] lg:mx-0">
-              <div className="relative aspect-[4/4.5] w-full overflow-hidden bg-[#13161b]">
+              <ParallaxFrame distance={22} className="aspect-[4/4.5] w-full bg-[#13161b]">
                 <Image
                   src={FOUNDER.photo.src}
                   alt={FOUNDER.photo.alt}
@@ -147,8 +138,8 @@ export default function AboutPage() {
                   sizes="(min-width: 1024px) 440px, 100vw"
                   className="object-cover object-top"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d10]/82 via-transparent to-transparent" />
-              </div>
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0d10]/82 via-transparent to-transparent" />
+              </ParallaxFrame>
               <div className="flex items-center justify-between gap-3 border-t border-white/12 p-5">
                 <div>
                   <p className="font-display text-lg font-semibold text-[#f2f3ee]">{FOUNDER.name}</p>
@@ -178,18 +169,19 @@ export default function AboutPage() {
                 {FOUNDER.bio}
               </p>
 
-              <ul className="mt-8 border-t border-white/14">
+              <StaggerGrid as="ul" className="mt-8 border-t border-white/14">
                 {FOUNDER.highlights.map((item, idx) => (
-                  <li
+                  <StaggerItem
+                    as="li"
                     key={item.label}
                     className="grid gap-1.5 border-b border-white/14 py-4 sm:grid-cols-[44px_180px_1fr] sm:items-baseline"
                   >
                     <span className="font-label text-[11px] text-[#FFD60A]">0{idx + 1}</span>
                     <span className="font-display text-[17px] font-semibold text-[#f2f3ee]">{item.label}</span>
                     <span className="text-[14.5px] leading-relaxed text-[#9ea39e]">{item.detail}</span>
-                  </li>
+                  </StaggerItem>
                 ))}
-              </ul>
+              </StaggerGrid>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Btn href="/book" variant="volt">
@@ -214,15 +206,15 @@ export default function AboutPage() {
       <section className="border-t border-white/14 bg-[#0b0d10] py-20">
         <Container>
           <Label>Values</Label>
-          <ul className="mt-6 border-t border-white/14">
+          <StaggerGrid as="ul" className="mt-6 border-t border-white/14">
             {VALUES.map((v, i) => (
-              <li key={v.title} className="grid gap-3 border-b border-white/14 py-7 sm:grid-cols-[72px_1fr_1.2fr] sm:items-center">
+              <StaggerItem as="li" key={v.title} className="grid gap-3 border-b border-white/14 py-7 sm:grid-cols-[72px_1fr_1.2fr] sm:items-center">
                 <span className="font-label text-xs text-[#FFD60A]">0{i + 1}</span>
                 <p className="font-display text-[clamp(1.6rem,3vw,2.35rem)] font-semibold tracking-[-0.03em] text-[#f2f3ee]">{v.title}</p>
                 <p className="text-[15.5px] leading-relaxed text-[#9ea39e]">{v.text}</p>
-              </li>
+              </StaggerItem>
             ))}
-          </ul>
+          </StaggerGrid>
           <Btn href="/contact" variant="ghost" className="mt-10">
             Write directly
           </Btn>
@@ -231,17 +223,19 @@ export default function AboutPage() {
 
       <SectionEdge variant="diagonal" from="night" to="bone" />
 
-      <section className="reviews-light bg-[#f2f3ee] py-20 text-[#0b0d10] sm:py-24" aria-label="Client testimonials">
-        <Container>
-          <div className="mb-10">
-            <Label light>Client words</Label>
-            <h2 className="font-display mt-3 text-[clamp(1.9rem,3.6vw,3rem)] font-semibold tracking-[-0.035em] text-[#0b0d10]">
-              Trusted by busy owners.
-            </h2>
-          </div>
-          <Testimonials />
-        </Container>
-      </section>
+      <SectionCurtain className="reviews-light bg-[#f2f3ee] py-20 text-[#0b0d10] sm:py-24">
+        <section aria-label="Client testimonials">
+          <Container>
+            <div className="mb-10">
+              <Label light>Client words</Label>
+              <h2 className="font-display mt-3 text-[clamp(1.9rem,3.6vw,3rem)] font-semibold tracking-[-0.035em] text-[#0b0d10]">
+                Trusted by busy owners.
+              </h2>
+            </div>
+            <Testimonials />
+          </Container>
+        </section>
+      </SectionCurtain>
 
       <SectionEdge variant="diagonal" from="bone" to="night" />
 

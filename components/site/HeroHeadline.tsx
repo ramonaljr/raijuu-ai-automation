@@ -1,15 +1,7 @@
 'use client';
 
-import { useEffect, useState, useSyncExternalStore, type CSSProperties } from 'react';
-
-const RM_QUERY = '(prefers-reduced-motion: reduce)';
-const subscribeRM = (cb: () => void) => {
-  const m = window.matchMedia(RM_QUERY);
-  m.addEventListener('change', cb);
-  return () => m.removeEventListener('change', cb);
-};
-const useHydratedReducedMotion = () =>
-  useSyncExternalStore(subscribeRM, () => window.matchMedia(RM_QUERY).matches, () => false);
+import { useEffect, useState, type CSSProperties } from 'react';
+import { useHydratedReducedMotion } from '@/lib/site/motion';
 
 /**
  * Rotating hero headline anchored on Raijuu AI's core pillars:

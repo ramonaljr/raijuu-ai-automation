@@ -2,25 +2,25 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from 'framer-motion';
 import { PROCESS } from '@/lib/site/content';
+import { SPRINGS, scrollToPosition, useHydratedReducedMotion } from '@/lib/site/motion';
 import { Chip, cn } from './ui';
 
 const WIDE_QUERY = '(min-width: 768px)';
 const subscribeWide = (cb: () => void) => {
+  if (typeof window === 'undefined') return () => {};
   const m = window.matchMedia(WIDE_QUERY);
   m.addEventListener('change', cb);
   return () => m.removeEventListener('change', cb);
 };
-
-const RM_QUERY = '(prefers-reduced-motion: reduce)';
-const subscribeRM = (cb: () => void) => {
-  const m = window.matchMedia(RM_QUERY);
-  m.addEventListener('change', cb);
-  return () => m.removeEventListener('change', cb);
-};
-const useHydratedReducedMotion = () =>
-  useSyncExternalStore(subscribeRM, () => window.matchMedia(RM_QUERY).matches, () => false);
 
 function ScrollWord({
   word,
@@ -45,7 +45,7 @@ function ScrollWord({
 
 /**
  * Statement that lights up word by word as it scrolls through the viewport.
- * Driven purely by framer-motion useScroll + useTransform (no window scroll listeners).
+ * Smoothed with useSpring(scrollYProgress, SPRINGS.scroll) and zero scroll listeners.
  */
 export function ScrollWords({
   text,
@@ -62,6 +62,7 @@ export function ScrollWords({
     target: ref,
     offset: ['start 0.85', 'end 0.45'],
   });
+  const smoothProgress = useSpring(scrollYProgress, SPRINGS.scroll);
 
   const plain = text.split(' ');
   const hl = highlight.split(' ');
@@ -83,7 +84,7 @@ export function ScrollWords({
         const end = Math.min(1, (i + 1.15) / total);
         return (
           <span key={`p-${i}`}>
-            <ScrollWord word={w} progress={scrollYProgress} start={start} end={end} />{' '}
+            <ScrollWord word={w} progress={smoothProgress} start={start} end={end} />{' '}
           </span>
         );
       })}
@@ -94,7 +95,7 @@ export function ScrollWords({
           const end = Math.min(1, (idx + 1.15) / total);
           return (
             <span key={`h-${i}`}>
-              <ScrollWord word={w} progress={scrollYProgress} start={start} end={end} />
+              <ScrollWord word={w} progress={smoothProgress} start={start} end={end} />
               {i < hl.length - 1 ? ' ' : ''}
             </span>
           );
@@ -107,12 +108,47 @@ export function ScrollWords({
 /**
  * Homepage and /process horizontal scroll scene.
  * Desktop with motion allowed gets a pinned horizontal track driven by framer-motion
- * useScroll + useTransform; phones and reduced-motion users get a swipeable card row.
+ * useScroll + useSpring + useTransform; phones and reduced-motion users get a swipeable row.
  */
 export function ProcessScroll() {
-  const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE_QUERY).matches, () => false);
+  const wide = useSyncExternalStore(
+    subscribeWide,
+    () => window.matchMedia(WIDE_QUERY).matches,
+    () => false,
+  );
   const reduced = useHydratedReducedMotion();
   return wide && !reduced ? <ProcessPinned /> : <ProcessRow />;
+}
+
+function ProcessCardImage({
+  src,
+  alt,
+  isActive,
+  progress,
+}: {
+  src: string;
+  alt: string;
+  isActive: boolean;
+  progress: MotionValue<number>;
+}) {
+  const imgX = useTransform(progress, [0, 1], [-24, 24]);
+  return (
+    <motion.div
+      style={{ x: imgX }}
+      className="pointer-events-none absolute -inset-x-8 inset-y-0 will-change-transform"
+    >
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes="85vw"
+        className={cn(
+          'object-cover transition-[opacity,transform] duration-700',
+          isActive ? 'scale-100 opacity-55' : 'scale-105 opacity-30',
+        )}
+      />
+    </motion.div>
+  );
 }
 
 function ProcessPinned() {
@@ -142,9 +178,10 @@ function ProcessPinned() {
     offset: ['start start', 'end end'],
   });
 
-  const x = useTransform(scrollYProgress, [0, 1], [0, -maxShift]);
+  const smoothProgress = useSpring(scrollYProgress, SPRINGS.scroll);
+  const x = useTransform(smoothProgress, [0, 1], [0, -maxShift]);
 
-  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+  useMotionValueEvent(smoothProgress, 'change', (latest) => {
     const clamped = Math.min(1, Math.max(0, latest));
     const idx = Math.min(n - 1, Math.round(clamped * (n - 1)));
     setActive((prev) => (prev === idx ? prev : idx));
@@ -158,7 +195,7 @@ function ProcessPinned() {
     const top = window.scrollY + rect.top;
     const scrollable = Math.max(1, w.offsetHeight - s.clientHeight);
     const targetY = top + (i / (n - 1)) * scrollable;
-    window.scrollTo({ top: targetY, behavior: 'smooth' });
+    scrollToPosition(targetY);
   };
 
   return (
@@ -175,15 +212,11 @@ function ProcessPinned() {
                 key={step.title}
                 className="relative h-full w-[min(78vw,980px)] shrink-0 overflow-hidden border-r border-[#f2f3ee]/12 bg-[#0b0d10]"
               >
-                <Image
+                <ProcessCardImage
                   src={step.photo.src}
                   alt={step.photo.alt}
-                  fill
-                  sizes="78vw"
-                  className={cn(
-                    'object-cover transition-[opacity,transform] duration-700',
-                    isActive ? 'scale-100 opacity-55' : 'scale-105 opacity-30',
-                  )}
+                  isActive={isActive}
+                  progress={smoothProgress}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d10] via-[#0b0d10]/55 to-[#0b0d10]/20" />
                 <p
@@ -217,7 +250,7 @@ function ProcessPinned() {
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b0d10] via-[#0b0d10]/90 to-transparent px-8 pb-7 pt-10 sm:px-12">
           <div className="relative h-px bg-[#f2f3ee]/18">
             <motion.span
-              style={{ scaleX: scrollYProgress }}
+              style={{ scaleX: smoothProgress }}
               className="absolute inset-0 origin-left bg-volt"
             />
           </div>

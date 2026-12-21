@@ -636,6 +636,44 @@ body {
   animation: pulse-dot 1.8s ease-in-out infinite;
 }
 
+/* Lenis smooth scroll integration. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Pointer-tracking radial volt sheen card (zero React re-renders). */
+.site .spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.site .spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-out);
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 214, 10, 0.11),
+    transparent 55%
+  );
+}
+.site .spotlight-card:hover::before {
+  opacity: 1;
+}
+
 /* MediaReveal curtain transitions. */
 .site .media-reveal-clip {
   transition: clip-path 1.05s var(--ease-out);
@@ -658,6 +696,9 @@ body {
   }
   .site .scroll-word {
     opacity: 1 !important;
+  }
+  .site .spotlight-card::before {
+    display: none;
   }
   .site .rb-btn-flood,
   .site .rb-btn-arrow,
