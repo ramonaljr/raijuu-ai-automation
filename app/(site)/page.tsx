@@ -11,6 +11,7 @@ import {
   ServicesRows,
   Testimonials,
 } from '@/components/site/Interactive';
+import { FounderSection } from '@/components/site/FounderSection';
 import { HeroFlow } from '@/components/site/HeroFlow';
 import { HeroHeadline } from '@/components/site/HeroHeadline';
 import { MediaReveal } from '@/components/site/MediaReveal';
@@ -100,7 +101,10 @@ export default function Home() {
       {/* 12. Insights Preview */}
       <InsightsPreview />
 
-      {/* 13. FAQ */}
+      {/* 13. Solo-Founder Leadership */}
+      <FounderSection />
+
+      {/* 14. FAQ */}
       <section className="border-t border-[#f2f3ee]/14 bg-[#0b0d10] py-24" aria-labelledby="faq-h">
         <Container>
           <div className="mb-12 lg:ml-[396px]">
@@ -214,7 +218,7 @@ function Why() {
           {[
             ['5 sec', 'First reply'],
             ['24/7', 'Always running'],
-            ['3', 'Core pillars, one team'],
+            ['3', 'Core pillars, one partner'],
             ['14 days', 'To launch'],
           ].map(([v, l], i) => (
             <div
@@ -391,7 +395,7 @@ function PricingPreview() {
       <Container>
         <div className="text-center">
           <Label>Pricing</Label>
-          <Heading id="pricing-h" lines={['Three ways in.', 'One team.']} className="mx-auto mt-5 max-w-xl" />
+          <Heading id="pricing-h" lines={['Three ways in.', 'Founder-led.']} className="mx-auto mt-5 max-w-xl" />
         </div>
         <PricingCards />
         <p data-reveal="fade" className="mt-9 text-center text-sm text-[#9ea39e]">

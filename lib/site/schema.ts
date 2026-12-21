@@ -1,5 +1,5 @@
 import { createElement } from 'react';
-import { PROCESS, SITE, TIERS, type Article, type Service, type Work } from '@/lib/site/content';
+import { FOUNDER, PROCESS, SITE, TIERS, type Article, type Service, type Work } from '@/lib/site/content';
 
 const SITE_NAME = 'Raijuu AI';
 const LEGAL_NAME = 'Raijuu AI Automation';
@@ -26,6 +26,32 @@ function getIds() {
     organization: `${base}/#organization`,
     service: `${base}/#professional-service`,
     website: `${base}/#website`,
+    founder: `${base}/#founder`,
+  };
+}
+
+export function founderPersonSchema(): Record<string, unknown> {
+  const ids = getIds();
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': ids.founder,
+    name: FOUNDER.name,
+    jobTitle: FOUNDER.role,
+    description: FOUNDER.bio,
+    email: FOUNDER.email,
+    image: absoluteUrl(FOUNDER.photo.src),
+    url: absoluteUrl('/about'),
+    sameAs: [FOUNDER.githubUrl],
+    worksFor: {
+      '@id': ids.organization,
+    },
+    knowsAbout: [
+      'AI Automation',
+      'Web Development',
+      'Sales Funnels',
+      'n8n Workflow Automation',
+    ],
   };
 }
 
@@ -57,6 +83,9 @@ export function organizationGraphSchema(): Record<string, unknown> {
         url: base,
         email: SITE.email,
         description: SITE.description,
+        founder: {
+          '@id': ids.founder,
+        },
         logo: {
           '@type': 'ImageObject',
           url: logoUrl,
@@ -113,6 +142,24 @@ export function organizationGraphSchema(): Record<string, unknown> {
             url: absoluteUrl('/pricing'),
           })),
         },
+      },
+      {
+        '@type': 'Person',
+        '@id': ids.founder,
+        name: FOUNDER.name,
+        jobTitle: FOUNDER.role,
+        image: absoluteUrl(FOUNDER.photo.src),
+        url: absoluteUrl('/about'),
+        sameAs: [FOUNDER.githubUrl],
+        worksFor: {
+          '@id': ids.organization,
+        },
+        knowsAbout: [
+          'AI Automation',
+          'Web Development',
+          'Sales Funnels',
+          'n8n Workflow Automation',
+        ],
       },
       {
         '@type': 'WebSite',
@@ -303,6 +350,7 @@ export function articleSchema(article: Article): Record<string, unknown> {
     inLanguage: 'en-US',
     author: {
       '@type': 'Person',
+      '@id': ids.founder,
       name: authorName,
       jobTitle: authorRole,
       ...(extended.author?.photo ? { image: absoluteUrl(extended.author.photo) } : {}),

@@ -83,7 +83,7 @@ export default function FaqPage() {
       <CtaBand
         label="Still deciding?"
         lines={['Have a question we missed?', 'Write to the builders.']}
-        body="No sales scripts or ticket queues. Send your question and a person on the build team replies within one working day."
+        body="No sales scripts or ticket queues. Send your question and Ramon replies personally within one working day."
         primary={{ label: 'Write to us', href: '/contact' }}
         secondary={{ label: 'Book a call', href: '/book' }}
       />

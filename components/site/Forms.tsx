@@ -271,7 +271,7 @@ export function ContactForm() {
     return (
       <Done
         title="Message received."
-        text="A person on the Raijuu AI team will reply within one working day."
+        text="Ramon will reply personally within one working day."
       />
     );
   }

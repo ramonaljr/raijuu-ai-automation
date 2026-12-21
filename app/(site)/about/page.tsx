@@ -1,24 +1,26 @@
 import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
 import { CtaBand } from '@/components/site/CtaBand';
 import { Testimonials } from '@/components/site/Interactive';
 import { MediaReveal } from '@/components/site/MediaReveal';
 import { PageIntro } from '@/components/site/PageIntro';
 import { SectionEdge } from '@/components/site/SectionEdge';
 import { Btn, Container, Label, Odometer, Toast } from '@/components/site/ui';
-import { PHOTOS, TEAM, TIMELINE, VALUES } from '@/lib/site/content';
+import { FOUNDER, PHOTOS, TIMELINE, VALUES } from '@/lib/site/content';
 import { createPageMetadata } from '@/lib/site/metadata';
-import { JsonLd, breadcrumbSchema, webPageSchema } from '@/lib/site/schema';
+import { JsonLd, breadcrumbSchema, founderPersonSchema, webPageSchema } from '@/lib/site/schema';
 
 export const metadata = createPageMetadata({
   title: 'About',
-  description: 'Meet the remote Raijuu AI team building fast Next.js websites, conversion funnels, and human-safe AI automations worldwide.',
+  description:
+    'Meet Ramon A. Vallejera, Jr., solo founder and lead architect of Raijuu AI, building fast Next.js websites, conversion funnels, and human-safe AI automations worldwide.',
   path: '/about',
 });
 
 const KPIS = [
   { value: '14 days', label: 'Target launch window' },
   { value: '11', label: 'Published demo workflows' },
-  { value: '04', label: 'Core builders on the team' },
+  { value: '100%', label: 'Founder-led delivery' },
   { value: '24/7', label: 'Automated capture systems' },
 ];
 
@@ -33,6 +35,7 @@ export default function AboutPage() {
           type: 'AboutPage',
         })}
       />
+      <JsonLd data={founderPersonSchema()} />
       <JsonLd
         data={breadcrumbSchema([
           { name: 'Home', path: '/' },
@@ -42,8 +45,8 @@ export default function AboutPage() {
 
       <PageIntro
         label="Remote · Worldwide"
-        lines={['A small team', 'that answers fast.']}
-        intro="You work directly with the designers, developers, and automation engineers building your system. No account-manager relay."
+        lines={['Founder-led,', 'answers fast.']}
+        intro="You work directly with Ramon A. Vallejera, Jr., the architect designing and building your website, funnel, and AI automations. No account-manager relay."
         photo={PHOTOS.team}
         breadcrumbs={[
           { label: 'Home', href: '/' },
@@ -55,7 +58,7 @@ export default function AboutPage() {
           { value: '1 day', label: 'Direct reply target' },
         ]}
         ctas={[
-          { label: 'Talk to the team', href: '/contact', variant: 'volt' },
+          { label: 'Talk to Ramon', href: '/contact', variant: 'volt' },
           { label: 'See our work', href: '/work', variant: 'ghost' },
         ]}
       />
@@ -131,37 +134,79 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* Real Team Portraits */}
-      <section className="border-t border-white/14 bg-[#13161b] py-20">
+      {/* Founder Spotlight */}
+      <section className="border-t border-white/14 bg-[#13161b] py-20 sm:py-24" aria-labelledby="founder-spotlight-h">
         <Container>
-          <Label>The team</Label>
-          <h2 className="font-display mt-4 text-[clamp(1.9rem,3.4vw,2.8rem)] font-semibold tracking-[-0.035em] text-[#f2f3ee]">
-            The people behind the builds.
-          </h2>
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {TEAM.map((member) => (
-              <li key={member.name} className="overflow-hidden rounded-2xl border border-white/14 bg-[#0b0d10]">
-                <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-[#13161b]">
-                  <Image
-                    src={member.photo.src}
-                    alt={member.photo.alt}
-                    fill
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover object-top"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d10]/80 via-transparent to-transparent" />
-                </div>
-                <div className="p-5">
-                  <p className="font-display text-lg font-semibold text-[#f2f3ee]">{member.name}</p>
+          <div className="grid items-center gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
+            <div className="relative mx-auto w-full max-w-[440px] overflow-hidden rounded-2xl border border-white/14 bg-[#0b0d10] lg:mx-0">
+              <div className="relative aspect-[4/4.5] w-full overflow-hidden bg-[#13161b]">
+                <Image
+                  src={FOUNDER.photo.src}
+                  alt={FOUNDER.photo.alt}
+                  fill
+                  sizes="(min-width: 1024px) 440px, 100vw"
+                  className="object-cover object-top"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d10]/82 via-transparent to-transparent" />
+              </div>
+              <div className="flex items-center justify-between gap-3 border-t border-white/12 p-5">
+                <div>
+                  <p className="font-display text-lg font-semibold text-[#f2f3ee]">{FOUNDER.name}</p>
                   <p className="font-label mt-1 inline-flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.11em] text-[#FFD60A]">
                     <span aria-hidden className="size-1.5 rounded-full bg-[#FFD60A]" />
-                    {member.role}
+                    {FOUNDER.role}
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-[#9ea39e]">{member.bio}</p>
                 </div>
-              </li>
-            ))}
-          </ul>
+                <span className="font-label shrink-0 rounded-full border border-white/16 bg-[#13161b] px-2.5 py-1 text-[10px] uppercase tracking-[0.1em] text-[#9ea39e]">
+                  Solo Founder
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <Label>Leadership</Label>
+              <h2
+                id="founder-spotlight-h"
+                className="font-display mt-4 text-[clamp(1.9rem,3.4vw,2.9rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-[#f2f3ee]"
+              >
+                Who leads Raijuu AI.
+              </h2>
+              <p className="mt-5 max-w-xl text-[16.5px] leading-relaxed text-[#f2f3ee]/84">
+                {FOUNDER.summary}
+              </p>
+              <p className="mt-4 max-w-xl text-[15.5px] leading-relaxed text-[#9ea39e]">
+                {FOUNDER.bio}
+              </p>
+
+              <ul className="mt-8 border-t border-white/14">
+                {FOUNDER.highlights.map((item, idx) => (
+                  <li
+                    key={item.label}
+                    className="grid gap-1.5 border-b border-white/14 py-4 sm:grid-cols-[44px_180px_1fr] sm:items-baseline"
+                  >
+                    <span className="font-label text-[11px] text-[#FFD60A]">0{idx + 1}</span>
+                    <span className="font-display text-[17px] font-semibold text-[#f2f3ee]">{item.label}</span>
+                    <span className="text-[14.5px] leading-relaxed text-[#9ea39e]">{item.detail}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Btn href="/book" variant="volt">
+                  Book a call with {FOUNDER.shortName}
+                </Btn>
+                <a
+                  href={FOUNDER.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-[52px] items-center gap-2 rounded-full border border-white/18 bg-[#0b0d10]/70 px-5 font-label text-[11px] uppercase tracking-[0.12em] text-[#f2f3ee] transition-colors hover:border-[#FFD60A] hover:text-[#FFD60A]"
+                >
+                  GitHub builds
+                  <ArrowUpRight className="size-4" aria-hidden />
+                </a>
+              </div>
+            </div>
+          </div>
         </Container>
       </section>
 
@@ -179,7 +224,7 @@ export default function AboutPage() {
             ))}
           </ul>
           <Btn href="/contact" variant="ghost" className="mt-10">
-            Write to the team
+            Write directly
           </Btn>
         </Container>
       </section>

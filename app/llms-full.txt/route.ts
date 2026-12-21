@@ -4,6 +4,7 @@ import {
   COMPARE,
   DELIVERABLES,
   FAQ_GROUPS,
+  FOUNDER,
   INDUSTRIES,
   LEGAL_CONFIG,
   PRICING_NOTE,
@@ -42,6 +43,17 @@ export function GET() {
   lines.push(`- Contact: ${LEGAL_CONFIG.contactEmail}`);
   lines.push(`- Privacy: ${LEGAL_CONFIG.privacyEmail}`);
   lines.push(`- Short index: ${base}/llms.txt`);
+  lines.push('');
+
+  // Leadership
+  lines.push('## Leadership');
+  lines.push('');
+  lines.push(`- Founder: ${FOUNDER.name} (${FOUNDER.role})`);
+  lines.push(`- Summary: ${clean(FOUNDER.summary)}`);
+  lines.push(`- GitHub: ${FOUNDER.githubUrl}`);
+  for (const item of FOUNDER.highlights) {
+    lines.push(`- ${clean(item.label)}: ${clean(item.detail)}`);
+  }
   lines.push('');
 
   // Services

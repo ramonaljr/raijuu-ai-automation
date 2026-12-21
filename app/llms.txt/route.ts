@@ -23,7 +23,7 @@ export function GET() {
     `- [Pricing](${base}/pricing): Month-to-month plans (Launch $299/mo, Grow $499/mo, Automate $1,999+/mo) and feature comparison.`,
     `- [Industries](${base}/industries): Business sectors we build for, including home services, clinics, salons, contractors, consultants, CPAs, e-commerce, and retail.`,
     `- [Work](${base}/work): Working builds and architecture blueprints showing workflows before and after.`,
-    `- [About](${base}/about): Company background, team, timeline, and values.`,
+    `- [About](${base}/about): Founder profile (Ramon A. Vallejera, Jr.), studio story, timeline, and values.`,
     `- [FAQ](${base}/faq): Answers on scope, timelines, ownership, pricing, and ongoing support.`,
     `- [Book a call](${base}/book): Schedule a short discovery call.`,
     `- [Contact](${base}/contact): Send an inquiry to ${SITE.email}.`,

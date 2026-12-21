@@ -47,10 +47,7 @@ export const PHOTOS = {
   window: siteImg('window', 'An operator looking out across a city skyline at dusk'),
   couch: siteImg('couch', 'A business owner relaxing at home after closing hours'),
   contractor: siteImg('contractor', 'A contractor checking project plans on a job site'),
-  teamRamon: landingImg('team-ramon', 'Portrait of Ramon A. Vallejera, Jr., Founder of Raijuu AI'),
-  teamStephanie: landingImg('team-stephanie', 'Portrait of Stephanie A. Anacio, Operations Lead at Raijuu AI'),
-  teamJoonki: landingImg('team-joonki', 'Portrait of Li Joon Ki, Design Lead at Raijuu AI'),
-  teamMarcus: landingImg('team-marcus', 'Portrait of Marcus Vance, Automation Engineer at Raijuu AI'),
+  teamRamon: landingImg('team-ramon', 'Portrait of Ramon A. Vallejera, Jr., Founder and Lead Architect of Raijuu AI'),
   portfolioInvoice: portfolioImg(
     'ai-invoice-processing-approval',
     'AI invoice processing and three-way matching workflow diagram',
@@ -672,8 +669,8 @@ export const WORK: Work[] = [
     },
     quote: {
       text: 'Fixed scoring rules matter more than black-box AI guesses. Sales reps always see the exact points explaining why a lead ranked high.',
-      name: 'Marcus Vance',
-      role: 'Automation Engineer, Raijuu AI',
+      name: 'Ramon A. Vallejera, Jr.',
+      role: 'Founder & Lead Architect, Raijuu AI',
     },
     liveIn: '10 days',
   },
@@ -748,8 +745,8 @@ export const WORK: Work[] = [
     },
     quote: {
       text: 'Keeping Google Calendar and Airtable updated in the same transaction prevents double bookings and front-desk confusion.',
-      name: 'Stephanie A. Anacio',
-      role: 'Operations Lead, Raijuu AI',
+      name: 'Ramon A. Vallejera, Jr.',
+      role: 'Founder & Lead Architect, Raijuu AI',
     },
     liveIn: '12 days',
   },
@@ -785,8 +782,8 @@ export const WORK: Work[] = [
     },
     quote: {
       text: 'Homeowners searching on a phone rarely read past the first screen. Clear service area, fast load, and instant reply beat flashy animations.',
-      name: 'Li Joon Ki',
-      role: 'Design Lead, Raijuu AI',
+      name: 'Ramon A. Vallejera, Jr.',
+      role: 'Founder & Lead Architect, Raijuu AI',
     },
     liveIn: '14 days',
   },
@@ -822,8 +819,8 @@ export const WORK: Work[] = [
     },
     quote: {
       text: 'The fastest way to cut wasted ad spend is removing menus and shortening the gap between form submit and first text.',
-      name: 'Stephanie A. Anacio',
-      role: 'Operations Lead, Raijuu AI',
+      name: 'Ramon A. Vallejera, Jr.',
+      role: 'Founder & Lead Architect, Raijuu AI',
     },
     liveIn: '14 days',
   },
@@ -1120,32 +1117,25 @@ export const FAQ_GROUPS: FaqGroup[] = [
   },
 ];
 
-export const TEAM = [
-  {
-    name: 'Ramon A. Vallejera, Jr.',
-    role: 'Founder & Lead Architect',
-    photo: PHOTOS.teamRamon,
-    bio: 'Designs n8n systems, web architecture, and human-in-the-loop safety gates.',
-  },
-  {
-    name: 'Stephanie A. Anacio',
-    role: 'Operations Lead',
-    photo: PHOTOS.teamStephanie,
-    bio: 'Runs client onboarding, project timelines, QA checklists, and handover docs.',
-  },
-  {
-    name: 'Li Joon Ki',
-    role: 'Design Lead',
-    photo: PHOTOS.teamJoonki,
-    bio: 'Crafts fast, clear interfaces built for mobile conversion and legibility.',
-  },
-  {
-    name: 'Marcus Vance',
-    role: 'Automation Engineer',
-    photo: PHOTOS.teamMarcus,
-    bio: 'Connects CRMs, voice agents, billing APIs, and automated error monitoring.',
-  },
-];
+export const FOUNDER = {
+  name: 'Ramon A. Vallejera, Jr.',
+  shortName: 'Ramon',
+  role: 'Founder & Lead Architect',
+  photo: PHOTOS.teamRamon,
+  githubUrl: 'https://github.com/ramonaljr',
+  email: SITE.email,
+  headline: ['Built directly', 'with the founder.'] as const,
+  summary:
+    'Raijuu AI is founder-led. When you book a call or launch a system, you work straight with Ramon from discovery to deployment across AI automation, Next.js web development, and conversion funnels, with zero account-manager relay.',
+  bio: 'Architects production AI workflows in n8n, fast Next.js marketing sites, and paid-traffic booking funnels with human-in-the-loop safety gates and full client ownership.',
+  highlights: [
+    { label: 'AI Automation', detail: 'n8n workflows, voice and chat agents, CRM and invoice pipelines' },
+    { label: 'Web Development', detail: 'High-speed Next.js sites engineered for SEO, AEO, and conversions' },
+    { label: 'Funnels & Capture', detail: 'Offer pages, qualification forms, instant replies, and calendar booking' },
+  ],
+} as const;
+
+export const TEAM = [FOUNDER];
 
 export const TIMELINE = [
   { year: '2024', title: 'First internal workflows', text: 'Started automating lead routing, invoicing, and inbox filing to replace slow manual ops.' },

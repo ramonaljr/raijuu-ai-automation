@@ -34,7 +34,7 @@ export default function ContactPage() {
       <PageIntro
         label="Write to us"
         lines={['Ask the people', 'who build it.']}
-        intro="Questions about a new project, an existing automation, or billing? Write straight to the build team. For new projects, booking a call is faster."
+        intro="Questions about a new project, an existing automation, or billing? Write directly to Ramon. For new projects, booking a call is faster."
         photo={PHOTOS.automation}
         breadcrumbs={[
           { label: 'Home', href: '/' },
@@ -68,7 +68,7 @@ export default function ContactPage() {
               <Label>Good to know</Label>
               <ul className="mt-4 divide-y divide-white/12">
                 {[
-                  'A real person on the build team reads and replies.',
+                  'Ramon reads and replies personally.',
                   'Standard reply time is within one working day.',
                   'Building something new? Start on the Book page for faster scoping.',
                 ].map((item, i) => (
