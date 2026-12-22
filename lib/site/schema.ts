@@ -1,5 +1,6 @@
 import { createElement } from 'react';
-import { FOUNDER, PROCESS, SITE, TIERS, type Article, type Service, type Work } from '@/lib/site/content';
+import { FOUNDER, PROCESS, SITE, type Article, type Service, type Work } from '@/lib/site/content';
+import { BUNDLES, SERVICE_PRICES, WEBSITES, priceNow } from '@/lib/site/pricing';
 
 const SITE_NAME = 'Raijuu AI';
 const LEGAL_NAME = 'Raijuu AI Automation';
@@ -55,8 +56,32 @@ export function founderPersonSchema(): Record<string, unknown> {
   };
 }
 
-function parsePriceNumber(price: string): string {
-  return price.replace(/[^0-9.]/g, '') || '0';
+/** One-time prices in pesos. `from` prices are published as a minimum, not a fixed amount. */
+function priceOffers(): Record<string, unknown>[] {
+  const url = absoluteUrl('/pricing');
+  const items = [
+    ...WEBSITES.map((item) => ({ item, description: `${item.sub}. ${item.features.join(', ')}.` })),
+    ...SERVICE_PRICES.map((item) => ({ item, description: item.text })),
+    ...BUNDLES.map((item) => ({
+      item: { ...item, name: `${item.name} bundle` },
+      description: `${item.text} Includes ${item.includes.join(', ')}.`,
+    })),
+  ];
+  return items.map(({ item, description }) => {
+    const price = priceNow(item);
+    return {
+      '@type': 'Offer',
+      name: item.name,
+      description,
+      url,
+      availability: 'https://schema.org/InStock',
+      priceCurrency: 'PHP',
+      ...(item.from
+        ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: price, priceCurrency: 'PHP' } }
+        : { price }),
+      seller: { '@id': getIds().organization },
+    };
+  });
 }
 
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
@@ -118,7 +143,7 @@ export function organizationGraphSchema(): Record<string, unknown> {
         email: SITE.email,
         image: logoUrl,
         description: SITE.description,
-        priceRange: '$299 - $1,999+/mo',
+        priceRange: '₱4,999 - ₱84,999',
         areaServed: 'Worldwide',
         parentOrganization: {
           '@id': ids.organization,
@@ -132,15 +157,8 @@ export function organizationGraphSchema(): Record<string, unknown> {
         ],
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
-          name: 'Raijuu AI Monthly Plans',
-          itemListElement: TIERS.map((tier) => ({
-            '@type': 'Offer',
-            name: tier.name,
-            description: `${tier.sub}. ${tier.features.join(', ')}.`,
-            priceCurrency: 'USD',
-            price: parsePriceNumber(tier.price),
-            url: absoluteUrl('/pricing'),
-          })),
+          name: 'Raijuu AI Services',
+          itemListElement: priceOffers(),
         },
       },
       {
@@ -228,73 +246,17 @@ export function pricingSchema(): Record<string, unknown> {
   const ids = getIds();
   const url = absoluteUrl('/pricing');
 
-  const fallbackDetails = [
-    {
-      name: 'Launch',
-      price: '299',
-      description: 'Landing page and site chat that books calls, starting at $299/mo.',
-    },
-    {
-      name: 'Grow',
-      price: '499',
-      description: 'Managed Meta and Google ads, funnel pages, and follow-up, starting at $499/mo.',
-    },
-    {
-      name: 'Automate',
-      price: '1999',
-      description: 'Custom workflow automation, onboarding, invoicing, and owner dashboard, starting at $1,999+/mo.',
-    },
-  ];
-
-  const offers =
-    TIERS.length > 0
-      ? TIERS.map((tier) => ({
-          '@type': 'Offer',
-          name: `${tier.name} (${tier.price}${tier.period})`,
-          description: `${tier.sub}. ${tier.features.join(', ')}.`,
-          price: parsePriceNumber(tier.price),
-          priceCurrency: 'USD',
-          url,
-          availability: 'https://schema.org/InStock',
-          priceSpecification: {
-            '@type': 'UnitPriceSpecification',
-            price: parsePriceNumber(tier.price),
-            priceCurrency: 'USD',
-            unitText: 'MONTH',
-            referenceQuantity: {
-              '@type': 'QuantitativeValue',
-              value: 1,
-              unitCode: 'MON',
-            },
-          },
-          seller: {
-            '@id': ids.organization,
-          },
-        }))
-      : fallbackDetails.map((item) => ({
-          '@type': 'Offer',
-          name: item.name,
-          description: item.description,
-          price: item.price,
-          priceCurrency: 'USD',
-          url,
-          availability: 'https://schema.org/InStock',
-          seller: {
-            '@id': ids.organization,
-          },
-        }));
-
   return {
     '@context': 'https://schema.org',
     '@type': 'OfferCatalog',
     '@id': `${url}#catalog`,
-    name: 'Raijuu AI Monthly Plans',
+    name: 'Raijuu AI Prices',
     url,
-    description: 'Month-to-month plans for Launch ($299/mo), Grow ($499/mo), and Automate ($1,999+/mo).',
+    description: 'Peso prices for websites, funnels, chatbots, ads, and automation. Websites start at ₱4,999, paid once.',
     provider: {
       '@id': ids.organization,
     },
-    itemListElement: offers,
+    itemListElement: priceOffers(),
   };
 }
 

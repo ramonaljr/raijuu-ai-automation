@@ -8,7 +8,7 @@ export function GET() {
   const lines = [
     '# Raijuu AI',
     '',
-    `> Raijuu AI (${SITE.legalName}) designs and builds websites, lead funnels, and AI automations for service businesses. Systems launch in 14 days on month-to-month plans starting at $299/mo.`,
+    `> Raijuu AI (${SITE.legalName}) designs and builds websites, lead funnels, and AI automations for service businesses. Websites start at ₱4,999 (Philippine pesos), paid once, with optional monthly maintenance from ₱999.`,
     '',
     'For complete structured details across services, tools, builds, process, pricing, industries, FAQ, and guides, read the full reference file:',
     '',
@@ -20,7 +20,7 @@ export function GET() {
     `- [Services](${base}/services): Overview of Web Development, Funnels, and AI Automation.`,
     `- [Tools & Stack](${base}/tools): Categorized list of tools Raijuu AI connects across web, funnels, CRM, chat, operations, and reporting.`,
     `- [Process](${base}/process): Step-by-step 14-day build schedule, responsibilities, deliverables, and commitments.`,
-    `- [Pricing](${base}/pricing): Month-to-month plans (Launch $299/mo, Grow $499/mo, Automate $1,999+/mo) and feature comparison.`,
+    `- [Pricing](${base}/pricing): Peso prices for websites (from ₱4,999 one time), maintenance (from ₱999 a month), funnels, CRM, chatbots, ads, automation, bundles, and add-ons.`,
     `- [Industries](${base}/industries): Business sectors we build for, including home services, clinics, salons, contractors, consultants, CPAs, e-commerce, and retail.`,
     `- [Work](${base}/work): Working builds and architecture blueprints showing workflows before and after.`,
     `- [About](${base}/about): Founder profile (Ramon A. Vallejera, Jr.), studio story, timeline, and values.`,

@@ -21,8 +21,8 @@ export const LEGAL_CONFIG = {
   brandName: 'Raijuu AI',
   contactEmail: 'hello@raijuu.ai',
   privacyEmail: 'privacy@raijuu.ai',
-  effectiveDate: '2026-12-21',
-  effectiveDateFormatted: 'December 21, 2026',
+  effectiveDate: '2026-12-23',
+  effectiveDateFormatted: 'December 23, 2026',
   governingJurisdiction: 'Republic of the Philippines (with global GDPR and CCPA/CPRA compliance)',
 };
 
@@ -152,7 +152,8 @@ export type Service = {
   toast: { time: string; label: string };
   tags: string[];
   toolIds: string[];
-  relatedWorkSlugs: string[];
+  /** The proof section that closes the page. */
+  showcase: { lines: [string, string]; intro: string; cta: string };
   fixes: string;
   flowTitle: string;
   flow: { time: string; event: string; title: string; text: string }[];
@@ -168,14 +169,19 @@ export const SERVICES: Service[] = [
     short: 'Fast sites that turn visitors into booked calls.',
     headline: ['Websites that', 'start conversations.'],
     intro:
-      'A fast, clear Next.js website written for your customers, paired with a booking chat and schema markup so search engines and real buyers find you quickly.',
+      'A fast, clear Next.js website built so customers understand you quickly and can reach you in one tap. Start with one page from ₱4,999, then add booking or an AI chat when you need it.',
     answerCapsule:
-      'Raijuu AI web development builds custom Next.js websites engineered to load in under two seconds on mobile, capture leads with built-in chat and calendar booking, and rank clearly in search engines and AI answer engines. Every build includes custom copywriting, technical SEO, analytics, and clean handover ownership.',
+      'Raijuu AI builds Next.js websites engineered to load in under two seconds on mobile. A one-page Basic Website is ₱4,999, paid once, with an inquiry form and basic SEO. Business and Premium websites add more pages, analytics, copy help, and online booking. Monthly maintenance is optional, and you own the site.',
     photo: PHOTOS.web,
     toast: { time: '22:03', label: 'Site live · 98 performance' },
     tags: ['Next.js', 'Technical SEO', 'Analytics', 'Booking Chat'],
     toolIds: ['web-landing', 'analytics-reporting'],
-    relatedWorkSlugs: ['local-service-conversion-site', 'high-converting-booking-funnel'],
+    showcase: {
+      lines: ['Seven websites', 'you can click through.'],
+      intro:
+        'Each one is a full website built for a sample business. Switch between Premium and Basic to compare, then open the one closest to yours.',
+      cta: 'See live websites',
+    },
     fixes: 'slow pages, weak first impressions, and visitors who leave without booking.',
     flowTitle: 'From first search to booked call.',
     flow: [
@@ -186,22 +192,22 @@ export const SERVICES: Service[] = [
       { time: '21:42', event: 'Confirmed', title: 'Booked call', text: 'They pick a live slot and receive instant calendar confirmation.' },
     ],
     included: [
-      { title: 'Custom Next.js build', text: 'Coded specifically for your business, not a bloated template with your logo.' },
-      { title: 'Conversion copywriting', text: 'We interview you and write every headline and section in plain words.' },
-      { title: 'Embedded booking chat', text: 'Answers common questions around the clock and routes qualified inquiries.' },
-      { title: 'SEO and AEO foundation', text: 'Semantic HTML, clean metadata, sitemap, llms.txt, and JSON-LD schema.' },
-      { title: 'Analytics tracking', text: 'Clear reporting on traffic sources, form starts, and booked calls.' },
-      { title: 'Managed hosting and care', text: 'Fast global edge delivery, SSL security, uptime checks, and routine edits.' },
+      { title: 'Fast Next.js build', text: 'Basic uses one of our own designs. Premium is designed from scratch for you.' },
+      { title: 'Help with the words', text: 'You supply the text on Basic. We edit it on Business and write it on Premium.' },
+      { title: 'Booking and AI chat', text: 'Online booking comes with Premium. The AI chatbot is an add-on for any site.' },
+      { title: 'SEO on every site', text: 'Basic SEO on every package. Premium adds full technical SEO and schema.' },
+      { title: 'Visitor analytics', text: 'See where visitors come from. Included with Business and Premium.' },
+      { title: 'Optional maintenance', text: 'Hosting, SSL, backups, uptime checks, and small edits, from ₱999 a month.' },
     ],
     faq: [
-      { q: 'Do I have to write the website copy?', a: 'No. We run a 30-minute interview and draft every page for your approval.' },
+      { q: 'Do I have to write the website copy?', a: 'It depends on the package. You supply the text for Basic, we edit your text for Business, and we write it for you on Premium.' },
       { q: 'Will I own the code and domain?', a: 'Yes. Your domain stays in your account, and if you ever leave, we hand over the repository.' },
       { q: 'Can you connect my existing booking calendar?', a: 'Yes. We integrate Google Calendar, Outlook, Cal.com, and standard clinic schedulers.' },
     ],
     stats: [
       { value: '14 days', label: 'To launch' },
       { value: '< 2 sec', label: 'Phone load time' },
-      { value: '24/7', label: 'Booking chat active' },
+      { value: '₱4,999', label: 'Starting price' },
     ],
   },
   {
@@ -217,7 +223,12 @@ export const SERVICES: Service[] = [
     toast: { time: '21:47', label: 'Funnel page published' },
     tags: ['Landing Pages', 'Lead Forms', 'Paid Ads', 'Follow-Up'],
     toolIds: ['funnels-ads', 'crm-pipeline'],
-    relatedWorkSlugs: ['high-converting-booking-funnel', 'solar-lead-scoring-follow-up'],
+    showcase: {
+      lines: ['Fill in the form.', 'Watch the lead arrive.'],
+      intro:
+        'Open a funnel and send it as a customer would. Then switch to its CRM and you will find your lead there, scored and ready to follow up.',
+      cta: 'Try a live funnel',
+    },
     fixes: 'ad budget spent on clicks that never convert, and inquiries that wait hours for a reply.',
     flowTitle: 'From cold click to confirmed booking.',
     flow: [
@@ -236,7 +247,7 @@ export const SERVICES: Service[] = [
       { title: 'Pipeline attribution', text: 'Track every contact from ad click through signed deal.' },
     ],
     faq: [
-      { q: 'Do you manage the Meta and Google ads?', a: 'Yes, managed Meta and Google ad campaigns are included on the Grow and Automate plans.' },
+      { q: 'Do you manage the Meta and Google ads?', a: 'Yes. Ads management is ₱7,999 a month, or 15% of your ad spend if that is higher, plus a one-time setup fee. Your ad spend is separate.' },
       { q: 'How fast does the first reply go out?', a: 'In under five seconds after form submission, including evenings and weekends.' },
       { q: 'What prevents poor-fit leads from filling my calendar?', a: 'Conditional form questions route non-fits to a polite waitlist instead of your open call slots.' },
     ],
@@ -259,12 +270,12 @@ export const SERVICES: Service[] = [
     toast: { time: '21:42', label: 'Workflow completed · 0 errors' },
     tags: ['Workflows', 'AI Agents', 'CRM Sync', 'Failsafes'],
     toolIds: ['ai-chat-voice', 'workflows-invoicing'],
-    relatedWorkSlugs: [
-      'ai-invoice-processing-approval',
-      'solar-lead-scoring-follow-up',
-      'ai-customer-support-agent',
-      'ai-appointment-setter',
-    ],
+    showcase: {
+      lines: ['Working automations', 'on n8n, Make, and Zapier.'],
+      intro:
+        'Pick a platform, then a build. You will see the problem it solves, a short film, and the real workflow. You can also run each one on sample data.',
+      cta: 'See working automations',
+    },
     fixes: 'slow replies, repeated manual data entry, forgotten follow-ups, and evening admin.',
     flowTitle: 'One workflow, audited start to finish.',
     flow: [
@@ -280,7 +291,7 @@ export const SERVICES: Service[] = [
       { title: 'AI chat and voice agents', text: 'Answer only from approved policy documents and live calendar availability.' },
       { title: 'Finance and document ops', text: 'Invoice extraction, three-way PO matching, and automated attachment filing.' },
       { title: 'Human-in-the-loop stops', text: 'High-stakes actions never fire automatically without approval.' },
-      { title: 'Monitoring and error alerts', text: 'Retries, dead-letter logging, and proactive fixes on Grow and Automate plans.' },
+      { title: 'Monitoring and error alerts', text: 'Retries and error logging in every build. Monthly monitoring starts at ₱2,499.' },
     ],
     faq: [
       { q: 'Do I have to replace my current software?', a: 'Rarely. We integrate Google Workspace, Slack, Airtable, Pipedrive, QuickBooks, Stripe, and more.' },
@@ -1142,100 +1153,9 @@ export const SLA_GUARANTEES = [
   {
     num: '03',
     title: 'Fast Support & Monitoring',
-    text: 'Every build ships with error alerts and retry logic. Grow and Automate plans include ongoing monitoring and one-business-day response.',
+    text: 'Every automation ships with error alerts and retry logic. Monthly monitoring plans add fixes and small changes.',
   },
 ];
-
-/* ------------- Pricing ------------- */
-
-export type Tier = {
-  id: string;
-  name: string;
-  price: string;
-  annualPrice: string;
-  period: string;
-  sub: string;
-  featured: boolean;
-  features: string[];
-  cta: string;
-};
-
-export const TIERS: readonly Tier[] = [
-  {
-    id: 'launch',
-    name: 'Launch',
-    price: '$299',
-    annualPrice: '$249',
-    period: '/mo',
-    sub: 'Landing page + booking chat',
-    featured: false,
-    features: [
-      'Custom Next.js landing page',
-      'Embedded booking chat widget',
-      'Calendar and inbox sync',
-      'Instant lead alerts',
-      '14-day initial delivery',
-    ],
-    cta: 'Start with Launch',
-  },
-  {
-    id: 'grow',
-    name: 'Grow',
-    price: '$499',
-    annualPrice: '$419',
-    period: '/mo',
-    sub: 'Ads + funnel + follow-up',
-    featured: true,
-    features: [
-      'Everything in Launch',
-      'Managed Meta and Google ads',
-      'Instant SMS and email follow-up',
-      'No-show reminder sequences',
-      'Weekly conversion report',
-    ],
-    cta: 'Start with Grow',
-  },
-  {
-    id: 'automate',
-    name: 'Automate',
-    price: '$1,999+',
-    annualPrice: '$1,699+',
-    period: '/mo',
-    sub: 'Full AI workflow operations',
-    featured: false,
-    features: [
-      'Everything in Grow',
-      'Custom workflows across your tools',
-      'AI support, voice, or invoice agents',
-      'Human approval gates and logging',
-      'Scales with workflow volume',
-    ],
-    cta: 'Talk about Automate',
-  },
-];
-
-export const COMPARE: { row: string; tiers: [boolean, boolean, boolean] }[] = [
-  { row: 'Custom Next.js website or landing page', tiers: [true, true, true] },
-  { row: 'Booking chat widget', tiers: [true, true, true] },
-  { row: 'Calendar and inbox sync', tiers: [true, true, true] },
-  { row: 'Technical SEO, sitemap & schema', tiers: [true, true, true] },
-  { row: 'CRM pipeline setup', tiers: [false, true, true] },
-  { row: 'Managed Meta and Google ads', tiers: [false, true, true] },
-  { row: 'SMS and email follow-up sequences', tiers: [false, true, true] },
-  { row: 'Custom AI workflows (n8n / Make)', tiers: [false, false, true] },
-  { row: 'Voice or WhatsApp AI agent', tiers: [false, false, true] },
-  { row: 'Owner reporting & error monitoring', tiers: [false, true, true] },
-];
-
-export const ADDONS = [
-  { title: 'Extra landing pages', text: 'Dedicated offer pages for new cities or ad groups.' },
-  { title: 'Copywriting sprint', text: 'Deep-dive offer positioning and full multi-page rewrite.' },
-  { title: 'Speed and SEO audit', text: 'Core Web Vitals fixes, schema cleanup, and llms.txt setup.' },
-  { title: 'Standalone workflow build', text: 'One custom n8n or Make automation scoped on a single fee.' },
-];
-
-export const PRICING_NOTE =
-  'Month-to-month flexibility with zero long-term lock-in. Annual billing saves 15% on Launch, Grow, and Automate retainers.';
 
 /* ------------- Social proof, FAQ, team, timeline, log ------------- */
 
@@ -1286,8 +1206,8 @@ export const FAQ = [
     a: 'Usually not. We connect the tools you already pay for, such as Google Workspace, Outlook, Slack, QuickBooks, Stripe, Airtable, and Pipedrive, and add only what is missing.',
   },
   {
-    q: 'How much do your plans cost?',
-    a: 'Launch starts at $299/mo ($249/mo billed annually), Grow is $499/mo ($419/mo annually) including managed ads and follow-up, and Automate starts at $1,999/mo ($1,699+/mo annually) for custom AI workflows.',
+    q: 'How much does it cost?',
+    a: 'A Basic Website is ₱4,999, paid once. The regular price is ₱14,999 for Business and ₱34,999 for Premium. Monthly maintenance is optional and starts at ₱999. Funnels, chatbots, ads, and automation are priced one by one on the pricing page.',
   },
   {
     q: 'Do I own my website, data, and workflows?',
@@ -1299,7 +1219,7 @@ export const FAQ = [
   },
   {
     q: 'What happens if an automation breaks or an API changes?',
-    a: 'Every workflow includes retries, duplicate protection, and error alerts. Grow and Automate plans include active monitoring so we catch and repair issues quickly.',
+    a: 'Every workflow includes retries, duplicate protection, and error alerts. A monthly monitoring plan, from ₱2,499, covers fixes and small changes.',
   },
   {
     q: 'Which tools do you use to build automations?',
@@ -1329,8 +1249,8 @@ export const FAQ_GROUPS: FaqGroup[] = [
       FAQ[3],
       FAQ[4],
       {
-        q: 'Are software subscriptions and ad spend included in the retainer?',
-        a: 'No. Third-party usage like ad spend, Twilio SMS credits, OpenAI tokens, and your own SaaS seats are billed directly to your accounts so you retain full ownership and wholesale pricing.',
+        q: 'Are software, texts, and ad spend included?',
+        a: 'Not all of it. Ad spend, domains, call minutes, and your own software accounts are billed at cost. Text messages are ₱1 each, prepaid. The Funnel + CRM monthly fee includes the CRM, and the chatbot fee covers up to 500 chats a month.',
       },
     ],
   },

@@ -252,6 +252,14 @@ export function Btn({
     </>
   );
 
+  // Same-page jumps stay native, so they work before the router is ready.
+  if (href?.startsWith('#')) {
+    return (
+      <a href={href} className={base} aria-label={ariaLabel}>
+        {inner}
+      </a>
+    );
+  }
   if (href) {
     return (
       <Link href={href} className={base} aria-label={ariaLabel} target={target} rel={rel}>

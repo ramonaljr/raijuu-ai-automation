@@ -5,7 +5,7 @@ import { createPageMetadata } from '@/lib/site/metadata';
 import { JsonLd, breadcrumbSchema, webPageSchema } from '@/lib/site/schema';
 
 const PAGE_DESCRIPTION =
-  'Terms of Service for Raijuu AI Automation covering AI Automation, Web Development, and Funnels, client ownership, month-to-month retainers, handover, and lawful messaging rules.';
+  'Terms of Service for Raijuu AI Automation covering AI Automation, Web Development, and Funnels, client ownership, one-time builds, monthly plans, handover, and lawful messaging rules.';
 
 export const metadata = createPageMetadata({
   title: 'Terms of Service',
@@ -94,15 +94,17 @@ export default function TermsPage() {
     {
       id: 'fees-billing-cancellation',
       number: '05',
-      title: 'Fees, Billing, Month-to-Month Retainers and Handover',
+      title: 'Fees, Billing, Monthly Plans and Handover',
       content: (
         <>
           <p>
-            Published monthly plans (Launch, Grow, and Automate) operate on a month-to-month basis with no long-term lock-in unless a fixed custom term is agreed in writing. Annual billing discounts apply only when paid upfront for the 12-month cycle.
+            Published prices are in Philippine pesos. Websites and setup work are charged once. Maintenance, monitoring, and other monthly plans run month to month with no long-term lock-in unless a fixed term is agreed in writing. Yearly maintenance discounts apply only when the 12 months are paid upfront.
           </p>
           <ul>
-            <li><strong>Payment terms:</strong> retainer fees are billed in advance via Stripe or agreed bank transfer. Third-party usage charges such as paid ad spend, SMS carrier fees, phone numbers, domains, or external SaaS subscriptions are billed separately by the respective provider unless expressly included in your plan.</li>
-            <li><strong>Cancellation:</strong> you may cancel a month-to-month retainer by emailing <a href={`mailto:${LEGAL_CONFIG.contactEmail}`}>{LEGAL_CONFIG.contactEmail}</a> before your next billing date. Service continues through the end of the already-paid period, and fees for started billing periods are non-refundable except where required by law.</li>
+            <li><strong>Payment terms:</strong> one-time work is billed 50% to start and 50% before launch. For ₱50,000 and up, it is 40%, 30%, and 30%. Work starts once we have your deposit and content. Monthly plans are billed in advance. Pay using the method shown on your invoice. Paid ad spend, phone numbers, call minutes, domains, and external software accounts are billed separately at cost unless expressly included in your plan. Text messages are prepaid at the published rate.</li>
+            <li><strong>Revisions and hosting:</strong> each package lists its revision rounds. Extra revisions are ₱750 for each 30 minutes. Without a maintenance plan, we host your website free for 30 days after launch, then move it to your own hosting account.</li>
+            <li><strong>Starter rates:</strong> discounted setup for our first clients applies only while spots remain, and only when agreed in writing before work starts. We publish a review or show your work only with your permission.</li>
+            <li><strong>Cancellation:</strong> you may cancel a monthly plan by emailing <a href={`mailto:${LEGAL_CONFIG.contactEmail}`}>{LEGAL_CONFIG.contactEmail}</a> before your next billing date. Service continues through the end of the already-paid period, and fees for started billing periods are non-refundable except where required by law.</li>
             <li><strong>Clean handover:</strong> upon cancellation and settlement of open invoices, we transfer admin ownership of your website repository, domain settings, and exportable workflow assets within 14 business days so your business keeps running smoothly.</li>
           </ul>
         </>
@@ -184,7 +186,7 @@ export default function TermsPage() {
       content: (
         <>
           <p>
-            We may revise these Terms from time to time by posting an updated version on this page with a new effective date. Material changes affecting active retainers take effect at the start of the next billing cycle following at least 14 days&apos; notice.
+            We may revise these Terms from time to time by posting an updated version on this page with a new effective date. Material changes affecting active monthly plans take effect at the start of the next billing cycle following at least 14 days&apos; notice.
           </p>
           <p>
             If you have questions about these Terms, email{' '}

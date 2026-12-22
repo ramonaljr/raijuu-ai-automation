@@ -35,7 +35,7 @@ const QUICK_LINKS = [
   { label: 'Services', href: '/services', note: 'AI automation, web, funnels' },
   { label: 'Work', href: '/work', note: 'Working builds and blueprints' },
   { label: 'Tools', href: '/tools', note: 'Connected stack and apps' },
-  { label: 'Pricing', href: '/pricing', note: 'Monthly retainers from $299' },
+  { label: 'Pricing', href: '/pricing', note: 'Websites from ₱4,999' },
   { label: 'Contact', href: '/contact', note: 'Send us a note directly' },
 ];
 

@@ -1,25 +1,35 @@
 import {
-  ADDONS,
   ARTICLES,
-  COMPARE,
   DELIVERABLES,
   FAQ_GROUPS,
   FOUNDER,
   INDUSTRIES,
   LEGAL_CONFIG,
-  PRICING_NOTE,
   PROCESS,
   SERVICES,
   SITE,
   SLA_GUARANTEES,
   STACK_NODES,
-  TIERS,
   TOOL_GROUPS,
   VALUES,
   WE_DO,
   WORK,
   YOU_DO,
 } from '@/lib/site/content';
+import {
+  ADDONS,
+  BUNDLES,
+  CARE_NOTES,
+  CARE_PLANS,
+  MONITORING_PLANS,
+  PAYMENT_NOTE,
+  PRICING_NOTE,
+  SERVICE_PRICES,
+  STARTER_OFFER,
+  WEBSITES,
+  describePrice,
+  peso,
+} from '@/lib/site/pricing';
 
 export const dynamic = 'force-static';
 
@@ -145,26 +155,37 @@ export function GET() {
   // Pricing
   lines.push('## Pricing');
   lines.push('');
-  lines.push(`Note: ${clean(PRICING_NOTE)}`);
+  lines.push(clean(PRICING_NOTE));
+  if (STARTER_OFFER.active) lines.push(`${STARTER_OFFER.label}: ${clean(STARTER_OFFER.text)}`);
   lines.push('');
-  for (const tier of TIERS) {
-    lines.push(`### ${clean(tier.name)}: ${tier.price}${tier.period} (annual: ${tier.annualPrice}${tier.period})`);
-    lines.push(`Focus: ${clean(tier.sub)}`);
-    for (const feature of tier.features) {
-      lines.push(`- ${clean(feature)}`);
-    }
-    lines.push('');
-  }
-  lines.push('Feature Comparison (Launch / Grow / Automate):');
-  for (const row of COMPARE) {
-    const flags = row.tiers.map((ok) => (ok ? 'Yes' : 'No')).join(' / ');
-    lines.push(`- ${clean(row.row)}: ${flags}`);
+  lines.push('### Websites');
+  for (const item of WEBSITES) {
+    lines.push(`- ${clean(item.name)}: ${describePrice(item)}. Includes: ${item.features.map(clean).join('; ')}.`);
   }
   lines.push('');
-  lines.push('Add-ons:');
-  for (const addon of ADDONS) {
-    lines.push(`- ${clean(addon.title)}: ${clean(addon.text)}`);
+  lines.push('### Monthly maintenance (optional)');
+  for (const plan of CARE_PLANS) {
+    lines.push(`- ${clean(plan.name)}: ${peso(plan.monthly)} a month. ${plan.features.map(clean).join('; ')}.`);
   }
+  for (const note of CARE_NOTES) lines.push(`- ${clean(note)}`);
+  lines.push('');
+  lines.push('### Funnels, chat, ads, and automation');
+  for (const item of SERVICE_PRICES) {
+    lines.push(`- ${clean(item.name)}: ${describePrice(item)}. ${clean(item.text)}`);
+  }
+  for (const plan of MONITORING_PLANS) {
+    lines.push(`- Workflow monitoring, ${plan.name.toLowerCase()}: ${peso(plan.monthly)} a month.`);
+  }
+  lines.push('');
+  lines.push('### Bundles');
+  for (const item of BUNDLES) {
+    lines.push(`- ${clean(item.name)}: ${describePrice(item)}. Includes: ${item.includes.map(clean).join('; ')}.`);
+  }
+  lines.push('');
+  lines.push('### Add-ons');
+  for (const addon of ADDONS) lines.push(`- ${clean(addon.title)}: ${addon.price}`);
+  lines.push('');
+  lines.push(clean(PAYMENT_NOTE));
   lines.push('');
 
   // Industries

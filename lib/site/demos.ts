@@ -1,6 +1,8 @@
 // Single source of truth for Raijuu's 7 live multi-zone industry sample websites.
 // Copy rules: plain English, zero em-dashes or en-dashes.
 
+import { SERVICE_PRICES, WEBSITES, peso, priceNow, type Price } from './pricing';
+
 export type DemoCategoryId = 'all' | 'home-local' | 'health-beauty' | 'b2b-retail';
 
 export type DemoTierId = 'premium' | 'basic' | 'funnel' | 'crm';
@@ -29,6 +31,7 @@ export type SampleWebsite = {
 
 export type BuildPackage = {
   number: string;
+  price: string;
   tag: string;
   title: string;
   description: string;
@@ -60,7 +63,7 @@ export const DEMO_TIERS: readonly DemoTier[] = [
     shortLabel: 'Basic',
     suffix: '/basic',
     description:
-      'Fast, clean starter website with clear services, trust proof, and direct booking links.',
+      'Fast, clean starter website with clear services, trust proof, and an inquiry form.',
   },
   {
     id: 'funnel',
@@ -181,16 +184,26 @@ export const SAMPLE_WEBSITES: readonly SampleWebsite[] = [
   },
 ];
 
+const setupPrice = (items: readonly Price[], id: string) => {
+  const item = items.find((p) => p.id === id);
+  if (!item) throw new Error(`Unknown price: ${id}`);
+  return peso(priceNow(item));
+};
+const websitePrice = (id: string) => setupPrice(WEBSITES, id);
+const servicePrice = (id: string) => setupPrice(SERVICE_PRICES, id);
+
 export const BUILD_PACKAGES: readonly BuildPackage[] = [
   {
     number: '01',
+    price: websitePrice('basic'),
     tag: 'Starter layer',
     title: 'Basic Website',
     description:
-      'A fast, clean mobile-first site with clear service sections, trust proof, and direct booking.',
+      'A fast, clean mobile-first site with clear service sections, trust proof, and an inquiry form.',
   },
   {
     number: '02',
+    price: websitePrice('premium'),
     tag: 'Flagship layer',
     title: 'Premium Website',
     description:
@@ -199,6 +212,7 @@ export const BUILD_PACKAGES: readonly BuildPackage[] = [
   },
   {
     number: '03',
+    price: `${servicePrice('funnel-crm')} setup`,
     tag: 'Growth add-on',
     title: 'Add-on: Funnel & GHL CRM',
     description:
@@ -206,6 +220,7 @@ export const BUILD_PACKAGES: readonly BuildPackage[] = [
   },
   {
     number: '04',
+    price: `From ${servicePrice('workflow-simple')}`,
     tag: 'Ops add-on',
     title: 'Add-on: AI Automation',
     description:
@@ -215,6 +230,15 @@ export const BUILD_PACKAGES: readonly BuildPackage[] = [
 
 export function getDemoTier(id: DemoTierId): DemoTier {
   return DEMO_TIERS.find((tier) => tier.id === id) ?? DEMO_TIERS[0];
+}
+
+/** Screenshot of one tier. The file next to `preview` is named after the tier, e.g. solar-crm.webp. */
+export function getDemoPreview(site: SampleWebsite, tier: DemoTier) {
+  if (tier.id === 'premium') return { src: site.preview, alt: site.previewAlt };
+  return {
+    src: site.preview.replace('.webp', `-${tier.id}.webp`),
+    alt: `${site.brand} ${tier.label} live preview`,
+  };
 }
 
 export type DemoRef = { id: string; tier?: DemoTierId };

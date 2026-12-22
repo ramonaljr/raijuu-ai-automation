@@ -9,6 +9,7 @@ import { sendSiteInquiry, type SiteInquiryInput } from '@/app/actions/site-inqui
 import { ARTICLES, BUSINESS_TYPES, LEAD_VOLUME, NEEDS, WORK, formatDate } from '@/lib/site/content';
 import { getAutomation } from '@/lib/site/automations';
 import { EASE_OUT, SPRINGS, useHydratedReducedMotion } from '@/lib/site/motion';
+import { getPlanName } from '@/lib/site/pricing';
 import { ToolLogo } from './StageMap';
 import { Btn, Chip, cn } from './ui';
 import { canvasTone } from './WorkflowCanvas';
@@ -118,7 +119,7 @@ function Done({ title, text }: { title: string; text: string }) {
 export function BookForm({
   initial,
 }: {
-  initial: { type?: string; need?: string; plan?: string; billing?: string; team?: string };
+  initial: { type?: string; need?: string; plan?: string; team?: string };
 }) {
   const reduced = useHydratedReducedMotion();
   const teamSizes = ['1-5', '6-20', '21-100', '100+'] as const;
@@ -131,16 +132,13 @@ export function BookForm({
   const [consent, setConsent] = useState(false);
   const { pending, state, submit } = useSubmit();
 
-  const billingLabel =
-    initial.billing === 'annual' ? 'Annual' : initial.billing === 'monthly' ? 'Monthly' : null;
-  const planName = initial.plan ? initial.plan.charAt(0).toUpperCase() + initial.plan.slice(1) : null;
-  const planDisplay = planName ? (billingLabel ? `${planName} (${billingLabel})` : planName) : null;
+  const planName = getPlanName(initial.plan) ?? null;
   const brief = [
     ['Business type', type],
     ['What you need', need],
     ...(team ? ([['Team size', team]] as const) : []),
     ['Monthly leads', leads],
-    ['Plan', planDisplay],
+    ['Plan', planName],
   ] as const;
 
   return (
@@ -231,7 +229,7 @@ export function BookForm({
                 type: type ?? undefined,
                 need: need ?? undefined,
                 leads: leads ?? undefined,
-                plan: planDisplay ?? initial.plan,
+                plan: planName ?? undefined,
                 consent,
               });
             }}

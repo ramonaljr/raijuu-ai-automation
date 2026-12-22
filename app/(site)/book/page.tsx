@@ -56,7 +56,6 @@ export default async function BookPage(props: PageProps<'/book'>) {
               type: one(sp.type),
               need: one(sp.need) ?? one(sp.focus),
               plan: one(sp.plan),
-              billing: one(sp.billing),
               team: one(sp.team),
             }}
           />

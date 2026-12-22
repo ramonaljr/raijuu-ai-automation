@@ -1,22 +1,54 @@
 import Link from 'next/link';
-import { Check, Minus } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { CtaBand } from '@/components/site/CtaBand';
 import { DemoLink } from '@/components/site/DemoLink';
 import { Faq } from '@/components/site/Interactive';
-import { StaggerGrid, StaggerItem } from '@/components/site/MotionPrimitives';
 import { PageIntro } from '@/components/site/PageIntro';
 import { PricingCards } from '@/components/site/PricingCards';
-import { SpotlightCard } from '@/components/site/SubpageMotion';
-import { Container, Label, cn } from '@/components/site/ui';
-import { ADDONS, COMPARE, FAQ, PHOTOS, PRICING_NOTE, TIERS } from '@/lib/site/content';
+import { Btn, Container, Label, cn } from '@/components/site/ui';
+import { FAQ, PHOTOS } from '@/lib/site/content';
 import { createPageMetadata } from '@/lib/site/metadata';
+import {
+  ADDONS,
+  BUNDLES,
+  CARE_NOTES,
+  CARE_PLANS,
+  MONITORING_PLANS,
+  PAYMENT_NOTE,
+  PRICING_NOTE,
+  SERVICE_PRICES,
+  STARTER_OFFER,
+  peso,
+  priceLabel,
+  priceNow,
+  type Price,
+} from '@/lib/site/pricing';
 import { JsonLd, breadcrumbSchema, faqSchema, pricingSchema } from '@/lib/site/schema';
 
 export const metadata = createPageMetadata({
   title: 'Pricing',
-  description: 'Simple monthly plans from Raijuu AI: Launch at $299/mo, Grow at $499/mo, and Automate from $1,999+/mo. Save 15% annually.',
+  description:
+    'Websites from ₱4,999, paid once. See peso prices for maintenance, funnels, CRM, AI chatbots, ads, and workflow automation from Raijuu AI.',
   path: '/pricing',
 });
+
+const H2 = 'font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-fg';
+
+/** Today's one-time price, with the regular one struck through while the starter offer runs. */
+function SetupPrice({ item, className }: { item: Price; className?: string }) {
+  const now = priceNow(item);
+  return (
+    <span className={cn('whitespace-nowrap tabular-nums', className)}>
+      <span className="font-semibold text-fg">{priceLabel(item, now)}</span>
+      {now < item.price ? (
+        <span className="ml-2 text-sm font-normal text-dim">
+          <span className="sr-only">Regular price </span>
+          <s>{peso(item.price)}</s>
+        </span>
+      ) : null}
+    </span>
+  );
+}
 
 export default function PricingPage() {
   return (
@@ -31,8 +63,8 @@ export default function PricingPage() {
       />
 
       <PageIntro
-        label="Pricing plans"
-        lines={['Three clear plans.', 'Zero lock-in.']}
+        label="Pricing"
+        lines={['Clear prices,', 'in pesos.']}
         intro={PRICING_NOTE}
         photo={PHOTOS.city}
         breadcrumbs={[
@@ -40,129 +72,158 @@ export default function PricingPage() {
           { label: 'Pricing' },
         ]}
         specs={[
-          { value: '$299', label: 'Launch starts /mo' },
-          { value: '15%', label: 'Annual billing discount' },
-          { value: '14 days', label: 'Initial build target' },
+          { value: '₱4,999', label: 'Basic Website, one time' },
+          { value: '₱999', label: 'Maintenance from, monthly' },
+          { value: '14 days', label: 'Typical build time' },
         ]}
       />
 
-      <section className="bg-canvas py-14 sm:py-20">
+      <section id="websites" className="scroll-mt-20 bg-canvas py-14 sm:py-20">
         <Container>
+          <Label>Websites</Label>
+          <h2 className={H2}>Start with a website.</h2>
           <PricingCards />
-
-          <div className="mt-14 border-t border-fg/14 pt-10">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-semibold tracking-[-0.03em] text-fg">
-                See what each plan looks like.
-              </h2>
-              <Link href="/demos" className="text-[14px] text-accent hover:underline">
-                All live demos →
-              </Link>
-            </div>
-            <dl className="mt-6 divide-y divide-fg/12 border-t border-fg/12">
-              <div className="grid gap-3 py-5 md:grid-cols-[8rem_1fr_auto] md:items-center md:gap-8">
-                <dt className="font-display text-lg font-semibold text-fg">Launch</dt>
-                <dd className="text-[15px] text-dim">A clear, simple site with a direct way to book.</dd>
-                <dd className="flex flex-wrap gap-2">
-                  <DemoLink demo={{ id: 'dental', tier: 'basic' }}>Dental website</DemoLink>
-                </dd>
-              </div>
-              <div className="grid gap-3 py-5 md:grid-cols-[8rem_1fr_auto] md:items-center md:gap-8">
-                <dt className="font-display text-lg font-semibold text-fg">Grow</dt>
-                <dd className="text-[15px] text-dim">A page for one offer, plus the CRM that tracks each lead.</dd>
-                <dd className="flex flex-wrap gap-2">
-                  <DemoLink demo={{ id: 'dental', tier: 'funnel' }}>Dental funnel</DemoLink>
-                  <DemoLink demo={{ id: 'dental', tier: 'crm' }}>Dental CRM</DemoLink>
-                </dd>
-              </div>
-              <div className="grid gap-3 py-5 md:grid-cols-[8rem_1fr_auto] md:items-center md:gap-8">
-                <dt className="font-display text-lg font-semibold text-fg">Automate</dt>
-                <dd className="text-[15px] text-dim">Workflows that run behind the scenes, shown step by step.</dd>
-                <dd>
-                  <Link
-                    href="/work"
-                    className="inline-flex items-center rounded-full border border-fg/15 bg-canvas px-3.5 py-1.5 text-[13px] text-fg transition-colors hover:border-[#FFD60A] hover:text-accent"
-                  >
-                    Working builds
-                  </Link>
-                </dd>
-              </div>
-            </dl>
-            <p className="mt-4 text-[13px] text-dim">The dental studio is made up, with sample data.</p>
+          <div className="mt-8 flex flex-wrap items-center gap-2">
+            <p className="mr-2 text-[15px] text-dim">See the difference on a sample dental clinic:</p>
+            <DemoLink demo={{ id: 'dental', tier: 'basic' }}>Basic site</DemoLink>
+            <DemoLink demo={{ id: 'dental' }}>Premium site</DemoLink>
+            <Link href="/demos" className="ml-2 text-[14px] text-accent hover:underline">
+              All live demos →
+            </Link>
           </div>
         </Container>
       </section>
 
-      <section className="border-t border-fg/14 bg-panel py-20">
+      <section id="maintenance" className="scroll-mt-20 border-t border-fg/14 bg-panel py-20">
         <Container>
-          <Label>Comparison matrix</Label>
-          <h2 className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-fg">
-            What each plan covers.
-          </h2>
-          <div className="mt-8 overflow-x-auto rounded-2xl border border-fg/14 bg-canvas">
-            <table className="w-full min-w-[600px] border-collapse text-left text-[15px]">
-              <thead>
-                <tr className="border-b border-fg/14">
-                  <th scope="col" className="px-6 py-4 font-label text-[11px] uppercase tracking-[0.12em] text-dim">
-                    Capability
-                  </th>
-                  {TIERS.map((t) => (
-                    <th
-                      key={t.id}
-                      scope="col"
-                      className={cn(
-                        'w-36 px-4 py-4 text-center font-display text-base font-semibold',
-                        t.featured ? 'bg-[#FFD60A]/12 text-accent' : 'text-fg',
-                      )}
-                    >
-                      {t.name}
-                    </th>
+          <Label>Monthly maintenance</Label>
+          <h2 className={H2}>Keep it running. Optional.</h2>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {CARE_PLANS.map((plan) => (
+              <div key={plan.id} className="rounded-2xl border border-fg/14 bg-canvas p-6">
+                <h3 className="font-display text-lg font-semibold text-fg">{plan.name}</h3>
+                <p className="mt-2 flex items-baseline gap-1.5">
+                  <span className="font-display text-3xl font-semibold tracking-[-0.03em] text-fg">{peso(plan.monthly)}</span>
+                  <span className="text-sm text-dim">a month</span>
+                </p>
+                <ul className="mt-5 space-y-2.5 text-[15px] text-fg/90">
+                  {plan.features.map((f) => (
+                    <li key={f} className="flex gap-2.5">
+                      <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-dim" />
+                      <span>{f}</span>
+                    </li>
                   ))}
-                </tr>
-              </thead>
-              <tbody>
-                {COMPARE.map((r) => (
-                  <tr key={r.row} className="border-b border-fg/10 last:border-b-0">
-                    <th scope="row" className="px-6 py-4 font-normal text-fg">
-                      {r.row}
-                    </th>
-                    {r.tiers.map((on, i) => (
-                      <td
-                        key={i}
-                        className={cn('px-4 py-4 text-center', TIERS[i].featured && 'bg-[#FFD60A]/8')}
-                      >
-                        {on ? (
-                          <Check className={cn('mx-auto size-4', TIERS[i].featured ? 'text-accent' : 'text-fg')} aria-label="Included" />
-                        ) : (
-                          <Minus className="mx-auto size-4 text-dim" aria-label="Not included" />
-                        )}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                </ul>
+              </div>
+            ))}
           </div>
+          <ul className="mt-6 max-w-3xl list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-dim">
+            {CARE_NOTES.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
         </Container>
       </section>
 
-      <section className="border-t border-fg/14 bg-canvas py-20">
+      <section id="services" className="scroll-mt-20 border-t border-fg/14 bg-canvas py-20">
+        <Container>
+          <Label>Funnels, chat, ads, and automation</Label>
+          <h2 className={H2}>Add what you need next.</h2>
+          {STARTER_OFFER.active ? (
+            <p className="mt-3 text-[15px] text-dim">
+              Setup shows the rate for our first {STARTER_OFFER.spots} clients, with the regular price crossed out.
+            </p>
+          ) : null}
+          <ul className="mt-8 divide-y divide-fg/12 border-y border-fg/12">
+            {SERVICE_PRICES.map((item) => (
+              <li
+                key={item.id}
+                className="grid gap-x-8 gap-y-3 py-5 md:grid-cols-[1.5fr_1fr_1fr] md:items-baseline"
+              >
+                <div>
+                  <h3 className="font-display text-lg font-semibold text-fg">{item.name}</h3>
+                  <p className="mt-1 text-[15px] leading-relaxed text-dim">{item.text}</p>
+                </div>
+                <p className="text-[15px] text-dim">
+                  Setup <SetupPrice item={item} className="ml-1 text-base" />
+                </p>
+                <p className="text-[15px] text-dim">
+                  {item.monthly ? (
+                    <>
+                      Monthly <span className="ml-1 text-base font-semibold tabular-nums text-fg">{peso(item.monthly)}</span>
+                      {item.monthlyNote ? <span className="block text-sm">{item.monthlyNote}</span> : null}
+                    </>
+                  ) : item.id.startsWith('workflow') ? (
+                    'Monitoring is optional'
+                  ) : (
+                    'Maintenance is optional'
+                  )}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-[15px] leading-relaxed text-dim">
+            Workflow monitoring:{' '}
+            {MONITORING_PLANS.map((plan, i) => (
+              <span key={plan.id}>
+                {i > 0 ? ', or ' : ''}
+                <span className="font-semibold text-fg">{peso(plan.monthly)} a month</span> for {plan.name.toLowerCase()}
+              </span>
+            ))}
+            . It covers fixes and small changes.
+          </p>
+        </Container>
+      </section>
+
+      <section id="bundles" className="scroll-mt-20 border-t border-fg/14 bg-panel py-20">
+        <Container>
+          <Label>Bundles</Label>
+          <h2 className={H2}>Or take it as one system.</h2>
+          <div className="mt-8 grid gap-4 lg:grid-cols-3">
+            {BUNDLES.map((bundle) => (
+              <div key={bundle.id} className="flex flex-col rounded-2xl border border-fg/14 bg-canvas p-6">
+                <h3 className="font-display text-xl font-semibold text-fg">{bundle.name}</h3>
+                <p className="mt-1 text-[15px] text-dim">{bundle.text}</p>
+                <p className="mt-5 text-[15px] text-dim">
+                  <SetupPrice item={bundle} className="font-display text-2xl tracking-[-0.03em]" /> one time
+                </p>
+                <p className="mt-1 text-[15px] text-dim">
+                  <span className="font-semibold tabular-nums text-fg">{peso(bundle.monthly)}</span> a month
+                  {bundle.monthlyOptional ? ', optional' : ''}
+                </p>
+                <ul className="mt-5 space-y-2.5 text-[15px] text-fg/90">
+                  {bundle.includes.map((f) => (
+                    <li key={f} className="flex gap-2.5">
+                      <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-dim" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto pt-7">
+                  <Btn href={`/book?plan=${bundle.id}`} variant="outline" className="w-full justify-between">
+                    {`Ask about ${bundle.name}`}
+                  </Btn>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="mt-5 text-[15px] text-dim">Ads management is separate from every bundle.</p>
+        </Container>
+      </section>
+
+      <section id="add-ons" className="scroll-mt-20 border-t border-fg/14 bg-canvas py-20">
         <Container>
           <Label>Add-ons</Label>
-          <h2 className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-fg">
-            Scope extras when you need them.
-          </h2>
-          <StaggerGrid className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <h2 className={H2}>Small extras, priced up front.</h2>
+          <dl className="mt-8 grid gap-x-12 border-t border-fg/12 md:grid-cols-2">
             {ADDONS.map((addon) => (
-              <StaggerItem key={addon.title}>
-                <SpotlightCard className="h-full rounded-2xl border border-fg/14 bg-panel p-6">
-                  <p className="font-display text-lg font-semibold text-fg">{addon.title}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-dim">{addon.text}</p>
-                  <p className="font-label mt-4 text-[10.5px] uppercase tracking-[0.12em] text-accent">Quoted on the call</p>
-                </SpotlightCard>
-              </StaggerItem>
+              <div key={addon.title} className="flex items-baseline justify-between gap-6 border-b border-fg/12 py-4">
+                <dt className="text-[15px] text-fg">{addon.title}</dt>
+                <dd className="whitespace-nowrap font-semibold tabular-nums text-fg">{addon.price}</dd>
+              </div>
             ))}
-          </StaggerGrid>
+          </dl>
+          <p className="mt-6 max-w-3xl text-[15px] leading-relaxed text-dim">{PAYMENT_NOTE}</p>
         </Container>
       </section>
 
@@ -170,9 +231,7 @@ export default function PricingPage() {
         <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.6fr]">
           <div>
             <Label>FAQ</Label>
-            <h2 className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-fg">
-              Pricing questions.
-            </h2>
+            <h2 className={H2}>Pricing questions.</h2>
             <Link href="/faq" className="mt-4 inline-block font-label text-[11px] uppercase tracking-[0.12em] text-accent hover:underline">
               Browse all 15 FAQs →
             </Link>
@@ -182,8 +241,8 @@ export default function PricingPage() {
       </section>
 
       <CtaBand
-        lines={['Pick your starting plan,', 'book a quick scope call.']}
-        body="Not sure whether Launch, Grow, or Automate fits? We tell you straight on the call and avoid overselling."
+        lines={['Not sure where to start?', 'Book a short call.']}
+        body="Tell us what you need and your budget. We will tell you if the Basic Website is enough."
       />
     </>
   );

@@ -84,7 +84,6 @@ export default function CookiesPage() {
             On selected pages, lightweight browser storage may remember choices you make during a visit so you do not have to repeat them:
           </p>
           <ul>
-            <li>Selected billing cadence toggle (Monthly or Annual) on the pricing page.</li>
             <li>Pre-filled configurator choices carried from the homepage booking teaser to <code>/book</code> (passed via URL query parameters rather than invasive tracking cookies).</li>
             <li>Interactive filter or tab state inside the demo and portal workspaces.</li>
           </ul>

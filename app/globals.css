@@ -496,7 +496,7 @@ html:has(dialog[data-lock-scroll][open]) {
   overflow: hidden;
   height: 1em;
   line-height: 1;
-  vertical-align: -0.1em;
+  vertical-align: baseline;
 }
 .odo-col {
   display: flex;
