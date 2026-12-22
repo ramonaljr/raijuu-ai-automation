@@ -30,7 +30,9 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Typecheck
-        run: pnpm tsc --noEmit
+        # Generates the Next.js route types (PageProps) first. A clean checkout
+        # does not have them.
+        run: pnpm typecheck
 
       - name: Lint
         run: pnpm lint

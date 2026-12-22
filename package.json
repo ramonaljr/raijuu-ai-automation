@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:ci": "vitest run --exclude 'lib/cron/aggregate-monthly.test.ts' --exclude 'lib/portal/engagement.test.ts' --exclude 'app/api/n8n/run-callback/route.test.ts'",
     "test:watch": "vitest",
