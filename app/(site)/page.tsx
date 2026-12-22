@@ -317,7 +317,7 @@ function Automations() {
           </div>
           <Reveal delay={150}>
             <p className="max-w-md text-dim">
-              Pick a platform, then a build. You will see the real workflow, every step in it, and what stops it going wrong.
+              Pick a platform, then a build. You will see what goes wrong when the job is done by hand, how the workflow fixes it, and every step it takes.
             </p>
           </Reveal>
         </div>

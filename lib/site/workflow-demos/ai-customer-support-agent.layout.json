@@ -1,0 +1,1392 @@
+{
+  "platform": "n8n",
+  "name": "Fernhill Outdoor Supply - AI Customer Support Agent",
+  "bounds": {
+    "x": -64,
+    "y": -880,
+    "x2": 4220,
+    "y2": 2008
+  },
+  "stickies": [
+    {
+      "x": 1664,
+      "y": -880,
+      "w": 1852,
+      "h": 708,
+      "color": 2,
+      "title": "1 · Customer message in, reply out"
+    },
+    {
+      "x": 3520,
+      "y": -880,
+      "w": 700,
+      "h": 708,
+      "color": 4,
+      "title": "2 · Log every conversation"
+    },
+    {
+      "x": -64,
+      "y": 656,
+      "w": 1880,
+      "h": 716,
+      "color": 6,
+      "title": "4 · Fixed rules decide"
+    },
+    {
+      "x": 1824,
+      "y": 656,
+      "w": 1180,
+      "h": 716,
+      "color": 5,
+      "title": "5 · A person approves"
+    },
+    {
+      "x": 3008,
+      "y": 656,
+      "w": 1112,
+      "h": 712,
+      "color": 2,
+      "title": "6 · Policy knowledge base"
+    },
+    {
+      "x": -64,
+      "y": 1376,
+      "w": 980,
+      "h": 632,
+      "color": 4,
+      "title": "7 · Daily summary"
+    },
+    {
+      "x": 3344,
+      "y": -160,
+      "w": 776,
+      "h": 804,
+      "color": 3,
+      "title": "Sample client: Fernhill Outdoor Supply (fictional)"
+    },
+    {
+      "x": -64,
+      "y": -880,
+      "w": 1720,
+      "h": 712,
+      "color": 1,
+      "title": "0 · Customer messages on WhatsApp"
+    },
+    {
+      "x": -64,
+      "y": -160,
+      "w": 3392,
+      "h": 804,
+      "color": 7,
+      "title": "3 · Live chat: WhatsApp ↔ Slack thread"
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Chat Message In",
+      "type": "webhook",
+      "shape": "trigger",
+      "x": 1776,
+      "y": -448,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Prepare Message",
+      "type": "code",
+      "shape": "default",
+      "x": 1776,
+      "y": -640,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Fernhill Support Agent",
+      "type": "agent",
+      "shape": "root",
+      "x": 2560,
+      "y": -624,
+      "w": 240,
+      "h": 100,
+      "ports": [
+        {
+          "kind": "ai_languageModel",
+          "label": "Chat Model*",
+          "wired": true
+        },
+        {
+          "kind": "ai_memory",
+          "label": "Memory",
+          "wired": true
+        },
+        {
+          "kind": "ai_tool",
+          "label": "Tool",
+          "wired": true
+        }
+      ]
+    },
+    {
+      "name": "OpenAI Chat Model",
+      "type": "lmChatOpenAi",
+      "shape": "sub",
+      "x": 2464,
+      "y": -432,
+      "w": 80,
+      "h": 80
+    },
+    {
+      "name": "Conversation Memory",
+      "type": "memoryBufferWindow",
+      "shape": "sub",
+      "x": 2624,
+      "y": -432,
+      "w": 80,
+      "h": 80
+    },
+    {
+      "name": "Look Up Order",
+      "type": "airtableTool",
+      "shape": "sub",
+      "x": 2944,
+      "y": -432,
+      "w": 80,
+      "h": 80,
+      "subtitle": "search: record"
+    },
+    {
+      "name": "Check Product Stock",
+      "type": "airtableTool",
+      "shape": "sub",
+      "x": 3104,
+      "y": -432,
+      "w": 80,
+      "h": 80,
+      "subtitle": "search: record"
+    },
+    {
+      "name": "Search Store Policies",
+      "type": "vectorStoreInMemory",
+      "shape": "tool",
+      "x": 3264,
+      "y": -432,
+      "w": 240,
+      "h": 80,
+      "ports": [
+        {
+          "kind": "ai_embedding",
+          "label": "Embedding*",
+          "wired": true
+        }
+      ]
+    },
+    {
+      "name": "OpenAI Embeddings (Search)",
+      "type": "embeddingsOpenAi",
+      "shape": "sub",
+      "x": 3328,
+      "y": -304,
+      "w": 80,
+      "h": 80
+    },
+    {
+      "name": "Send Reply",
+      "type": "respondToWebhook",
+      "shape": "default",
+      "x": 3296,
+      "y": -560,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Load Policies (Run Manually)",
+      "type": "manualTrigger",
+      "shape": "trigger",
+      "x": 3120,
+      "y": 832,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Reload Policies On Start",
+      "type": "n8nTrigger",
+      "shape": "trigger",
+      "x": 3120,
+      "y": 1040,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Download Policy Doc",
+      "type": "googleDrive",
+      "shape": "default",
+      "x": 3360,
+      "y": 928,
+      "w": 100,
+      "h": 100,
+      "subtitle": "download: file"
+    },
+    {
+      "name": "Save Policies For Search",
+      "type": "vectorStoreInMemory",
+      "shape": "root",
+      "x": 3616,
+      "y": 928,
+      "w": 240,
+      "h": 100,
+      "ports": [
+        {
+          "kind": "ai_languageModel",
+          "label": "Chat Model*",
+          "wired": false
+        },
+        {
+          "kind": "ai_document",
+          "label": "Document",
+          "wired": true
+        },
+        {
+          "kind": "ai_embedding",
+          "label": "Embedding",
+          "wired": true
+        }
+      ]
+    },
+    {
+      "name": "OpenAI Embeddings (Load)",
+      "type": "embeddingsOpenAi",
+      "shape": "sub",
+      "x": 3584,
+      "y": 1152,
+      "w": 80,
+      "h": 80
+    },
+    {
+      "name": "Read Policy Doc",
+      "type": "documentDefaultDataLoader",
+      "shape": "sub",
+      "x": 3760,
+      "y": 1152,
+      "w": 80,
+      "h": 80
+    },
+    {
+      "name": "Check Reply",
+      "type": "code",
+      "shape": "default",
+      "x": 2848,
+      "y": -624,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Log Conversation",
+      "type": "airtable",
+      "shape": "default",
+      "x": 3632,
+      "y": -656,
+      "w": 100,
+      "h": 100,
+      "subtitle": "upsert: record"
+    },
+    {
+      "name": "Reply Failed?",
+      "type": "if",
+      "shape": "default",
+      "x": 3808,
+      "y": -656,
+      "w": 100,
+      "h": 100,
+      "outputs": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "name": "Alert Team: Agent Error",
+      "type": "slack",
+      "shape": "default",
+      "x": 4016,
+      "y": -672,
+      "w": 100,
+      "h": 100,
+      "subtitle": "post: message"
+    },
+    {
+      "name": "Request Team Action",
+      "type": "toolWorkflow",
+      "shape": "sub",
+      "x": 2784,
+      "y": -432,
+      "w": 80,
+      "h": 80
+    },
+    {
+      "name": "Team Request In",
+      "type": "executeWorkflowTrigger",
+      "shape": "trigger",
+      "x": 0,
+      "y": 896,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Waiting On Approval?",
+      "type": "if",
+      "shape": "default",
+      "x": 224,
+      "y": 896,
+      "w": 100,
+      "h": 100,
+      "outputs": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "name": "Verify Order",
+      "type": "airtable",
+      "shape": "default",
+      "x": 368,
+      "y": 1104,
+      "w": 100,
+      "h": 100,
+      "subtitle": "search: record"
+    },
+    {
+      "name": "Apply Rules",
+      "type": "code",
+      "shape": "default",
+      "x": 656,
+      "y": 1104,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Log Case",
+      "type": "airtable",
+      "shape": "default",
+      "x": 1392,
+      "y": 1072,
+      "w": 100,
+      "h": 100,
+      "subtitle": "upsert: record"
+    },
+    {
+      "name": "Start Approval (Don't Wait)",
+      "type": "executeWorkflow",
+      "shape": "default",
+      "x": 1088,
+      "y": 944,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Ask Team To Approve",
+      "type": "slack",
+      "shape": "default",
+      "x": 1920,
+      "y": 880,
+      "w": 100,
+      "h": 100,
+      "subtitle": "sendAndWait: message"
+    },
+    {
+      "name": "Compose Customer Email",
+      "type": "code",
+      "shape": "default",
+      "x": 2128,
+      "y": 880,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Record Decision",
+      "type": "airtable",
+      "shape": "default",
+      "x": 2336,
+      "y": 880,
+      "w": 100,
+      "h": 100,
+      "subtitle": "upsert: record"
+    },
+    {
+      "name": "Test Address Only?",
+      "type": "if",
+      "shape": "default",
+      "x": 2528,
+      "y": 880,
+      "w": 100,
+      "h": 100,
+      "outputs": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "name": "Email Customer The Decision",
+      "type": "gmail",
+      "shape": "default",
+      "x": 2752,
+      "y": 864,
+      "w": 100,
+      "h": 100,
+      "subtitle": "send: message"
+    },
+    {
+      "name": "Every Day At 17:00",
+      "type": "scheduleTrigger",
+      "shape": "trigger",
+      "x": 16,
+      "y": 1600,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Find Today's Cases",
+      "type": "airtable",
+      "shape": "default",
+      "x": 240,
+      "y": 1600,
+      "w": 100,
+      "h": 100,
+      "subtitle": "search: record"
+    },
+    {
+      "name": "Build Daily Summary",
+      "type": "code",
+      "shape": "default",
+      "x": 464,
+      "y": 1600,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Post Daily Summary",
+      "type": "slack",
+      "shape": "default",
+      "x": 688,
+      "y": 1600,
+      "w": 100,
+      "h": 100,
+      "subtitle": "post: message"
+    },
+    {
+      "name": "Route The Request",
+      "type": "switch",
+      "shape": "default",
+      "x": 800,
+      "y": 1088,
+      "w": 100,
+      "h": 100,
+      "outputs": [
+        "Test run (no Slack)",
+        "Needs approval",
+        "Hand to a person"
+      ]
+    },
+    {
+      "name": "Tell The Agent",
+      "type": "set",
+      "shape": "default",
+      "x": 1600,
+      "y": 1072,
+      "w": 100,
+      "h": 100,
+      "subtitle": "manual"
+    },
+    {
+      "name": "WhatsApp Message In",
+      "type": "whatsAppTrigger",
+      "shape": "trigger",
+      "x": -16,
+      "y": -528,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Read Message",
+      "type": "code",
+      "shape": "default",
+      "x": 144,
+      "y": -528,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Is It A Photo?",
+      "type": "if",
+      "shape": "default",
+      "x": 800,
+      "y": -528,
+      "w": 100,
+      "h": 100,
+      "outputs": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "name": "Get Photo Link",
+      "type": "whatsApp",
+      "shape": "default",
+      "x": 976,
+      "y": -704,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Download Photo",
+      "type": "httpRequest",
+      "shape": "default",
+      "x": 1136,
+      "y": -704,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Save Photo To Drive",
+      "type": "googleDrive",
+      "shape": "default",
+      "x": 1296,
+      "y": -704,
+      "w": 100,
+      "h": 100,
+      "subtitle": "upload: file"
+    },
+    {
+      "name": "Describe Photo For Agent",
+      "type": "set",
+      "shape": "default",
+      "x": 1472,
+      "y": -704,
+      "w": 100,
+      "h": 100,
+      "subtitle": "manual"
+    },
+    {
+      "name": "Reply On WhatsApp",
+      "type": "whatsApp",
+      "shape": "default",
+      "x": 3296,
+      "y": -720,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "On WhatsApp?",
+      "type": "if",
+      "shape": "default",
+      "x": 3072,
+      "y": -624,
+      "w": 100,
+      "h": 100,
+      "outputs": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "name": "Find Open Handover",
+      "type": "airtable",
+      "shape": "default",
+      "x": 1920,
+      "y": -640,
+      "w": 100,
+      "h": 100,
+      "subtitle": "search: record"
+    },
+    {
+      "name": "Person Has This Case?",
+      "type": "if",
+      "shape": "default",
+      "x": 2096,
+      "y": -640,
+      "w": 100,
+      "h": 100,
+      "outputs": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "name": "Pass Message To Team",
+      "type": "slack",
+      "shape": "default",
+      "x": 2096,
+      "y": -448,
+      "w": 100,
+      "h": 100,
+      "subtitle": "post: message"
+    },
+    {
+      "name": "Post Handover To Slack",
+      "type": "slack",
+      "shape": "default",
+      "x": 1088,
+      "y": 1216,
+      "w": 100,
+      "h": 100,
+      "subtitle": "post: message"
+    },
+    {
+      "name": "Team Reply In Thread",
+      "type": "slackTrigger",
+      "shape": "trigger",
+      "x": 0,
+      "y": 208,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Read Team Reply",
+      "type": "code",
+      "shape": "default",
+      "x": 208,
+      "y": 208,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Find Case For Thread",
+      "type": "airtable",
+      "shape": "default",
+      "x": 416,
+      "y": 208,
+      "w": 100,
+      "h": 100,
+      "subtitle": "search: record"
+    },
+    {
+      "name": "Send Team Reply",
+      "type": "whatsApp",
+      "shape": "default",
+      "x": 912,
+      "y": 384,
+      "w": 100,
+      "h": 100,
+      "outputs": [
+        "success",
+        "error"
+      ]
+    },
+    {
+      "name": "Alert Team: Reply Not Sent",
+      "type": "slack",
+      "shape": "default",
+      "x": 1184,
+      "y": 448,
+      "w": 100,
+      "h": 100,
+      "subtitle": "post: message"
+    },
+    {
+      "name": "Close Case",
+      "type": "airtable",
+      "shape": "default",
+      "x": 1424,
+      "y": 224,
+      "w": 100,
+      "h": 100,
+      "subtitle": "upsert: record"
+    },
+    {
+      "name": "Tell Customer Resolved",
+      "type": "whatsApp",
+      "shape": "default",
+      "x": 1632,
+      "y": 224,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Confirm Case Closed",
+      "type": "slack",
+      "shape": "default",
+      "x": 1872,
+      "y": 224,
+      "w": 100,
+      "h": 100,
+      "subtitle": "post: message"
+    },
+    {
+      "name": "Tell Team: Case Already Closed",
+      "type": "slack",
+      "shape": "default",
+      "x": 928,
+      "y": 48,
+      "w": 100,
+      "h": 100,
+      "subtitle": "post: message"
+    },
+    {
+      "name": "Email In Message?",
+      "type": "code",
+      "shape": "default",
+      "x": 2160,
+      "y": 224,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Check Email On Order",
+      "type": "airtable",
+      "shape": "default",
+      "x": 2368,
+      "y": 224,
+      "w": 100,
+      "h": 100,
+      "subtitle": "search: record"
+    },
+    {
+      "name": "Save Email On Case",
+      "type": "airtable",
+      "shape": "default",
+      "x": 2560,
+      "y": 224,
+      "w": 100,
+      "h": 100,
+      "subtitle": "upsert: record"
+    },
+    {
+      "name": "Note: Email Checked",
+      "type": "slack",
+      "shape": "default",
+      "x": 2800,
+      "y": 224,
+      "w": 100,
+      "h": 100,
+      "subtitle": "post: message"
+    },
+    {
+      "name": "New Message?",
+      "type": "dataTable",
+      "shape": "default",
+      "x": 288,
+      "y": -528,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Remember Message",
+      "type": "dataTable",
+      "shape": "default",
+      "x": 448,
+      "y": -528,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Continue With Message",
+      "type": "code",
+      "shape": "default",
+      "x": 624,
+      "y": -528,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Forget Old Message IDs",
+      "type": "dataTable",
+      "shape": "default",
+      "x": 240,
+      "y": 1792,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Wait For More",
+      "type": "wait",
+      "shape": "default",
+      "x": 976,
+      "y": -384,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Find Unanswered",
+      "type": "dataTable",
+      "shape": "default",
+      "x": 1136,
+      "y": -384,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Merge Burst",
+      "type": "code",
+      "shape": "default",
+      "x": 1296,
+      "y": -384,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Mark Answered",
+      "type": "dataTable",
+      "shape": "default",
+      "x": 1472,
+      "y": -384,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "name": "Tick Sent Reply",
+      "type": "slack",
+      "shape": "default",
+      "x": 1184,
+      "y": 288,
+      "w": 100,
+      "h": 100,
+      "subtitle": "post: reaction"
+    },
+    {
+      "name": "What Did They Do?",
+      "type": "switch",
+      "shape": "default",
+      "x": 624,
+      "y": 208,
+      "w": 100,
+      "h": 100,
+      "outputs": [
+        "Case already closed",
+        "Close the case",
+        "Reply to customer"
+      ]
+    },
+    {
+      "name": "Save Customer Details",
+      "type": "toolWorkflow",
+      "shape": "sub",
+      "x": 2784,
+      "y": -288,
+      "w": 80,
+      "h": 80
+    },
+    {
+      "name": "Saving Details?",
+      "type": "if",
+      "shape": "default",
+      "x": 512,
+      "y": 1104,
+      "w": 100,
+      "h": 100,
+      "outputs": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "name": "Save Details On Case",
+      "type": "airtable",
+      "shape": "default",
+      "x": 656,
+      "y": 1280,
+      "w": 100,
+      "h": 100,
+      "subtitle": "upsert: record"
+    },
+    {
+      "name": "Details Saved",
+      "type": "set",
+      "shape": "default",
+      "x": 864,
+      "y": 1280,
+      "w": 100,
+      "h": 100,
+      "subtitle": "manual"
+    },
+    {
+      "name": "Forget Old Chat",
+      "type": "memoryManager",
+      "shape": "root",
+      "x": 2256,
+      "y": -640,
+      "w": 240,
+      "h": 100,
+      "ports": [
+        {
+          "kind": "ai_memory",
+          "label": "Memory",
+          "wired": true
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "Chat Message In",
+      "to": "Prepare Message",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Prepare Message",
+      "to": "Find Open Handover",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Fernhill Support Agent",
+      "to": "Check Reply",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "OpenAI Chat Model",
+      "to": "Fernhill Support Agent",
+      "kind": "ai_languageModel",
+      "output": 0
+    },
+    {
+      "from": "Conversation Memory",
+      "to": "Fernhill Support Agent",
+      "kind": "ai_memory",
+      "output": 0
+    },
+    {
+      "from": "Conversation Memory",
+      "to": "Forget Old Chat",
+      "kind": "ai_memory",
+      "output": 0
+    },
+    {
+      "from": "Look Up Order",
+      "to": "Fernhill Support Agent",
+      "kind": "ai_tool",
+      "output": 0
+    },
+    {
+      "from": "Check Product Stock",
+      "to": "Fernhill Support Agent",
+      "kind": "ai_tool",
+      "output": 0
+    },
+    {
+      "from": "Search Store Policies",
+      "to": "Fernhill Support Agent",
+      "kind": "ai_tool",
+      "output": 0
+    },
+    {
+      "from": "OpenAI Embeddings (Search)",
+      "to": "Search Store Policies",
+      "kind": "ai_embedding",
+      "output": 0
+    },
+    {
+      "from": "Load Policies (Run Manually)",
+      "to": "Download Policy Doc",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Reload Policies On Start",
+      "to": "Download Policy Doc",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Download Policy Doc",
+      "to": "Save Policies For Search",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "OpenAI Embeddings (Load)",
+      "to": "Save Policies For Search",
+      "kind": "ai_embedding",
+      "output": 0
+    },
+    {
+      "from": "Read Policy Doc",
+      "to": "Save Policies For Search",
+      "kind": "ai_document",
+      "output": 0
+    },
+    {
+      "from": "Check Reply",
+      "to": "On WhatsApp?",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Send Reply",
+      "to": "Log Conversation",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Log Conversation",
+      "to": "Reply Failed?",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Reply Failed?",
+      "to": "Alert Team: Agent Error",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Request Team Action",
+      "to": "Fernhill Support Agent",
+      "kind": "ai_tool",
+      "output": 0
+    },
+    {
+      "from": "Team Request In",
+      "to": "Waiting On Approval?",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Waiting On Approval?",
+      "to": "Ask Team To Approve",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Waiting On Approval?",
+      "to": "Verify Order",
+      "kind": "main",
+      "output": 1
+    },
+    {
+      "from": "Apply Rules",
+      "to": "Route The Request",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Log Case",
+      "to": "Tell The Agent",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Start Approval (Don't Wait)",
+      "to": "Log Case",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Ask Team To Approve",
+      "to": "Compose Customer Email",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Compose Customer Email",
+      "to": "Record Decision",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Record Decision",
+      "to": "Test Address Only?",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Test Address Only?",
+      "to": "Email Customer The Decision",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Every Day At 17:00",
+      "to": "Find Today's Cases",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Every Day At 17:00",
+      "to": "Forget Old Message IDs",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Find Today's Cases",
+      "to": "Build Daily Summary",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Build Daily Summary",
+      "to": "Post Daily Summary",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Route The Request",
+      "to": "Log Case",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Route The Request",
+      "to": "Start Approval (Don't Wait)",
+      "kind": "main",
+      "output": 1
+    },
+    {
+      "from": "Route The Request",
+      "to": "Post Handover To Slack",
+      "kind": "main",
+      "output": 2
+    },
+    {
+      "from": "WhatsApp Message In",
+      "to": "Read Message",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Read Message",
+      "to": "New Message?",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Is It A Photo?",
+      "to": "Get Photo Link",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Is It A Photo?",
+      "to": "Wait For More",
+      "kind": "main",
+      "output": 1
+    },
+    {
+      "from": "Get Photo Link",
+      "to": "Download Photo",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Download Photo",
+      "to": "Save Photo To Drive",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Save Photo To Drive",
+      "to": "Describe Photo For Agent",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Describe Photo For Agent",
+      "to": "Prepare Message",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "On WhatsApp?",
+      "to": "Reply On WhatsApp",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "On WhatsApp?",
+      "to": "Send Reply",
+      "kind": "main",
+      "output": 1
+    },
+    {
+      "from": "Reply On WhatsApp",
+      "to": "Log Conversation",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Find Open Handover",
+      "to": "Person Has This Case?",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Person Has This Case?",
+      "to": "Pass Message To Team",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Person Has This Case?",
+      "to": "Forget Old Chat",
+      "kind": "main",
+      "output": 1
+    },
+    {
+      "from": "Team Reply In Thread",
+      "to": "Read Team Reply",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Read Team Reply",
+      "to": "Find Case For Thread",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Find Case For Thread",
+      "to": "What Did They Do?",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Send Team Reply",
+      "to": "Tick Sent Reply",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Send Team Reply",
+      "to": "Alert Team: Reply Not Sent",
+      "kind": "main",
+      "output": 1
+    },
+    {
+      "from": "Close Case",
+      "to": "Tell Customer Resolved",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Tell Customer Resolved",
+      "to": "Confirm Case Closed",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Pass Message To Team",
+      "to": "Email In Message?",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Email In Message?",
+      "to": "Check Email On Order",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Check Email On Order",
+      "to": "Save Email On Case",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Save Email On Case",
+      "to": "Note: Email Checked",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "New Message?",
+      "to": "Remember Message",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Remember Message",
+      "to": "Continue With Message",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Continue With Message",
+      "to": "Is It A Photo?",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Wait For More",
+      "to": "Find Unanswered",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Find Unanswered",
+      "to": "Merge Burst",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Merge Burst",
+      "to": "Mark Answered",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Mark Answered",
+      "to": "Prepare Message",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Post Handover To Slack",
+      "to": "Log Case",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "What Did They Do?",
+      "to": "Tell Team: Case Already Closed",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "What Did They Do?",
+      "to": "Close Case",
+      "kind": "main",
+      "output": 1
+    },
+    {
+      "from": "What Did They Do?",
+      "to": "Send Team Reply",
+      "kind": "main",
+      "output": 2
+    },
+    {
+      "from": "Save Customer Details",
+      "to": "Fernhill Support Agent",
+      "kind": "ai_tool",
+      "output": 0
+    },
+    {
+      "from": "Verify Order",
+      "to": "Saving Details?",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Saving Details?",
+      "to": "Save Details On Case",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Saving Details?",
+      "to": "Apply Rules",
+      "kind": "main",
+      "output": 1
+    },
+    {
+      "from": "Save Details On Case",
+      "to": "Details Saved",
+      "kind": "main",
+      "output": 0
+    },
+    {
+      "from": "Forget Old Chat",
+      "to": "Fernhill Support Agent",
+      "kind": "main",
+      "output": 0
+    }
+  ]
+}

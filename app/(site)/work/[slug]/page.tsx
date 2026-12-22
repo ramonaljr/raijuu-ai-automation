@@ -2,14 +2,17 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { BuildMedia } from '@/components/site/BuildMedia';
 import { CtaBand } from '@/components/site/CtaBand';
 import { DemoLink } from '@/components/site/DemoLink';
 import { MediaReveal } from '@/components/site/MediaReveal';
 import { StaggerGrid, StaggerItem } from '@/components/site/MotionPrimitives';
+import { SolutionList } from '@/components/site/SolutionList';
 import { ScrollTimeline } from '@/components/site/SubpageMotion';
 import { StageMap, ToolLogo } from '@/components/site/StageMap';
 import { Chip, Container, Heading, Label, Odometer, Toast } from '@/components/site/ui';
 import { WorkflowCanvas } from '@/components/site/WorkflowCanvas';
+import { WorkflowDemo } from '@/components/site/WorkflowDemo';
 import { SHOWCASE_BUILDS } from '@/lib/site/automations';
 import { WORK, getWork } from '@/lib/site/content';
 import { createPageMetadata } from '@/lib/site/metadata';
@@ -157,6 +160,41 @@ export default async function CaseStudy(props: PageProps<'/work/[slug]'>) {
           </aside>
         </Container>
       </section>
+
+      {build ? (
+        <section className="border-t border-fg/14 bg-canvas py-16 sm:py-20" aria-labelledby="solves-h">
+          <Container className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)]">
+            <div>
+              <h2 id="solves-h" className="font-display text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold leading-tight tracking-[-0.03em] text-fg">
+                How it solves the problem.
+              </h2>
+              <p className="mt-5 text-[16.5px] leading-relaxed text-dim">{build.solution.situation}</p>
+              <p className="mt-6 border-t border-fg/14 pt-6 text-[14px] text-dim">With it running</p>
+              <p className="mt-1.5 text-[17px] font-semibold leading-snug text-fg">{build.solution.result}</p>
+            </div>
+            <SolutionList fixes={build.solution.fixes} />
+            <BuildMedia
+              build={build}
+              sizes="(min-width: 1280px) 1024px, 100vw"
+              className="mx-auto mt-6 w-full max-w-5xl lg:col-span-2 lg:mt-8"
+            />
+          </Container>
+        </section>
+      ) : null}
+
+      {build ? (
+        <section id="demo" className="scroll-mt-20 border-t border-fg/14 bg-canvas py-16 sm:py-20" aria-labelledby="demo-h">
+          <Container>
+            <h2 id="demo-h" className="font-display text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-fg">
+              Run it yourself.
+            </h2>
+            <p className="mb-8 mt-4 max-w-2xl text-[16.5px] leading-relaxed text-dim">
+              Pick a sample, press run, and watch each step. Then see what lands in each app. Nothing is sent anywhere.
+            </p>
+            <WorkflowDemo build={build} />
+          </Container>
+        </section>
+      ) : null}
 
       {build ? (
         <section className="border-t border-fg/14 bg-panel py-16 sm:py-20" aria-labelledby="workflow-h">

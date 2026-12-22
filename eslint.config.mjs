@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "course-of-empire/dist/**",
     "course-of-empire/public/js/vendor/**",
+    "easylog-hanae/dist/**",
   ]),
 ]);
 

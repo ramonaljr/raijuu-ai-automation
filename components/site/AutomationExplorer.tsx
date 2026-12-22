@@ -6,6 +6,8 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { PLATFORMS, SHOWCASE_BUILDS, type Platform } from '@/lib/site/automations';
 import { SPRINGS, useHydratedReducedMotion } from '@/lib/site/motion';
+import { BuildMedia } from './BuildMedia';
+import { SolutionList } from './SolutionList';
 import { StageMap, ToolLogo } from './StageMap';
 import { Btn, cn } from './ui';
 import { WorkflowCanvas } from './WorkflowCanvas';
@@ -14,7 +16,9 @@ const buildsOn = (platform: Platform) => SHOWCASE_BUILDS.filter((b) => b.platfor
 
 const focusCls = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
-/** Pick a platform, then a build, to see its real workflow and every step in it. */
+const mediaSizes = '(min-width: 1280px) 750px, (min-width: 1024px) 60vw, 100vw';
+
+/** Pick a platform, then a build, to see the problems it solves, how, and the real workflow behind it. */
 export function AutomationExplorer() {
   const uid = useId();
   const reduced = useHydratedReducedMotion();
@@ -59,8 +63,8 @@ export function AutomationExplorer() {
         })}
       </div>
 
-      <div className="mt-8 grid gap-x-12 gap-y-6 lg:grid-cols-[320px_minmax(0,1fr)]">
-        <div className="flex min-w-0 flex-col">
+      <div className="mt-8 grid gap-x-12 gap-y-8 lg:grid-cols-[300px_minmax(0,1fr)]">
+        <div className="min-w-0">
           <p className="text-[15px] leading-relaxed text-dim">{platform.blurb}</p>
 
           <ul
@@ -93,53 +97,71 @@ export function AutomationExplorer() {
               );
             })}
           </ul>
-
-          <div className="mt-6 lg:mt-auto lg:pt-6">
-            <p className="text-[13px] text-dim">
-              {build.industry}, {build.automation.size}
-            </p>
-            <p className="mt-1.5 text-[15.5px] leading-relaxed text-fg">{build.summary}</p>
-          </div>
         </div>
 
-        <WorkflowCanvas
-          build={build}
-          sizes="(min-width: 1280px) 850px, (min-width: 1024px) 65vw, 100vw"
-          className="aspect-[4/3] sm:aspect-[16/9]"
-        />
+        <div className="min-w-0">
+          <p className="text-[14px] text-dim">
+            {build.industry}, {build.automation.size}
+          </p>
+          <h3 className="font-display mt-2 max-w-3xl text-[clamp(1.3rem,2vw,1.65rem)] font-semibold leading-snug tracking-[-0.02em] text-fg">
+            {build.solution.situation}
+          </h3>
+          <SolutionList fixes={build.solution.fixes} className="mt-6" />
+        </div>
       </div>
 
-      <StageMap key={build.slug} stages={build.automation.stages} compact className="mt-8 lg:mt-10" />
-
-      <div className="mt-6 flex flex-col gap-6 border-t border-fg/18 pt-6 lg:flex-row lg:items-center lg:justify-between">
-        {build.failsafe ? (
-          <p className="flex max-w-2xl gap-3 text-[14.5px] leading-relaxed text-dim">
-            <ShieldCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" />
-            <span>
-              <strong className="font-semibold text-fg">{build.failsafe.headline}.</strong> {build.failsafe.desc}
-            </span>
+      <div className="mt-10 grid items-center gap-x-12 gap-y-8 lg:mt-14 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]">
+        <BuildMedia
+          build={build}
+          sizes={mediaSizes}
+          workflow={<WorkflowCanvas build={build} sizes={mediaSizes} className="aspect-video" />}
+        />
+        <div>
+          <p className="text-[14px] text-dim">With it running</p>
+          <p className="font-display mt-2 text-[clamp(1.2rem,1.7vw,1.4rem)] font-semibold leading-snug tracking-[-0.015em] text-fg">
+            {build.solution.result}
           </p>
-        ) : null}
-        <div className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-4">
-          <Btn href={`/work/${build.slug}`} variant="dark">
-            Open this build
-          </Btn>
-          {build.repoUrl ? (
-            <a
-              href={build.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+          {build.failsafe ? (
+            <p className="mt-5 flex gap-3 border-t border-fg/14 pt-5 text-[14.5px] leading-relaxed text-dim">
+              <ShieldCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" />
+              <span>
+                <strong className="font-semibold text-fg">{build.failsafe.headline}.</strong> {build.failsafe.desc}
+              </span>
+            </p>
+          ) : null}
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Btn href={`/work/${build.slug}#demo`} variant="dark">
+              Run the demo
+            </Btn>
+            <Link
+              href={`/work/${build.slug}`}
               className={cn(
-                'inline-flex items-center gap-1.5 text-[14px] font-medium text-fg underline decoration-[#FFD60A] decoration-2 underline-offset-4 hover:text-accent',
+                'text-[14px] font-medium text-fg underline decoration-[#FFD60A] decoration-2 underline-offset-4 hover:text-accent',
                 focusCls,
               )}
             >
-              View the code
-              <ArrowUpRight aria-hidden className="size-4" />
-            </a>
-          ) : null}
+              Open this build
+            </Link>
+            {build.repoUrl ? (
+              <a
+                href={build.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(
+                  'inline-flex items-center gap-1.5 text-[14px] font-medium text-fg underline decoration-[#FFD60A] decoration-2 underline-offset-4 hover:text-accent',
+                  focusCls,
+                )}
+              >
+                View the code
+                <ArrowUpRight aria-hidden className="size-4" />
+              </a>
+            ) : null}
+          </div>
         </div>
       </div>
+
+      <StageMap key={build.slug} stages={build.automation.stages} compact className="mt-10 lg:mt-12" />
+
       <p className="mt-8 text-[14px] text-dim">
         All {SHOWCASE_BUILDS.length} are working builds made for sample businesses.{' '}
         <Link href="/work" className={cn('font-medium text-fg underline underline-offset-4 hover:text-accent', focusCls)}>

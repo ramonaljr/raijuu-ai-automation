@@ -1,0 +1,1024 @@
+/* The interactive n8n build (n8n-demo.tsx).
+   Colours are taken from the build screenshots, which are the n8n editor in
+   its dark theme: a #232323 canvas, #363636 nodes with a hairline border,
+   brown sticky-note groups. Sizes are n8n's canvas units; the whole world is
+   scaled, so text and strokes scale with it, as they do in the editor. */
+
+/* The names the demo's styles use, pointed at this site's theme tokens. */
+.workflow-demo {
+  --ink: var(--color-fg);
+  --ink-3: var(--color-dim);
+  --rule: color-mix(in oklab, var(--color-fg) 14%, transparent);
+  --rule-strong: color-mix(in oklab, var(--color-fg) 28%, transparent);
+  --surface-raised: var(--color-raised);
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-glide: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.n8n-demo {
+  --n8n-canvas: #232323;
+  --n8n-node: #363636;
+  --n8n-border: #8a8a92;
+  --n8n-edge: #9d9da3;
+  --n8n-text: #ececec;
+  --n8n-muted: #a3a3a8;
+  --n8n-success: #29a568;
+  --n8n-running: #ff6d5a;
+  --n8n-waiting: #f2a640;
+
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--n8n-canvas);
+  background-image: radial-gradient(circle, #343434 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  color: var(--n8n-text);
+  font-family: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+  touch-action: pan-y;
+  user-select: none;
+  container: demo / inline-size;
+}
+
+.n8n-demo[data-panning] {
+  cursor: grabbing;
+}
+
+.n8n-world[data-glide] {
+  transition: transform var(--glide, 0.6s) var(--ease-entrance);
+}
+
+.n8n-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  transform-origin: 0 0;
+}
+
+/* ── Groups ─────────────────────────────────────────────────────────────── */
+
+.n8n-sticky {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 14px 18px;
+  border: 1px solid #94622c;
+  border-radius: 6px;
+  background: #7b4815;
+  color: #f1dcc4;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.n8n-sticky[data-color='2'] {
+  background: #7a3f1d;
+  border-color: #9a5a32;
+}
+.n8n-sticky[data-color='3'] {
+  background: #6b2a2c;
+  border-color: #8c4446;
+}
+.n8n-sticky[data-color='4'] {
+  background: #2f5131;
+  border-color: #4a6e4b;
+}
+.n8n-sticky[data-color='5'] {
+  background: #24465f;
+  border-color: #3d627c;
+}
+.n8n-sticky[data-color='6'] {
+  background: #463466;
+  border-color: #614d82;
+}
+.n8n-sticky[data-color='7'] {
+  background: #3b3b3d;
+  border-color: #565659;
+}
+
+/* ── Connections ────────────────────────────────────────────────────────── */
+
+.n8n-edges {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.n8n-edges path {
+  fill: none;
+  stroke: var(--n8n-edge);
+  stroke-width: 2;
+  transition: stroke 0.25s var(--ease-standard);
+}
+
+.n8n-edges g[data-kind='ai'] path {
+  stroke-dasharray: 6 5;
+}
+
+.n8n-edges g[data-lit] path {
+  stroke: var(--n8n-success);
+  stroke-width: 2.5;
+}
+
+.n8n-edges text {
+  fill: var(--n8n-success);
+  font-size: 14px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--n8n-canvas);
+  stroke-width: 4px;
+}
+
+.n8n-open-end path {
+  stroke: var(--n8n-edge);
+}
+
+.n8n-open-end rect {
+  fill: var(--n8n-node);
+  stroke: var(--n8n-edge);
+  stroke-width: 1.5;
+}
+
+/* ── Nodes ──────────────────────────────────────────────────────────────── */
+
+.n8n-node {
+  position: absolute;
+  display: grid;
+  box-sizing: border-box;
+  place-items: center;
+  padding: 0;
+  border: 2px solid var(--n8n-border);
+  border-radius: 8px;
+  background: var(--n8n-node);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.25s var(--ease-standard),
+    box-shadow 0.25s var(--ease-standard);
+}
+
+.n8n-node:hover {
+  border-color: #c9c9cf;
+}
+
+.n8n-node:focus-visible {
+  outline: 3px solid #ff6d5a;
+  outline-offset: 3px;
+}
+
+.n8n-node[data-shape='trigger'] {
+  border-radius: 40px 8px 8px 40px;
+}
+
+.n8n-node[data-shape='sub'] {
+  border-radius: 50%;
+}
+
+.n8n-node[data-shape='tool'] {
+  border-radius: 999px;
+}
+
+.n8n-node[data-shape='root'],
+.n8n-node[data-shape='tool'] {
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  padding-inline: 26px 18px;
+  justify-items: start;
+}
+
+.n8n-node[data-state='success'] {
+  border-color: var(--n8n-success);
+}
+
+.n8n-node[data-state='running'] {
+  border-color: var(--n8n-running);
+  box-shadow: 0 0 0 6px color-mix(in oklab, var(--n8n-running) 28%, transparent);
+}
+
+.n8n-node[data-state='waiting'] {
+  border-color: var(--n8n-waiting);
+  box-shadow: 0 0 0 6px color-mix(in oklab, var(--n8n-waiting) 28%, transparent);
+}
+
+.n8n-node-icon {
+  display: grid;
+  place-items: center;
+}
+
+/* Brand logos keep their colour here; elsewhere on the site they rest in ink. */
+.n8n-demo .tool-mark {
+  background-color: var(--tool-color);
+}
+
+.n8n-node-inline {
+  font-size: 18px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.n8n-trigger-bolt {
+  position: absolute;
+  top: 50%;
+  left: -30px;
+  color: #ff6d5a;
+  transform: translateY(-50%);
+}
+
+.n8n-node-check {
+  position: absolute;
+  right: 6px;
+  bottom: 5px;
+  color: var(--n8n-success);
+}
+
+.n8n-node[data-shape='sub'] .n8n-node-check {
+  right: 14px;
+  bottom: 10px;
+}
+
+.n8n-node-spin {
+  position: absolute;
+  right: 6px;
+  bottom: 5px;
+  color: var(--n8n-running);
+}
+
+.n8n-node[data-state='waiting'] .n8n-node-spin {
+  color: var(--n8n-waiting);
+}
+
+.n8n-node[data-state='running'] .n8n-node-spin svg {
+  animation: n8n-spin 0.9s linear infinite;
+}
+
+.n8n-handle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--n8n-border);
+  border-radius: 50%;
+  background: #2b2b2b;
+  transform: translate(-50%, -50%);
+}
+
+.n8n-handle[data-side='in'] {
+  top: 50%;
+  left: -1px;
+}
+
+.n8n-handle[data-side='out'] {
+  left: calc(100% + 1px);
+}
+
+.n8n-handle[data-side='top'] {
+  top: -1px;
+  left: 50%;
+}
+
+.n8n-handle-label {
+  position: absolute;
+  bottom: 8px;
+  left: 12px;
+  color: var(--n8n-muted);
+  font-size: 13px;
+}
+
+.n8n-port {
+  position: absolute;
+  top: 100%;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--n8n-border);
+  border-radius: 50%;
+  background: #2b2b2b;
+  transform: translate(-50%, -50%);
+}
+
+.n8n-port-label {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  color: var(--n8n-muted);
+  font-size: 11px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.n8n-port-add {
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 1.5px solid var(--n8n-edge);
+  border-radius: 4px;
+  background: var(--n8n-node);
+  color: var(--n8n-muted);
+  font-size: 15px;
+  line-height: 1;
+  transform: translateX(-50%);
+}
+
+.n8n-node-label {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  display: flex;
+  width: 150px;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Sub-nodes sit 144 units apart; n8n wraps their names rather than let them meet. */
+.n8n-node[data-shape='sub'] .n8n-node-label {
+  width: 124px;
+}
+
+.n8n-node-name {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--n8n-text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.n8n-node-subtitle {
+  color: var(--n8n-muted);
+  font-size: 12.5px;
+}
+
+/* ── Editor chrome, in screen pixels ────────────────────────────────────── */
+
+.n8n-toolbar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  left: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.n8n-scenarios {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.n8n-scenario {
+  padding: 6px 12px;
+  border: 1px solid #4a4a4f;
+  border-radius: 999px;
+  background: #2b2b2e;
+  color: #cfcfd4;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ease-standard),
+    background-color 0.2s var(--ease-standard);
+}
+
+.n8n-scenario:hover:not(:disabled) {
+  border-color: #77777e;
+}
+
+.n8n-scenario[aria-checked='true'] {
+  border-color: #ff6d5a;
+  background: color-mix(in oklab, #ff6d5a 18%, #2b2b2e);
+  color: #fff;
+}
+
+.n8n-scenario:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.n8n-hint {
+  overflow: hidden;
+  padding-left: 4px;
+  color: var(--n8n-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A followed run zooms in, and the drawing then passes under the hint. */
+.n8n-demo[data-running] .n8n-hint {
+  visibility: hidden;
+}
+
+.n8n-execute {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: #ff6d5a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px -8px rgb(255 109 90 / 0.8);
+  transition: background-color 0.2s var(--ease-standard);
+}
+
+.n8n-execute:hover:not(:disabled) {
+  background: #ff8573;
+}
+
+.n8n-execute:disabled {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.n8n-spin {
+  animation: n8n-spin 0.9s linear infinite;
+}
+
+.n8n-zoom {
+  position: absolute;
+  bottom: 14px;
+  left: 12px;
+  z-index: 3;
+  display: flex;
+  gap: 4px;
+}
+
+.n8n-zoom button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid #4a4a4f;
+  border-radius: 6px;
+  background: #2b2b2e;
+  color: #d6d6db;
+  cursor: pointer;
+}
+
+.n8n-zoom button:hover {
+  border-color: #77777e;
+}
+
+.n8n-note {
+  position: absolute;
+  right: 14px;
+  bottom: 20px;
+  z-index: 3;
+  margin: 0;
+  color: #8a8a90;
+  font-size: 11.5px;
+}
+
+.n8n-status {
+  position: absolute;
+  top: 56px;
+  right: 12px;
+  z-index: 3;
+  display: grid;
+  gap: 2px;
+  max-width: min(60%, 26rem);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: #ececf0;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.n8n-status:not(:empty) {
+  padding: 8px 14px 10px;
+  border: 1px solid #45454a;
+  border-radius: 8px;
+  background: rgb(35 35 35 / 0.92);
+  box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.6);
+}
+
+/* Where the run is: "Step 5 of 14" over the node's name. */
+.n8n-status-step {
+  color: #9a9aa2;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* How far through the run, along the pill's foot. */
+.n8n-status-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--n8n-success);
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 50%;
+  transition: transform 0.4s var(--ease-standard);
+}
+
+.n8n-status[data-tone='done'] {
+  border-color: color-mix(in oklab, var(--n8n-success) 60%, #45454a);
+  color: #b9f0d1;
+}
+
+.n8n-status[data-tone='wait'] {
+  border-color: color-mix(in oklab, var(--n8n-waiting) 60%, #45454a);
+  color: #ffdcae;
+}
+
+/* ── Output panel ───────────────────────────────────────────────────────── */
+
+.n8n-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  width: min(440px, 88%);
+  flex-direction: column;
+  border-left: 1px solid #45454a;
+  background: #2b2b2e;
+  box-shadow: -18px 0 40px -20px rgb(0 0 0 / 0.7);
+  user-select: text;
+}
+
+.n8n-panel header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 14px 12px;
+  border-bottom: 1px solid #3c3c40;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.n8n-panel header span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.n8n-panel header button {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #c9c9ce;
+  cursor: pointer;
+}
+
+.n8n-panel header button:hover {
+  background: #3a3a3e;
+}
+
+.n8n-panel-tab {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid #3c3c40;
+  color: var(--n8n-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.n8n-panel-body {
+  flex: 1;
+  overflow: auto;
+  padding: 12px 14px 72px;
+  overscroll-behavior: contain;
+}
+
+.n8n-panel-body p {
+  margin: 0;
+  color: var(--n8n-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.n8n-json {
+  margin: 0;
+  color: #d4d4d8;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.n8n-json [data-kind='key'] {
+  color: #e8e8ec;
+}
+.n8n-json [data-kind='string'] {
+  color: #6fcf97;
+}
+.n8n-json [data-kind='number'] {
+  color: #79b8ff;
+}
+.n8n-json [data-kind='literal'] {
+  color: #f2a640;
+}
+
+@keyframes n8n-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .n8n-hint,
+  .n8n-note {
+    display: none;
+  }
+
+  .n8n-demo .n8n-coach-tip {
+    border-radius: 14px;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .n8n-spin,
+  .n8n-node[data-state='running'] .n8n-node-spin svg {
+    animation: none;
+  }
+
+  .n8n-node,
+  .n8n-edges path {
+    transition: none;
+  }
+}
+
+/* ── After a run: the path it took stays lit, the rest falls back ─────── */
+
+.n8n-demo :is(.n8n-node, .make-module, .zap-step),
+.n8n-demo :is(.n8n-edges, .make-links, .zap-links) g {
+  transition: opacity 0.6s var(--ease-standard);
+}
+
+.n8n-demo[data-ran] :is(.n8n-node, .make-module, .zap-step)[data-state='idle'],
+.n8n-demo[data-ran] :is(.n8n-edges, .make-links, .zap-links) g:not([data-lit]) {
+  opacity: 0.28;
+}
+
+/* ─── Guidance: the three steps in the card header, the Execute invite, the coach strip ─── */
+
+.demo-guide {
+  --guide: #ff6d5a;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo-guide li {
+  min-width: 0;
+}
+
+.demo-guide-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-3);
+  font: inherit;
+  text-align: left;
+  transition:
+    border-color 0.25s var(--ease-standard),
+    background-color 0.25s var(--ease-standard),
+    color 0.25s var(--ease-standard),
+    opacity 0.25s var(--ease-standard);
+}
+
+.demo-guide li[data-state='next'] .demo-guide-step {
+  opacity: 0.6;
+}
+
+.demo-guide li[data-state='current'] .demo-guide-step {
+  border-color: var(--guide);
+  background: color-mix(in oklab, var(--guide) 8%, transparent);
+  color: var(--ink);
+}
+
+/* The lit step takes the colour of the platform's own run button. */
+[data-demo-platform='make'] .demo-guide {
+  --guide: #6d00cc;
+}
+
+[data-demo-platform='zapier'] .demo-guide {
+  --guide: #ff4f00;
+}
+
+button.demo-guide-step {
+  cursor: pointer;
+}
+
+button.demo-guide-step:hover {
+  background: color-mix(in oklab, var(--guide) 14%, transparent);
+}
+
+button.demo-guide-step:focus-visible {
+  outline: 2px solid var(--guide);
+  outline-offset: 2px;
+}
+
+.demo-guide-num {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.demo-guide li[data-state='current'] .demo-guide-num {
+  border-color: var(--guide);
+  background: var(--guide);
+  color: #fff;
+}
+
+.demo-guide li[data-state='done'] .demo-guide-num {
+  border-color: #29a568;
+  background: #29a568;
+  color: #fff;
+}
+
+.demo-guide-text {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
+}
+
+.demo-guide-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.demo-guide-detail {
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.demo-guide-arrow {
+  animation: demo-nudge 1.4s ease-in-out infinite;
+}
+
+/* Before the first run, the Execute button breathes so it reads as the thing to press. */
+.n8n-demo {
+  --invite: #ff6d5a;
+}
+.n8n-demo[data-platform='make'] {
+  --invite: #6d00cc;
+}
+.n8n-demo[data-platform='zapier'] {
+  --invite: #ff4f00;
+}
+
+.n8n-execute[data-invite] {
+  animation: demo-invite 2.2s ease-out infinite;
+}
+
+/* Until a sample is chosen, the sample buttons glow one after another, so the eye finds the first step. */
+.n8n-scenarios[data-invite] .n8n-scenario {
+  animation: demo-invite 2.2s ease-out infinite;
+}
+
+.n8n-scenarios[data-invite] .n8n-scenario:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.n8n-scenarios[data-invite] .n8n-scenario:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+.n8n-scenarios[data-invite] .n8n-scenario:nth-child(4) {
+  animation-delay: 0.75s;
+}
+
+.n8n-scenarios[data-invite] .n8n-scenario:not([aria-checked='true']) {
+  border-color: color-mix(in oklab, var(--invite) 55%, #4a4a4f);
+}
+
+/* Pressing the guide's first step flashes them once more. */
+.n8n-scenarios[data-flash] .n8n-scenario {
+  animation: demo-flash 0.9s ease-out 2;
+}
+
+/* The coach strip: one line on what to do now, bottom centre between the zoom and the note. */
+.n8n-coach {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  z-index: 3;
+  max-width: calc(100% - 300px);
+  transform: translateX(-50%);
+}
+
+.n8n-coach-tip {
+  margin: 0;
+  overflow: hidden;
+  padding: 7px 14px;
+  border: 1px solid #3c3c40;
+  border-radius: 999px;
+  background: rgb(35 35 35 / 0.88);
+  color: #cfcfd4;
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+}
+
+.n8n-coach-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--invite);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 8px 24px -8px var(--invite);
+  animation: demo-rise 0.45s var(--ease-glide) both;
+}
+
+.n8n-coach-cta:hover {
+  filter: brightness(1.08);
+}
+
+.n8n-coach-cta svg {
+  animation: demo-nudge 1.4s ease-in-out infinite;
+}
+
+.n8n-demo:is([data-platform='make'], [data-platform='zapier']) .n8n-coach-tip {
+  border-color: #dcdcdc;
+  background: rgb(255 255 255 / 0.94);
+  color: #444;
+}
+
+.demo-results-anchor {
+  margin-top: 16px;
+  scroll-margin-top: 88px;
+}
+
+@keyframes demo-invite {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--invite) 60%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 12px color-mix(in oklab, var(--invite) 0%, transparent);
+  }
+}
+
+@keyframes demo-flash {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--invite) 80%, transparent);
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.06);
+  }
+  100% {
+    box-shadow: 0 0 0 10px color-mix(in oklab, var(--invite) 0%, transparent);
+    transform: scale(1);
+  }
+}
+
+@keyframes demo-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+@keyframes demo-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (max-width: 640px) {
+  .demo-guide {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .n8n-coach {
+    bottom: 60px;
+    width: max-content;
+    max-width: calc(100% - 24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .n8n-execute[data-invite],
+  .n8n-scenarios[data-invite] .n8n-scenario,
+  .n8n-scenarios[data-flash] .n8n-scenario,
+  .demo-guide-arrow,
+  .n8n-coach-cta,
+  .n8n-coach-cta svg {
+    animation: none;
+  }
+}
+
+/* A phone-width canvas (keep in step with NARROW in n8n-demo.tsx): the
+   sample inputs become one swipeable row with the run button under it,
+   instead of three two-line pills and a button stacked over the workflow,
+   and the step card drops below them rather than over the button. Last in
+   the file: a container query adds no specificity, so the base rules above
+   would otherwise win. */
+@container demo (max-width: 559px) {
+  .n8n-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .n8n-scenarios {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .n8n-scenarios::-webkit-scrollbar {
+    display: none;
+  }
+
+  .n8n-scenario {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .n8n-status {
+    top: 104px;
+    max-width: calc(100% - 24px);
+  }
+
+  .n8n-zoom button {
+    width: 40px;
+    height: 40px;
+  }
+}

@@ -3,6 +3,7 @@
 // every step here exists in the build. Sizes leave out sticky notes.
 // Copy rules: plain English, no em-dashes or en-dashes.
 
+import { SOLUTIONS, type Solution } from './automation-solutions';
 import { AUTOMATION_BUILDS, type Work } from './content';
 import type { ToolName } from './tool-icons';
 
@@ -659,10 +660,11 @@ const AUTOMATIONS: Record<string, Automation> = {
 
 export const getAutomation = (slug: string): Automation | undefined => AUTOMATIONS[slug];
 
-export type AutomationBuild = Work & { platform: Platform; automation: Automation };
+export type AutomationBuild = Work & { platform: Platform; automation: Automation; solution: Solution };
 
-/** Every automation build joined to its steps. A build with no steps is left out. */
+/** Every automation build joined to its steps and the problems it solves. A build missing either is left out. */
 export const SHOWCASE_BUILDS: readonly AutomationBuild[] = AUTOMATION_BUILDS.flatMap((w) => {
   const automation = AUTOMATIONS[w.slug];
-  return w.platform && automation ? [{ ...w, platform: w.platform, automation }] : [];
+  const solution = SOLUTIONS[w.slug];
+  return w.platform && automation && solution ? [{ ...w, platform: w.platform, automation, solution }] : [];
 });
