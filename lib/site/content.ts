@@ -99,6 +99,7 @@ export const PHOTOS = {
 export const NAV = [
   { label: 'Services', href: '/services' },
   { label: 'Work', href: '/work' },
+  { label: 'Demos', href: '/demos' },
   { label: 'Tools', href: '/tools' },
   { label: 'Process', href: '/process' },
   { label: 'Pricing', href: '/pricing' },
@@ -112,6 +113,7 @@ export const FOOTER_COLUMNS = [
       { label: 'Services', href: '/services' },
       { label: 'Tools', href: '/tools' },
       { label: 'Work', href: '/work' },
+      { label: 'Demos', href: '/demos' },
       { label: 'Process', href: '/process' },
       { label: 'Industries', href: '/industries' },
     ],

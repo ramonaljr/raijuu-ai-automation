@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/pricing', lastModified: EVERGREEN_LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.9 },
     { path: '/book', lastModified: EVERGREEN_LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.9 },
     { path: '/work', lastModified: EVERGREEN_LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.8 },
+    { path: '/demos', lastModified: EVERGREEN_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.9 },
     ...WORK.map((item) => ({
       path: `/work/${item.slug}`,
       lastModified: EVERGREEN_LAST_MODIFIED,

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { FounderSection } from '@/components/site/FounderSection';
 import { BusyworkCalculator } from '@/components/site/BusyworkCalculator';
+import { DemoShowcase } from '@/components/site/DemoShowcase';
 import { HeroCompare } from '@/components/site/HeroCompare';
 import { HeroHeadline } from '@/components/site/HeroHeadline';
 import {
@@ -87,8 +88,11 @@ export default function Home() {
       <SectionEdge variant="diagonal" from="night" to="surface" />
       <Industries />
 
-      {/* 8. Results Deck */}
+      {/* 7b. Live sample websites */}
       <SectionEdge variant="diagonal" from="surface" to="night" />
+      <SampleWebsites />
+
+      {/* 8. Results Deck */}
       <Results />
 
       {/* 9. Night Log */}
@@ -270,10 +274,35 @@ function Industries() {
   );
 }
 
+/** 7b. Live sample websites: 7 clickable multi-zone demos with tier switcher. */
+function SampleWebsites() {
+  return (
+    <section className="bg-canvas py-24" aria-labelledby="demos-h">
+      <Container>
+        <div className="grid items-end gap-8 lg:grid-cols-[1.3fr_1fr]">
+          <div>
+            <Label>Live sample websites</Label>
+            <Heading id="demos-h" lines={['Seven industries,', 'clickable today.']} className="mt-5" />
+          </div>
+          <Reveal delay={150}>
+            <p className="max-w-md text-dim">
+              Explore real interactive builds across seven local and B2B industries. Switch tiers to compare Basic, Premium, Funnel, and CRM views before we build yours.
+            </p>
+            <Btn href="/demos" variant="outline" className="mt-6">
+              Open full demo gallery
+            </Btn>
+          </Reveal>
+        </div>
+        <DemoShowcase variant="home" />
+      </Container>
+    </section>
+  );
+}
+
 /** 8. Results sticky stacking card deck. */
 function Results() {
   return (
-    <section className="bg-canvas" aria-labelledby="results-h">
+    <section className="border-t border-fg/14 bg-canvas" aria-labelledby="results-h">
       <ResultsDeck
         intro={
           <>
