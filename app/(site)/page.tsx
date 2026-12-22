@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { AutomationExplorer } from '@/components/site/AutomationExplorer';
 import { FounderSection } from '@/components/site/FounderSection';
 import { BusyworkCalculator } from '@/components/site/BusyworkCalculator';
 import { DemoShowcase } from '@/components/site/DemoShowcase';
@@ -11,7 +12,6 @@ import {
   BookTeaser,
   Faq,
   LiveLog,
-  ResultsDeck,
   ServicesRows,
   Testimonials,
 } from '@/components/site/Interactive';
@@ -92,8 +92,8 @@ export default function Home() {
       <SectionEdge variant="diagonal" from="surface" to="night" />
       <SampleWebsites />
 
-      {/* 8. Results Deck */}
-      <Results />
+      {/* 8. Automation builds */}
+      <Automations />
 
       {/* 9. Night Log */}
       <LiveLogSection />
@@ -299,21 +299,30 @@ function SampleWebsites() {
   );
 }
 
-/** 8. Results sticky stacking card deck. */
-function Results() {
+/** 8. The n8n, Make and Zapier builds, by platform. */
+function Automations() {
   return (
-    <section className="border-t border-fg/14 bg-canvas" aria-labelledby="results-h">
-      <ResultsDeck
-        intro={
-          <>
-            <Label>Working builds</Label>
-            <Heading id="results-h" lines={['Systems the owner', 'actually checks.']} tone="text" enter="wipe" className="mt-5" />
-            <p className="mt-6 hidden max-w-md text-dim sm:block">
-              Eleven automations built on n8n, Make, and Zapier for sample businesses. Open any one to see its steps, its failsafe, and the code.
+    <section id="automations" className="border-t border-fg/14 bg-canvas py-24" aria-labelledby="automations-h">
+      <Container>
+        <div className="mb-10 grid items-end gap-6 lg:grid-cols-[1.3fr_1fr]">
+          <div>
+            <Label>Automation builds</Label>
+            <Heading
+              id="automations-h"
+              lines={['Built on n8n,', 'Make, and Zapier.']}
+              tone="text"
+              enter="wipe"
+              className="mt-5"
+            />
+          </div>
+          <Reveal delay={150}>
+            <p className="max-w-md text-dim">
+              Pick a platform, then a build. You will see the real workflow, every step in it, and what stops it going wrong.
             </p>
-          </>
-        }
-      />
+          </Reveal>
+        </div>
+        <AutomationExplorer />
+      </Container>
     </section>
   );
 }

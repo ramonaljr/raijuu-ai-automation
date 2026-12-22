@@ -42,7 +42,7 @@ export default function WorkPage() {
       <PageIntro
         label="Work & Blueprints"
         lines={['Working builds,', 'measured honestly.']}
-        intro="Inspect real n8n, Make, and voice AI demonstrations alongside our standard website and booking funnel architectures."
+        intro="See eleven real n8n, Make, and Zapier builds alongside our standard website and booking funnel architectures."
         photo={PHOTOS.portfolioInvoice}
         breadcrumbs={[
           { label: 'Home', href: '/' },

@@ -7,8 +7,11 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { sendSiteInquiry, type SiteInquiryInput } from '@/app/actions/site-inquiry';
 import { ARTICLES, BUSINESS_TYPES, LEAD_VOLUME, NEEDS, WORK, formatDate } from '@/lib/site/content';
+import { getAutomation } from '@/lib/site/automations';
 import { EASE_OUT, SPRINGS, useHydratedReducedMotion } from '@/lib/site/motion';
+import { ToolLogo } from './StageMap';
 import { Btn, Chip, cn } from './ui';
+import { canvasTone } from './WorkflowCanvas';
 
 const field =
   'w-full rounded-xl border border-fg/15 bg-canvas px-4 py-3 text-[15px] text-fg outline-none transition-colors placeholder:text-dim/60 focus:border-[#FFD60A] focus:ring-2 focus:ring-accent/30';
@@ -587,9 +590,9 @@ export function WorkGrid() {
         </p>
       </div>
 
-      <motion.div layout={!reduced} className="mt-8 grid gap-5 md:grid-cols-2">
+      <motion.div layout={!reduced} className="mt-8 grid gap-x-6 gap-y-10 md:grid-cols-2">
         <AnimatePresence mode="popLayout" initial={false}>
-          {list.map((w, i) => (
+          {list.map((w) => (
             <motion.div
               key={w.slug}
               layout={!reduced}
@@ -597,58 +600,54 @@ export function WorkGrid() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
               transition={reduced ? { duration: 0 } : SPRINGS.card}
-              className={cn(i === 0 && filter === 'All' && 'md:col-span-2')}
             >
-              <Link
-                href={`/work/${w.slug}`}
-                className={cn(
-                  'theme-dark group relative isolate flex h-full min-h-[320px] flex-col overflow-hidden rounded-2xl border border-fg/14 bg-panel p-6 transition-colors duration-300 hover:border-[#FFD60A]/65 sm:p-8',
-                  i === 0 && filter === 'All' && 'md:min-h-[420px]',
-                )}
-              >
-                <Image
-                  src={w.photo.src}
-                  alt={w.photo.alt}
-                  fill
-                  sizes={i === 0 && filter === 'All' ? '100vw' : '(min-width: 768px) 50vw, 100vw'}
-                  className="-z-10 object-cover opacity-35 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-45"
-                />
-                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-canvas via-canvas/72 to-canvas/25" />
-
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Chip active={w.statusLabel === 'Working build'}>{w.statusLabel}</Chip>
-                    <Chip>{w.industry}</Chip>
-                  </div>
-                  <span className="font-label text-[11px] uppercase tracking-[0.1em] text-dim">{w.year}</span>
-                </div>
-
-                <div className="mt-auto flex flex-col justify-between gap-6 pt-16 sm:flex-row sm:items-end">
-                  <div className="max-w-xl">
-                    <div className="flex flex-wrap items-baseline gap-3">
-                      <p className={cn('font-display font-semibold leading-none tracking-[-0.045em] text-fg', i === 0 && filter === 'All' ? 'text-5xl sm:text-6xl' : 'text-4xl')}>
-                        {w.metric}
-                      </p>
-                      <span className="font-label text-[11px] uppercase tracking-[0.12em] text-accent">{w.metricLabel}</span>
-                    </div>
-                    <h2 className="font-display mt-3 text-xl font-semibold tracking-[-0.025em] text-fg sm:text-2xl">
-                      {w.title}
-                    </h2>
-                    <p className="mt-2 line-clamp-2 text-[14.5px] leading-relaxed text-dim">{w.summary}</p>
-                    <p className="font-label mt-3 text-[11px] uppercase tracking-[0.1em] text-dim">{w.services}</p>
-                  </div>
-
-                  <span className="inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-full border border-fg/18 bg-canvas/85 px-4 text-xs font-medium text-fg transition-colors group-hover:border-[#FFD60A] group-hover:bg-[#FFD60A] group-hover:text-[#0b0d10] sm:self-end">
-                    Inspect
-                    <ArrowUpRight className="size-3.5" aria-hidden />
-                  </span>
-                </div>
-              </Link>
+              <WorkCard w={w} />
             </motion.div>
           ))}
         </AnimatePresence>
       </motion.div>
     </>
+  );
+}
+
+/** Workflow screenshots show whole on their own background. Website and funnel photos fill the frame. */
+function WorkCard({ w }: { w: (typeof WORK)[number] }) {
+  return (
+    <Link
+      href={`/work/${w.slug}`}
+      className="group block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+    >
+      <div
+        className={cn(
+          'relative aspect-[16/9] overflow-hidden rounded-2xl border border-fg/14 transition-colors duration-300 group-hover:border-fg/45',
+          w.platform ? canvasTone(w.platform) : 'bg-panel',
+        )}
+      >
+        <Image
+          src={w.photo.src}
+          alt={w.photo.alt}
+          fill
+          sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
+          className={w.platform ? 'object-contain' : 'object-cover'}
+        />
+      </div>
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13.5px] text-dim">
+        <span className="inline-flex items-center gap-2 font-semibold text-fg">
+          {w.platform ? <ToolLogo name={w.platform} /> : null}
+          {w.platform ?? w.statusLabel}
+        </span>
+        <span>{w.industry}</span>
+        {w.platform ? <span>{getAutomation(w.slug)?.size}</span> : null}
+      </div>
+      <h2 className="font-display mt-2 flex items-start justify-between gap-4 text-xl font-semibold tracking-[-0.025em] text-fg sm:text-2xl">
+        {w.title}
+        <ArrowUpRight
+          aria-hidden
+          className="mt-1 size-5 shrink-0 text-dim transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+        />
+      </h2>
+      <p className="mt-2 text-[15px] leading-relaxed text-dim">{w.summary}</p>
+    </Link>
   );
 }
 

@@ -7,7 +7,10 @@ import { DemoLink } from '@/components/site/DemoLink';
 import { MediaReveal } from '@/components/site/MediaReveal';
 import { StaggerGrid, StaggerItem } from '@/components/site/MotionPrimitives';
 import { ScrollTimeline } from '@/components/site/SubpageMotion';
+import { StageMap, ToolLogo } from '@/components/site/StageMap';
 import { Chip, Container, Heading, Label, Odometer, Toast } from '@/components/site/ui';
+import { WorkflowCanvas } from '@/components/site/WorkflowCanvas';
+import { SHOWCASE_BUILDS } from '@/lib/site/automations';
 import { WORK, getWork } from '@/lib/site/content';
 import { createPageMetadata } from '@/lib/site/metadata';
 import { JsonLd, breadcrumbSchema, caseStudySchema } from '@/lib/site/schema';
@@ -33,6 +36,8 @@ export default async function CaseStudy(props: PageProps<'/work/[slug]'>) {
   const { slug } = await props.params;
   const w = getWork(slug);
   if (!w) notFound();
+
+  const build = SHOWCASE_BUILDS.find((b) => b.slug === slug);
 
   const next = WORK[(WORK.indexOf(w) + 1) % WORK.length];
   const facts = [
@@ -153,29 +158,61 @@ export default async function CaseStudy(props: PageProps<'/work/[slug]'>) {
         </Container>
       </section>
 
-      <section className="border-t border-fg/14 bg-panel py-16 sm:py-20">
-        <Container>
-          <Label>Execution flow</Label>
-          <div className="mt-8 grid items-center gap-10 lg:grid-cols-2">
-            <MediaReveal img={w.photo} variant="center" className="aspect-[16/11] rounded-2xl border border-fg/14">
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0d10]/70 via-transparent to-transparent" />
-              <Toast time={w.timeline[0].time} label={w.timeline[0].label} className="absolute bottom-5 left-5" />
-            </MediaReveal>
+      {build ? (
+        <section className="border-t border-fg/14 bg-panel py-16 sm:py-20" aria-labelledby="workflow-h">
+          <Container>
+            <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+              <h2 id="workflow-h" className="font-display text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-fg">
+                The workflow, step by step.
+              </h2>
+              <p className="inline-flex items-center gap-2.5 text-[15px] text-dim">
+                <ToolLogo name={build.platform} className="size-5" />
+                {build.platform}, {build.automation.size}
+              </p>
+            </div>
+            <WorkflowCanvas
+              build={build}
+              sizes="(min-width: 1280px) 1216px, 100vw"
+              className="mt-8 aspect-[4/3] sm:aspect-[2/1]"
+            />
+            <StageMap stages={build.automation.stages} className="mt-10" />
 
-            <ScrollTimeline>
-              <ol className="space-y-7">
-                {w.timeline.map((step) => (
-                  <li key={step.time + step.label} className="relative">
-                    <span aria-hidden className="absolute -left-[37px] top-1.5 size-2.5 rounded-full bg-[#FFD60A] ring-4 ring-panel" />
-                    <p className="font-label text-[11px] uppercase tracking-[0.1em] text-accent">{step.time}</p>
-                    <p className="mt-1 font-display text-xl font-semibold text-fg">{step.label}</p>
-                  </li>
-                ))}
-              </ol>
-            </ScrollTimeline>
-          </div>
-        </Container>
-      </section>
+            <h3 className="mt-14 text-[17px] font-semibold text-fg">One run, start to finish</h3>
+            <ol className="mt-4 grid gap-x-6 gap-y-5 border-t border-fg/18 pt-5 sm:grid-cols-2 lg:grid-cols-4">
+              {w.timeline.map((step) => (
+                <li key={step.time + step.label}>
+                  <p className="font-label text-[12px] text-accent">{step.time}</p>
+                  <p className="mt-1 text-[15px] leading-snug text-fg">{step.label}</p>
+                </li>
+              ))}
+            </ol>
+          </Container>
+        </section>
+      ) : (
+        <section className="border-t border-fg/14 bg-panel py-16 sm:py-20">
+          <Container>
+            <Label>Execution flow</Label>
+            <div className="mt-8 grid items-center gap-10 lg:grid-cols-2">
+              <MediaReveal img={w.photo} variant="center" className="aspect-[16/11] rounded-2xl border border-fg/14">
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0d10]/70 via-transparent to-transparent" />
+                <Toast time={w.timeline[0].time} label={w.timeline[0].label} className="absolute bottom-5 left-5" />
+              </MediaReveal>
+
+              <ScrollTimeline>
+                <ol className="space-y-7">
+                  {w.timeline.map((step) => (
+                    <li key={step.time + step.label} className="relative">
+                      <span aria-hidden className="absolute -left-[37px] top-1.5 size-2.5 rounded-full bg-[#FFD60A] ring-4 ring-panel" />
+                      <p className="font-label text-[11px] uppercase tracking-[0.1em] text-accent">{step.time}</p>
+                      <p className="mt-1 font-display text-xl font-semibold text-fg">{step.label}</p>
+                    </li>
+                  ))}
+                </ol>
+              </ScrollTimeline>
+            </div>
+          </Container>
+        </section>
+      )}
 
       <section className="border-t border-fg/14 bg-canvas py-16 sm:py-20">
         <Container>

@@ -304,6 +304,11 @@ body:has(.site[data-theme='light']) {
   background: #fcfcf9;
 }
 
+/* A full-screen dialog keeps the page behind it still. */
+html:has(dialog[data-lock-scroll][open]) {
+  overflow: hidden;
+}
+
 /* Scenes whose copy sits on a night photo stay dark in either theme. */
 .site .theme-dark {
   --color-canvas: #0b0d10;

@@ -386,7 +386,7 @@ export function ScrollSpyNav({
 /**
  * Route-keyed OPACITY-ONLY page transition wrapper.
  * Intentionally avoids any CSS transform so position: sticky inside child
- * scenes (ProcessScroll, ResultsDeck, Faq, legal/article TOCs) never breaks.
+ * scenes (ProcessScroll, Faq, legal/article TOCs) never breaks.
  */
 export function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
