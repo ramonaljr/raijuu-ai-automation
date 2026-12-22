@@ -67,11 +67,11 @@ export const DEMO_TIERS: readonly DemoTier[] = [
   },
   {
     id: 'funnel',
-    label: 'Funnel + GHL CRM',
+    label: 'Funnel + CRM',
     shortLabel: 'Funnel + CRM',
     suffix: '/funnel',
     description:
-      'Focused campaign landing page wired to a lead qualification form and GoHighLevel pipeline.',
+      'Focused campaign landing page wired to a lead qualification form and a CRM pipeline.',
   },
   {
     id: 'crm',
@@ -93,7 +93,7 @@ export const SAMPLE_WEBSITES: readonly SampleWebsite[] = [
     brand: 'Solvale Solar',
     summary:
       'Residential solar installer site pairing savings education, local trust proof, and an instant quote funnel.',
-    highlights: ['Savings Estimator', 'Quote Funnel', 'GHL Pipeline'],
+    highlights: ['Savings Estimator', 'Quote Funnel', 'Lead Pipeline'],
     preview: '/media/demos/solar.webp',
     previewAlt: 'Live preview of the Solvale Solar sample website',
     accentHex: '#d97706',
@@ -214,9 +214,9 @@ export const BUILD_PACKAGES: readonly BuildPackage[] = [
     number: '03',
     price: `${servicePrice('funnel-crm')} setup`,
     tag: 'Growth add-on',
-    title: 'Add-on: Funnel & GHL CRM',
+    title: 'Add-on: Funnel & CRM',
     description:
-      'Single-offer landing pages, qualification forms, booking calendars, and a GoHighLevel pipeline.',
+      'Single-offer landing pages, qualification forms, booking calendars, and a CRM pipeline.',
   },
   {
     number: '04',
@@ -224,7 +224,7 @@ export const BUILD_PACKAGES: readonly BuildPackage[] = [
     tag: 'Ops add-on',
     title: 'Add-on: AI Automation',
     description:
-      'Instant follow-up, missed-call text back, and workflows via GHL, n8n, Zapier, or Make.',
+      'Instant follow-up, missed-call text back, and workflows in n8n, Zapier, or Make.',
   },
 ];
 
