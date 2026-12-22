@@ -1,15 +1,24 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { AutomationExplorer } from '@/components/site/AutomationExplorer';
 import { CtaBand } from '@/components/site/CtaBand';
+import { DemoShowcase } from '@/components/site/DemoShowcase';
 import { Faq } from '@/components/site/Interactive';
 import { MediaReveal } from '@/components/site/MediaReveal';
 import { StaggerGrid, StaggerItem } from '@/components/site/MotionPrimitives';
 import { PageIntro } from '@/components/site/PageIntro';
-import { Chip, Container, Label, Toast } from '@/components/site/ui';
-import { SERVICES, TOOL_GROUPS, WORK, getService } from '@/lib/site/content';
+import { Chip, Container, Heading, Label, Toast } from '@/components/site/ui';
+import { SERVICES, TOOL_GROUPS, getService } from '@/lib/site/content';
+import type { DemoTierId } from '@/lib/site/demos';
 import { createPageMetadata } from '@/lib/site/metadata';
 import { JsonLd, breadcrumbSchema, faqSchema, serviceSchema } from '@/lib/site/schema';
+
+/** Which demo tiers prove each service. A service without any shows the automation builds. */
+const SHOWCASE_TIERS: Record<string, readonly DemoTierId[] | undefined> = {
+  'web-development': ['premium', 'basic'],
+  funnels: ['funnel', 'crm'],
+};
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
@@ -35,8 +44,7 @@ export default async function ServicePage(props: PageProps<'/services/[slug]'>) 
   const index = SERVICES.indexOf(s);
   const nextService = SERVICES[(index + 1) % SERVICES.length];
   const toolGroups = TOOL_GROUPS.filter((g) => s.toolIds.includes(g.id));
-  const hasDemos = s.slug !== 'automation';
-  const relatedWork = WORK.filter((w) => s.relatedWorkSlugs.includes(w.slug));
+  const demoTiers = SHOWCASE_TIERS[s.slug];
 
   return (
     <>
@@ -63,9 +71,7 @@ export default async function ServicePage(props: PageProps<'/services/[slug]'>) 
         specs={s.stats}
         ctas={[
           { label: 'Book a call', href: '/book', variant: 'volt' },
-          hasDemos
-            ? { label: 'See live demos', href: '/demos', variant: 'ghost' }
-            : { label: 'See working builds', href: '/work', variant: 'ghost' },
+          { label: s.showcase.cta, href: '#showcase', variant: 'ghost' },
         ]}
       />
 
@@ -183,53 +189,6 @@ export default async function ServicePage(props: PageProps<'/services/[slug]'>) 
         </Container>
       </section>
 
-      {/* Chapter 04: Working builds & blueprints */}
-      <section className="border-t border-fg/14 bg-panel py-16 sm:py-20">
-        <Container>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <Label>Chapter 04</Label>
-              <h2 className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-fg">
-                Working builds and blueprints.
-              </h2>
-            </div>
-            <div className="flex flex-wrap gap-x-6 gap-y-2">
-              {hasDemos ? (
-                <Link href="/demos" className="font-label text-xs uppercase tracking-[0.12em] text-accent hover:underline">
-                  Live demos →
-                </Link>
-              ) : null}
-              <Link href="/work" className="font-label text-xs uppercase tracking-[0.12em] text-accent hover:underline">
-                All work →
-              </Link>
-            </div>
-          </div>
-          <StaggerGrid className="mt-8 grid gap-5 md:grid-cols-2">
-            {relatedWork.map((w) => (
-              <StaggerItem key={w.slug}>
-                <Link
-                  href={`/work/${w.slug}`}
-                  className="group flex h-full flex-col rounded-2xl border border-fg/14 bg-canvas p-6 transition-colors hover:border-[#FFD60A]/65"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <Chip active={w.statusLabel === 'Working build'}>{w.statusLabel}</Chip>
-                    <span className="font-label text-[11px] uppercase tracking-[0.1em] text-dim">{w.industry}</span>
-                  </div>
-                  <p className="font-display mt-4 text-xl font-semibold text-fg">{w.title}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-dim">{w.summary}</p>
-                  <div className="mt-auto flex items-center justify-between border-t border-fg/10 pt-5 text-sm">
-                    <span className="font-semibold text-accent">
-                      {w.metric} <span className="font-normal text-dim">{w.metricLabel}</span>
-                    </span>
-                    <ArrowRight className="size-4 text-fg transition-transform group-hover:translate-x-1" aria-hidden />
-                  </div>
-                </Link>
-              </StaggerItem>
-            ))}
-          </StaggerGrid>
-        </Container>
-      </section>
-
       {/* FAQ */}
       <section className="border-t border-fg/14 bg-canvas py-16 sm:py-20">
         <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.6fr]">
@@ -246,8 +205,28 @@ export default async function ServicePage(props: PageProps<'/services/[slug]'>) 
         </Container>
       </section>
 
+      {/* Chapter 04: The work itself */}
+      <section id="showcase" className="scroll-mt-20 border-t border-fg/14 bg-panel py-16 sm:py-24" aria-labelledby="showcase-h">
+        <Container>
+          <div className="grid items-end gap-6 lg:grid-cols-[1.3fr_1fr]">
+            <div>
+              <Label>Chapter 04</Label>
+              <Heading id="showcase-h" lines={s.showcase.lines} className="mt-5" />
+            </div>
+            <p className="max-w-md text-dim">{s.showcase.intro}</p>
+          </div>
+          {demoTiers ? (
+            <DemoShowcase variant="service" tierIds={demoTiers} />
+          ) : (
+            <div className="mt-10">
+              <AutomationExplorer />
+            </div>
+          )}
+        </Container>
+      </section>
+
       {/* Next service */}
-      <section className="bg-canvas pb-6">
+      <section className="bg-canvas pb-6 pt-14">
         <Container>
           <Link
             href={`/services/${nextService.slug}`}

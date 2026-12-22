@@ -217,6 +217,15 @@ export function getDemoTier(id: DemoTierId): DemoTier {
   return DEMO_TIERS.find((tier) => tier.id === id) ?? DEMO_TIERS[0];
 }
 
+/** Screenshot of one tier. The file next to `preview` is named after the tier, e.g. solar-crm.webp. */
+export function getDemoPreview(site: SampleWebsite, tier: DemoTier) {
+  if (tier.id === 'premium') return { src: site.preview, alt: site.previewAlt };
+  return {
+    src: site.preview.replace('.webp', `-${tier.id}.webp`),
+    alt: `${site.brand} ${tier.label} live preview`,
+  };
+}
+
 export type DemoRef = { id: string; tier?: DemoTierId };
 
 /** Name and address of one live demo, for links outside the gallery. */

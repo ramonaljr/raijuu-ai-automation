@@ -152,7 +152,8 @@ export type Service = {
   toast: { time: string; label: string };
   tags: string[];
   toolIds: string[];
-  relatedWorkSlugs: string[];
+  /** The proof section that closes the page. */
+  showcase: { lines: [string, string]; intro: string; cta: string };
   fixes: string;
   flowTitle: string;
   flow: { time: string; event: string; title: string; text: string }[];
@@ -175,7 +176,12 @@ export const SERVICES: Service[] = [
     toast: { time: '22:03', label: 'Site live · 98 performance' },
     tags: ['Next.js', 'Technical SEO', 'Analytics', 'Booking Chat'],
     toolIds: ['web-landing', 'analytics-reporting'],
-    relatedWorkSlugs: ['local-service-conversion-site', 'high-converting-booking-funnel'],
+    showcase: {
+      lines: ['Seven websites', 'you can click through.'],
+      intro:
+        'Each one is a full website built for a sample business. Switch between Premium and Basic to compare, then open the one closest to yours.',
+      cta: 'See live websites',
+    },
     fixes: 'slow pages, weak first impressions, and visitors who leave without booking.',
     flowTitle: 'From first search to booked call.',
     flow: [
@@ -217,7 +223,12 @@ export const SERVICES: Service[] = [
     toast: { time: '21:47', label: 'Funnel page published' },
     tags: ['Landing Pages', 'Lead Forms', 'Paid Ads', 'Follow-Up'],
     toolIds: ['funnels-ads', 'crm-pipeline'],
-    relatedWorkSlugs: ['high-converting-booking-funnel', 'solar-lead-scoring-follow-up'],
+    showcase: {
+      lines: ['Fill in the form.', 'Watch the lead arrive.'],
+      intro:
+        'Open a funnel and send it as a customer would. Then switch to its CRM and you will find your lead there, scored and ready to follow up.',
+      cta: 'Try a live funnel',
+    },
     fixes: 'ad budget spent on clicks that never convert, and inquiries that wait hours for a reply.',
     flowTitle: 'From cold click to confirmed booking.',
     flow: [
@@ -259,12 +270,12 @@ export const SERVICES: Service[] = [
     toast: { time: '21:42', label: 'Workflow completed · 0 errors' },
     tags: ['Workflows', 'AI Agents', 'CRM Sync', 'Failsafes'],
     toolIds: ['ai-chat-voice', 'workflows-invoicing'],
-    relatedWorkSlugs: [
-      'ai-invoice-processing-approval',
-      'solar-lead-scoring-follow-up',
-      'ai-customer-support-agent',
-      'ai-appointment-setter',
-    ],
+    showcase: {
+      lines: ['Working automations', 'on n8n, Make, and Zapier.'],
+      intro:
+        'Pick a platform, then a build. You will see the problem it solves, a short film, and the real workflow. You can also run each one on sample data.',
+      cta: 'See working automations',
+    },
     fixes: 'slow replies, repeated manual data entry, forgotten follow-ups, and evening admin.',
     flowTitle: 'One workflow, audited start to finish.',
     flow: [
