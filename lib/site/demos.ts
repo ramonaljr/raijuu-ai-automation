@@ -216,3 +216,12 @@ export const BUILD_PACKAGES: readonly BuildPackage[] = [
 export function getDemoTier(id: DemoTierId): DemoTier {
   return DEMO_TIERS.find((tier) => tier.id === id) ?? DEMO_TIERS[0];
 }
+
+export type DemoRef = { id: string; tier?: DemoTierId };
+
+/** Name and address of one live demo, for links outside the gallery. */
+export function getDemoLink({ id, tier = 'premium' }: DemoRef) {
+  const site = SAMPLE_WEBSITES.find((item) => item.id === id);
+  if (!site) throw new Error(`Unknown demo: ${id}`);
+  return { brand: site.brand, industry: site.industry, href: `${site.slug}${getDemoTier(tier).suffix}` };
+}

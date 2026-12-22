@@ -82,9 +82,14 @@ function QuickJumpLinks({
       active: activeTierId === 'basic',
     },
     {
-      label: 'Funnel + CRM',
+      label: 'Funnel',
       href: `${demo.slug}/funnel`,
-      active: activeTierId === 'funnel' || activeTierId === 'crm',
+      active: activeTierId === 'funnel',
+    },
+    {
+      label: 'CRM view',
+      href: `${demo.slug}/funnel?view=crm`,
+      active: activeTierId === 'crm',
     },
   ];
 

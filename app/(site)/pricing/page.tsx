@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Check, Minus } from 'lucide-react';
 import { CtaBand } from '@/components/site/CtaBand';
+import { DemoLink } from '@/components/site/DemoLink';
 import { Faq } from '@/components/site/Interactive';
 import { StaggerGrid, StaggerItem } from '@/components/site/MotionPrimitives';
 import { PageIntro } from '@/components/site/PageIntro';
@@ -48,6 +49,47 @@ export default function PricingPage() {
       <section className="bg-canvas py-14 sm:py-20">
         <Container>
           <PricingCards />
+
+          <div className="mt-14 border-t border-fg/14 pt-10">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-semibold tracking-[-0.03em] text-fg">
+                See what each plan looks like.
+              </h2>
+              <Link href="/demos" className="text-[14px] text-accent hover:underline">
+                All live demos →
+              </Link>
+            </div>
+            <dl className="mt-6 divide-y divide-fg/12 border-t border-fg/12">
+              <div className="grid gap-3 py-5 md:grid-cols-[8rem_1fr_auto] md:items-center md:gap-8">
+                <dt className="font-display text-lg font-semibold text-fg">Launch</dt>
+                <dd className="text-[15px] text-dim">A clear, simple site with a direct way to book.</dd>
+                <dd className="flex flex-wrap gap-2">
+                  <DemoLink demo={{ id: 'dental', tier: 'basic' }}>Dental website</DemoLink>
+                </dd>
+              </div>
+              <div className="grid gap-3 py-5 md:grid-cols-[8rem_1fr_auto] md:items-center md:gap-8">
+                <dt className="font-display text-lg font-semibold text-fg">Grow</dt>
+                <dd className="text-[15px] text-dim">A page for one offer, plus the CRM that tracks each lead.</dd>
+                <dd className="flex flex-wrap gap-2">
+                  <DemoLink demo={{ id: 'dental', tier: 'funnel' }}>Dental funnel</DemoLink>
+                  <DemoLink demo={{ id: 'dental', tier: 'crm' }}>Dental CRM</DemoLink>
+                </dd>
+              </div>
+              <div className="grid gap-3 py-5 md:grid-cols-[8rem_1fr_auto] md:items-center md:gap-8">
+                <dt className="font-display text-lg font-semibold text-fg">Automate</dt>
+                <dd className="text-[15px] text-dim">Workflows that run behind the scenes, shown step by step.</dd>
+                <dd>
+                  <Link
+                    href="/work"
+                    className="inline-flex items-center rounded-full border border-fg/15 bg-canvas px-3.5 py-1.5 text-[13px] text-fg transition-colors hover:border-[#FFD60A] hover:text-accent"
+                  >
+                    Working builds
+                  </Link>
+                </dd>
+              </div>
+            </dl>
+            <p className="mt-4 text-[13px] text-dim">The dental studio is made up, with sample data.</p>
+          </div>
         </Container>
       </section>
 

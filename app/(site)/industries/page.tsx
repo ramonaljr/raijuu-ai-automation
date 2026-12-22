@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { CtaBand } from '@/components/site/CtaBand';
+import { DemoLink } from '@/components/site/DemoLink';
 import { MediaReveal } from '@/components/site/MediaReveal';
 import { StaggerGrid, StaggerItem } from '@/components/site/MotionPrimitives';
 import { PageIntro } from '@/components/site/PageIntro';
 import { Chip, Container, Label } from '@/components/site/ui';
 import { INDUSTRIES, PHOTOS, SERVICES, WORK } from '@/lib/site/content';
+import { getDemoLink } from '@/lib/site/demos';
 import { createPageMetadata } from '@/lib/site/metadata';
 import { JsonLd, breadcrumbSchema, webPageSchema } from '@/lib/site/schema';
 
@@ -49,7 +51,7 @@ export default function IndustriesPage() {
         ]}
         ctas={[
           { label: 'Book a call', href: '/book', variant: 'volt' },
-          { label: 'See working builds', href: '/work', variant: 'ghost' },
+          { label: 'See live demos', href: '/demos', variant: 'ghost' },
         ]}
       />
 
@@ -93,6 +95,24 @@ export default function IndustriesPage() {
                         ))}
                       </ul>
                     </div>
+
+                    {ind.demos ? (
+                      <div className="mt-6 border-t border-fg/12 pt-5">
+                        <p className="text-[13px] text-dim">See a live demo</p>
+                        <ul className="mt-3 flex flex-wrap gap-2">
+                          {ind.demos.map((demo) => {
+                            const { brand, industry } = getDemoLink(demo);
+                            return (
+                              <li key={demo.id}>
+                                <DemoLink demo={demo}>
+                                  {brand}, {industry}
+                                </DemoLink>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    ) : null}
 
                     <div className="mt-auto flex flex-wrap items-center gap-4 pt-7">
                       {relatedServices.map((s) => (

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { CtaBand } from '@/components/site/CtaBand';
+import { DemoLink } from '@/components/site/DemoLink';
 import { MediaReveal } from '@/components/site/MediaReveal';
 import { StaggerGrid, StaggerItem } from '@/components/site/MotionPrimitives';
 import { ScrollTimeline } from '@/components/site/SubpageMotion';
@@ -95,6 +96,11 @@ export default async function CaseStudy(props: PageProps<'/work/[slug]'>) {
                 >
                   Inspect workflow repo <ArrowUpRight className="size-3.5" aria-hidden />
                 </a>
+              ) : null}
+              {w.demo ? (
+                <div className="mt-5 border-t border-fg/12 pt-5">
+                  <DemoLink demo={w.demo}>{w.demo.label}</DemoLink>
+                </div>
               ) : null}
             </div>
           </div>

@@ -1,6 +1,8 @@
 // Single source of truth for the Raijuu AI public marketing site.
 // Copy rules: plain English, no em-dashes or en-dashes, no banned filler words.
 
+import type { DemoRef } from './demos';
+
 export const SITE = {
   name: 'Raijuu AI',
   shortName: 'Raijuu',
@@ -500,6 +502,8 @@ export type Industry = {
   share: string;
   typicalWorkflows: string[];
   serviceSlugs: string[];
+  /** Live demos for this sector. Leave out when none matches. */
+  demos?: DemoRef[];
 };
 
 export const INDUSTRIES: Industry[] = [
@@ -522,6 +526,7 @@ export const INDUSTRIES: Industry[] = [
     share: '18% of builds',
     typicalWorkflows: ['24/7 voice booking line', 'Appointment reminders', 'Patient intake forms'],
     serviceSlugs: ['funnels', 'automation'],
+    demos: [{ id: 'dental' }, { id: 'medspa' }],
   },
   {
     slug: 'contractors',
@@ -532,6 +537,7 @@ export const INDUSTRIES: Industry[] = [
     share: '16% of builds',
     typicalWorkflows: ['Lead scoring & escalation', 'Invoice 3-way matching', 'Quote follow-up'],
     serviceSlugs: ['automation', 'funnels'],
+    demos: [{ id: 'solar' }],
   },
   {
     slug: 'salons',
@@ -542,6 +548,7 @@ export const INDUSTRIES: Industry[] = [
     share: '12% of builds',
     typicalWorkflows: ['Mobile booking site', 'Rebook reminder SMS', 'Post-visit review flow'],
     serviceSlugs: ['web-development', 'funnels'],
+    demos: [{ id: 'salon' }, { id: 'medspa' }],
   },
   {
     slug: 'professional',
@@ -552,6 +559,7 @@ export const INDUSTRIES: Industry[] = [
     share: '14% of builds',
     typicalWorkflows: ['Gmail attachment filing', 'Dispute-safe invoice nudges', 'Pipeline stage emails'],
     serviceSlugs: ['automation', 'web-development'],
+    demos: [{ id: 'accounting' }],
   },
   {
     slug: 'consultants',
@@ -572,6 +580,7 @@ export const INDUSTRIES: Industry[] = [
     share: '8% of builds',
     typicalWorkflows: ['WhatsApp policy agent', 'Live stock check router', 'Refund Slack approval'],
     serviceSlugs: ['automation', 'web-development'],
+    demos: [{ id: 'retail' }],
   },
 ];
 
@@ -596,6 +605,8 @@ export type Work = {
   timeline: { time: string; label: string }[];
   integrations: string[];
   repoUrl?: string;
+  /** Closest live demo, with the link text shown on the build page. */
+  demo?: DemoRef & { label: string };
   failsafe?: { headline: string; desc: string };
   quote: { text: string; name: string; role: string };
   liveIn: string;
@@ -666,6 +677,7 @@ export const WORK: Work[] = [
       { time: '08:15', label: 'Manager escalation if still unworked' },
     ],
     integrations: ['n8n', 'Airtable', 'Gmail', 'Slack', 'OpenAI'],
+    demo: { id: 'solar', label: 'Open a sample solar website' },
     repoUrl: 'https://github.com/ramonaljr/n8n-lead-scoring-follow-up',
     failsafe: {
       headline: 'No lead sits unworked',
@@ -780,6 +792,7 @@ export const WORK: Work[] = [
       { time: 'Day 14', label: 'Domain cutover and live tests passed' },
     ],
     integrations: ['Next.js', 'TypeScript', 'Vercel', 'Twilio', 'Google Calendar', 'Airtable'],
+    demo: { id: 'solar', label: 'Open a sample service website' },
     failsafe: {
       headline: 'Fallback email and phone routing',
       desc: 'Even if a chat widget or SMS carrier hiccups, every inquiry still saves directly to your inbox and backup log.',
@@ -817,6 +830,7 @@ export const WORK: Work[] = [
       { time: '00:50', label: 'Instant SMS and calendar booking link' },
     ],
     integrations: ['Next.js', 'Meta Ads', 'Google Ads', 'Cal.com', 'Twilio', 'Pipedrive'],
+    demo: { id: 'accounting', tier: 'funnel', label: 'Open a sample funnel' },
     failsafe: {
       headline: 'Replies stop the sequence immediately',
       desc: 'The moment a lead replies or books a time, follow-up reminders cancel automatically so nobody gets chased after responding.',

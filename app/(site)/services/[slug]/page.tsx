@@ -35,6 +35,7 @@ export default async function ServicePage(props: PageProps<'/services/[slug]'>) 
   const index = SERVICES.indexOf(s);
   const nextService = SERVICES[(index + 1) % SERVICES.length];
   const toolGroups = TOOL_GROUPS.filter((g) => s.toolIds.includes(g.id));
+  const hasDemos = s.slug !== 'automation';
   const relatedWork = WORK.filter((w) => s.relatedWorkSlugs.includes(w.slug));
 
   return (
@@ -62,7 +63,9 @@ export default async function ServicePage(props: PageProps<'/services/[slug]'>) 
         specs={s.stats}
         ctas={[
           { label: 'Book a call', href: '/book', variant: 'volt' },
-          { label: 'See working builds', href: '/work', variant: 'ghost' },
+          hasDemos
+            ? { label: 'See live demos', href: '/demos', variant: 'ghost' }
+            : { label: 'See working builds', href: '/work', variant: 'ghost' },
         ]}
       />
 
@@ -190,9 +193,16 @@ export default async function ServicePage(props: PageProps<'/services/[slug]'>) 
                 Working builds and blueprints.
               </h2>
             </div>
-            <Link href="/work" className="font-label text-[11px] uppercase tracking-[0.12em] text-accent hover:underline">
-              All work →
-            </Link>
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
+              {hasDemos ? (
+                <Link href="/demos" className="font-label text-xs uppercase tracking-[0.12em] text-accent hover:underline">
+                  Live demos →
+                </Link>
+              ) : null}
+              <Link href="/work" className="font-label text-xs uppercase tracking-[0.12em] text-accent hover:underline">
+                All work →
+              </Link>
+            </div>
           </div>
           <StaggerGrid className="mt-8 grid gap-5 md:grid-cols-2">
             {relatedWork.map((w) => (
