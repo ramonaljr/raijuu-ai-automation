@@ -39,6 +39,7 @@ export default async function CaseStudy(props: PageProps<'/work/[slug]'>) {
     ['Build name', w.name],
     ['Status', w.statusLabel],
     ['Sector', w.industry],
+    ...(w.platform ? [['Built on', w.platform]] : []),
     ['Services', w.services],
     ['Target launch', w.liveIn],
     ['Year', w.year],
@@ -195,16 +196,18 @@ export default async function CaseStudy(props: PageProps<'/work/[slug]'>) {
             </StaggerItem>
           </StaggerGrid>
 
-          <figure className="mt-14 max-w-3xl rounded-2xl border border-fg/12 bg-panel p-7 sm:p-9">
-            <p className="font-label text-[11px] uppercase tracking-[0.12em] text-accent">Builder note</p>
-            <blockquote className="font-display mt-4 text-[clamp(1.3rem,2.4vw,1.9rem)] font-semibold leading-snug tracking-[-0.02em] text-fg">
-              “{w.quote.text}”
-            </blockquote>
-            <figcaption className="mt-5">
-              <p className="font-semibold text-fg">{w.quote.name}</p>
-              <p className="text-sm text-dim">{w.quote.role}</p>
-            </figcaption>
-          </figure>
+          {w.quote ? (
+            <figure className="mt-14 max-w-3xl rounded-2xl border border-fg/12 bg-panel p-7 sm:p-9">
+              <p className="font-label text-[11px] uppercase tracking-[0.12em] text-accent">Builder note</p>
+              <blockquote className="font-display mt-4 text-[clamp(1.3rem,2.4vw,1.9rem)] font-semibold leading-snug tracking-[-0.02em] text-fg">
+                “{w.quote.text}”
+              </blockquote>
+              <figcaption className="mt-5">
+                <p className="font-semibold text-fg">{w.quote.name}</p>
+                <p className="text-sm text-dim">{w.quote.role}</p>
+              </figcaption>
+            </figure>
+          ) : null}
         </Container>
       </section>
 

@@ -604,11 +604,14 @@ export type Work = {
   after: { value: string; label: string };
   timeline: { time: string; label: string }[];
   integrations: string[];
+  /** Set on automation builds only. Blueprints have none. */
+  platform?: 'n8n' | 'Make' | 'Zapier';
   repoUrl?: string;
   /** Closest live demo, with the link text shown on the build page. */
   demo?: DemoRef & { label: string };
   failsafe?: { headline: string; desc: string };
-  quote: { text: string; name: string; role: string };
+  /** Only where Ramon wrote one. */
+  quote?: { text: string; name: string; role: string };
   liveIn: string;
 };
 
@@ -639,6 +642,7 @@ export const WORK: Work[] = [
       { time: '00:07', label: 'Slack approval routes bill to QuickBooks' },
     ],
     integrations: ['n8n', 'QuickBooks', 'Gmail', 'Airtable', 'Slack', 'OpenAI'],
+    platform: 'n8n',
     repoUrl: 'https://github.com/ramonaljr/n8n-ai-invoice-processing-approval',
     failsafe: {
       headline: 'Nothing posts without human approval',
@@ -678,6 +682,7 @@ export const WORK: Work[] = [
     ],
     integrations: ['n8n', 'Airtable', 'Gmail', 'Slack', 'OpenAI'],
     demo: { id: 'solar', label: 'Open a sample solar website' },
+    platform: 'n8n',
     repoUrl: 'https://github.com/ramonaljr/n8n-lead-scoring-follow-up',
     failsafe: {
       headline: 'No lead sits unworked',
@@ -716,6 +721,7 @@ export const WORK: Work[] = [
       { time: '22:16', label: 'Refund request paused for Slack approval' },
     ],
     integrations: ['n8n', 'WhatsApp', 'OpenAI', 'Airtable', 'Slack', 'Gmail', 'Google Drive'],
+    platform: 'n8n',
     repoUrl: 'https://github.com/ramonaljr/n8n-ai-customer-support-agent',
     failsafe: {
       headline: 'Zero unauthorized refund promises',
@@ -754,6 +760,7 @@ export const WORK: Work[] = [
       { time: '20:44', label: 'Call outcome logged to Airtable' },
     ],
     integrations: ['n8n', 'VAPI', 'Google Calendar', 'Airtable'],
+    platform: 'n8n',
     repoUrl: 'https://github.com/ramonaljr/n8n-ai-appointment-setter',
     failsafe: {
       headline: 'Checks availability before committing',
@@ -765,6 +772,244 @@ export const WORK: Work[] = [
       role: 'Founder & Lead Architect, Raijuu AI',
     },
     liveIn: '12 days',
+  },
+  {
+    slug: 'airtable-crm-lead-engagement',
+    name: 'Client Pipeline Emails',
+    title: 'Client Pipeline Emails That Send Themselves',
+    statusLabel: 'Working build',
+    year: '2026',
+    industry: 'CPAs & agencies',
+    metric: '5 stages',
+    metricLabel: 'Each with its next step',
+    services: 'AI Automation',
+    photo: PHOTOS.portfolioCrm,
+    summary: 'Move a client card in Airtable and the next step happens: a folder and task, a follow-up, a welcome, or a thank-you.',
+    headline: ['Move the card.', 'The follow-up is done.'],
+    story: [
+      'Every client sat on a pipeline board, but each stage still needed someone to remember the next step. Folders were made late, follow-ups were forgotten, and quotes went quiet.',
+      'This Zapier build runs when a client changes stage in Airtable. New work gets a Drive folder and a content task. Quoted and quiet leads get a follow-up, then a nudge two days later if they are still at that stage. Approved and paid clients get a welcome or thank-you email written by AI. Every email is logged on the lead.',
+    ],
+    before: { value: 'By memory', label: 'Who remembers the next step' },
+    after: { value: '5 stages', label: 'Handled on their own' },
+    timeline: [
+      { time: 'Day 00', label: 'Client card moves to Quoted' },
+      { time: 'Day 00', label: 'Stage claimed so it runs once' },
+      { time: 'Day 00', label: 'Follow-up email sent and logged' },
+      { time: 'Day 02', label: 'Stage checked again before the nudge' },
+    ],
+    integrations: ['Zapier', 'Airtable', 'Gmail', 'Google Drive'],
+    platform: 'Zapier',
+    repoUrl: 'https://github.com/ramonaljr/zapier-client-pipeline-emails',
+    failsafe: {
+      headline: 'Nothing sent twice',
+      desc: 'Each stage is recorded before anything goes out. If a step fails, it tries again after 15 minutes, then alerts a person.',
+    },
+    liveIn: '14 days',
+  },
+  {
+    slug: 'order-stock-check',
+    name: 'Order Stock Check',
+    title: 'Order Stock Check Before Every Confirmation',
+    statusLabel: 'Working build',
+    year: '2026',
+    industry: 'E-commerce',
+    metric: '15 min',
+    metricLabel: 'Between order checks',
+    services: 'AI Automation',
+    photo: PHOTOS.portfolioStock,
+    summary: 'Checks every new order against stock, then confirms and reserves it, warns the team when stock is low, or holds it and tells the customer.',
+    headline: ['Check the shelf first,', 'then promise the order.'],
+    story: [
+      'Orders were confirmed before anyone checked the shelf. Popular items sold out without warning, and customers were promised products that were not there.',
+      'This Make build checks the order sheet every 15 minutes and looks up each product in the stock sheet. If there is enough, it confirms the order, reserves the stock, and emails the customer. If stock drops below its reorder level, the team hears in Slack. If there is not enough, the order goes on hold and the customer is told why.',
+    ],
+    before: { value: 'After', label: 'Stock checked once the order was confirmed' },
+    after: { value: 'Before', label: 'Stock checked ahead of every promise' },
+    timeline: [
+      { time: '00:00', label: 'New order added to the sheet' },
+      { time: '00:15', label: 'Next check picks up the order' },
+      { time: '00:15', label: 'Stock looked up for the product' },
+      { time: '00:15', label: 'Confirmed, flagged, or put on hold' },
+    ],
+    integrations: ['Make', 'Google Sheets', 'Gmail', 'Slack'],
+    platform: 'Make',
+    repoUrl: 'https://github.com/ramonaljr/make-order-stock-check',
+    failsafe: {
+      headline: 'Stock never goes negative',
+      desc: 'An order is confirmed only when the full quantity is in stock. Short orders are held and sent to a person.',
+    },
+    liveIn: '14 days',
+  },
+  {
+    slug: 'ai-unpaid-invoice-reminders',
+    name: 'Unpaid Invoice Reminders',
+    title: 'Unpaid Invoice Reminders That Stop for Disputes',
+    statusLabel: 'Working build',
+    year: '2026',
+    industry: 'CPAs & agencies',
+    metric: '0',
+    metricLabel: 'Reminders during a dispute',
+    services: 'AI Automation',
+    photo: PHOTOS.portfolioReminders,
+    summary: 'Checks for unpaid invoices every morning, sends reminders by set rules, and stops the moment a customer disputes a bill.',
+    headline: ['Every late bill followed up,', 'no dispute chased.'],
+    story: [
+      'Chasing unpaid invoices was manual and uneven. Customers who had disputed a bill or promised a date kept getting reminders, while their replies sat unread.',
+      'This n8n build runs every morning. It pulls unpaid invoices from QuickBooks, customer details from Pipedrive, and past reminders from the database. Fixed rules decide who gets a reminder and how firm it is, and AI writes the email. AI also reads the replies and sets the next step for each one.',
+    ],
+    before: { value: 'Uneven', label: 'Too many reminders, or none' },
+    after: { value: 'Daily', label: 'Checked every morning by set rules' },
+    timeline: [
+      { time: 'Step 01', label: 'Unpaid invoices pulled from QuickBooks' },
+      { time: 'Step 02', label: 'Rules decide who gets a reminder' },
+      { time: 'Step 03', label: 'AI writes the email and it is sent' },
+      { time: 'Step 04', label: 'Reply is read, and a dispute stops reminders' },
+    ],
+    integrations: ['n8n', 'QuickBooks', 'Pipedrive', 'PostgreSQL', 'Gmail', 'Slack', 'Airtable', 'OpenAI'],
+    platform: 'n8n',
+    repoUrl: 'https://github.com/ramonaljr/n8n-ai-unpaid-invoice-reminders',
+    failsafe: {
+      headline: 'A dispute stops everything',
+      desc: 'A disputed invoice gets no more reminders until a person clears it. There is no timer and no automatic restart.',
+    },
+    liveIn: '14 days',
+  },
+  {
+    slug: 'gmail-attachment-filing',
+    name: 'Gmail Attachment Filing',
+    title: 'Gmail Attachments Named, Filed, and Logged',
+    statusLabel: 'Working build',
+    year: '2026',
+    industry: 'CPAs & agencies',
+    metric: '15 min',
+    metricLabel: 'Between inbox checks',
+    services: 'AI Automation',
+    photo: PHOTOS.portfolioGmail,
+    summary: 'Label a client email and its attachments are named by AI, saved to Google Drive, logged, and confirmed to the sender.',
+    headline: ['Label the email once.', 'The files are sorted.'],
+    story: [
+      'Clients emailed receipts, statements, and scans every day. Someone downloaded each file by hand and saved it under a name like scan001.pdf, and nobody could say later where it went.',
+      'This Make build checks Gmail every 15 minutes for emails labelled To File. AI reads each file and gives it a clear name. The file is saved to Google Drive and logged in Google Sheets, and the sender gets one receipt listing everything that was saved.',
+    ],
+    before: { value: 'scan001.pdf', label: 'Files saved by hand' },
+    after: { value: 'Clear names', label: 'Filed and logged with a link' },
+    timeline: [
+      { time: 'Step 01', label: 'Client email labelled To File' },
+      { time: 'Step 02', label: 'AI reads and names each file' },
+      { time: 'Step 03', label: 'Saved to Google Drive and logged' },
+      { time: 'Step 04', label: 'One receipt sent to the client' },
+    ],
+    integrations: ['Make', 'Gmail', 'Gemini', 'Google Drive', 'Google Sheets'],
+    platform: 'Make',
+    repoUrl: 'https://github.com/ramonaljr/make-gmail-attachment-filing',
+    failsafe: {
+      headline: 'Only real files, and a second try',
+      desc: 'Signature logos and empty parts are skipped. If the AI or Google Drive step fails, it is retried up to 3 times, 15 minutes apart.',
+    },
+    liveIn: '14 days',
+  },
+  {
+    slug: 'ai-prospecting-apollo',
+    name: 'Sales Prospecting Queue',
+    title: 'Sales Prospects Researched and Ready to Approve',
+    statusLabel: 'Working build',
+    year: '2026',
+    industry: 'Sales teams',
+    metric: '0',
+    metricLabel: 'Emails sent without review',
+    services: 'AI Automation',
+    photo: PHOTOS.portfolioProspecting,
+    summary: 'Finds decision-makers in Apollo, scores them, researches each company, and drafts a first email for your team to approve.',
+    headline: ['The research is done.', 'You approve the names.'],
+    story: [
+      'Finding new clients meant searching for contacts by hand, checking if they had been contacted before, reading each website, and writing every first email from scratch.',
+      'This n8n build starts from one form. Apollo finds matching decision-makers and skips anyone already on the list. Fixed rules score each person, and AI reads the company website and drafts a first email. Everyone waits in a Google Sheet for approval, and approved prospects become deals in Pipedrive within 15 minutes.',
+    ],
+    before: { value: 'By hand', label: 'Searching, reading, and writing' },
+    after: { value: '1 form', label: 'Starts the whole search' },
+    timeline: [
+      { time: 'Step 01', label: 'Sales team fills in one form' },
+      { time: 'Step 02', label: 'Apollo search, known contacts skipped' },
+      { time: 'Step 03', label: 'Scored, researched, and drafted' },
+      { time: 'Step 04', label: 'Approved prospects added to Pipedrive' },
+    ],
+    integrations: ['n8n', 'Apollo', 'Pipedrive', 'Google Sheets', 'Slack', 'OpenAI'],
+    platform: 'n8n',
+    repoUrl: 'https://github.com/ramonaljr/n8n-ai-prospecting-apollo',
+    failsafe: {
+      headline: 'A person approves every prospect',
+      desc: 'Nothing is emailed automatically. Prospects reach the CRM only after your team marks them approved.',
+    },
+    liveIn: '14 days',
+  },
+  {
+    slug: 'hotel-employee-onboarding',
+    name: 'New Hire Onboarding',
+    title: 'New Hire Onboarding from One Form',
+    statusLabel: 'Working build',
+    year: '2026',
+    industry: 'Hospitality',
+    metric: '30 days',
+    metricLabel: 'Of follow-up',
+    services: 'AI Automation',
+    photo: PHOTOS.portfolioOnboarding,
+    summary: 'One form sets up the folder, record, orientation, IT request, and welcome email, then follows up until day 30.',
+    headline: ['One form on day one,', 'followed up to day 30.'],
+    story: [
+      'Every new hire meant the same setup by hand: folders, records, orientation, access requests, and welcome emails. Documents were chased one email at a time, and key cards were forgotten.',
+      'This n8n build turns one form into a full plan for the role. It sets up the Drive folder, employee record, orientation, and IT request, and sends the welcome email. A daily check sends check-ins and document reminders up to day 30. The HR team also gets a chat assistant that answers only from company policy.',
+    ],
+    before: { value: 'By hand', label: 'Same setup for every new hire' },
+    after: { value: '1 form', label: 'Sets up the whole plan' },
+    timeline: [
+      { time: 'Step 01', label: 'HR fills in the new hire form' },
+      { time: 'Step 02', label: 'Folder, record, and IT request set up' },
+      { time: 'Day 01', label: 'First day check-in sent' },
+      { time: 'Day 30', label: 'Last check-in sent' },
+    ],
+    integrations: ['n8n', 'Airtable', 'Google Drive', 'Google Calendar', 'Gmail', 'Slack', 'OpenAI'],
+    platform: 'n8n',
+    repoUrl: 'https://github.com/ramonaljr/n8n-employee-onboarding',
+    failsafe: {
+      headline: 'Nobody starts half set up',
+      desc: 'If key details are missing from the form, onboarding stops and HR is alerted.',
+    },
+    liveIn: '14 days',
+  },
+  {
+    slug: 'hr-evaluation-assistant',
+    name: 'Job Application Screening',
+    title: 'Job Applications Screened and Interviews Booked',
+    statusLabel: 'Working build',
+    year: '2026',
+    industry: 'HR & recruitment',
+    metric: '5 stages',
+    metricLabel: 'From CV to interview',
+    services: 'AI Automation',
+    photo: PHOTOS.portfolioHr,
+    summary: 'Reads each CV against the job it was sent for, shortlists or declines, invites the applicant, and books the interview.',
+    headline: ['Every CV read,', 'every decision on record.'],
+    story: [
+      'Every application meant opening a CV, comparing it with the job post, and deciding by hand. Good applicants waited days for a reply, and interviews took rounds of back and forth to schedule.',
+      'This n8n build saves each CV and scores it against the real job posting. Shortlisted applicants answer questions written for that role and get a personal invite. The workflow checks that the interview time is free before booking it, and gives the interviewer questions to ask.',
+    ],
+    before: { value: 'Days', label: 'Wait for a first reply' },
+    after: { value: '5 stages', label: 'Handled from CV to interview' },
+    timeline: [
+      { time: 'Step 01', label: 'Application form and CV received' },
+      { time: 'Step 02', label: 'CV scored against the job posting' },
+      { time: 'Step 03', label: 'Role questions and invite sent' },
+      { time: 'Step 04', label: 'Interview booked in a free slot' },
+    ],
+    integrations: ['n8n', 'Airtable', 'Gmail', 'Google Drive', 'Google Calendar', 'Groq', 'OpenAI'],
+    platform: 'n8n',
+    repoUrl: 'https://github.com/ramonaljr/n8n-hr-evaluation-assistant',
+    failsafe: {
+      headline: 'Every decision is on record',
+      desc: 'Shortlisted and declined applicants are both saved in Airtable, so your team can review any decision the AI made.',
+    },
+    liveIn: '14 days',
   },
   {
     slug: 'local-service-conversion-site',
@@ -843,6 +1088,9 @@ export const WORK: Work[] = [
     liveIn: '14 days',
   },
 ];
+
+/** The n8n, Make and Zapier builds, without the website and funnel blueprints. */
+export const AUTOMATION_BUILDS = WORK.filter((w) => w.platform);
 
 export const getWork = (slug: string) => WORK.find((w) => w.slug === slug);
 

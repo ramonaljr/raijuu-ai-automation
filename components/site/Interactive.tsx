@@ -23,6 +23,7 @@ import {
   LIVE_LOG,
   SERVICES,
   TESTIMONIALS,
+  AUTOMATION_BUILDS,
   WORK,
   type Img,
 } from '@/lib/site/content';
@@ -184,10 +185,9 @@ function ResultCard({
   total: number;
   imgScale?: MotionValue<number>;
 }) {
-  const statusLabel = (w as (typeof WORK)[number] & { statusLabel?: string }).statusLabel ?? 'Blueprint';
   return (
     <>
-      <div className="relative h-[46%] shrink-0 overflow-hidden rounded-xl border border-fg/10 bg-canvas">
+      <div className="relative h-[46%] min-h-0 overflow-hidden rounded-xl border border-fg/10 bg-canvas">
         <motion.div
           style={imgScale ? { scale: imgScale } : undefined}
           className="relative size-full will-change-transform"
@@ -195,7 +195,7 @@ function ResultCard({
           <Image src={w.photo.src} alt={w.photo.alt} fill sizes="440px" className="object-cover" />
         </motion.div>
         <Chip className="absolute right-3 top-3 border-fg/20 bg-canvas/80 text-fg backdrop-blur-md">
-          {statusLabel}
+          {w.platform ?? w.statusLabel}
         </Chip>
       </div>
       <p className="font-label mt-4 flex justify-between text-[10.5px] uppercase tracking-[0.12em] text-dim">
@@ -211,7 +211,7 @@ function ResultCard({
         <Chip active>{w.metricLabel}</Chip>
       </div>
       <p className="mt-2 text-[17px] font-semibold text-fg">{w.name}</p>
-      <p className="mt-1 line-clamp-2 text-sm text-dim">{w.summary}</p>
+      <p className="mt-1 line-clamp-2 shrink-0 text-sm text-dim">{w.summary}</p>
       <Link
         href={`/work/${w.slug}`}
         className="font-label mt-auto inline-flex w-fit items-center gap-2 pt-3 text-xs font-medium uppercase tracking-[0.1em] text-fg transition-colors hover:text-accent"
@@ -269,6 +269,11 @@ function ResultDeckCard({
     return 1 + (1 - raw) * 0.08 + under * 0.03;
   });
 
+  // Cards still waiting their turn stay hidden, so they never cover the links under the deck.
+  const cardOpacity = useTransform(progress, (p) => Math.min(1, Math.max(0, p * denom - i + 1) * 6));
+
+  const visibility = useTransform(cardOpacity, (o) => (o > 0 ? 'visible' : 'hidden'));
+
   const contentOpacity = useTransform(progress, (p) => {
     const pos = p * denom;
     const under = Math.min(2, Math.max(0, pos - i));
@@ -277,7 +282,7 @@ function ResultDeckCard({
 
   return (
     <motion.article
-      style={{ y, rotate, scale, zIndex: i + 1 }}
+      style={{ y, rotate, scale, opacity: cardOpacity, visibility, zIndex: i + 1 }}
       className="absolute inset-0 flex flex-col rounded-2xl border border-fg/16 bg-panel p-4 shadow-[0_28px_64px_-20px_var(--shade)] will-change-transform"
     >
       <motion.div style={{ opacity: contentOpacity }} className="flex h-full flex-col">
@@ -292,7 +297,7 @@ function ResultsTelemetryBar({ reduced }: { reduced: boolean }) {
     <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-fg/14 pt-4">
       <p className="font-label flex items-center gap-2.5 text-[11px] uppercase tracking-[0.12em] text-fg/85">
         <span aria-hidden className={cn('size-2 rounded-full bg-volt', !reduced && 'pulse-dot')} />
-        {WORK.length} working builds, each documented step by step
+        {AUTOMATION_BUILDS.length} working builds<span className="hidden sm:inline">, each documented step by step</span>
       </p>
       <Link
         href="/work"
@@ -305,8 +310,30 @@ function ResultsTelemetryBar({ reduced }: { reduced: boolean }) {
   );
 }
 
+/** Every build by name beside the deck, so all of them are one click away. */
+function BuildIndex({ active }: { active: number }) {
+  return (
+    <ul className="mt-4 hidden border-t border-fg/14 lg:grid lg:grid-flow-col lg:grid-cols-2 lg:grid-rows-6 lg:gap-x-8">
+      {AUTOMATION_BUILDS.map((w, i) => (
+        <li key={w.slug} className="border-b border-fg/10">
+          <Link
+            href={`/work/${w.slug}`}
+            className={cn(
+              'flex items-baseline justify-between gap-3 py-2 text-[13.5px] transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+              i === active ? 'font-semibold text-fg' : 'text-dim',
+            )}
+          >
+            <span className="truncate">{w.name}</span>
+            <span className="shrink-0 text-xs font-normal text-dim">{w.platform}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function ResultsDeck({ intro }: { intro: ReactNode }) {
-  const items = WORK;
+  const items = AUTOMATION_BUILDS;
   const n = items.length;
   const wrap = useRef<HTMLDivElement>(null);
   const reduced = useHydratedReducedMotion();
@@ -344,7 +371,7 @@ export function ResultsDeck({ intro }: { intro: ReactNode }) {
   }
 
   return (
-    <div ref={wrap} className="relative" style={{ height: `${n * 42 + 60}vh` }}>
+    <div ref={wrap} className="relative" style={{ height: `${n * 26 + 60}vh` }}>
       <div className="sticky top-20 flex h-[calc(100svh-5rem)] flex-col justify-center overflow-hidden">
         <Container>
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
@@ -358,6 +385,7 @@ export function ResultsDeck({ intro }: { intro: ReactNode }) {
                 <span className="text-accent">{String(activeIdx).padStart(2, '0')}</span> /{' '}
                 {String(n).padStart(2, '0')}
               </p>
+              <BuildIndex active={activeIdx - 1} />
             </div>
             <div className="relative mx-auto h-[min(500px,54svh)] w-full max-w-[430px]">
               {items.map((w, i) => (

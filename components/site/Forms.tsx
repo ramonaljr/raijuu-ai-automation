@@ -537,20 +537,23 @@ export function ChatDemo() {
 
 /* --------- Filterable Work Grid --------- */
 
-const WORK_FILTERS = ['All', 'Web', 'Funnel', 'Automation'] as const;
+const WORK_FILTERS = ['All', 'n8n', 'Make', 'Zapier', 'Web', 'Funnel'] as const;
+
+const matchesFilter = (w: (typeof WORK)[number], f: (typeof WORK_FILTERS)[number]) =>
+  f === 'All' || w.platform === f || w.services.toLowerCase().includes(f.toLowerCase());
 
 export function WorkGrid() {
   const reduced = useHydratedReducedMotion();
   const uid = useId();
   const [filter, setFilter] = useState<(typeof WORK_FILTERS)[number]>('All');
-  const list = WORK.filter((w) => filter === 'All' || w.services.toLowerCase().includes(filter.toLowerCase()));
+  const list = WORK.filter((w) => matchesFilter(w, filter));
 
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-fg/14 pb-6">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter working builds and blueprints">
           {WORK_FILTERS.map((f) => {
-            const n = f === 'All' ? WORK.length : WORK.filter((w) => w.services.toLowerCase().includes(f.toLowerCase())).length;
+            const n = WORK.filter((w) => matchesFilter(w, f)).length;
             const active = filter === f;
             return (
               <button

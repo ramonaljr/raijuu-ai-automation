@@ -309,13 +309,8 @@ function Results() {
             <Label>Working builds</Label>
             <Heading id="results-h" lines={['Systems the owner', 'actually checks.']} tone="text" enter="wipe" className="mt-5" />
             <p className="mt-6 hidden max-w-md text-dim sm:block">
-              Explore live workflow architectures and blueprints built for real response speed, clean handoffs, and measurable bookings.
+              Eleven automations built on n8n, Make, and Zapier for sample businesses. Open any one to see its steps, its failsafe, and the code.
             </p>
-            <div className="mt-6 hidden sm:block">
-              <Btn href="/work" variant="outline">
-                See all work
-              </Btn>
-            </div>
           </>
         }
       />
