@@ -99,11 +99,11 @@ export const SAMPLE_WEBSITES: readonly SampleWebsite[] = [
     id: 'accounting',
     number: '02',
     slug: '/accounting-demo',
-    industry: 'Accounting & CPA',
+    industry: 'Professional Services',
     category: 'b2b-retail',
     brand: 'Aldergate Advisory',
     summary:
-      'Tax and advisory firm website built for calm authority, structured client intake, and pipeline tracking.',
+      'Tax and advisory firm website with clear client intake and pipeline tracking. Also suits law firms and consultants.',
     highlights: ['Client Intake', 'Advisory Proof', 'CRM Tracker'],
     preview: '/media/demos/accounting.webp',
     previewAlt: 'Live preview of the Aldergate Advisory sample website',

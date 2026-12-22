@@ -570,6 +570,7 @@ export const INDUSTRIES: Industry[] = [
     share: '10% of builds',
     typicalWorkflows: ['Single-offer ad funnel', 'Application scoring', 'Automated prep emails'],
     serviceSlugs: ['funnels', 'web-development'],
+    demos: [{ id: 'accounting' }],
   },
   {
     slug: 'ecommerce',
