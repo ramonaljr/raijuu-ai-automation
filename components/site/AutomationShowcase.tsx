@@ -50,6 +50,7 @@ export function AutomationShowcase() {
         noun="automation build"
         count={builds.length}
         gridClassName="md:grid-cols-2 xl:grid-cols-3"
+        slideOnScroll
       >
         {builds.map((build) => (
           <AutomationCard key={build.slug} build={build} inRail={view === 'rail'} />
