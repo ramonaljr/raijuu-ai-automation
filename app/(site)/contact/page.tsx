@@ -90,7 +90,7 @@ export default function ContactPage() {
             </StaggerItem>
           </StaggerGrid>
 
-          <div className="space-y-6">
+          <div data-reveal="stagger" className="space-y-6">
             <ContactForm />
             <ChatDemo />
           </div>

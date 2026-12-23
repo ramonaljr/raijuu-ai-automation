@@ -172,7 +172,7 @@ export function BookForm({
           transition={reduced ? { duration: 0 } : { duration: 0.25, ease: EASE_OUT }}
           className="grid gap-8 lg:grid-cols-[0.9fr_1.25fr]"
         >
-          <aside className="h-fit rounded-2xl border border-fg/15 bg-panel p-6 sm:p-7 lg:sticky lg:top-28">
+          <aside data-reveal="" className="h-fit rounded-2xl border border-fg/15 bg-panel p-6 sm:p-7 lg:sticky lg:top-28">
             <p className="font-label flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.14em] text-fg">
               <span className="inline-flex items-center gap-2">
                 <span aria-hidden className="size-1.5 rounded-full bg-[#FFD60A] shadow-[0_0_8px_rgba(255,214,10,0.8)]" />
@@ -221,6 +221,7 @@ export function BookForm({
           </aside>
 
           <form
+            data-reveal=""
             className="space-y-6 rounded-2xl border border-fg/15 bg-panel p-6 sm:p-8"
             onSubmit={(e) => {
               e.preventDefault();

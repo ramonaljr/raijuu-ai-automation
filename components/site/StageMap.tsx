@@ -58,10 +58,10 @@ export function ToolLogo({ name, className = 'size-4' }: { name: ToolName; class
   );
 }
 
-export function StepMark({ icon, className = 'mt-[3px] size-3.5' }: { icon: StepIcon; className?: string }) {
-  if (isToolName(icon)) return <ToolLogo name={icon} className={className} />;
+function StepMark({ icon }: { icon: StepIcon }) {
+  if (isToolName(icon)) return <ToolLogo name={icon} className="mt-[3px] size-3.5" />;
   const Icon = KIND_ICONS[icon];
-  return <Icon aria-hidden className={cn('shrink-0 text-dim', className)} strokeWidth={2} />;
+  return <Icon aria-hidden className="mt-[3px] size-3.5 shrink-0 text-dim" strokeWidth={2} />;
 }
 
 // Whole class names, so Tailwind can find them.
@@ -80,7 +80,7 @@ export function StageMap({
   className?: string;
 }) {
   return (
-    <ol className={cn('grid gap-x-6 gap-y-8 sm:grid-cols-2', COLUMNS[stages.length], className)}>
+    <ol data-reveal="stagger" className={cn('grid gap-x-6 gap-y-8 sm:grid-cols-2', COLUMNS[stages.length], className)}>
       {stages.map((stage, i) => (
         <li key={stage.title} className="border-t border-fg/18 pt-4">
           <p className="flex items-baseline gap-2.5 text-[15px] font-semibold leading-snug text-fg">

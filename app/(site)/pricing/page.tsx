@@ -81,9 +81,9 @@ export default function PricingPage() {
       <section id="websites" className="scroll-mt-20 bg-canvas py-14 sm:py-20">
         <Container>
           <Label>Websites</Label>
-          <h2 className={H2}>Start with a website.</h2>
+          <h2 data-reveal="" className={H2}>Start with a website.</h2>
           <PricingCards />
-          <div className="mt-8 flex flex-wrap items-center gap-2">
+          <div data-reveal="" className="mt-8 flex flex-wrap items-center gap-2">
             <p className="mr-2 text-[15px] text-dim">See the difference on a sample dental clinic:</p>
             <DemoLink demo={{ id: 'dental', tier: 'basic' }}>Basic site</DemoLink>
             <DemoLink demo={{ id: 'dental' }}>Premium site</DemoLink>
@@ -97,8 +97,8 @@ export default function PricingPage() {
       <section id="maintenance" className="scroll-mt-20 border-t border-fg/14 bg-panel py-20">
         <Container>
           <Label>Monthly maintenance</Label>
-          <h2 className={H2}>Keep it running. Optional.</h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <h2 data-reveal="" className={H2}>Keep it running. Optional.</h2>
+          <div data-reveal="stagger" className="mt-8 grid gap-4 md:grid-cols-3">
             {CARE_PLANS.map((plan) => (
               <div key={plan.id} className="rounded-2xl border border-fg/14 bg-canvas p-6">
                 <h3 className="font-display text-lg font-semibold text-fg">{plan.name}</h3>
@@ -117,7 +117,7 @@ export default function PricingPage() {
               </div>
             ))}
           </div>
-          <ul className="mt-6 max-w-3xl list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-dim">
+          <ul data-reveal="" className="mt-6 max-w-3xl list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-dim">
             {CARE_NOTES.map((note) => (
               <li key={note}>{note}</li>
             ))}
@@ -128,13 +128,13 @@ export default function PricingPage() {
       <section id="services" className="scroll-mt-20 border-t border-fg/14 bg-canvas py-20">
         <Container>
           <Label>Funnels, chat, ads, and automation</Label>
-          <h2 className={H2}>Add what you need next.</h2>
+          <h2 data-reveal="" className={H2}>Add what you need next.</h2>
           {STARTER_OFFER.active ? (
             <p className="mt-3 text-[15px] text-dim">
               Setup shows the rate for our first {STARTER_OFFER.spots} clients, with the regular price crossed out.
             </p>
           ) : null}
-          <ul className="mt-8 divide-y divide-fg/12 border-y border-fg/12">
+          <ul data-reveal="stagger" className="mt-8 divide-y divide-fg/12 border-y border-fg/12">
             {SERVICE_PRICES.map((item) => (
               <li
                 key={item.id}
@@ -178,8 +178,8 @@ export default function PricingPage() {
       <section id="bundles" className="scroll-mt-20 border-t border-fg/14 bg-panel py-20">
         <Container>
           <Label>Bundles</Label>
-          <h2 className={H2}>Or take it as one system.</h2>
-          <div className="mt-8 grid gap-4 lg:grid-cols-3">
+          <h2 data-reveal="" className={H2}>Or take it as one system.</h2>
+          <div data-reveal="stagger" className="mt-8 grid gap-4 lg:grid-cols-3">
             {BUNDLES.map((bundle) => (
               <div key={bundle.id} className="flex flex-col rounded-2xl border border-fg/14 bg-canvas p-6">
                 <h3 className="font-display text-xl font-semibold text-fg">{bundle.name}</h3>
@@ -214,8 +214,8 @@ export default function PricingPage() {
       <section id="add-ons" className="scroll-mt-20 border-t border-fg/14 bg-canvas py-20">
         <Container>
           <Label>Add-ons</Label>
-          <h2 className={H2}>Small extras, priced up front.</h2>
-          <dl className="mt-8 grid gap-x-12 border-t border-fg/12 md:grid-cols-2">
+          <h2 data-reveal="" className={H2}>Small extras, priced up front.</h2>
+          <dl data-reveal="stagger" className="mt-8 grid gap-x-12 border-t border-fg/12 md:grid-cols-2">
             {ADDONS.map((addon) => (
               <div key={addon.title} className="flex items-baseline justify-between gap-6 border-b border-fg/12 py-4">
                 <dt className="text-[15px] text-fg">{addon.title}</dt>
@@ -231,7 +231,7 @@ export default function PricingPage() {
         <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.6fr]">
           <div>
             <Label>FAQ</Label>
-            <h2 className={H2}>Pricing questions.</h2>
+            <h2 data-reveal="" className={H2}>Pricing questions.</h2>
             <Link href="/faq" className="mt-4 inline-block font-label text-[11px] uppercase tracking-[0.12em] text-accent hover:underline">
               Browse all 15 FAQs →
             </Link>

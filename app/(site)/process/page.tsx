@@ -53,7 +53,7 @@ export default function ProcessPage() {
       <section className="border-t border-fg/14 bg-canvas py-20">
         <Container>
           <Label>Collaboration</Label>
-          <h2 className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-fg">
+          <h2 data-reveal="" className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-fg">
             What you do vs what we do.
           </h2>
           <StaggerGrid className="mt-8 grid overflow-hidden rounded-2xl border border-fg/14 bg-panel md:grid-cols-2">
@@ -90,7 +90,7 @@ export default function ProcessPage() {
       <section className="border-t border-fg/14 bg-panel py-20">
         <Container>
           <Label>At handover</Label>
-          <h2 className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-fg">
+          <h2 data-reveal="" className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-fg">
             What ships in week two.
           </h2>
           <StaggerGrid className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -110,7 +110,7 @@ export default function ProcessPage() {
       <section className="border-t border-fg/14 bg-canvas py-20">
         <Container>
           <Label>Commitments</Label>
-          <h2 className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-fg">
+          <h2 data-reveal="" className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-fg">
             How we protect every build.
           </h2>
           <StaggerGrid className="mt-8 grid gap-5 md:grid-cols-3">

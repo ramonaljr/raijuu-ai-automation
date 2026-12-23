@@ -66,7 +66,7 @@ export default function AboutPage() {
       />
 
       {/* Why Raijuu lightning manifesto band */}
-      <section className="relative overflow-hidden border-b border-fg/14 bg-panel py-20 sm:py-24" aria-label="Why the name Raijuu">
+      <section className="relative overflow-clip border-b border-fg/14 bg-panel py-20 sm:py-24" aria-label="Why the name Raijuu">
         <LightningPath className="pointer-events-none absolute inset-x-0 top-1/2 h-48 w-full -translate-y-1/2 opacity-55" />
         <Container className="relative grid gap-10 lg:grid-cols-[1.3fr_0.9fr] lg:items-center">
           <div>
@@ -101,7 +101,7 @@ export default function AboutPage() {
       <section className="border-t border-fg/14 bg-canvas py-20">
         <Container>
           <Label>Milestones</Label>
-          <h2 className="font-display mt-4 text-[clamp(1.9rem,3.4vw,2.8rem)] font-semibold tracking-[-0.035em] text-fg">
+          <h2 data-reveal="" className="font-display mt-4 text-[clamp(1.9rem,3.4vw,2.8rem)] font-semibold tracking-[-0.035em] text-fg">
             Built from real workflows.
           </h2>
           <StaggerGrid as="ol" className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -156,7 +156,7 @@ export default function AboutPage() {
 
             <div>
               <Label>Leadership</Label>
-              <h2
+              <h2 data-reveal=""
                 id="founder-spotlight-h"
                 className="font-display mt-4 text-[clamp(1.9rem,3.4vw,2.9rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-fg"
               >
@@ -228,7 +228,7 @@ export default function AboutPage() {
           <Container>
             <div className="mb-10">
               <Label light>Client words</Label>
-              <h2 className="font-display mt-3 text-[clamp(1.9rem,3.6vw,3rem)] font-semibold tracking-[-0.035em] text-[#0b0d10]">
+              <h2 data-reveal="" className="font-display mt-3 text-[clamp(1.9rem,3.6vw,3rem)] font-semibold tracking-[-0.035em] text-[#0b0d10]">
                 Trusted by busy owners.
               </h2>
             </div>

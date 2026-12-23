@@ -239,7 +239,7 @@ export function StackMap({ showCta = true }: { showCta?: boolean }) {
 
       <section
         ref={sectionRef}
-        className="on-dark relative isolate overflow-hidden bg-canvas py-24 lg:py-32"
+        className="on-dark relative isolate overflow-clip bg-canvas py-24 lg:py-32"
         aria-labelledby="stack-map-h"
       >
         {/* Dimmed dusk background photo with vertical scroll parallax + radial dark scrim */}

@@ -37,6 +37,8 @@ const demoHomePreloads = Object.entries(DEMO_ORIGINS).map(([id, origin]) => ({
 }));
 
 const nextConfig: NextConfig = {
+  // Lets <ViewTransition> animate page changes (components/site/MotionPrimitives.tsx).
+  experimental: { viewTransition: true },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [

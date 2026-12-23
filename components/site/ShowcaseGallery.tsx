@@ -30,7 +30,7 @@ export type GalleryView = 'grid' | 'rail';
 const focusCls = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
 /** Zero-rerender pointer sheen writing --mx/--my straight to the DOM node. */
-function handleSpotlightMove(e: ReactPointerEvent<HTMLElement>) {
+export function handleSpotlightMove(e: ReactPointerEvent<HTMLElement>) {
   const rect = e.currentTarget.getBoundingClientRect();
   e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
   e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
@@ -186,6 +186,9 @@ export type ShowcaseCardData = {
   /** Set when the card's page is a live demo outside this site's router. */
   newTab?: boolean;
   accentHex: string;
+  image: { src: string; alt: string };
+  /** Where the picture goes, and the pill shown on it. */
+  launch: { href: string; label: string; ariaLabel: string };
   /** Replaces the accent dot beside the eyebrow. */
   mark?: ReactNode;
   eyebrow: string;
@@ -197,15 +200,7 @@ export type ShowcaseCardData = {
   /** The large button on wide cards. */
   action: { href: string; label: string };
   links: readonly { href: string; label: string; active?: boolean; newTab?: boolean }[];
-} & (
-  | {
-      image: { src: string; alt: string };
-      /** Where the picture goes, and the pill shown on it. */
-      launch: { href: string; label: string; ariaLabel: string };
-    }
-  /** Fills the window in place of a picture. It has its own controls, so it is not a link. */
-  | { explainer: ReactNode }
-);
+};
 
 // Whole class names, so Tailwind can find them.
 const DESKTOP_SPAN: Record<CardSpan['desktop'], string> = {
@@ -236,35 +231,31 @@ function ShowcaseCard({ card, span }: { card: ShowcaseCardData; span?: CardSpan 
     >
       <div className={cn('relative z-10 flex flex-col', wide && 'lg:border-r lg:border-fg/14')}>
         <WindowChrome path={card.path} accentHex={card.accentHex} />
-        {'explainer' in card ? (
-          card.explainer
-        ) : (
-          <CardLink
-            href={card.launch.href}
-            newTab={card.newTab}
-            label={card.launch.ariaLabel}
-            className={cn(
-              'group/preview relative block aspect-[16/10] w-full overflow-hidden bg-[#0e1015] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#FFD60A]',
-              wide && 'lg:grow',
-            )}
-          >
-            <Image
-              src={card.image.src}
-              alt={card.image.alt}
-              fill
-              sizes={span ? IMAGE_SIZES[span.desktop] : '392px'}
-              className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/preview:scale-[1.035]"
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover/preview:opacity-100 group-focus-visible/preview:opacity-100"
-            />
-            <span className="font-label absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0b0d10]/90 px-3.5 py-2 text-[10.5px] font-medium uppercase tracking-[0.09em] text-white shadow-lg backdrop-blur-md transition-all duration-300 md:translate-y-1 md:opacity-0 md:group-hover/preview:translate-y-0 md:group-hover/preview:border-[#FFD60A] md:group-hover/preview:bg-[#FFD60A] md:group-hover/preview:text-[#0b0d10] md:group-hover/preview:opacity-100 md:group-focus-visible/preview:translate-y-0 md:group-focus-visible/preview:opacity-100">
-              <span>{card.launch.label}</span>
-              <ArrowUpRight aria-hidden className="size-3.5" strokeWidth={2.3} />
-            </span>
-          </CardLink>
-        )}
+        <CardLink
+          href={card.launch.href}
+          newTab={card.newTab}
+          label={card.launch.ariaLabel}
+          className={cn(
+            'group/preview relative block aspect-[16/10] w-full overflow-hidden bg-[#0e1015] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#FFD60A]',
+            wide && 'lg:grow',
+          )}
+        >
+          <Image
+            src={card.image.src}
+            alt={card.image.alt}
+            fill
+            sizes={span ? IMAGE_SIZES[span.desktop] : '392px'}
+            className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/preview:scale-[1.035]"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover/preview:opacity-100 group-focus-visible/preview:opacity-100"
+          />
+          <span className="font-label absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0b0d10]/90 px-3.5 py-2 text-[10.5px] font-medium uppercase tracking-[0.09em] text-white shadow-lg backdrop-blur-md transition-all duration-300 md:translate-y-1 md:opacity-0 md:group-hover/preview:translate-y-0 md:group-hover/preview:border-[#FFD60A] md:group-hover/preview:bg-[#FFD60A] md:group-hover/preview:text-[#0b0d10] md:group-hover/preview:opacity-100 md:group-focus-visible/preview:translate-y-0 md:group-focus-visible/preview:opacity-100">
+            <span>{card.launch.label}</span>
+            <ArrowUpRight aria-hidden className="size-3.5" strokeWidth={2.3} />
+          </span>
+        </CardLink>
       </div>
 
       <div className={cn('relative z-10 flex flex-1 flex-col', wide ? 'p-6 sm:p-8 lg:p-9' : 'p-5 sm:p-6')}>
@@ -437,6 +428,47 @@ function Rail({ label, count, children }: { label: string; count: string; childr
   );
 }
 
+/** Lays cards out as a grid or as one scrolling row. */
+export function GalleryFrame({
+  view,
+  filterKey,
+  label,
+  noun,
+  count,
+  gridClassName,
+  children,
+}: {
+  view: GalleryView;
+  /** Changes when the list is filtered, which replays the entrance and rewinds the rail. */
+  filterKey: string;
+  label: string;
+  /** What one card is, for the count under the rail. */
+  noun: string;
+  count: number;
+  gridClassName: string;
+  children: ReactNode;
+}) {
+  const reduced = useHydratedReducedMotion();
+
+  return (
+    <motion.div
+      key={`${view}-${filterKey}`}
+      initial={reduced ? false : { opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+      className="mt-10"
+    >
+      {view === 'rail' ? (
+        <Rail label={label} count={`${count} ${noun}${count === 1 ? '' : 's'}`}>
+          {children}
+        </Rail>
+      ) : (
+        <div className={cn('grid gap-5', gridClassName)}>{children}</div>
+      )}
+    </motion.div>
+  );
+}
+
 /** The cards, as a grid that opens on a wide card or as one scrolling row. */
 export function ShowcaseGallery({
   cards,
@@ -448,38 +480,26 @@ export function ShowcaseGallery({
 }: {
   cards: readonly ShowcaseCardData[];
   view: GalleryView;
-  /** Changes when the list is filtered, which replays the entrance and rewinds the rail. */
   filterKey: string;
   /** Opens the grid on a wide card. */
   lead?: boolean;
   label: string;
-  /** What one card is, for the count under the rail. */
   noun: string;
 }) {
-  const reduced = useHydratedReducedMotion();
   const spans = cardSpans(cards.length, lead);
 
   return (
-    <motion.div
-      key={`${view}-${filterKey}`}
-      initial={reduced ? false : { opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-      className="mt-10"
+    <GalleryFrame
+      view={view}
+      filterKey={filterKey}
+      label={label}
+      noun={noun}
+      count={cards.length}
+      gridClassName="md:grid-cols-2 lg:grid-cols-6"
     >
-      {view === 'rail' ? (
-        <Rail label={label} count={`${cards.length} ${noun}${cards.length === 1 ? '' : 's'}`}>
-          {cards.map((card) => (
-            <ShowcaseCard key={card.id} card={card} />
-          ))}
-        </Rail>
-      ) : (
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
-          {cards.map((card, i) => (
-            <ShowcaseCard key={card.id} card={card} span={spans[i]} />
-          ))}
-        </div>
-      )}
-    </motion.div>
+      {cards.map((card, i) => (
+        <ShowcaseCard key={card.id} card={card} span={view === 'grid' ? spans[i] : undefined} />
+      ))}
+    </GalleryFrame>
   );
 }

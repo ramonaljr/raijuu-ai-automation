@@ -72,6 +72,7 @@ export default function ToolsPage() {
               <article
                 key={group.id}
                 id={`t-${group.id}`}
+                data-reveal=""
                 className="scroll-mt-40 rounded-2xl border border-fg/14 bg-panel p-6 sm:p-9"
               >
                 <div className="flex flex-col justify-between gap-6 border-b border-fg/12 pb-6 lg:flex-row lg:items-end">

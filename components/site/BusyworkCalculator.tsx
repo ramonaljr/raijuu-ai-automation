@@ -28,7 +28,7 @@ export function BusyworkCalculator() {
             <Label>Do the maths</Label>
             <Heading id="busywork-h" lines={['How much of the week', 'is busywork?']} tone="text" enter="wipe" className="mt-5" />
 
-            <fieldset className="mt-10">
+            <fieldset data-reveal="" className="mt-10">
               <legend className="text-[15px] font-medium text-fg">People on your team</legend>
               <div className="mt-3 flex flex-wrap gap-2">
                 {TEAMS.map((n) => (
@@ -48,7 +48,7 @@ export function BusyworkCalculator() {
               </div>
             </fieldset>
 
-            <div className="mt-8">
+            <div data-reveal="" className="mt-8">
               <label htmlFor={id} className="flex items-baseline justify-between gap-4 text-[15px] font-medium text-fg">
                 Hours each person loses a week
                 <span className="font-display text-[28px] font-semibold tracking-[-0.03em] tabular-nums">{hours}</span>

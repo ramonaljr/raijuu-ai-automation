@@ -77,7 +77,7 @@ export default function WorkPage() {
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-2xl">
                 <Label>Live sample websites</Label>
-                <h2
+                <h2 data-reveal=""
                   id="work-demos-h"
                   className="font-display mt-4 text-[clamp(1.7rem,3.1vw,2.6rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-fg"
                 >
@@ -131,7 +131,7 @@ export default function WorkPage() {
             <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <Label light>Client words</Label>
-                <h2 className="font-display mt-3 text-[clamp(1.9rem,3.6vw,3rem)] font-semibold tracking-[-0.035em] text-[#0b0d10]">
+                <h2 data-reveal="" className="font-display mt-3 text-[clamp(1.9rem,3.6vw,3rem)] font-semibold tracking-[-0.035em] text-[#0b0d10]">
                   Built for speed on Monday.
                 </h2>
               </div>

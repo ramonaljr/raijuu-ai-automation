@@ -107,6 +107,8 @@ export function Nav() {
   return (
     <>
       <header
+        // Keeps the menu still while pages change (site-nav in globals.css).
+        style={{ viewTransitionName: 'site-nav' }}
         onFocusCapture={() => {
           setFocusWithin(true);
           setHidden(false);

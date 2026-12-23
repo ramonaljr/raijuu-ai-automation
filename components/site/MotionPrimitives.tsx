@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
+import { ViewTransition, useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { motion, useMotionTemplate, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
-import { EASE_OUT, SPRINGS, scrollToPosition, useHydratedReducedMotion } from '@/lib/site/motion';
+import { SPRINGS, scrollToPosition, useHydratedReducedMotion } from '@/lib/site/motion';
 import { cn } from './ui';
 
 /**
@@ -383,23 +383,13 @@ export function ScrollSpyNav({
   );
 }
 
-/**
- * Route-keyed OPACITY-ONLY page transition wrapper.
- * Intentionally avoids any CSS transform so position: sticky inside child
- * scenes (ProcessScroll, Faq, legal/article TOCs) never breaks.
- */
+/** Fades the old page out and the new one in (page-out and page-in in globals.css). */
 export function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const reduced = useHydratedReducedMotion();
 
   return (
-    <motion.div
-      key={pathname}
-      initial={reduced ? { opacity: 1 } : { opacity: 0.01 }}
-      animate={{ opacity: 1 }}
-      transition={reduced ? { duration: 0 } : { duration: 0.28, ease: EASE_OUT }}
-    >
-      {children}
-    </motion.div>
+    <ViewTransition key={pathname} enter="page-in" exit="page-out" default="none">
+      <div>{children}</div>
+    </ViewTransition>
   );
 }

@@ -80,7 +80,7 @@ export default function IndustriesPage() {
                       </div>
                     </div>
 
-                    <h2 className="font-display mt-4 text-[clamp(1.85rem,3.4vw,2.75rem)] font-semibold tracking-[-0.035em] text-fg">
+                    <h2 data-reveal="" className="font-display mt-4 text-[clamp(1.85rem,3.4vw,2.75rem)] font-semibold tracking-[-0.035em] text-fg">
                       {ind.name}
                     </h2>
                     <p className="mt-2.5 max-w-xl text-[15.5px] leading-relaxed text-dim">{ind.text}</p>
@@ -148,7 +148,7 @@ export default function IndustriesPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <Label>Reference builds</Label>
-              <h2 className="font-display mt-3 text-[clamp(1.8rem,3vw,2.4rem)] font-semibold tracking-[-0.03em] text-fg">
+              <h2 data-reveal="" className="font-display mt-3 text-[clamp(1.8rem,3vw,2.4rem)] font-semibold tracking-[-0.03em] text-fg">
                 Inspect working blueprints.
               </h2>
             </div>

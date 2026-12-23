@@ -79,11 +79,14 @@ export function BuildMedia({
   id,
   build,
   sizes,
+  reveal,
   className,
 }: {
   id?: string;
   build: AutomationBuild;
   sizes: string;
+  /** Rises in when it is first scrolled to. */
+  reveal?: boolean;
   className?: string;
 }) {
   const [picked, setPicked] = useState<View>('film');
@@ -100,7 +103,7 @@ export function BuildMedia({
   const view = views.some((v) => v.id === picked) ? picked : 'film';
 
   return (
-    <div id={id} className={className}>
+    <div id={id} data-reveal={reveal ? '' : undefined} className={className}>
       {views.length > 1 ? (
         <div role="group" aria-label="Choose a view" className="mb-4 flex flex-wrap gap-x-6 gap-y-1">
           {views.map((v) => (

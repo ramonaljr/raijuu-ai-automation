@@ -161,7 +161,7 @@ export function HeroCompare({
     <section
       ref={ref}
       aria-label="Introduction"
-      className="relative isolate flex min-h-[max(800px,100svh)] md:min-h-[max(700px,100svh)] flex-col overflow-hidden bg-canvas"
+      className="relative isolate flex min-h-[max(800px,100svh)] md:min-h-[max(700px,100svh)] flex-col overflow-clip bg-canvas"
     >
       {/* After: the calm desk, underneath. */}
       <div className="absolute inset-0 -z-20">
@@ -205,7 +205,7 @@ export function HeroCompare({
         </p>
       </motion.div>
 
-      <div className="pointer-events-none relative z-20 flex flex-1 flex-col justify-between px-5 pb-10 pt-28 sm:px-8 lg:pb-12">
+      <div className="hero-fade pointer-events-none relative z-20 flex flex-1 flex-col justify-between px-5 pb-10 pt-28 sm:px-8 lg:pb-12">
         <div className="text-center">{headline}</div>
         <div className="mx-auto flex w-full max-w-[1216px] flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="pointer-events-auto">{children}</div>
