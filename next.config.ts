@@ -12,6 +12,30 @@ const HOTEL_DEMO_ORIGIN = 'https://raijuu-hotel-demo.vercel.app';
 const RESTAURANT_DEMO_ORIGIN = 'https://raijuu-restaurant-demo.vercel.app';
 const REAL_ESTATE_DEMO_ORIGIN = 'https://raijuu-real-estate-demo.vercel.app';
 
+const DEMO_ORIGINS = {
+  solar: SOLAR_DEMO_ORIGIN,
+  accounting: ACCOUNTING_DEMO_ORIGIN,
+  dental: DENTAL_DEMO_ORIGIN,
+  medspa: MEDSPA_DEMO_ORIGIN,
+  salon: SALON_DEMO_ORIGIN,
+  retail: RETAIL_DEMO_ORIGIN,
+  cafe: CAFE_DEMO_ORIGIN,
+  hotel: HOTEL_DEMO_ORIGIN,
+  restaurant: RESTAURANT_DEMO_ORIGIN,
+  'real-estate': REAL_ESTATE_DEMO_ORIGIN,
+};
+
+/**
+ * Next.js preloads a page by asking for the same address with an RSC header.
+ * Vercel turns that into "/solar-demo.rsc", but a demo keeps its front page as
+ * "/solar-demo/index.rsc" and answered 404. Only preloads take this route.
+ */
+const demoHomePreloads = Object.entries(DEMO_ORIGINS).map(([id, origin]) => ({
+  source: `/${id}-demo`,
+  has: [{ type: 'header' as const, key: 'rsc' }],
+  destination: `${origin}/${id}-demo/index`,
+}));
+
 const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
@@ -23,6 +47,8 @@ const nextConfig: NextConfig = {
     ],
   },
   rewrites: async () => [
+    // These come before the plain rules below, because the first match wins
+    ...demoHomePreloads,
     { source: '/solar-demo', destination: `${SOLAR_DEMO_ORIGIN}/solar-demo` },
     { source: '/solar-demo/:path*', destination: `${SOLAR_DEMO_ORIGIN}/solar-demo/:path*` },
     { source: '/accounting-demo', destination: `${ACCOUNTING_DEMO_ORIGIN}/accounting-demo` },
