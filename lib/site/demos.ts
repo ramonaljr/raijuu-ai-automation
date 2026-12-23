@@ -283,6 +283,16 @@ export function getDemoPreview(site: SampleWebsite, tier: DemoTier) {
   };
 }
 
+/**
+ * The scroll-through of a demo. Only the Premium site has one, so the other tiers
+ * keep their picture. Made by the portfolio repo's scripts/record-demo-scrolls.mjs
+ * and scripts/capture-demo-scrolls.mjs.
+ */
+export function getDemoMotion(site: SampleWebsite, tier: DemoTier) {
+  if (tier.id !== 'premium') return undefined;
+  return { clip: `/media/demos/clips/${site.id}.mp4`, page: `/media/demos/scroll/${site.id}.webp` };
+}
+
 export type DemoRef = { id: string; tier?: DemoTierId };
 
 /** Name and address of one live demo, for links outside the gallery. */

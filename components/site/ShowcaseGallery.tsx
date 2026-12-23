@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { SPRINGS, useHydratedReducedMotion } from '@/lib/site/motion';
 import { cardSpans, type CardSpan } from '@/lib/site/showcase-layout';
+import { DemoMotion } from './DemoMotion';
 import { RailArrow } from './RailArrow';
 import { ScrollRail } from './ScrollRail';
 import { cn } from './ui';
@@ -190,6 +191,8 @@ export type ShowcaseCardData = {
   newTab?: boolean;
   accentHex: string;
   image: { src: string; alt: string };
+  /** Plays over the picture on hover: a recording, and a tall picture for touch. */
+  motion?: { clip: string; page: string };
   /** Where the picture goes, and the pill shown on it. */
   launch: { href: string; label: string; ariaLabel: string };
   /** Replaces the accent dot beside the eyebrow. */
@@ -221,6 +224,7 @@ const IMAGE_SIZES: Record<CardSpan['desktop'], string> = {
 /** One card. Without a `span` it is sized for the rail. `turn` is its place in the row, for the entrance. */
 function ShowcaseCard({ card, span, turn }: { card: ShowcaseCardData; span?: CardSpan; turn: number }) {
   const wide = span?.desktop === 'full';
+  const reduced = useHydratedReducedMotion();
 
   return (
     <article
@@ -252,6 +256,9 @@ function ShowcaseCard({ card, span, turn }: { card: ShowcaseCardData; span?: Car
             sizes={span ? IMAGE_SIZES[span.desktop] : '392px'}
             className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/preview:scale-[1.035]"
           />
+          {card.motion ? (
+            <DemoMotion key={card.motion.clip} {...card.motion} lead={wide} reduced={Boolean(reduced)} />
+          ) : null}
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover/preview:opacity-100 group-focus-visible/preview:opacity-100"

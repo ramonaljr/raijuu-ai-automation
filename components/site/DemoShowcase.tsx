@@ -7,6 +7,7 @@ import {
   DEMO_CATEGORIES,
   DEMO_TIERS,
   SAMPLE_WEBSITES,
+  getDemoMotion,
   getDemoPreview,
   type DemoCategoryId,
   type DemoTier,
@@ -46,6 +47,7 @@ function toCard(
     newTab: true,
     accentHex: demo.accentHex,
     image: getDemoPreview(demo, activeTier),
+    motion: getDemoMotion(demo, activeTier),
     launch: {
       href,
       label: `Launch ${activeTier.shortLabel}`,
