@@ -728,6 +728,34 @@ html:has(dialog[data-lock-scroll][open]) {
   animation: timer-fill var(--dur, 7s) linear both;
 }
 
+/* Workflow explainer: parts of the open scene arrive at their own time (--at). */
+.explain-scene {
+  transition: opacity 0.3s var(--ease-out), visibility 0.3s;
+}
+@keyframes explain-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes explain-line {
+  from {
+    transform: scaleY(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .explain-scene[data-on='true'] .explain-in {
+    animation: explain-in 0.5s var(--ease-out) var(--at, 0s) both;
+  }
+  .explain-scene[data-on='true'] .explain-line {
+    transform-origin: top;
+    animation: explain-line var(--run, 3s) linear 0.7s both;
+  }
+  .explain[data-frozen='true'] :is(.explain-in, .explain-line, .timer-fill) {
+    animation-play-state: paused;
+  }
+}
+
 @keyframes site-marquee {
   to {
     transform: translateX(-50%);

@@ -16,6 +16,8 @@ export type Fix = {
 export type Solution = {
   /** How the job runs before the workflow. */
   situation: string;
+  /** What the workflow does about it, in one sentence. */
+  approach: string;
   fixes: readonly Fix[];
   /** What is true once it is running. */
   result: string;
@@ -24,6 +26,7 @@ export type Solution = {
 export const SOLUTIONS: Record<string, Solution> = {
   'ai-invoice-processing-approval': {
     situation: 'Supplier invoices arrive by email, and someone has to check each one by hand before it can be paid.',
+    approach: 'AI reads each invoice, fixed rules check it against your records, and a person approves it in Slack.',
     fixes: [
       {
         name: 'Checking by hand',
@@ -50,6 +53,7 @@ export const SOLUTIONS: Record<string, Solution> = {
   },
   'solar-lead-scoring-follow-up': {
     situation: 'Website inquiries land in an inbox and wait there until someone has time to look.',
+    approach: 'Every inquiry is answered at once, scored by fixed rules, and given to a rep with the details.',
     fixes: [
       {
         name: 'Slow first reply',
@@ -76,6 +80,7 @@ export const SOLUTIONS: Record<string, Solution> = {
   },
   'ai-customer-support-agent': {
     situation: 'A small store answers every customer message by hand, from one inbox.',
+    approach: 'An AI agent on WhatsApp answers from store records and passes refunds and hard cases to your team.',
     fixes: [
       {
         name: 'The same questions all day',
@@ -102,6 +107,7 @@ export const SOLUTIONS: Record<string, Solution> = {
   },
   'ai-appointment-setter': {
     situation: 'Appointments come in by phone, and nobody is always free to pick up.',
+    approach: 'An AI voice agent answers the phone and books, moves, or cancels while the caller is on the line.',
     fixes: [
       {
         name: 'Missed calls',
@@ -128,6 +134,7 @@ export const SOLUTIONS: Record<string, Solution> = {
   },
   'ai-unpaid-invoice-reminders': {
     situation: 'Someone chases unpaid invoices when they find the time, so it happens too often or not at all.',
+    approach: 'Fixed rules decide who gets a reminder each morning, AI writes it, and every reply is read and sorted.',
     fixes: [
       {
         name: 'Inconsistent chasing',
@@ -154,6 +161,7 @@ export const SOLUTIONS: Record<string, Solution> = {
   },
   'ai-prospecting-apollo': {
     situation: 'Finding new prospects means hours of searching, copying contacts, and writing first emails from scratch.',
+    approach: 'One form finds matching people, scores them, and drafts a researched email for your team to approve.',
     fixes: [
       {
         name: 'Manual searching',
@@ -180,6 +188,7 @@ export const SOLUTIONS: Record<string, Solution> = {
   },
   'hotel-employee-onboarding': {
     situation: 'Every new hire means the same setup by hand, then weeks of chasing documents and access.',
+    approach: 'One form sets up the new hire for their role, then a daily check follows up on what is missing.',
     fixes: [
       {
         name: 'Repeated setup',
@@ -206,6 +215,7 @@ export const SOLUTIONS: Record<string, Solution> = {
   },
   'hr-evaluation-assistant': {
     situation: 'Every application means opening a CV, comparing it with the job post, and deciding by hand.',
+    approach: 'AI reads each CV against the job, asks questions for that role, and books the interview.',
     fixes: [
       {
         name: 'Slow replies',
@@ -232,6 +242,7 @@ export const SOLUTIONS: Record<string, Solution> = {
   },
   'gmail-attachment-filing': {
     situation: 'Clients email receipts, statements, and scans every day, and someone files each one by hand.',
+    approach: 'Label an email once, and AI names each attachment, files it in Google Drive, and logs it.',
     fixes: [
       {
         name: 'Filing by hand',
@@ -258,6 +269,7 @@ export const SOLUTIONS: Record<string, Solution> = {
   },
   'order-stock-check': {
     situation: 'Orders are confirmed before anyone checks whether the item is in stock.',
+    approach: 'Every new order is checked against stock, then confirmed or put on hold, and the customer is told.',
     fixes: [
       {
         name: 'Promises before checks',
@@ -284,6 +296,7 @@ export const SOLUTIONS: Record<string, Solution> = {
   },
   'airtable-crm-lead-engagement': {
     situation: 'Clients sit on a pipeline board, but someone still has to remember the next step at every stage.',
+    approach: 'Each time a card moves to a new stage, the right folder, follow-up, or email goes out for that client.',
     fixes: [
       {
         name: 'Late project folders',

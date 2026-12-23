@@ -14,6 +14,7 @@ import {
   type ShowcaseCardData,
 } from './ShowcaseGallery';
 import { ToolLogo } from './StageMap';
+import { WorkflowExplainer } from './WorkflowExplainer';
 
 type PlatformFilter = Platform | 'all';
 
@@ -34,17 +35,7 @@ function toCard(build: AutomationBuild, featured: boolean): ShowcaseCardData {
     path,
     href: path,
     accentHex: TOOL_ICONS[build.platform].color,
-    image: film
-      ? { src: film.poster, alt: `Opening frame of the ${job} explainer film` }
-      : { src: build.photo.src, alt: build.photo.alt },
-    widescreen: Boolean(film),
-    launch: film
-      ? {
-          href: `${path}#film`,
-          label: `Watch film ${clockTime(film.seconds)}`,
-          ariaLabel: `Watch the ${job} explainer film, ${clockTime(film.seconds)}`,
-        }
-      : { href: path, label: 'Open build', ariaLabel: `Open the ${job} build` },
+    explainer: <WorkflowExplainer build={build} className="grow" />,
     mark: <ToolLogo name={build.platform} className="size-3.5" />,
     eyebrow: `${build.platform}, ${build.industry}`,
     number: String(SHOWCASE_BUILDS.indexOf(build) + 1).padStart(2, '0'),
@@ -55,7 +46,7 @@ function toCard(build: AutomationBuild, featured: boolean): ShowcaseCardData {
     action: { href: `${path}#demo`, label: 'Run the demo' },
     links: [
       { href: `${path}#demo`, label: 'Demo', active: true },
-      ...(film ? [{ href: `${path}#film`, label: 'Film' }] : []),
+      ...(film ? [{ href: `${path}#film`, label: `Film ${clockTime(film.seconds)}` }] : []),
       // Nothing below the demo is linked: it grows as it loads and would push the target away.
       { href: `${path}#solves`, label: 'Fixes' },
       ...(build.repoUrl ? [{ href: build.repoUrl, label: 'Code', newTab: true }] : []),
@@ -77,7 +68,7 @@ export function AutomationShowcase() {
         icon={Workflow}
         eyebrow="Choose a platform"
         description={
-          platform?.blurb ?? 'Every build on all three platforms. Each one has a short film and a demo you can run.'
+          platform?.blurb ?? 'Every build on all three platforms. See the problem, the solution, and the outcome, then run the demo.'
         }
         view={view}
         onViewChange={setView}
