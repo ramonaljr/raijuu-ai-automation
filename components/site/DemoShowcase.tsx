@@ -145,7 +145,7 @@ export function DemoShowcase({
 
       {/* 4-column modular build package strip */}
       {variant !== 'service' ? (
-        <div className="mt-12 rounded-2xl border border-fg/14 bg-panel p-6 sm:p-8">
+        <div data-reveal="" className="mt-12 rounded-2xl border border-fg/14 bg-panel p-6 sm:p-8">
           <div className="flex flex-col gap-4 border-b border-fg/12 pb-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="font-label inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-dim">
@@ -164,7 +164,7 @@ export function DemoShowcase({
             </Btn>
           </div>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-reveal="stagger" className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {BUILD_PACKAGES.map((pkg) => (
               <div
                 key={pkg.number}

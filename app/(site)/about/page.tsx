@@ -138,7 +138,6 @@ export default function AboutPage() {
                   sizes="(min-width: 1024px) 440px, 100vw"
                   className="object-cover object-top"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0d10]/82 via-transparent to-transparent" />
               </ParallaxFrame>
               <div className="flex items-center justify-between gap-3 border-t border-fg/12 p-5">
                 <div>

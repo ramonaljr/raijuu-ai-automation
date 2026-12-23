@@ -113,10 +113,10 @@ export const LANDING_MEDIA: {
   },
   team: {
     ramon: {
-      src: '/media/landing/team-ramon.jpg',
+      src: '/media/landing/founder-ramon.jpg',
       alt: 'Portrait of Ramon A. Vallejera, Jr., Founder and CEO of Raijuu',
-      width: 800,
-      height: 960,
+      width: 1600,
+      height: 1800,
     },
     stephanie: {
       src: '/media/landing/team-stephanie.jpg',

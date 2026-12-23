@@ -51,7 +51,7 @@ export const PHOTOS = {
   window: siteImg('window', 'An operator looking out across a city skyline at dusk'),
   couch: siteImg('couch', 'A business owner relaxing at home after closing hours'),
   contractor: siteImg('contractor', 'A contractor checking project plans on a job site'),
-  teamRamon: landingImg('team-ramon', 'Portrait of Ramon A. Vallejera, Jr., Founder and Lead Architect of Raijuu AI'),
+  teamRamon: landingImg('founder-ramon', 'Portrait of Ramon A. Vallejera, Jr., Founder and Lead Architect of Raijuu AI'),
   portfolioInvoice: portfolioImg(
     'ai-invoice-processing-approval',
     'AI invoice processing and three-way matching workflow diagram',
@@ -1407,7 +1407,7 @@ export type Article = {
 const RAMON_AUTHOR = {
   name: 'Ramon A. Vallejera, Jr.',
   role: 'Founder, Raijuu AI',
-  photo: '/media/landing/team-ramon.jpg',
+  photo: '/media/landing/founder-ramon-avatar.jpg',
 };
 
 export const ARTICLES: Article[] = [

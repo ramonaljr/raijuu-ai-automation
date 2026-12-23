@@ -40,12 +40,7 @@ export function FounderSection() {
                 variant="up"
                 className="size-full"
                 sizes="(min-width: 1024px) 440px, 100vw"
-              >
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-canvas/85 via-canvas/15 to-transparent"
-                />
-              </MediaReveal>
+              />
             </ParallaxFrame>
 
             {/* Counter-drifting founder identity badge */}

@@ -544,6 +544,18 @@ html:has(dialog[data-lock-scroll][open]) {
   [data-reveal='stagger'] > :nth-child(8) { --i: 7; }
   [data-reveal='stagger'] > :nth-child(n + 9) { --i: 8; }
 
+  /* A gallery card fades up as it is reached, and its picture settles into its frame. */
+  .site [data-reveal='card'] {
+    transform: none;
+    transition: border-color 0.3s;
+  }
+  .site [data-reveal='card'][data-in] {
+    animation: card-in 0.95s var(--ease-out) var(--delay, 0ms) backwards;
+  }
+  .site [data-reveal='card'][data-in] img {
+    animation: card-picture 1.5s var(--ease-out) var(--delay, 0ms) backwards;
+  }
+
   /* Headline lines slide up from behind a mask, line by line. */
   .site [data-reveal='lines'] {
     opacity: 1;
@@ -624,6 +636,19 @@ html:has(dialog[data-lock-scroll][open]) {
   }
   .site [data-reveal][data-in] .odo-col {
     transform: translateY(var(--to));
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    translate: 0 44px;
+    scale: 0.975;
+  }
+}
+@keyframes card-picture {
+  from {
+    scale: 1.12;
   }
 }
 

@@ -8,6 +8,7 @@ import {
   useId,
   useRef,
   useState,
+  type CSSProperties,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react';
@@ -115,7 +116,7 @@ export function ShowcaseControls({
   footer?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-5 rounded-2xl border border-fg/14 bg-panel/75 p-4 sm:p-5">
+    <div data-reveal="" className="flex flex-col gap-5 rounded-2xl border border-fg/14 bg-panel/75 p-4 sm:p-5">
       <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between xl:gap-8">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
@@ -217,12 +218,14 @@ const IMAGE_SIZES: Record<CardSpan['desktop'], string> = {
   third: '(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw',
 };
 
-/** One card. Without a `span` it is sized for the rail. */
-function ShowcaseCard({ card, span }: { card: ShowcaseCardData; span?: CardSpan }) {
+/** One card. Without a `span` it is sized for the rail. `turn` is its place in the row, for the entrance. */
+function ShowcaseCard({ card, span, turn }: { card: ShowcaseCardData; span?: CardSpan; turn: number }) {
   const wide = span?.desktop === 'full';
 
   return (
     <article
+      data-reveal="card"
+      style={{ '--delay': `${turn * 110}ms` } as CSSProperties}
       onPointerMove={handleSpotlightMove}
       className={cn(
         'spotlight-card group/card relative flex flex-col overflow-hidden rounded-2xl border border-fg/14 bg-panel transition-colors duration-300 hover:border-fg/30',
@@ -469,6 +472,8 @@ export function ShowcaseGallery({
   noun: string;
 }) {
   const spans = cardSpans(cards.length, lead);
+  // The wide first card has a row to itself, so the rows of three start after it.
+  const leads = view === 'grid' && spans[0]?.desktop === 'full' ? 1 : 0;
 
   return (
     <GalleryFrame
@@ -480,7 +485,7 @@ export function ShowcaseGallery({
       gridClassName="md:grid-cols-2 lg:grid-cols-6"
     >
       {cards.map((card, i) => (
-        <ShowcaseCard key={card.id} card={card} span={view === 'grid' ? spans[i] : undefined} />
+        <ShowcaseCard key={card.id} card={card} span={view === 'grid' ? spans[i] : undefined} turn={Math.max(0, i - leads) % 3} />
       ))}
     </GalleryFrame>
   );
