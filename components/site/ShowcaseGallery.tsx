@@ -23,6 +23,8 @@ import {
 } from 'lucide-react';
 import { SPRINGS, useHydratedReducedMotion } from '@/lib/site/motion';
 import { cardSpans, type CardSpan } from '@/lib/site/showcase-layout';
+import { RailArrow } from './RailArrow';
+import { ScrollRail } from './ScrollRail';
 import { cn } from './ui';
 
 export type GalleryView = 'grid' | 'rail';
@@ -348,33 +350,6 @@ function ShowcaseCard({ card, span }: { card: ShowcaseCardData; span?: CardSpan 
   );
 }
 
-function RailArrow({
-  label,
-  icon: Icon,
-  disabled,
-  onClick,
-}: {
-  label: string;
-  icon: LucideIcon;
-  disabled: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      disabled={disabled}
-      onClick={onClick}
-      className={cn(
-        'grid size-11 cursor-pointer place-items-center rounded-full border border-fg/18 bg-panel text-fg transition-colors hover:border-[#FFD60A] hover:bg-[#FFD60A] hover:text-[#0b0d10] disabled:pointer-events-none disabled:opacity-35',
-        focusCls,
-      )}
-    >
-      <Icon aria-hidden className="size-[18px]" />
-    </button>
-  );
-}
-
 /** One sideways-scrolling row. Swipe it, or use the arrows. */
 function Rail({ label, count, children }: { label: string; count: string; children: ReactNode }) {
   const track = useRef<HTMLDivElement>(null);
@@ -436,6 +411,7 @@ export function GalleryFrame({
   noun,
   count,
   gridClassName,
+  slideOnScroll,
   children,
 }: {
   view: GalleryView;
@@ -446,6 +422,8 @@ export function GalleryFrame({
   noun: string;
   count: number;
   gridClassName: string;
+  /** Scrolling down the page slides the rail through every card. */
+  slideOnScroll?: boolean;
   children: ReactNode;
 }) {
   const reduced = useHydratedReducedMotion();
@@ -458,7 +436,11 @@ export function GalleryFrame({
       transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
       className="mt-10"
     >
-      {view === 'rail' ? (
+      {view === 'rail' && slideOnScroll && count > 2 ? (
+        <ScrollRail label={label} noun={noun} count={count}>
+          {children}
+        </ScrollRail>
+      ) : view === 'rail' ? (
         <Rail label={label} count={`${count} ${noun}${count === 1 ? '' : 's'}`}>
           {children}
         </Rail>

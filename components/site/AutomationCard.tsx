@@ -17,7 +17,7 @@ function RunLog({ slug }: { slug: string }) {
   if (!log) return null;
 
   return (
-    <div className="mt-5 border-t border-fg/14 pt-3.5">
+    <div data-card="run" className="mt-5 border-t border-fg/14 pt-3.5">
       <p className="font-label flex justify-between gap-3 text-[11px] uppercase tracking-[0.08em] text-dim">
         {log.ranOn ? (
           <>
@@ -69,21 +69,23 @@ export function AutomationCard({ build, inRail }: { build: AutomationBuild; inRa
       }}
       className={cn(
         'spotlight-card group/card flex flex-col rounded-2xl border border-fg/14 bg-panel p-5 transition-colors duration-300 hover:border-fg/35 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent',
-        inRail && 'w-[86vw] max-w-[420px] shrink-0 snap-start',
+        inRail && 'w-[min(86vw,420px)] shrink-0 snap-start',
       )}
     >
       <p className="text-[13.5px] text-dim">
         <span className="font-medium text-accent">{build.industry}</span> · Sample client
       </p>
 
-      <p className="font-display mt-3 text-[46px] font-medium leading-none tracking-[-0.04em] text-accent">
-        {build.metric}
-      </p>
-      <p className="mt-2 text-[15px] text-fg">
-        {build.metricLabel} <span className="text-[13.5px] text-dim">· by design</span>
-      </p>
+      <div data-card="metric" className="mt-3">
+        <p className="font-display text-[46px] font-medium leading-none tracking-[-0.04em] text-accent">
+          {build.metric}
+        </p>
+        <p className="mt-2 text-[15px] text-fg">
+          {build.metricLabel} <span className="text-[13.5px] text-dim">· by design</span>
+        </p>
+      </div>
 
-      <div className="relative mt-4 overflow-hidden rounded-xl border border-fg/10 bg-[#f5f5f8]">
+      <div data-card="map" className="relative mt-4 overflow-hidden rounded-xl border border-fg/10 bg-[#f5f5f8]">
         <WorkflowMap slug={build.slug} run={replays} />
         <p className="font-label flex items-center gap-1.5 border-t border-[#0b0d10]/8 px-3 py-2 text-[11px] uppercase tracking-[0.08em] text-[#3d423d]">
           <Check aria-hidden className="size-3.5 text-[#15803d]" strokeWidth={2.5} />
@@ -96,7 +98,7 @@ export function AutomationCard({ build, inRail }: { build: AutomationBuild; inRa
           {build.title}
         </Link>
       </h3>
-      <p className="mt-2 line-clamp-2 text-[14.5px] leading-relaxed text-dim">{build.summary}</p>
+      <p data-card="summary" className="mt-2 line-clamp-2 text-[14.5px] leading-relaxed text-dim">{build.summary}</p>
 
       <RunLog slug={build.slug} />
 

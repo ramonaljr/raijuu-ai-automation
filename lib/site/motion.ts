@@ -40,19 +40,20 @@ export function useHydratedReducedMotion(): boolean {
 /**
  * Smoothly scrolls to a vertical offset via Lenis (when mounted) using the
  * shared 'raijuu:scrollTo' event, falling back to native smooth scrolling.
+ * `immediate` jumps there, and stops any glide still under way.
  */
-export function scrollToPosition(top: number): void {
+export function scrollToPosition(top: number, { immediate = false }: { immediate?: boolean } = {}): void {
   if (typeof window === 'undefined') return;
   const target = Math.max(0, Math.round(top));
   const event = new CustomEvent('raijuu:scrollTo', {
-    detail: { top: target },
+    detail: { top: target, immediate },
     cancelable: true,
   });
   const unhandled = window.dispatchEvent(event);
   if (unhandled) {
     window.scrollTo({
       top: target,
-      behavior: getRM() ? 'auto' : 'smooth',
+      behavior: immediate ? 'instant' : getRM() ? 'auto' : 'smooth',
     });
   }
 }

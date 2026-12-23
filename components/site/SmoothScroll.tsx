@@ -37,11 +37,11 @@ export function SmoothScroll() {
     rafId = requestAnimationFrame(raf);
 
     const onScrollTo = (e: Event) => {
-      const custom = e as CustomEvent<{ top?: number }>;
+      const custom = e as CustomEvent<{ top?: number; immediate?: boolean }>;
       const top = custom.detail?.top;
       if (typeof top !== 'number') return;
       e.preventDefault();
-      lenis.scrollTo(top, { duration: 0.9 });
+      lenis.scrollTo(top, custom.detail.immediate ? { immediate: true } : { duration: 0.9 });
     };
 
     window.addEventListener('raijuu:scrollTo', onScrollTo);
