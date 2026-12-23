@@ -8,6 +8,8 @@ const MEDSPA_DEMO_ORIGIN = 'https://raijuu-medspa-demo.vercel.app';
 const SALON_DEMO_ORIGIN = 'https://raijuu-salon-demo.vercel.app';
 const RETAIL_DEMO_ORIGIN = 'https://raijuu-retail-demo.vercel.app';
 const CAFE_DEMO_ORIGIN = 'https://raijuu-cafe-demo.vercel.app';
+const HOTEL_DEMO_ORIGIN = 'https://raijuu-hotel-demo.vercel.app';
+const RESTAURANT_DEMO_ORIGIN = 'https://raijuu-restaurant-demo.vercel.app';
 
 const nextConfig: NextConfig = {
   images: {
@@ -34,6 +36,10 @@ const nextConfig: NextConfig = {
     { source: '/retail-demo/:path*', destination: `${RETAIL_DEMO_ORIGIN}/retail-demo/:path*` },
     { source: '/cafe-demo', destination: `${CAFE_DEMO_ORIGIN}/cafe-demo` },
     { source: '/cafe-demo/:path*', destination: `${CAFE_DEMO_ORIGIN}/cafe-demo/:path*` },
+    { source: '/hotel-demo', destination: `${HOTEL_DEMO_ORIGIN}/hotel-demo` },
+    { source: '/hotel-demo/:path*', destination: `${HOTEL_DEMO_ORIGIN}/hotel-demo/:path*` },
+    { source: '/restaurant-demo', destination: `${RESTAURANT_DEMO_ORIGIN}/restaurant-demo` },
+    { source: '/restaurant-demo/:path*', destination: `${RESTAURANT_DEMO_ORIGIN}/restaurant-demo/:path*` },
   ],
   headers: async () => [
     { source: '/solar-demo', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
@@ -50,6 +56,10 @@ const nextConfig: NextConfig = {
     { source: '/retail-demo/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
     { source: '/cafe-demo', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
     { source: '/cafe-demo/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+    { source: '/hotel-demo', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+    { source: '/hotel-demo/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+    { source: '/restaurant-demo', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+    { source: '/restaurant-demo/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
   ],
 };
 

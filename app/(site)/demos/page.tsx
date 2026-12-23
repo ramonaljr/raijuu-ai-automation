@@ -9,7 +9,7 @@ import { JsonLd, breadcrumbSchema, webPageSchema } from '@/lib/site/schema';
 export const metadata = createPageMetadata({
   title: 'Live Sample Websites',
   description:
-    'Explore 7 interactive industry sample websites across solar, accounting, dental, medspa, salon, retail, and cafe. Each demo includes Basic, Premium, and Funnel plus CRM views.',
+    'Explore 9 interactive industry sample websites across solar, accounting, dental, medspa, salon, retail, cafe, hotel, and restaurant. Each demo includes Basic, Premium, and Funnel plus CRM views.',
   path: '/demos',
 });
 
@@ -20,7 +20,7 @@ export default function DemosPage() {
         data={webPageSchema({
           name: 'Raijuu AI Live Sample Websites',
           description:
-            'Interactive gallery of 7 industry sample websites with Basic Website, Premium Website, Funnel + CRM, and CRM Dashboard live views.',
+            'Interactive gallery of 9 industry sample websites with Basic Website, Premium Website, Funnel + CRM, and CRM Dashboard live views.',
           path: '/demos',
           type: 'CollectionPage',
         })}
@@ -34,7 +34,7 @@ export default function DemosPage() {
 
       <PageIntro
         label="Live sample websites"
-        lines={['Seven industries,', 'clickable today.']}
+        lines={['Nine industries,', 'clickable today.']}
         intro="Switch between Basic, Premium, Funnel + CRM, and CRM Dashboard views. Every preview launches the real interactive build in a new tab."
         photo={PHOTOS.web}
         breadcrumbs={[
@@ -42,9 +42,9 @@ export default function DemosPage() {
           { label: 'Demos' },
         ]}
         specs={[
-          { value: '07', label: 'Industries' },
+          { value: '09', label: 'Industries' },
           { value: '03', label: 'Tiers each' },
-          { value: '21', label: 'Live routes' },
+          { value: '27', label: 'Live routes' },
         ]}
         ctas={[
           { label: 'Book a build like these', href: '/book', variant: 'volt' },

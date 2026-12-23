@@ -1,4 +1,4 @@
-// Single source of truth for Raijuu's 7 live multi-zone industry sample websites.
+// Single source of truth for Raijuu's live multi-zone industry sample websites.
 // Copy rules: plain English, zero em-dashes or en-dashes.
 
 import { SERVICE_PRICES, WEBSITES, peso, priceNow, type Price } from './pricing';
@@ -181,6 +181,34 @@ export const SAMPLE_WEBSITES: readonly SampleWebsite[] = [
     preview: '/media/demos/cafe.webp',
     previewAlt: 'Live preview of the Hearth & Desk sample website',
     accentHex: '#7c4a2d',
+  },
+  {
+    id: 'hotel',
+    number: '08',
+    slug: '/hotel-demo',
+    industry: 'Hotel & Resort',
+    category: 'home-local',
+    brand: 'Saltmere',
+    summary:
+      'Island hotel site with rooms, dining, spa, and offers, plus a direct booking form that quotes the stay.',
+    highlights: ['Direct Booking', 'Rooms & Offers', 'Guest Requests'],
+    preview: '/media/demos/hotel.webp',
+    previewAlt: 'Live preview of the Saltmere sample website',
+    accentHex: '#f2734f',
+  },
+  {
+    id: 'restaurant',
+    number: '09',
+    slug: '/restaurant-demo',
+    industry: 'Restaurant',
+    category: 'home-local',
+    brand: 'Cendrelle',
+    summary:
+      'Restaurant site for three locations with a full menu, table booking, private dining, and gift cards.',
+    highlights: ['Table Booking', 'Private Dining', 'Gift Cards'],
+    preview: '/media/demos/restaurant.webp',
+    previewAlt: 'Live preview of the Cendrelle sample website',
+    accentHex: '#7f1d2d',
   },
 ];
 
