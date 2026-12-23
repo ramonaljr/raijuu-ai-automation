@@ -210,6 +210,20 @@ export const SAMPLE_WEBSITES: readonly SampleWebsite[] = [
     previewAlt: 'Live preview of the Cendrelle sample website',
     accentHex: '#7f1d2d',
   },
+  {
+    id: 'real-estate',
+    number: '10',
+    slug: '/real-estate-demo',
+    industry: 'Real Estate',
+    category: 'home-local',
+    brand: 'Fugari Realty',
+    summary:
+      'Real estate site with searchable homes, measured floor plans, viewing requests, and a home value form.',
+    highlights: ['Home Search', 'Floor Plans', 'Viewing Requests'],
+    preview: '/media/demos/real-estate.webp',
+    previewAlt: 'Live preview of the Fugari Realty sample website',
+    accentHex: '#7d6242',
+  },
 ];
 
 const setupPrice = (items: readonly Price[], id: string) => {

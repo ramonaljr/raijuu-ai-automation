@@ -10,6 +10,7 @@ const RETAIL_DEMO_ORIGIN = 'https://raijuu-retail-demo.vercel.app';
 const CAFE_DEMO_ORIGIN = 'https://raijuu-cafe-demo.vercel.app';
 const HOTEL_DEMO_ORIGIN = 'https://raijuu-hotel-demo.vercel.app';
 const RESTAURANT_DEMO_ORIGIN = 'https://raijuu-restaurant-demo.vercel.app';
+const REAL_ESTATE_DEMO_ORIGIN = 'https://raijuu-real-estate-demo.vercel.app';
 
 const nextConfig: NextConfig = {
   images: {
@@ -40,6 +41,8 @@ const nextConfig: NextConfig = {
     { source: '/hotel-demo/:path*', destination: `${HOTEL_DEMO_ORIGIN}/hotel-demo/:path*` },
     { source: '/restaurant-demo', destination: `${RESTAURANT_DEMO_ORIGIN}/restaurant-demo` },
     { source: '/restaurant-demo/:path*', destination: `${RESTAURANT_DEMO_ORIGIN}/restaurant-demo/:path*` },
+    { source: '/real-estate-demo', destination: `${REAL_ESTATE_DEMO_ORIGIN}/real-estate-demo` },
+    { source: '/real-estate-demo/:path*', destination: `${REAL_ESTATE_DEMO_ORIGIN}/real-estate-demo/:path*` },
   ],
   headers: async () => [
     { source: '/solar-demo', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
@@ -60,6 +63,8 @@ const nextConfig: NextConfig = {
     { source: '/hotel-demo/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
     { source: '/restaurant-demo', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
     { source: '/restaurant-demo/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+    { source: '/real-estate-demo', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+    { source: '/real-estate-demo/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
   ],
 };
 
