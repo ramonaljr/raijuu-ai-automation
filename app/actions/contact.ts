@@ -1,6 +1,7 @@
 'use server';
 
 import { headers } from 'next/headers';
+import { after } from 'next/server';
 import { z } from 'zod';
 import { db, hasDatabaseUrl } from '@/lib/db';
 import { leads } from '@/lib/db/schema';
@@ -98,6 +99,13 @@ export async function submitLandingInquiry(
 
   const situationSummary = `[Landing Inquiry] Name: ${safeName} | Revenue: ${safeRevenue} | Focus: ${safeServices} | Challenge: ${safeChallenge}`;
 
+  const notification = {
+    email: parsed.data.email,
+    industry: safeServices || 'landing-inquiry',
+    situationText: situationSummary,
+  };
+
+  let saved = false;
   if (hasDatabaseUrl) {
     try {
       await db.insert(leads).values({
@@ -108,17 +116,20 @@ export async function submitLandingInquiry(
         turnstileVerified: false,
         source: 'landing-contact',
       });
+      saved = true;
     } catch (err) {
-      // Gracefully succeed if local DB is offline/unreachable so the intake UX never breaks in preview/dev.
-      console.warn('[landing-contact] db insert skipped or failed', err);
+      console.error('[landing-contact] db insert failed', err);
     }
   }
 
-  notifyAdminOfLead({
-    email: parsed.data.email,
-    industry: safeServices || 'landing-inquiry',
-    situationText: situationSummary,
-  }).catch((err) => console.warn('[landing-contact] notify failed', err));
+  if (saved) {
+    // The visitor need not wait, but the server must stay up until it is sent.
+    after(() => notifyAdminOfLead(notification));
+  } else if (!(await notifyAdminOfLead(notification))) {
+    // Neither saved nor emailed, so nobody would ever see this inquiry.
+    const msg = 'We could not send your message. Please try again in a few minutes.';
+    return { ok: false, message: msg, error: msg };
+  }
 
   return {
     ok: true,

@@ -37,7 +37,10 @@ export function DemoFlow() {
     fd.set('industry', industry);
     fd.set('situationText', situationText);
     fd.set('turnstileToken', turnstileToken);
-    const r = await submitDemo(fd);
+    // A dropped connection throws; without this the page would stay on "analyzing".
+    const r = await submitDemo(fd).catch(
+      (): SubmitDemoResult => ({ ok: false, error: 'server' }),
+    );
     setResult(r);
     // Artificial delay so the "analyzing" animation always plays for at least 2s
     await new Promise((res) => setTimeout(res, 2000));

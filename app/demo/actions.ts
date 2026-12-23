@@ -2,6 +2,7 @@
 
 import { randomUUID } from 'node:crypto';
 import { headers } from 'next/headers';
+import { after } from 'next/server';
 import { db } from '@/lib/db';
 import { leads } from '@/lib/db/schema';
 import { demoSubmissionSchema } from '@/lib/demo/submission';
@@ -49,11 +50,13 @@ export async function submitDemo(formData: FormData): Promise<SubmitDemoResult> 
     return { ok: false, error: 'server' };
   }
 
-  notifyAdminOfLead({
-    email: parsed.data.email,
-    industry: parsed.data.industry,
-    situationText: parsed.data.situationText,
-  }).catch((e) => console.error('[demo] notify failed', e));
+  after(() =>
+    notifyAdminOfLead({
+      email: parsed.data.email,
+      industry: parsed.data.industry,
+      situationText: parsed.data.situationText,
+    }),
+  );
 
   return { ok: true, resultKey, industry: parsed.data.industry };
 }

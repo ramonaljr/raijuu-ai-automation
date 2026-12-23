@@ -23,8 +23,16 @@ function useSubmit() {
   const [state, setState] = useState<{ ok: boolean; message: string } | null>(null);
   const submit = (input: SiteInquiryInput) =>
     start(async () => {
-      const res = await sendSiteInquiry(input);
-      setState({ ok: res.ok, message: res.ok ? '' : res.message });
+      try {
+        const res = await sendSiteInquiry(input);
+        setState({ ok: res.ok, message: res.ok ? '' : res.message });
+      } catch {
+        // A dropped connection throws here. Uncaught, it would replace the whole page.
+        setState({
+          ok: false,
+          message: 'We could not send this. Please check your connection and try again.',
+        });
+      }
     });
   return { pending, state, submit };
 }
