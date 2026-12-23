@@ -58,10 +58,10 @@ export function ToolLogo({ name, className = 'size-4' }: { name: ToolName; class
   );
 }
 
-function StepMark({ icon }: { icon: StepIcon }) {
-  if (isToolName(icon)) return <ToolLogo name={icon} className="mt-[3px] size-3.5" />;
+export function StepMark({ icon, className = 'mt-[3px] size-3.5' }: { icon: StepIcon; className?: string }) {
+  if (isToolName(icon)) return <ToolLogo name={icon} className={className} />;
   const Icon = KIND_ICONS[icon];
-  return <Icon aria-hidden className="mt-[3px] size-3.5 shrink-0 text-dim" strokeWidth={2} />;
+  return <Icon aria-hidden className={cn('shrink-0 text-dim', className)} strokeWidth={2} />;
 }
 
 // Whole class names, so Tailwind can find them.
