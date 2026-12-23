@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { AutomationExplorer } from '@/components/site/AutomationExplorer';
+import { AutomationShowcase } from '@/components/site/AutomationShowcase';
 import { FounderSection } from '@/components/site/FounderSection';
 import { BusyworkCalculator } from '@/components/site/BusyworkCalculator';
 import { DemoShowcase } from '@/components/site/DemoShowcase';
@@ -304,7 +304,7 @@ function Automations() {
   return (
     <section id="automations" className="border-t border-fg/14 bg-canvas py-24" aria-labelledby="automations-h">
       <Container>
-        <div className="mb-10 grid items-end gap-6 lg:grid-cols-[1.3fr_1fr]">
+        <div className="grid items-end gap-8 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <Label>Automation builds</Label>
             <Heading
@@ -317,11 +317,14 @@ function Automations() {
           </div>
           <Reveal delay={150}>
             <p className="max-w-md text-dim">
-              Pick a platform, then a build. You will see what goes wrong when the job is done by hand, how the workflow fixes it, and every step it takes.
+              Explore eleven working automations across three platforms. Open one to see what goes wrong by hand, how the workflow fixes it, and every step it takes.
             </p>
+            <Btn href="/work" variant="outline" className="mt-6">
+              Open all work
+            </Btn>
           </Reveal>
         </div>
-        <AutomationExplorer />
+        <AutomationShowcase />
       </Container>
     </section>
   );

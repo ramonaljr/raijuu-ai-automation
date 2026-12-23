@@ -7,7 +7,7 @@ import type { AutomationBuild } from '@/lib/site/automations';
 import { clockTime, getBuildMedia } from '@/lib/site/build-media';
 import { cn } from './ui';
 
-type View = 'film' | 'walkthrough' | 'workflow';
+type View = 'film' | 'walkthrough';
 
 const focusCls = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
@@ -74,37 +74,33 @@ function Film({ src, title }: { src: string; title: string }) {
   );
 }
 
-/**
- * A build's explainer film and, where there is one, its recorded walkthrough.
- * Pass the workflow picture as `workflow` to offer it in the same frame.
- */
+/** A build's explainer film and, where there is one, its recorded walkthrough. */
 export function BuildMedia({
+  id,
   build,
   sizes,
-  workflow,
   className,
 }: {
+  id?: string;
   build: AutomationBuild;
   sizes: string;
-  workflow?: ReactNode;
   className?: string;
 }) {
   const [picked, setPicked] = useState<View>('film');
   const media = getBuildMedia(build.slug);
 
-  if (!media) return <div className={className}>{workflow}</div>;
+  if (!media) return null;
 
   const { film, walkthrough } = media;
   const views: { id: View; label: string }[] = [
     { id: 'film', label: 'Explainer film' },
     ...(walkthrough ? [{ id: 'walkthrough' as const, label: 'Walkthrough' }] : []),
-    ...(workflow ? [{ id: 'workflow' as const, label: 'Workflow' }] : []),
   ];
   // The pick outlives a change of build, but not every build has a walkthrough.
   const view = views.some((v) => v.id === picked) ? picked : 'film';
 
   return (
-    <div className={className}>
+    <div id={id} className={className}>
       {views.length > 1 ? (
         <div role="group" aria-label="Choose a view" className="mb-4 flex flex-wrap gap-x-6 gap-y-1">
           {views.map((v) => (
@@ -149,8 +145,6 @@ export function BuildMedia({
           />
         </PressToPlay>
       ) : null}
-
-      {view === 'workflow' ? workflow : null}
     </div>
   );
 }

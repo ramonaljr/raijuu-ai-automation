@@ -74,26 +74,20 @@ const COLUMNS: Record<number, string> = {
 /** The build's stages in order, each with its real steps. */
 export function StageMap({
   stages,
-  compact,
   className,
 }: {
   stages: readonly Stage[];
-  /** Hides the steps on phones, where five full stages would be a very long scroll. */
-  compact?: boolean;
   className?: string;
 }) {
   return (
-    <ol className={cn('grid gap-x-6 sm:grid-cols-2', COLUMNS[stages.length], !compact && 'gap-y-8', className)}>
+    <ol className={cn('grid gap-x-6 gap-y-8 sm:grid-cols-2', COLUMNS[stages.length], className)}>
       {stages.map((stage, i) => (
-        <li
-          key={stage.title}
-          className={cn('border-t border-fg/18', compact ? 'py-3 sm:pb-6 sm:pt-4' : 'pt-4')}
-        >
+        <li key={stage.title} className="border-t border-fg/18 pt-4">
           <p className="flex items-baseline gap-2.5 text-[15px] font-semibold leading-snug text-fg">
             <span className="font-label text-[12px] font-medium text-accent">{i + 1}</span>
             {stage.title}
           </p>
-          <ul className={cn('mt-3 space-y-1.5', compact && 'hidden sm:block')}>
+          <ul className="mt-3 space-y-1.5">
             {stage.steps.map(([icon, label], j) => (
               <li key={`${j}-${label}`} className="flex gap-2 text-[13.5px] leading-snug text-dim">
                 <StepMark icon={icon} />

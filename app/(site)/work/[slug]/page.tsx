@@ -162,7 +162,7 @@ export default async function CaseStudy(props: PageProps<'/work/[slug]'>) {
       </section>
 
       {build ? (
-        <section className="border-t border-fg/14 bg-canvas py-16 sm:py-20" aria-labelledby="solves-h">
+        <section id="solves" className="scroll-mt-20 border-t border-fg/14 bg-canvas py-16 sm:py-20" aria-labelledby="solves-h">
           <Container className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)]">
             <div>
               <h2 id="solves-h" className="font-display text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold leading-tight tracking-[-0.03em] text-fg">
@@ -174,9 +174,10 @@ export default async function CaseStudy(props: PageProps<'/work/[slug]'>) {
             </div>
             <SolutionList fixes={build.solution.fixes} />
             <BuildMedia
+              id="film"
               build={build}
               sizes="(min-width: 1280px) 1024px, 100vw"
-              className="mx-auto mt-6 w-full max-w-5xl lg:col-span-2 lg:mt-8"
+              className="mx-auto mt-6 w-full max-w-5xl scroll-mt-28 lg:col-span-2 lg:mt-8"
             />
           </Container>
         </section>
