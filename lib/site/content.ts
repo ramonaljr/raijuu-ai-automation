@@ -273,7 +273,7 @@ export const SERVICES: Service[] = [
     showcase: {
       lines: ['Working automations', 'on n8n, Make, and Zapier.'],
       intro:
-        'Pick a platform, then a build. You will see the problem it solves, a short film, and the real workflow. You can also run each one on sample data.',
+        'Pick a platform, then open a build. You will see the problem it solves, a short film, and the real workflow. You can also run each one on sample data.',
       cta: 'See working automations',
     },
     fixes: 'slow replies, repeated manual data entry, forgotten follow-ups, and evening admin.',

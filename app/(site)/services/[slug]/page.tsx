@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
-import { AutomationExplorer } from '@/components/site/AutomationExplorer';
+import { AutomationShowcase } from '@/components/site/AutomationShowcase';
 import { CtaBand } from '@/components/site/CtaBand';
 import { DemoShowcase } from '@/components/site/DemoShowcase';
 import { Faq } from '@/components/site/Interactive';
@@ -218,9 +218,7 @@ export default async function ServicePage(props: PageProps<'/services/[slug]'>) 
           {demoTiers ? (
             <DemoShowcase variant="service" tierIds={demoTiers} />
           ) : (
-            <div className="mt-10">
-              <AutomationExplorer />
-            </div>
+            <AutomationShowcase />
           )}
         </Container>
       </section>
