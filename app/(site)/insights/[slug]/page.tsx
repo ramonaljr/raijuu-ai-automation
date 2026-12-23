@@ -50,7 +50,7 @@ export default async function ArticlePage(props: PageProps<'/insights/[slug]'>) 
         ])}
       />
 
-      <header className="relative overflow-hidden border-b border-fg/14 pb-12 pt-32 sm:pt-36">
+      <header className="relative overflow-clip border-b border-fg/14 pb-12 pt-32 sm:pt-36">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_15%,rgba(255,214,10,0.08),transparent_52%)]" />
         <Container className="relative">
           <nav aria-label="Breadcrumb" className="mb-7">
@@ -120,7 +120,7 @@ export default async function ArticlePage(props: PageProps<'/insights/[slug]'>) 
 
           {a.sections.map((s, i) => (
             <section key={s.heading} id={anchorId(s.heading)} className="scroll-mt-28">
-              <h2 className="font-display mb-3 mt-12 text-[clamp(1.45rem,2.6vw,2rem)] font-semibold tracking-[-0.025em] text-fg">
+              <h2 data-reveal="" className="font-display mb-3 mt-12 text-[clamp(1.45rem,2.6vw,2rem)] font-semibold tracking-[-0.025em] text-fg">
                 {s.heading}
               </h2>
               {s.body.map((p) => (
@@ -207,7 +207,7 @@ export default async function ArticlePage(props: PageProps<'/insights/[slug]'>) 
       <section className="border-t border-fg/14 py-16">
         <Container>
           <div className="flex items-center justify-between gap-4">
-            <h2 className="font-display text-2xl font-semibold text-fg">Keep reading</h2>
+            <h2 data-reveal="" className="font-display text-2xl font-semibold text-fg">Keep reading</h2>
             <Link href="/insights" className="font-label text-[11px] uppercase tracking-[0.12em] text-accent hover:underline">
               All guides →
             </Link>

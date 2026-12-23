@@ -52,7 +52,7 @@ export function PageIntro({
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden border-b border-fg/14 bg-canvas pb-14 pt-32 text-fg sm:pb-16 sm:pt-36"
+      className="relative overflow-clip border-b border-fg/14 bg-canvas pb-14 pt-32 text-fg sm:pb-16 sm:pt-36"
     >
       {photo ? (
         <motion.div

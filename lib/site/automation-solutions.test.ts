@@ -10,7 +10,7 @@ describe('automation solutions', () => {
     for (const b of SHOWCASE_BUILDS) expect(b.solution.fixes, b.slug).toHaveLength(4);
   });
 
-  it('gives every build the three parts of its explainer', () => {
+  it('gives every build a problem, a solution and an outcome', () => {
     for (const { slug, solution, automation, metric, metricLabel } of SHOWCASE_BUILDS) {
       for (const text of [solution.situation, solution.approach, solution.result, metric, metricLabel]) {
         expect(text, slug).toBeTruthy();

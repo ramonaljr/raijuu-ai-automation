@@ -1,5 +1,6 @@
 import { InsightsGrid, NewsletterForm } from '@/components/site/Forms';
 import { PageIntro } from '@/components/site/PageIntro';
+import { Reveal } from '@/components/site/Reveal';
 import { Container, Label } from '@/components/site/ui';
 import { ARTICLES, PHOTOS } from '@/lib/site/content';
 import { createPageMetadata } from '@/lib/site/metadata';
@@ -55,12 +56,14 @@ export default function InsightsPage() {
         <Container className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
           <div>
             <Label>Monthly note</Label>
-            <h2 className="font-display mt-3 text-[clamp(1.65rem,3vw,2.35rem)] font-semibold tracking-[-0.03em] text-fg">
+            <h2 data-reveal="" className="font-display mt-3 text-[clamp(1.65rem,3vw,2.35rem)] font-semibold tracking-[-0.03em] text-fg">
               One practical workflow note a month.
             </h2>
             <p className="mt-2 text-sm text-dim">Zero spam. Unsubscribe in one click anytime.</p>
           </div>
-          <NewsletterForm />
+          <Reveal delay={120}>
+            <NewsletterForm />
+          </Reveal>
         </Container>
       </section>
     </>

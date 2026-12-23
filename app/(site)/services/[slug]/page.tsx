@@ -103,7 +103,7 @@ export default async function ServicePage(props: PageProps<'/services/[slug]'>) 
         <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.6fr]">
           <div>
             <Label>Chapter 01</Label>
-            <h2 className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-fg">
+            <h2 data-reveal="" className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-fg">
               What it does.
             </h2>
             <p className="mt-3 text-[15.5px] leading-relaxed text-dim">Fixes {s.fixes}</p>
@@ -126,7 +126,7 @@ export default async function ServicePage(props: PageProps<'/services/[slug]'>) 
       <section className="border-t border-fg/14 bg-panel py-16 sm:py-20">
         <Container>
           <Label>Chapter 02</Label>
-          <h2 className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-fg">
+          <h2 data-reveal="" className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-fg">
             How it runs: {s.flowTitle}
           </h2>
           <StaggerGrid as="ol" className="mt-10 grid gap-4 md:grid-cols-5">
@@ -154,7 +154,7 @@ export default async function ServicePage(props: PageProps<'/services/[slug]'>) 
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <Label>Chapter 03</Label>
-              <h2 className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-fg">
+              <h2 data-reveal="" className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] font-semibold tracking-[-0.03em] text-fg">
                 Connected tools.
               </h2>
             </div>
@@ -194,7 +194,7 @@ export default async function ServicePage(props: PageProps<'/services/[slug]'>) 
         <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.6fr]">
           <div>
             <Label>Questions</Label>
-            <h2 className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.5rem)] font-semibold tracking-[-0.03em] text-fg">
+            <h2 data-reveal="" className="font-display mt-4 text-[clamp(1.8rem,3.2vw,2.5rem)] font-semibold tracking-[-0.03em] text-fg">
               About {s.name}.
             </h2>
             <Link href="/faq" className="mt-4 inline-block font-label text-[11px] uppercase tracking-[0.12em] text-accent hover:underline">

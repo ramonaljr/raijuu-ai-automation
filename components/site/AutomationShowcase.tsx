@@ -1,63 +1,30 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Workflow } from 'lucide-react';
-import { PLATFORMS, SHOWCASE_BUILDS, type AutomationBuild, type Platform } from '@/lib/site/automations';
-import { clockTime, getBuildMedia } from '@/lib/site/build-media';
-import { TOOL_ICONS } from '@/lib/site/tool-icons';
-import {
-  PillSwitch,
-  ShowcaseControls,
-  ShowcaseGallery,
-  type GalleryView,
-  type ShowcaseCardData,
-} from './ShowcaseGallery';
+import { PLATFORMS, SHOWCASE_BUILDS, type Platform } from '@/lib/site/automations';
+import { AutomationCard } from './AutomationCard';
+import { GalleryFrame, PillSwitch, ShowcaseControls, type GalleryView } from './ShowcaseGallery';
 import { ToolLogo } from './StageMap';
-import { WorkflowExplainer } from './WorkflowExplainer';
 
 type PlatformFilter = Platform | 'all';
 
 const buildsOn = (platform: Platform) => SHOWCASE_BUILDS.filter((b) => b.platform === platform);
 
-const FILTERS: readonly { id: PlatformFilter; label: string }[] = [
+const FILTERS: readonly { id: PlatformFilter; label: string; icon?: ReactNode }[] = [
   { id: 'all', label: `All ${SHOWCASE_BUILDS.length}` },
-  ...PLATFORMS.map((p) => ({ id: p.name, label: `${p.name} ${buildsOn(p.name).length}` })),
+  ...PLATFORMS.map((p) => ({
+    id: p.name,
+    label: `${p.name} ${buildsOn(p.name).length}`,
+    icon: <ToolLogo name={p.name} className="size-3.5" />,
+  })),
 ];
 
-function toCard(build: AutomationBuild, featured: boolean): ShowcaseCardData {
-  const path = `/work/${build.slug}`;
-  const { job } = build.automation;
-  const film = getBuildMedia(build.slug)?.film;
-
-  return {
-    id: build.slug,
-    path,
-    href: path,
-    accentHex: TOOL_ICONS[build.platform].color,
-    explainer: <WorkflowExplainer build={build} className="grow" />,
-    mark: <ToolLogo name={build.platform} className="size-3.5" />,
-    eyebrow: `${build.platform}, ${build.industry}`,
-    number: String(SHOWCASE_BUILDS.indexOf(build) + 1).padStart(2, '0'),
-    title: job,
-    badge: featured ? 'Featured Build' : undefined,
-    summary: build.summary,
-    tags: build.integrations.filter((tool) => tool !== build.platform).slice(0, 3),
-    action: { href: `${path}#demo`, label: 'Run the demo' },
-    links: [
-      { href: `${path}#demo`, label: 'Demo', active: true },
-      ...(film ? [{ href: `${path}#film`, label: `Film ${clockTime(film.seconds)}` }] : []),
-      // Nothing below the demo is linked: it grows as it loads and would push the target away.
-      { href: `${path}#solves`, label: 'Fixes' },
-      ...(build.repoUrl ? [{ href: build.repoUrl, label: 'Code', newTab: true }] : []),
-    ],
-  };
-}
-
-/** The n8n, Make and Zapier builds, in the same gallery as the sample websites. */
+/** The n8n, Make and Zapier builds. Each card opens its case study. */
 export function AutomationShowcase() {
   const [filter, setFilter] = useState<PlatformFilter>('all');
-  const [view, setView] = useState<GalleryView>('grid');
+  const [view, setView] = useState<GalleryView>('rail');
 
   const platform = PLATFORMS.find((p) => p.name === filter);
   const builds = platform ? buildsOn(platform.name) : SHOWCASE_BUILDS;
@@ -68,7 +35,7 @@ export function AutomationShowcase() {
         icon={Workflow}
         eyebrow="Choose a platform"
         description={
-          platform?.blurb ?? 'Every build on all three platforms. See the problem, the solution, and the outcome, then run the demo.'
+          platform?.blurb ?? 'Every build on all three platforms. Open one for the problem, solution, outcome, demo, and film.'
         }
         view={view}
         onViewChange={setView}
@@ -76,14 +43,18 @@ export function AutomationShowcase() {
         <PillSwitch label="Automation platform" options={FILTERS} value={filter} onChange={setFilter} />
       </ShowcaseControls>
 
-      <ShowcaseGallery
-        cards={builds.map((build, i) => toCard(build, !platform && i === 0))}
+      <GalleryFrame
         view={view}
         filterKey={filter}
-        lead
         label="Automation builds"
         noun="automation build"
-      />
+        count={builds.length}
+        gridClassName="md:grid-cols-2 xl:grid-cols-3"
+      >
+        {builds.map((build) => (
+          <AutomationCard key={build.slug} build={build} inRail={view === 'rail'} />
+        ))}
+      </GalleryFrame>
 
       <p className="mt-8 text-[14px] text-dim">
         All {SHOWCASE_BUILDS.length} are working builds made for sample businesses.{' '}

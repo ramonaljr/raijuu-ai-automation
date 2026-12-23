@@ -12,7 +12,7 @@ export function SolutionList({ fixes, className }: { fixes: readonly Fix[]; clas
         <p>When it is done by hand</p>
         <p className="pl-[30px]">What the workflow does</p>
       </div>
-      <ul className="border-b border-fg/14">
+      <ul data-reveal="stagger" className="border-b border-fg/14">
         {fixes.map((f) => (
           <li key={f.name} className={cn(rowCls, 'border-t border-fg/14 py-4')}>
             <div>

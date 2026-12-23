@@ -627,6 +627,82 @@ html:has(dialog[data-lock-scroll][open]) {
   }
 }
 
+/*
+ * Sections fade in as they arrive and out as they leave, tied to the scroll. The
+ * fade-out only covers the last third of the screen, so a tall section never dims
+ * while it is being read. Browsers without scroll timelines keep the plain reveals.
+ * A section that crops its content needs overflow-clip: overflow-hidden would make it
+ * the scroller, and the fades would stop following the page.
+ */
+@keyframes section-in {
+  from {
+    opacity: 0;
+    translate: 0 48px;
+  }
+}
+@keyframes section-out {
+  to {
+    opacity: 0;
+    translate: 0 -28px;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site main .section-fade {
+      /* Each fills only outside its own end, or the second would cancel the first. */
+      animation: section-in linear backwards, section-out linear forwards;
+      animation-timeline: view(), view();
+      animation-range: entry 0% entry 26vh, exit calc(100% - 34vh) exit calc(100% - 84px);
+    }
+    .site main .section-fade .section-fade {
+      animation: none;
+    }
+    /* The home headline fills the screen, so it starts to go with the first scroll. */
+    .site .hero-fade {
+      animation: section-out linear forwards;
+      animation-timeline: view();
+      animation-range: exit 12% exit 72%;
+    }
+  }
+}
+
+/* Changing page: the old one fades out, then the new one fades in. The menu stays put. */
+@keyframes page-out {
+  to {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+::view-transition-old(.page-out) {
+  animation: page-out 0.18s ease-in both;
+}
+::view-transition-new(.page-in) {
+  animation: page-in 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+::view-transition-group(site-nav) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-nav) {
+  display: none;
+}
+::view-transition-new(site-nav) {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 /* Page-load intro: hero photo lifts out of the dark, then the copy rises in order. */
 @keyframes intro-photo {
   from {
@@ -728,34 +804,6 @@ html:has(dialog[data-lock-scroll][open]) {
   animation: timer-fill var(--dur, 7s) linear both;
 }
 
-/* Workflow explainer: parts of the open scene arrive at their own time (--at). */
-.explain-scene {
-  transition: opacity 0.3s var(--ease-out), visibility 0.3s;
-}
-@keyframes explain-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-@keyframes explain-line {
-  from {
-    transform: scaleY(0);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .explain-scene[data-on='true'] .explain-in {
-    animation: explain-in 0.5s var(--ease-out) var(--at, 0s) both;
-  }
-  .explain-scene[data-on='true'] .explain-line {
-    transform-origin: top;
-    animation: explain-line var(--run, 3s) linear 0.7s both;
-  }
-  .explain[data-frozen='true'] :is(.explain-in, .explain-line, .timer-fill) {
-    animation-play-state: paused;
-  }
-}
-
 @keyframes site-marquee {
   to {
     transform: translateX(-50%);
@@ -837,6 +885,34 @@ html.lenis body {
 }
 .site .spotlight-card:hover::before {
   opacity: 1;
+}
+
+/* An automation card's process map. The lines draw and each stage lights up in order. */
+.site .workflow-map > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site .workflow-map[data-play] [data-part='line'] {
+    stroke-dasharray: 1;
+    animation: workflow-line 0.6s var(--ease-out) backwards;
+    animation-delay: calc(var(--t) * 2.4s);
+  }
+  .site .workflow-map[data-play] [data-part='stage'] {
+    animation: workflow-stage 1.1s ease-in-out;
+    animation-delay: calc(var(--t) * 2.4s + 0.2s);
+  }
+}
+@keyframes workflow-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes workflow-stage {
+  40% {
+    filter: drop-shadow(0 0 7px var(--stage));
+  }
 }
 
 /* Light that travels the featured card's edge. The card lets its badge overhang. */

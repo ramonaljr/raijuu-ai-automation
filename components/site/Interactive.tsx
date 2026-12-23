@@ -56,7 +56,7 @@ export function ServicesRows() {
         <div className="absolute inset-0 bg-gradient-to-b from-canvas/50 via-transparent to-canvas/50" />
       </div>
 
-      <ul className="relative z-10 divide-y divide-fg/14">
+      <ul data-reveal="stagger" className="relative z-10 divide-y divide-fg/14">
         {SERVICES.map((s, i) => {
           const isOpen = open === i;
           return (
@@ -623,7 +623,7 @@ export function Faq({ items, photo }: { items: { q: string; a: string }[]; photo
         </div>
       ) : null}
 
-      <ul className="border-t border-fg/14">
+      <ul data-reveal="stagger" className="border-t border-fg/14">
         {items.map((item, idx) => {
           const isOpen = open === idx;
           const id = `faq-${idx}`;

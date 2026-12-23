@@ -322,8 +322,9 @@ export function Photo({
   );
 }
 
+/** The page's content column. Inside main it fades in and out with the scroll (.section-fade in globals.css). */
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn('mx-auto w-full max-w-[1280px] px-5 sm:px-8', className)}>{children}</div>;
+  return <div className={cn('section-fade mx-auto w-full max-w-[1280px] px-5 sm:px-8', className)}>{children}</div>;
 }
 
 export function Chip({

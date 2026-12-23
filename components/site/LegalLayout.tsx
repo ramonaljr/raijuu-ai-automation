@@ -126,6 +126,7 @@ export function LegalLayout({
                 <section
                   key={section.id}
                   id={section.id}
+                  data-reveal=""
                   className="scroll-mt-28 border-b border-fg/12 pb-12 last:border-b-0 last:pb-0"
                 >
                   <div className="flex items-baseline gap-3.5">
@@ -144,7 +145,7 @@ export function LegalLayout({
             </div>
 
             {/* Direct contact box */}
-            <div className="mt-16 rounded-2xl border border-[#FFD60A]/30 bg-panel p-6 sm:p-8">
+            <div data-reveal="" className="mt-16 rounded-2xl border border-[#FFD60A]/30 bg-panel p-6 sm:p-8">
               <div className="flex items-start gap-4">
                 <div className="grid size-10 shrink-0 place-items-center rounded-full bg-[#FFD60A] text-[#0b0d10]">
                   <ShieldCheck className="size-5" aria-hidden />

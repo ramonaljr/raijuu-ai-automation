@@ -333,7 +333,7 @@ function Automations() {
 /** 9. Night log: rolling feed of automated tasks running overnight with ParallaxFrame backdrop. */
 function LiveLogSection() {
   return (
-    <section className="theme-dark relative isolate overflow-hidden border-t border-fg/14 bg-canvas" aria-label="Night log">
+    <section className="theme-dark relative isolate overflow-clip border-t border-fg/14 bg-canvas" aria-label="Night log">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">
         <ParallaxFrame distance={32} className="size-full">
           <div className="relative size-full">
@@ -483,7 +483,7 @@ function BookSection() {
   return (
     <ExpandScene>
     <section
-      className="theme-dark relative isolate overflow-hidden bg-panel py-28 lg:py-40"
+      className="theme-dark relative isolate overflow-clip bg-panel py-28 lg:py-40"
       aria-labelledby="book-h"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">

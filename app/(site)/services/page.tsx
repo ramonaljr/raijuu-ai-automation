@@ -93,7 +93,7 @@ export default function ServicesPage() {
                       {s.stats[0].value} {s.stats[0].label}
                     </span>
                   </div>
-                  <h2 className="font-display mt-5 text-[clamp(2rem,4vw,3.1rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-fg">
+                  <h2 data-reveal="" className="font-display mt-5 text-[clamp(2rem,4vw,3.1rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-fg">
                     {s.name}
                   </h2>
                   <p className="mt-4 text-[16px] leading-relaxed text-dim">{s.intro}</p>
