@@ -44,6 +44,10 @@ Twenty stays a good option for a paying client. All data goes through one `CrmSt
 | Workflows | Yes: trigger, condition, action. They really run in the browser |
 | CSV import and export | Yes |
 | Command menu | Yes |
+| Companies linked to people | Yes. Linked by name, because forms and CSV files only know the name |
+| File attachments | Yes, up to 10 MB each, kept in IndexedDB. Download only, so an attached web page cannot run on the site |
+| Multi-step workflows | Yes: steps, waits and checks. Waits run while the CRM is open and catch up on the next visit |
+| Custom dashboards | Yes: number, bar, donut, line and list charts over any record type |
 | Roles, mailbox sync, public API, several users | No. These need a server |
 
 ### Industry objects
