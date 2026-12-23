@@ -81,10 +81,10 @@ export default function WorkPage() {
                   id="work-demos-h"
                   className="font-display mt-4 text-[clamp(1.7rem,3.1vw,2.6rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-fg"
                 >
-                  Explore all 7 live sample websites.
+                  Explore all 9 live sample websites.
                 </h2>
                 <p className="mt-3 max-w-xl text-[15.5px] leading-relaxed text-dim">
-                  Test real Basic, Premium, Funnel, and CRM dashboard views across solar, accounting, dental, medspa, salon, retail, and cafe.
+                  Test real Basic, Premium, Funnel, and CRM dashboard views across solar, accounting, dental, medspa, salon, retail, cafe, hotel, and restaurant.
                 </p>
               </div>
               <Btn href="/demos" variant="volt">
@@ -92,7 +92,7 @@ export default function WorkPage() {
               </Btn>
             </div>
 
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+            <div className="mt-8 grid grid-cols-3 gap-3 lg:grid-cols-9">
               {SAMPLE_WEBSITES.map((demo) => (
                 <a
                   key={demo.id}
@@ -106,7 +106,7 @@ export default function WorkPage() {
                       src={demo.preview}
                       alt={demo.previewAlt}
                       fill
-                      sizes="(min-width: 1024px) 160px, (min-width: 640px) 24vw, 46vw"
+                      sizes="(min-width: 1024px) 130px, 31vw"
                       className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
@@ -114,7 +114,7 @@ export default function WorkPage() {
                     <span className="font-label truncate text-[10px] font-medium uppercase tracking-[0.06em] text-fg/85">
                       {demo.brand.split(' ')[0]}
                     </span>
-                    <ArrowUpRight aria-hidden className="size-3 shrink-0 text-dim transition-colors group-hover:text-accent" />
+                    <ArrowUpRight aria-hidden className="hidden size-3 shrink-0 text-dim sm:block transition-colors group-hover:text-accent" />
                   </div>
                 </a>
               ))}

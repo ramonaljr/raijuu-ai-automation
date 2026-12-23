@@ -274,7 +274,7 @@ function Industries() {
   );
 }
 
-/** 7b. Live sample websites: 7 clickable multi-zone demos with tier switcher. */
+/** 7b. Live sample websites: clickable multi-zone demos with tier switcher. */
 function SampleWebsites() {
   return (
     <section className="bg-canvas py-24" aria-labelledby="demos-h">
@@ -282,11 +282,11 @@ function SampleWebsites() {
         <div className="grid items-end gap-8 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <Label>Live sample websites</Label>
-            <Heading id="demos-h" lines={['Seven industries,', 'clickable today.']} className="mt-5" />
+            <Heading id="demos-h" lines={['Nine industries,', 'clickable today.']} className="mt-5" />
           </div>
           <Reveal delay={150}>
             <p className="max-w-md text-dim">
-              Explore real interactive builds across seven local and B2B industries. Switch tiers to compare Basic, Premium, Funnel, and CRM views before we build yours.
+              Explore real interactive builds across nine local and B2B industries. Switch tiers to compare Basic, Premium, Funnel, and CRM views before we build yours.
             </p>
             <Btn href="/demos" variant="outline" className="mt-6">
               Open full demo gallery
