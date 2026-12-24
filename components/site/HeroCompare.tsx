@@ -66,6 +66,15 @@ function JobChips({ side }: { side: 'todo' | 'done' }) {
   );
 }
 
+/** Sized by .hero-photo so the laptop always starts below the headline. */
+function DeskPhoto({ img }: { img: Img }) {
+  return (
+    <div className="hero-photo">
+      <Image src={img.src} alt={img.alt} fill preload sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" className="object-cover" />
+    </div>
+  );
+}
+
 /** Keeps the headline and copy readable. Sits under the chips in both layers. */
 function Fades() {
   return (
@@ -161,18 +170,18 @@ export function HeroCompare({
     <section
       ref={ref}
       aria-label="Introduction"
-      className="relative isolate flex min-h-[max(800px,100svh)] md:min-h-[max(700px,100svh)] flex-col overflow-clip bg-canvas"
+      className="hero-compare relative isolate flex min-h-[max(800px,100svh)] md:min-h-[max(700px,100svh)] flex-col overflow-clip bg-canvas"
     >
       {/* After: the calm desk, underneath. */}
-      <div className="absolute inset-0 -z-20">
-        <Image src={after.src} alt={after.alt} fill preload sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" className="object-cover object-bottom" />
+      <div className="hero-layer absolute inset-0 -z-20">
+        <DeskPhoto img={after} />
         <Fades />
         <JobChips side="done" />
       </div>
 
       {/* Before: the overloaded desk, clipped at the line. */}
-      <motion.div style={{ clipPath }} className="absolute inset-0 -z-20">
-        <Image src={before.src} alt={before.alt} fill preload sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" className="object-cover object-bottom" />
+      <motion.div style={{ clipPath }} className="hero-layer absolute inset-0 -z-20">
+        <DeskPhoto img={before} />
         <Fades />
         <JobChips side="todo" />
       </motion.div>

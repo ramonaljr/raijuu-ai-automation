@@ -758,6 +758,34 @@ html:has(dialog[data-lock-scroll][open]) {
 .headline-out {
   animation: headline-out 0.5s cubic-bezier(0.7, 0, 0.84, 0) both;
 }
+/*
+ * Hero desk photo. It covers the hero from the bottom up, but in wide, short
+ * windows plain "cover" crops the wall away and pushes the laptop up behind the
+ * headline. So its height is capped at the point where the laptop, which starts
+ * 49.2% down the 16:9 photo, would touch the headline. When the cap leaves the
+ * photo narrower than the window, its sides fade into the canvas.
+ */
+.hero-compare {
+  --hero-size: clamp(2.8rem, min(7vw, 9.6vh), 5.9rem);
+  /* Padding and eyebrow, then two headline lines plus breathing room. */
+  --hero-clear: calc(9.2rem + 2.3 * var(--hero-size));
+}
+.hero-layer {
+  container-type: size;
+  overflow: hidden;
+  background: var(--color-canvas);
+}
+.hero-photo {
+  --h: min(max(100cqh, 56.25cqw), (100cqh - var(--hero-clear)) / 0.508);
+  --w: calc(var(--h) * 16 / 9);
+  --edge: max(0px, 100cqw - var(--w));
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - var(--w) / 2);
+  width: var(--w);
+  height: var(--h);
+  mask-image: linear-gradient(to right, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);
+}
 /* Hero workflow connector: draws from the last node to the one that just ran. */
 @keyframes flow-draw {
   from {
