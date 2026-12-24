@@ -84,7 +84,7 @@ export default function WorkPage() {
                   Explore all 10 live sample websites.
                 </h2>
                 <p className="mt-3 max-w-xl text-[15.5px] leading-relaxed text-dim">
-                  Test real Basic, Premium, Funnel, and CRM dashboard views across solar, accounting, dental, medspa, salon, retail, cafe, hotel, restaurant, and real estate.
+                  Test real Basic, Premium, Funnel, and CRM dashboard views across solar, dental, real estate, accounting, medspa, hotel, restaurant, salon, retail, and cafe.
                 </p>
               </div>
               <Btn href="/demos" variant="volt">
