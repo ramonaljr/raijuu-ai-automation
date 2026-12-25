@@ -5,9 +5,12 @@ import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
   BarChart3,
+  BookOpen,
   CalendarCheck,
   ExternalLink,
+  FileSpreadsheet,
   Kanban,
+  Landmark,
   LayoutDashboard,
   Loader2,
   Megaphone,
@@ -18,13 +21,17 @@ import {
   Play,
   Receipt,
   ShieldCheck,
+  Sun,
+  UserCheck,
   Workflow,
   type LucideIcon,
 } from 'lucide-react';
 import { SPRINGS, useHydratedReducedMotion } from '@/lib/site/motion';
+import { AccountingDashboardPreview } from './AccountingDashboardPreview';
 import { Reveal } from './Reveal';
 import { Btn, Container, Heading, Label, cn } from './ui';
 
+type BuildId = 'solar' | 'accounting';
 type ShowcaseTabId = 'overview' | 'swarms' | 'canvas' | 'kanban' | 'conversations' | 'analytics';
 
 type ShowcaseTab = {
@@ -32,98 +39,18 @@ type ShowcaseTab = {
   label: string;
   shortLabel: string;
   hash: string;
-  image: string;
-  alt: string;
+  image?: string;
+  alt?: string;
   title: string;
   caption: string;
   icon: LucideIcon;
 };
 
-const DASHBOARD_ORIGIN = 'https://ramonvallejera.com';
-const DASHBOARD_BASE_URL = `${DASHBOARD_ORIGIN}/agent-demo`;
-const DANA_TASK_URL = `${DASHBOARD_BASE_URL}#task:sales-dana`;
-
-const SHOWCASE_TABS: readonly ShowcaseTab[] = [
-  {
-    id: 'overview',
-    label: 'Overview',
-    shortLabel: 'Overview',
-    hash: 'home',
-    image: '/media/agent-dashboard/home.webp',
-    alt: 'Brightfold Solar agent dashboard overview showing 20 roles, weekly hand-offs chart, conversations, and owner approvals',
-    title: 'Command overview',
-    caption:
-      'One calm home screen tracking all 20 sample roles (10 AI agents, 10 automations), weekly hand-offs, top-scoring roles, and pending owner approvals.',
-    icon: LayoutDashboard,
-  },
-  {
-    id: 'swarms',
-    label: 'Swarms',
-    shortLabel: 'Swarms',
-    hash: 'flows',
-    image: '/media/agent-dashboard/workflows.webp',
-    alt: 'Brightfold Solar Sales department agent swarm diagram showing AI agents, fixed Price check automation, owner approval gate, and Gmail draft output',
-    title: 'Department swarms',
-    caption:
-      'Switch between Sales, Operations, Finance, Marketing, and Customer care to inspect how AI agents pair with fixed n8n rule checks before every approval gate.',
-    icon: Workflow,
-  },
-  {
-    id: 'canvas',
-    label: 'n8n Canvas',
-    shortLabel: 'Canvas',
-    hash: 'task:sales-dana',
-    image: '/media/agent-dashboard/canvas.webp',
-    alt: 'Brightfold Solar per-task n8n workflow canvas paused at Step 5 where Price check catches the $8,200 vs $9,800 battery price mismatch',
-    title: 'The $8,200 vs $9,800 battery price catch',
-    caption:
-      'Replay Dana Whitlock\u2019s solar quote step by step. When Sales drafts an $8,200 battery instead of the $9,800 list price, Price check sends it back before you ever see the email.',
-    icon: Play,
-  },
-  {
-    id: 'kanban',
-    label: 'Task Board',
-    shortLabel: 'Tasks',
-    hash: 'kanban',
-    image: '/media/agent-dashboard/kanban.webp',
-    alt: 'Brightfold Solar task board showing who is busy and a five-column task pipeline ending with owner approvals',
-    title: 'Task pipeline & approval queue',
-    caption:
-      'See who is busy right now and follow every solar quote, site visit, deposit invoice, spotlight post, and warranty reply from Queued to Needs you.',
-    icon: Kanban,
-  },
-  {
-    id: 'conversations',
-    label: 'Conversations',
-    shortLabel: 'Inbox',
-    hash: 'chat',
-    image: '/media/agent-dashboard/conversations.webp',
-    alt: 'Brightfold Solar customer conversations inbox showing sample homeowner threads and agent hand-offs',
-    title: 'Customer conversations',
-    caption:
-      'Read incoming homeowner threads alongside the draft prepared by each department role, add a note, or take over any conversation yourself.',
-    icon: MessagesSquare,
-  },
-  {
-    id: 'analytics',
-    label: 'Analytics',
-    shortLabel: 'Analytics',
-    hash: 'numbers',
-    image: '/media/agent-dashboard/analytics.webp',
-    alt: 'Brightfold Solar analytics view with weekly hand-offs comparison, average step times, department share donut chart, and message channels',
-    title: 'Weekly analytics',
-    caption:
-      'Compare hand-offs against the prior period, inspect average step time by department, and track how many mistakes checks caught before you.',
-    icon: BarChart3,
-  },
-];
-
-const SCOPE_STATS = [
-  { value: '20', label: 'Built roles', note: 'All 5 solar departments' },
-  { value: '10', label: 'AI agents', note: 'Read, research, draft, and check' },
-  { value: '10', label: 'Automations', note: 'Prices, parts, permits, and dates' },
-  { value: '14', label: 'Dashboard pages', note: 'Swarms, n8n canvases, tasks, inbox' },
-] as const;
+type ScopeStat = {
+  value: string;
+  label: string;
+  note: string;
+};
 
 type DepartmentLink = {
   slug: string;
@@ -132,13 +59,240 @@ type DepartmentLink = {
   icon: LucideIcon;
 };
 
-const DEPARTMENT_LINKS: readonly DepartmentLink[] = [
-  { slug: 'sales', name: 'Sales', roles: '4 AI · 1 auto', icon: PenLine },
-  { slug: 'operations', name: 'Operations', roles: '1 AI · 3 auto', icon: CalendarCheck },
-  { slug: 'finance', name: 'Finance', roles: '1 AI · 3 auto', icon: Receipt },
-  { slug: 'marketing', name: 'Marketing', roles: '2 AI · 1 auto', icon: Megaphone },
-  { slug: 'customer-care', name: 'Customer care', roles: '2 AI · 2 auto', icon: MessageCircle },
-];
+type BuildConfig = {
+  id: BuildId;
+  shortName: string;
+  brand: string;
+  industryTag: string;
+  eyebrow: string;
+  intro: string;
+  baseUrl: string;
+  displayPath: string;
+  primaryCtaLabel: string;
+  secondaryCtaLabel: string;
+  secondaryCtaHash: string;
+  frameLabel: string;
+  previewBadge: string;
+  iframeTitlePrefix: string;
+  stats: readonly ScopeStat[];
+  tabs: readonly ShowcaseTab[];
+  departments: readonly DepartmentLink[];
+  honestyTitle: string;
+  honestyBody: string;
+};
+
+const DASHBOARD_ORIGIN = 'https://ramonvallejera.com';
+
+const SOLAR_BUILD: BuildConfig = {
+  id: 'solar',
+  shortName: 'Brightfold Solar',
+  brand: 'Brightfold Solar',
+  industryTag: 'Residential solar · 20 roles',
+  eyebrow: 'Featured build · Brightfold Solar · Sample data',
+  intro:
+    'Explore the Brightfold Solar dashboard: 5 departments, 20 built roles (10 AI agents, 10 automations), and 14 pages connecting agent swarms to per-task n8n canvases. Preview six views below or click Try live to interact inside the frame.',
+  baseUrl: `${DASHBOARD_ORIGIN}/agent-demo`,
+  displayPath: 'ramonvallejera.com/agent-demo',
+  primaryCtaLabel: 'Open full dashboard',
+  secondaryCtaLabel: "Watch Dana\u2019s quote get fixed",
+  secondaryCtaHash: 'task:sales-dana',
+  frameLabel: '6 preview views · 14 pages live',
+  previewBadge: 'Try live inside frame',
+  iframeTitlePrefix: 'Interactive Brightfold Solar Agent Dashboard',
+  stats: [
+    { value: '20', label: 'Built roles', note: 'All 5 solar departments' },
+    { value: '10', label: 'AI agents', note: 'Read, research, draft, and check' },
+    { value: '10', label: 'Automations', note: 'Prices, parts, permits, and dates' },
+    { value: '14', label: 'Dashboard pages', note: 'Swarms, n8n canvases, tasks, inbox' },
+  ],
+  tabs: [
+    {
+      id: 'overview',
+      label: 'Overview',
+      shortLabel: 'Overview',
+      hash: 'home',
+      image: '/media/agent-dashboard/home.webp',
+      alt: 'Brightfold Solar agent dashboard overview showing 20 roles, weekly hand-offs chart, conversations, and owner approvals',
+      title: 'Command overview',
+      caption:
+        'One calm home screen tracking all 20 sample roles (10 AI agents, 10 automations), weekly hand-offs, top-scoring roles, and pending owner approvals.',
+      icon: LayoutDashboard,
+    },
+    {
+      id: 'swarms',
+      label: 'Swarms',
+      shortLabel: 'Swarms',
+      hash: 'flows',
+      image: '/media/agent-dashboard/workflows.webp',
+      alt: 'Brightfold Solar Sales department agent swarm diagram showing AI agents, fixed Price check automation, owner approval gate, and Gmail draft output',
+      title: 'Department swarms',
+      caption:
+        'Switch between Sales, Operations, Finance, Marketing, and Customer care to inspect how AI agents pair with fixed n8n rule checks before every approval gate.',
+      icon: Workflow,
+    },
+    {
+      id: 'canvas',
+      label: 'n8n Canvas',
+      shortLabel: 'Canvas',
+      hash: 'task:sales-dana',
+      image: '/media/agent-dashboard/canvas.webp',
+      alt: 'Brightfold Solar per-task n8n workflow canvas paused at Step 5 where Price check catches the $8,200 vs $9,800 battery price mismatch',
+      title: 'The $8,200 vs $9,800 battery price catch',
+      caption:
+        "Replay Dana Whitlock\u2019s solar quote step by step. When Sales drafts an $8,200 battery instead of the $9,800 list price, Price check sends it back before you ever see the email.",
+      icon: Play,
+    },
+    {
+      id: 'kanban',
+      label: 'Task Board',
+      shortLabel: 'Tasks',
+      hash: 'kanban',
+      image: '/media/agent-dashboard/kanban.webp',
+      alt: 'Brightfold Solar task board showing who is busy and a five-column task pipeline ending with owner approvals',
+      title: 'Task pipeline & approval queue',
+      caption:
+        'See who is busy right now and follow every solar quote, site visit, deposit invoice, spotlight post, and warranty reply from Queued to Needs you.',
+      icon: Kanban,
+    },
+    {
+      id: 'conversations',
+      label: 'Conversations',
+      shortLabel: 'Inbox',
+      hash: 'chat',
+      image: '/media/agent-dashboard/conversations.webp',
+      alt: 'Brightfold Solar customer conversations inbox showing sample homeowner threads and agent hand-offs',
+      title: 'Customer conversations',
+      caption:
+        'Read incoming homeowner threads alongside the draft prepared by each department role, add a note, or take over any conversation yourself.',
+      icon: MessagesSquare,
+    },
+    {
+      id: 'analytics',
+      label: 'Analytics',
+      shortLabel: 'Analytics',
+      hash: 'numbers',
+      image: '/media/agent-dashboard/analytics.webp',
+      alt: 'Brightfold Solar analytics view with weekly hand-offs comparison, average step times, department share donut chart, and message channels',
+      title: 'Weekly analytics',
+      caption:
+        'Compare hand-offs against the prior period, inspect average step time by department, and track how many mistakes checks caught before you.',
+      icon: BarChart3,
+    },
+  ],
+  departments: [
+    { slug: 'sales', name: 'Sales', roles: '4 AI · 1 auto', icon: PenLine },
+    { slug: 'operations', name: 'Operations', roles: '1 AI · 3 auto', icon: CalendarCheck },
+    { slug: 'finance', name: 'Finance', roles: '1 AI · 3 auto', icon: Receipt },
+    { slug: 'marketing', name: 'Marketing', roles: '2 AI · 1 auto', icon: Megaphone },
+    { slug: 'customer-care', name: 'Customer care', roles: '2 AI · 2 auto', icon: MessageCircle },
+  ],
+  honestyTitle: 'Sample data:',
+  honestyBody:
+    'Brightfold Solar is a made-up residential solar company with sample customer Dana Whitlock. All 5 departments are built as interactive sample workflows covering 20 roles total (10 AI agents and 10 automations across Sales, Operations, Finance, Marketing, and Customer care). Nothing runs against real customer data or sends without owner approval.',
+};
+
+const ACCOUNTING_BUILD: BuildConfig = {
+  id: 'accounting',
+  shortName: 'Alder & Finch Accounting',
+  brand: 'Alder & Finch Accounting',
+  industryTag: 'PH PFRS & BIR · 20 roles',
+  eyebrow: 'Featured build · Alder & Finch Accounting · Sample data',
+  intro:
+    'Explore the Alder & Finch Accounting build (Makati, Metro Manila): 5 departments, 20 built roles (10 AI agents, 10 automations), QuickBooks Online, and dedicated n8n App Nodes covering Philippine PFRS, Audited FS, and BIR filings (2550Q, 0619-E, 1601-EQ, 1702Q, and RR 10-2002 EAR caps).',
+  baseUrl: `${DASHBOARD_ORIGIN}/accounting-demo`,
+  displayPath: 'ramonvallejera.com/accounting-demo',
+  primaryCtaLabel: 'Open accounting demo',
+  secondaryCtaLabel: 'Inspect Taxation & BIR flow',
+  secondaryCtaHash: 'taxation',
+  frameLabel: '6 interactive views · Sample PH data',
+  previewBadge: 'Try live inside frame',
+  iframeTitlePrefix: 'Interactive Alder & Finch Accounting Dashboard',
+  stats: [
+    { value: '20', label: 'Built roles', note: 'All 5 accounting departments' },
+    { value: '10', label: 'AI agents', note: 'Read, research, draft, and check' },
+    { value: '10', label: 'Automations', note: 'EAR caps, VAT, EWT, and tie-outs' },
+    { value: '5', label: 'Core BIR/FS rules', note: '2550Q, 0619-E, 1601-EQ, 1702Q, PFRS' },
+  ],
+  tabs: [
+    {
+      id: 'overview',
+      label: 'Overview',
+      shortLabel: 'Overview',
+      hash: 'home',
+      title: 'Philippine firm command overview',
+      caption:
+        'Tracks all 20 built roles (10 AI agents, 10 automations) for sample client Harbourline Roasters Inc., highlighting QuickBooks Online sync, BIR Q3 tax payable amounts, and pending Managing Partner approvals.',
+      icon: LayoutDashboard,
+    },
+    {
+      id: 'swarms',
+      label: 'Swarms',
+      shortLabel: 'Swarms',
+      hash: 'flows',
+      title: 'Taxation & BIR department swarm',
+      caption:
+        'Shows how 4 AI agents pair with 1 fixed n8n rule check node to verify RR 10-2002 EAR limits, EOPT RA 11976 VAT receipts, EWT ATC rates, and Form 2307 support before Partner sign-off.',
+      icon: Workflow,
+    },
+    {
+      id: 'canvas',
+      label: 'n8n Canvas',
+      shortLabel: 'Canvas',
+      hash: 'taxation',
+      title: 'The RR 10-2002 EAR cap catch',
+      caption:
+        'Toggle Draft 1 and Draft 2 inside the preview. When ₱85,000 in entertainment, amusement, and recreation is claimed against ₱3,200,000 goods sales, the 0.50% cap enforces ₱16,000 max and sends back ₱69,000 disallowed.',
+      icon: Play,
+    },
+    {
+      id: 'kanban',
+      label: 'Task Board',
+      shortLabel: 'Tasks',
+      hash: 'kanban',
+      title: 'Month-end close & filing queue',
+      caption:
+        'Follows Harbourline Roasters Inc. across Client Onboarding, Bookkeeping & AP/AR, Financial Statements (DR = CR = ₱7,394,000), Taxation & BIR Compliance, and Advisory & Client Care.',
+      icon: Kanban,
+    },
+    {
+      id: 'conversations',
+      label: 'Conversations',
+      shortLabel: 'Inbox',
+      hash: 'chat',
+      title: 'Client advisory inbox',
+      caption:
+        'Drafts replies to Marco Santos (marco@example.com) with verified BIR filing dates (2550Q, 1601-EQ, 0619-E, 1702Q) while enforcing zero invented tax rates and zero BIR audit guarantees.',
+      icon: MessagesSquare,
+    },
+    {
+      id: 'analytics',
+      label: 'Analytics',
+      shortLabel: 'Analytics',
+      hash: 'numbers',
+      title: 'Compliance & tie-out analytics',
+      caption:
+        'Summarizes Q3 sample computations across 2550Q VAT (₱156,000), 1702Q CREATE Act 20% RCIT vs 2% MCIT (₱115,800 net payable), EWT (₱19,000), and balance sheet tie-outs (A = L + E = ₱4,478,000).',
+      icon: BarChart3,
+    },
+  ],
+  departments: [
+    { slug: 'onboarding', name: 'Client Onboarding', roles: '2 AI · 2 auto', icon: UserCheck },
+    { slug: 'bookkeeping', name: 'Bookkeeping & AP/AR', roles: '1 AI · 3 auto', icon: Receipt },
+    {
+      slug: 'financial-statements',
+      name: 'Financial Statements (FS)',
+      roles: '1 AI · 3 auto',
+      icon: FileSpreadsheet,
+    },
+    { slug: 'taxation', name: 'Taxation & BIR Compliance', roles: '4 AI · 1 auto', icon: BookOpen },
+    { slug: 'advisory', name: 'Advisory & Client Care', roles: '2 AI · 1 auto', icon: MessageCircle },
+  ],
+  honestyTitle: 'Sample data:',
+  honestyBody:
+    'Alder & Finch Accounting is a made-up Makati, Metro Manila accounting firm with sample client Harbourline Roasters Inc. (Marco Santos, marco@example.com). All 5 departments cover 20 roles total (10 AI agents and 10 automations) built with QuickBooks Online and dedicated n8n App Nodes. Figures follow Philippine PFRS and BIR rules for demonstration only, and nothing runs against live client books or sends without Managing Partner approval.',
+};
+
+const BUILDS: readonly BuildConfig[] = [SOLAR_BUILD, ACCOUNTING_BUILD];
 
 const LOGICAL_W = 1440;
 const LOGICAL_H = 900;
@@ -291,10 +445,11 @@ function ScaledDashboardFrame({
 }
 
 /**
- * Browser-framed dashboard showcase for the Brightfold Solar 5-department, 20-role sample system.
- * Matches Raijuu's semantic tokens across light and dark scopes.
+ * Browser-framed dashboard showcase featuring both Brightfold Solar and Alder & Finch Accounting
+ * 5-department, 20-role sample systems. Matches Raijuu's semantic tokens across light and dark scopes.
  */
 export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | 'work' }) {
+  const [buildId, setBuildId] = useState<BuildId>('solar');
   const [activeTabId, setActiveTabId] = useState<ShowcaseTabId>('overview');
   const [liveMode, setLiveMode] = useState(false);
   const [preloadAll, setPreloadAll] = useState(false);
@@ -307,6 +462,9 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
   const reduced = useHydratedReducedMotion();
   const uid = useId();
   const headingId = variant === 'work' ? 'work-multi-agent-h' : 'multi-agent-system-h';
+
+  const activeBuild = buildId === 'accounting' ? ACCOUNTING_BUILD : SOLAR_BUILD;
+  const isSolar = activeBuild.id === 'solar';
 
   useEffect(() => {
     activeTabIdRef.current = activeTabId;
@@ -338,8 +496,9 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
   }, []);
 
   useEffect(() => {
+    if (!isSolar) return;
     const alreadyComplete: ShowcaseTabId[] = [];
-    for (const tab of SHOWCASE_TABS) {
+    for (const tab of SOLAR_BUILD.tabs) {
       const el = imgRefs.current[tab.id];
       if (el && el.complete && el.naturalWidth > 0) {
         alreadyComplete.push(tab.id);
@@ -357,27 +516,40 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
     return () => {
       cancelled = true;
     };
-  }, [markLoaded, preloadAll]);
+  }, [isSolar, markLoaded, preloadAll]);
 
-  const handleSelectTab = (id: ShowcaseTabId) => {
-    setPreloadAll(true);
-    if (id === activeTabId) return;
-
-    if (loadedIds[activeTabId]) {
-      setUnderlayId(activeTabId);
-    } else if (lastLoadedId) {
-      setUnderlayId(lastLoadedId);
-    }
-
-    activeTabIdRef.current = id;
-    setActiveTabId(id);
-    if (loadedIds[id]) {
-      setLastLoadedId(id);
+  const handleSelectBuild = (next: BuildId) => {
+    if (next === buildId) return;
+    setBuildId(next);
+    setLiveMode(false);
+    if (next === 'solar') {
+      setPreloadAll(true);
     }
   };
 
-  const activeTab = SHOWCASE_TABS.find((item) => item.id === activeTabId) ?? SHOWCASE_TABS[0];
-  const activeUrl = `${DASHBOARD_BASE_URL}#${activeTab.hash}`;
+  const handleSelectTab = (id: ShowcaseTabId) => {
+    if (isSolar) {
+      setPreloadAll(true);
+      if (id !== activeTabId) {
+        if (loadedIds[activeTabId]) {
+          setUnderlayId(activeTabId);
+        } else if (lastLoadedId) {
+          setUnderlayId(lastLoadedId);
+        }
+      }
+      if (loadedIds[id]) {
+        setLastLoadedId(id);
+      }
+    }
+
+    if (id === activeTabId) return;
+    activeTabIdRef.current = id;
+    setActiveTabId(id);
+  };
+
+  const activeTab = activeBuild.tabs.find((item) => item.id === activeTabId) ?? activeBuild.tabs[0];
+  const activeUrl = `${activeBuild.baseUrl}#${activeTab.hash}`;
+  const secondaryUrl = `${activeBuild.baseUrl}#${activeBuild.secondaryCtaHash}`;
   const activeLoaded = Boolean(loadedIds[activeTab.id]);
 
   return (
@@ -393,7 +565,7 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
       <Container>
         <div className="grid items-end gap-8 lg:grid-cols-[1.25fr_1fr]">
           <div>
-            <Label>Featured build · Brightfold Solar · Sample data</Label>
+            <Label>{activeBuild.eyebrow}</Label>
             <Heading
               id={headingId}
               lines={['Multi-AI Agentic', 'Workflow System']}
@@ -403,9 +575,7 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
             />
           </div>
           <Reveal delay={120}>
-            <p className="max-w-lg text-[15.5px] leading-relaxed text-dim">
-              Explore the Brightfold Solar dashboard: 5 departments, 20 built roles (10 AI agents, 10 automations), and 14 pages connecting agent swarms to per-task n8n canvases. Preview six views below or click Try live to interact inside the frame.
-            </p>
+            <p className="max-w-lg text-[15.5px] leading-relaxed text-dim">{activeBuild.intro}</p>
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
               <span className="font-label inline-flex items-center gap-2 rounded-full border border-fg/18 bg-raised px-3 py-1.5 text-[10.5px] font-medium uppercase tracking-[0.1em] text-fg">
                 <span aria-hidden className="size-1.5 rounded-full bg-[#FFD60A]" />
@@ -419,10 +589,51 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
           </Reveal>
         </div>
 
+        {/* Industry / build switcher */}
+        <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div
+            role="tablist"
+            aria-label="Choose agent system build"
+            className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-2xl border border-fg/14 bg-canvas p-1 sm:rounded-full"
+          >
+            {BUILDS.map((build) => {
+              const selected = build.id === activeBuild.id;
+              const Icon = build.id === 'solar' ? Sun : Landmark;
+              return (
+                <button
+                  key={build.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => handleSelectBuild(build.id)}
+                  className={cn(
+                    'relative inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-xl px-4 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:rounded-full',
+                    selected ? 'text-[#0b0d10]' : 'text-dim hover:text-fg',
+                  )}
+                >
+                  {selected ? (
+                    <motion.span
+                      layoutId={`agent-build-pill-${uid}`}
+                      transition={reduced ? { duration: 0 } : SPRINGS.snappy}
+                      className="absolute inset-0 rounded-xl bg-[#FFD60A] sm:rounded-full"
+                    />
+                  ) : null}
+                  <Icon aria-hidden className="relative z-10 size-3.5 shrink-0" />
+                  <span className="relative z-10 whitespace-nowrap">{build.shortName}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <p className="font-label text-[10.5px] uppercase tracking-[0.12em] text-dim">
+            2 industry builds · {activeBuild.industryTag}
+          </p>
+        </div>
+
         {/* Honest 5-department, 20-role scope strip */}
-        <div className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-fg/14 bg-fg/14 lg:grid-cols-4">
-          {SCOPE_STATS.map((item) => (
-            <div key={item.label} className="bg-raised px-5 py-4 sm:py-5">
+        <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-fg/14 bg-fg/14 lg:grid-cols-4">
+          {activeBuild.stats.map((item) => (
+            <div key={`${activeBuild.id}-${item.label}`} className="bg-raised px-5 py-4 sm:py-5">
               <p className="font-display text-[32px] font-semibold leading-none tracking-[-0.04em] text-accent tabular-nums sm:text-[34px]">
                 {item.value}
               </p>
@@ -439,7 +650,7 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
             aria-label="Dashboard screens"
             className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-fg/14 bg-canvas p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            {SHOWCASE_TABS.map((item) => {
+            {activeBuild.tabs.map((item) => {
               const Icon = item.icon;
               const selected = item.id === activeTab.id;
               return (
@@ -449,8 +660,8 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
                   role="tab"
                   id={`${uid}-${item.id}`}
                   aria-selected={selected}
-                  onPointerEnter={() => setPreloadAll(true)}
-                  onFocus={() => setPreloadAll(true)}
+                  onPointerEnter={() => isSolar && setPreloadAll(true)}
+                  onFocus={() => isSolar && setPreloadAll(true)}
                   onClick={() => handleSelectTab(item.id)}
                   className={cn(
                     'relative inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[12.5px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
@@ -473,7 +684,7 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
           </div>
 
           <p className="font-label hidden text-[10.5px] uppercase tracking-[0.12em] text-dim sm:block">
-            {liveMode ? 'Interactive mode active' : '6 preview views · 14 pages live'}
+            {liveMode ? 'Interactive mode active' : activeBuild.frameLabel}
           </p>
         </div>
 
@@ -491,7 +702,7 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
               <span className="inline-flex max-w-full items-center gap-1.5 truncate rounded-md border border-white/10 bg-black/35 px-2.5 py-1">
                 <Monitor aria-hidden className="size-3 shrink-0 text-[#FFD60A]" />
                 <span className="font-label truncate text-[10.5px] tracking-[0.04em] text-white/75">
-                  ramonvallejera.com/agent-demo#{activeTab.hash}
+                  {activeBuild.displayPath}#{activeTab.hash}
                 </span>
               </span>
             </div>
@@ -542,71 +753,86 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
           <div
             role="tabpanel"
             aria-labelledby={`${uid}-${activeTab.id}`}
-            className="relative aspect-[16/10] w-full overflow-hidden bg-[#f1f0eb]"
+            className={cn(
+              'relative w-full overflow-hidden',
+              isSolar
+                ? 'aspect-[16/10] bg-[#f1f0eb]'
+                : 'min-h-[380px] bg-[#f3f5f8] sm:aspect-[16/10] sm:min-h-0',
+            )}
           >
-            {lastLoadedId === null && !activeLoaded ? <DashboardSkeletonUnderlay /> : null}
+            {isSolar ? (
+              <>
+                {lastLoadedId === null && !activeLoaded ? <DashboardSkeletonUnderlay /> : null}
 
-            {SHOWCASE_TABS.map((item) => {
-              const shouldMount =
-                preloadAll ||
-                item.id === 'overview' ||
-                item.id === activeTab.id ||
-                Boolean(loadedIds[item.id]);
-              if (!shouldMount) return null;
+                {SOLAR_BUILD.tabs.map((item) => {
+                  const shouldMount =
+                    preloadAll ||
+                    item.id === 'overview' ||
+                    item.id === activeTab.id ||
+                    Boolean(loadedIds[item.id]);
+                  if (!shouldMount || !item.image) return null;
 
-              const isActive = item.id === activeTab.id;
-              const isHoldover = !isActive && (item.id === underlayId || (!activeLoaded && item.id === lastLoadedId));
-              const isVisible = isActive ? activeLoaded || lastLoadedId === null : isHoldover;
-              const zClass = isActive ? 'z-10' : isHoldover ? 'z-[5]' : 'z-0 pointer-events-none';
+                  const isActive = item.id === activeTab.id;
+                  const isHoldover =
+                    !isActive && (item.id === underlayId || (!activeLoaded && item.id === lastLoadedId));
+                  const isVisible = isActive ? activeLoaded || lastLoadedId === null : isHoldover;
+                  const zClass = isActive ? 'z-10' : isHoldover ? 'z-[5]' : 'z-0 pointer-events-none';
 
-              return (
-                <img
-                  key={item.id}
-                  ref={(el) => {
-                    imgRefs.current[item.id] = el;
-                  }}
-                  src={item.image}
-                  alt={isActive ? item.alt : ''}
-                  aria-hidden={!isActive || undefined}
-                  width={1600}
-                  height={1000}
-                  loading="eager"
-                  decoding="async"
-                  fetchPriority={isActive ? 'high' : 'low'}
-                  onLoad={() => markLoaded(item.id)}
-                  className={cn(
-                    'absolute inset-0 h-full w-full object-cover object-top',
-                    isActive && !reduced && 'transition-opacity duration-200 ease-out',
-                    zClass,
-                    isVisible ? 'opacity-100' : 'opacity-0',
-                  )}
-                />
-              );
-            })}
+                  return (
+                    <img
+                      key={item.id}
+                      ref={(el) => {
+                        imgRefs.current[item.id] = el;
+                      }}
+                      src={item.image}
+                      alt={isActive ? (item.alt ?? '') : ''}
+                      aria-hidden={!isActive || undefined}
+                      width={1600}
+                      height={1000}
+                      loading="eager"
+                      decoding="async"
+                      fetchPriority={isActive ? 'high' : 'low'}
+                      onLoad={() => markLoaded(item.id)}
+                      className={cn(
+                        'absolute inset-0 h-full w-full object-cover object-top',
+                        isActive && !reduced && 'transition-opacity duration-200 ease-out',
+                        zClass,
+                        isVisible ? 'opacity-100' : 'opacity-0',
+                      )}
+                    />
+                  );
+                })}
+              </>
+            ) : !liveMode ? (
+              <AccountingDashboardPreview tab={activeTab.id} onSelectTab={handleSelectTab} />
+            ) : null}
 
             {liveMode ? (
               <ScaledDashboardFrame
-                baseUrl={DASHBOARD_BASE_URL}
+                key={activeBuild.id}
+                baseUrl={activeBuild.baseUrl}
                 hash={activeTab.hash}
-                title={`Interactive Brightfold Solar Agent Dashboard: ${activeTab.label}`}
+                title={`${activeBuild.iframeTitlePrefix}: ${activeTab.label}`}
               />
             ) : (
               <>
-                {!activeLoaded && lastLoadedId !== null ? (
+                {isSolar && !activeLoaded && lastLoadedId !== null ? (
                   <div className="pointer-events-none absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/14 bg-[#0b0d10]/90 px-3 py-1.5 text-[11px] font-medium text-white shadow-sm backdrop-blur-sm sm:top-4 sm:right-4">
                     <Loader2 aria-hidden className="size-3 animate-spin text-[#FFD60A]" />
                     Loading {activeTab.shortLabel}...
                   </div>
                 ) : null}
 
-                <button
-                  type="button"
-                  onClick={() => setLiveMode(true)}
-                  className="z-20 hidden cursor-pointer items-center gap-2 rounded-full bg-[#0b0d10] px-4 py-2 text-[12px] font-semibold text-white shadow-[0_14px_30px_-14px_rgba(0,0,0,0.75)] transition-transform hover:scale-[1.02] hover:bg-[#1a1d22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD60A] sm:absolute sm:right-4 sm:bottom-4 sm:inline-flex"
-                >
-                  <Play aria-hidden className="size-3.5 text-[#FFD60A]" />
-                  Try live inside frame
-                </button>
+                {isSolar ? (
+                  <button
+                    type="button"
+                    onClick={() => setLiveMode(true)}
+                    className="z-20 hidden cursor-pointer items-center gap-2 rounded-full bg-[#0b0d10] px-4 py-2 text-[12px] font-semibold text-white shadow-[0_14px_30px_-14px_rgba(0,0,0,0.75)] transition-transform hover:scale-[1.02] hover:bg-[#1a1d22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD60A] sm:absolute sm:right-4 sm:bottom-4 sm:inline-flex"
+                  >
+                    <Play aria-hidden className="size-3.5 text-[#FFD60A]" />
+                    {activeBuild.previewBadge}
+                  </button>
+                ) : null}
               </>
             )}
           </div>
@@ -632,22 +858,22 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
                 </button>
               ) : null}
               <Btn
-                href={DASHBOARD_BASE_URL}
+                href={activeBuild.baseUrl}
                 variant="volt"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto"
               >
-                Open full dashboard
+                {activeBuild.primaryCtaLabel}
               </Btn>
               <Btn
-                href={DANA_TASK_URL}
+                href={secondaryUrl}
                 variant="outline"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto"
               >
-                Watch Dana&rsquo;s quote get fixed
+                {activeBuild.secondaryCtaLabel}
               </Btn>
             </div>
           </div>
@@ -655,12 +881,12 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
 
         {/* 5-Department Quick-Jump Row */}
         <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
-          {DEPARTMENT_LINKS.map((dept) => {
+          {activeBuild.departments.map((dept) => {
             const Icon = dept.icon;
             return (
               <a
-                key={dept.slug}
-                href={`${DASHBOARD_BASE_URL}#${dept.slug}`}
+                key={`${activeBuild.id}-${dept.slug}`}
+                href={`${activeBuild.baseUrl}#${dept.slug}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex items-center gap-3 rounded-2xl border border-fg/14 bg-canvas px-3.5 py-3 transition-colors hover:border-fg/35"
@@ -689,7 +915,7 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
         <p className="mt-5 flex items-start gap-3 rounded-xl border border-fg/14 bg-canvas px-5 py-3.5 text-[13.5px] leading-relaxed text-dim">
           <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full bg-[#FFD60A]" />
           <span>
-            <strong className="text-fg">Sample data:</strong> Brightfold Solar is a made-up residential solar company with sample customer Dana Whitlock. All 5 departments are built as interactive sample workflows covering 20 roles total (10 AI agents and 10 automations across Sales, Operations, Finance, Marketing, and Customer care). Nothing runs against real customer data or sends without owner approval.
+            <strong className="text-fg">{activeBuild.honestyTitle}</strong> {activeBuild.honestyBody}
           </span>
         </p>
       </Container>
