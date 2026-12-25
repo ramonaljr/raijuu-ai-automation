@@ -9,6 +9,7 @@ import {
   CalendarCheck,
   ExternalLink,
   FileSpreadsheet,
+  HeartPulse,
   Kanban,
   Landmark,
   LayoutDashboard,
@@ -17,10 +18,12 @@ import {
   MessageCircle,
   MessagesSquare,
   Monitor,
+  Package,
   PenLine,
   Play,
   Receipt,
   ShieldCheck,
+  Stethoscope,
   Sun,
   UserCheck,
   Workflow,
@@ -31,7 +34,7 @@ import { AccountingDashboardPreview } from './AccountingDashboardPreview';
 import { Reveal } from './Reveal';
 import { Btn, Container, Heading, Label, cn } from './ui';
 
-type BuildId = 'solar' | 'accounting';
+type BuildId = 'solar' | 'accounting' | 'clinic';
 type ShowcaseTabId = 'overview' | 'swarms' | 'canvas' | 'kanban' | 'conversations' | 'analytics';
 
 type ShowcaseTab = {
@@ -292,35 +295,162 @@ const ACCOUNTING_BUILD: BuildConfig = {
     'Alder & Finch Accounting is a made-up Makati, Metro Manila accounting firm with sample client Harbourline Roasters Inc. (Marco Santos, marco@example.com). All 5 departments cover 20 roles total (10 AI agents and 10 automations) built with QuickBooks Online and dedicated n8n App Nodes. Figures follow Philippine PFRS and BIR rules for demonstration only, and nothing runs against live client books or sends without Managing Partner approval.',
 };
 
-const BUILDS: readonly BuildConfig[] = [SOLAR_BUILD, ACCOUNTING_BUILD];
+const CLINIC_BUILD: BuildConfig = {
+  id: 'clinic',
+  shortName: 'Kalinaw Clinic',
+  brand: 'Kalinaw Dental & Aesthetics',
+  industryTag: 'Dental & aesthetics · 20 roles',
+  eyebrow: 'Featured build · Kalinaw Dental & Aesthetics · Sample data',
+  intro:
+    'Explore the Kalinaw Dental & Aesthetics dashboard (BGC, Taguig, Metro Manila): 5 departments, 20 built roles (10 AI agents, 10 automations), and 14 pages connecting clinical safety guardrails, Chair 1-3 scheduling, Maxicare HMO billing, post-visit care, and lot expiry audits. Preview six views below or click Try live to interact inside the frame.',
+  baseUrl: `${DASHBOARD_ORIGIN}/clinic-demo`,
+  displayPath: 'ramonvallejera.com/clinic-demo',
+  primaryCtaLabel: 'Open clinic dashboard',
+  secondaryCtaLabel: 'Watch the clinical guardrail catch',
+  secondaryCtaHash: 'task:intake-camille',
+  frameLabel: '6 preview views · 14 pages live',
+  previewBadge: 'Try live inside frame',
+  iframeTitlePrefix: 'Interactive Kalinaw Dental & Aesthetics Dashboard',
+  stats: [
+    { value: '20', label: 'Built roles', note: 'All 5 clinic departments' },
+    { value: '10', label: 'AI agents', note: 'Triage, draft, summarize, check' },
+    { value: '10', label: 'Automations', note: 'Safety, slots, HMO, lot expiry' },
+    { value: '14', label: 'Dashboard pages', note: 'Swarms, n8n canvases, tasks, inbox' },
+  ],
+  tabs: [
+    {
+      id: 'overview',
+      label: 'Overview',
+      shortLabel: 'Overview',
+      hash: 'home',
+      image: '/media/clinic-dashboard/home.webp',
+      alt: 'Kalinaw Dental & Aesthetics dashboard overview showing 20 roles, 236 weekly hand-offs, top-scoring clinical guard roles, and 5 pending approvals',
+      title: 'Clinic command overview',
+      caption:
+        'Tracks all 20 built roles (10 AI agents, 10 automations) for Kalinaw Dental & Aesthetics with 236 weekly hand-offs, 96% right first time, top-scoring guardrails, and pending Medical Director approvals.',
+      icon: LayoutDashboard,
+    },
+    {
+      id: 'swarms',
+      label: 'Swarms',
+      shortLabel: 'Swarms',
+      hash: 'flows',
+      image: '/media/clinic-dashboard/workflows.webp',
+      alt: 'Kalinaw Clinic Patient Intake & Triage swarm diagram with 4 AI agents, Clinical guard n8n automation with send-back loop, Dr. Bianca Santos approval gate, and WhatsApp draft output',
+      title: 'Clinical department swarms',
+      caption:
+        'Switch across Patient Intake & Triage, Appointment & Recall, Billing & HMO, Post-Visit Care, and Inventory & Expiry to see how AI agents pair with fixed n8n rule checks before Dr. Bianca Santos approves anything.',
+      icon: Workflow,
+    },
+    {
+      id: 'canvas',
+      label: 'n8n Canvas',
+      shortLabel: 'Canvas',
+      hash: 'task:intake-camille',
+      image: '/media/clinic-dashboard/canvas.webp',
+      alt: 'Kalinaw Clinic per-task n8n workflow canvas paused at Step 5 of 9 where Clinical guard sends Camille Reyes draft 1 back for diagnosis, antibiotic dosage, outcome guarantee, and fee errors',
+      title: 'The clinical guardrail catch',
+      caption:
+        "Replay Camille Reyes's molar sensitivity and veneer inquiry step by step. At Step 5 of 9, Clinical guard blocks impacted pericoronitis, 500mg amoxicillin, a permanent guarantee, and a misquoted ₱15,000 veneer fee before sending Draft 1 back.",
+      icon: Play,
+    },
+    {
+      id: 'kanban',
+      label: 'Task Board',
+      shortLabel: 'Tasks',
+      hash: 'kanban',
+      image: '/media/clinic-dashboard/kanban.webp',
+      alt: 'Kalinaw Clinic task board showing role utilization and a five-column task pipeline with 16 tasks today and 5 waiting for Dr. Bianca Santos',
+      title: 'Clinic task pipeline & approval queue',
+      caption:
+        'Follow 16 daily clinic tasks from Queued to Done, including Camille Draft 2, Chair 2 Thursday 10:00-11:00 AM hold with 15 min sterilization turnover, Maxicare LOA statements, and 6-month recall notes.',
+      icon: Kanban,
+    },
+    {
+      id: 'conversations',
+      label: 'Conversations',
+      shortLabel: 'Inbox',
+      hash: 'chat',
+      image: '/media/clinic-dashboard/conversations.webp',
+      alt: 'Kalinaw Clinic conversations inbox with WhatsApp, Gmail, and Slack threads showing Camille Reyes triage inquiry and Draft 2 awaiting Dr. Bianca Santos',
+      title: 'Patient & team conversations',
+      caption:
+        'Review sample WhatsApp, Gmail, and Slack threads across all 5 clinic departments alongside the RA 10173-checked draft prepared for Dr. Bianca Santos, or take over any thread directly.',
+      icon: MessagesSquare,
+    },
+    {
+      id: 'analytics',
+      label: 'Analytics',
+      shortLabel: 'Analytics',
+      hash: 'numbers',
+      image: '/media/clinic-dashboard/analytics.webp',
+      alt: 'Kalinaw Clinic analytics view comparing 236 weekly hand-offs against 212 last week, 5 mistakes caught before review, average step times, department share donut, and channel counts',
+      title: 'Clinic weekly analytics',
+      caption:
+        'Compare 236 hand-offs against 212 last week (+11%), inspect 5 mistakes caught before doctor review, check average step times across all 5 departments, and view channel volume across WhatsApp, Gmail, Slack, and Airtable.',
+      icon: BarChart3,
+    },
+  ],
+  departments: [
+    { slug: 'intake', name: 'Patient Intake & Triage', roles: '4 AI · 1 auto', icon: Stethoscope },
+    { slug: 'scheduling', name: 'Appointment & Recall', roles: '1 AI · 2 auto', icon: CalendarCheck },
+    { slug: 'billing-hmo', name: 'Billing & HMO', roles: '1 AI · 3 auto', icon: Receipt },
+    { slug: 'post-care', name: 'Post-Visit Care', roles: '2 AI · 2 auto', icon: MessageCircle },
+    { slug: 'inventory', name: 'Inventory & Expiry', roles: '2 AI · 2 auto', icon: Package },
+  ],
+  honestyTitle: 'Sample data:',
+  honestyBody:
+    'Kalinaw Dental & Aesthetics is a made-up BGC, Taguig clinic led by Medical Director Dr. Bianca Santos with sample patient Camille Reyes (camille@example.com). All 5 departments cover 20 roles total (10 AI agents and 10 automations across Patient Intake & Triage, Appointment & Recall, Billing & HMO, Post-Visit Care, and Inventory & Expiry). No real patient records, medical advice, or messages are sent without doctor approval.',
+};
+
+const BUILDS: readonly BuildConfig[] = [SOLAR_BUILD, ACCOUNTING_BUILD, CLINIC_BUILD];
+const IMAGE_BUILDS: readonly BuildConfig[] = [SOLAR_BUILD, CLINIC_BUILD];
+const BUILD_ICONS: Record<BuildId, LucideIcon> = {
+  solar: Sun,
+  accounting: Landmark,
+  clinic: HeartPulse,
+};
+
+function imageKey(buildId: BuildId, tabId: ShowcaseTabId): string {
+  return `${buildId}:${tabId}`;
+}
 
 const LOGICAL_W = 1440;
 const LOGICAL_H = 900;
 
-function DashboardSkeletonUnderlay() {
+function DashboardSkeletonUnderlay({ tone = 'solar' }: { tone?: 'solar' | 'clinic' }) {
+  const isClinic = tone === 'clinic';
   return (
     <div
       aria-hidden
-      className="absolute inset-0 z-0 grid grid-cols-[18%_1fr] gap-3 bg-[#f1f0eb] p-3 sm:gap-4 sm:p-4"
+      className={cn(
+        'absolute inset-0 z-0 grid grid-cols-[18%_1fr] gap-3 p-3 sm:gap-4 sm:p-4',
+        isClinic ? 'bg-[#f3f5f8]' : 'bg-[#f1f0eb]',
+      )}
     >
-      <div className="flex flex-col gap-2 rounded-xl bg-[#e7e5de] p-2.5 sm:p-3">
-        <div className="h-4 w-3/4 rounded bg-[#d9d6ce]" />
-        <div className="mt-2 h-2.5 w-full rounded bg-[#dfdcd5]" />
-        <div className="h-2.5 w-5/6 rounded bg-[#dfdcd5]" />
-        <div className="h-2.5 w-4/5 rounded bg-[#dfdcd5]" />
-        <div className="h-2.5 w-2/3 rounded bg-[#dfdcd5]" />
+      <div
+        className={cn(
+          'flex flex-col gap-2 rounded-xl p-2.5 sm:p-3',
+          isClinic ? 'bg-[#e6edf0]' : 'bg-[#e7e5de]',
+        )}
+      >
+        <div className={cn('h-4 w-3/4 rounded', isClinic ? 'bg-[#c6ece5]' : 'bg-[#d9d6ce]')} />
+        <div className={cn('mt-2 h-2.5 w-full rounded', isClinic ? 'bg-[#d8e3e7]' : 'bg-[#dfdcd5]')} />
+        <div className={cn('h-2.5 w-5/6 rounded', isClinic ? 'bg-[#d8e3e7]' : 'bg-[#dfdcd5]')} />
+        <div className={cn('h-2.5 w-4/5 rounded', isClinic ? 'bg-[#d8e3e7]' : 'bg-[#dfdcd5]')} />
+        <div className={cn('h-2.5 w-2/3 rounded', isClinic ? 'bg-[#d8e3e7]' : 'bg-[#dfdcd5]')} />
       </div>
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-3">
-          <div className="h-5 w-1/3 rounded bg-[#e2dfd7]" />
-          <div className="h-5 w-1/5 rounded-full bg-[#e2dfd7]" />
+          <div className={cn('h-5 w-1/3 rounded', isClinic ? 'bg-[#dce5e9]' : 'bg-[#e2dfd7]')} />
+          <div className={cn('h-5 w-1/5 rounded-full', isClinic ? 'bg-[#c6ece5]' : 'bg-[#e2dfd7]')} />
         </div>
         <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
-          <div className="h-16 rounded-xl bg-[#e9e7e1] sm:h-20" />
-          <div className="h-16 rounded-xl bg-[#e9e7e1] sm:h-20" />
-          <div className="h-16 rounded-xl bg-[#e9e7e1] sm:h-20" />
+          <div className={cn('h-16 rounded-xl sm:h-20', isClinic ? 'bg-white' : 'bg-[#e9e7e1]')} />
+          <div className={cn('h-16 rounded-xl sm:h-20', isClinic ? 'bg-white' : 'bg-[#e9e7e1]')} />
+          <div className={cn('h-16 rounded-xl sm:h-20', isClinic ? 'bg-white' : 'bg-[#e9e7e1]')} />
         </div>
-        <div className="min-h-0 flex-1 rounded-xl bg-[#e9e7e1]" />
+        <div className={cn('min-h-0 flex-1 rounded-xl', isClinic ? 'bg-white' : 'bg-[#e9e7e1]')} />
       </div>
     </div>
   );
@@ -330,10 +460,12 @@ function ScaledDashboardFrame({
   baseUrl,
   hash,
   title,
+  bgClass = 'bg-[#f1f0eb]',
 }: {
   baseUrl: string;
   hash: string;
   title: string;
+  bgClass?: string;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -423,7 +555,8 @@ function ScaledDashboardFrame({
         title={title}
         onLoad={handleLoad}
         className={cn(
-          'border-0 bg-[#f1f0eb] transition-opacity duration-200',
+          'border-0 transition-opacity duration-200',
+          bgClass,
           visible ? 'opacity-100' : 'opacity-0',
         )}
         style={{
@@ -445,35 +578,38 @@ function ScaledDashboardFrame({
 }
 
 /**
- * Browser-framed dashboard showcase featuring both Brightfold Solar and Alder & Finch Accounting
- * 5-department, 20-role sample systems. Matches Raijuu's semantic tokens across light and dark scopes.
+ * Browser-framed dashboard showcase featuring Brightfold Solar, Alder & Finch Accounting, and
+ * Kalinaw Dental & Aesthetics 5-department, 20-role sample systems. Matches Raijuu's semantic
+ * tokens across light and dark scopes.
  */
 export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | 'work' }) {
   const [buildId, setBuildId] = useState<BuildId>('solar');
   const [activeTabId, setActiveTabId] = useState<ShowcaseTabId>('overview');
   const [liveMode, setLiveMode] = useState(false);
   const [preloadAll, setPreloadAll] = useState(false);
-  const [loadedIds, setLoadedIds] = useState<Partial<Record<ShowcaseTabId, boolean>>>({});
-  const [lastLoadedId, setLastLoadedId] = useState<ShowcaseTabId | null>(null);
-  const [underlayId, setUnderlayId] = useState<ShowcaseTabId | null>(null);
+  const [loadedKeys, setLoadedKeys] = useState<Partial<Record<string, boolean>>>({});
+  const [lastLoadedByBuild, setLastLoadedByBuild] = useState<Partial<Record<BuildId, ShowcaseTabId>>>({});
+  const [underlayByBuild, setUnderlayByBuild] = useState<Partial<Record<BuildId, ShowcaseTabId>>>({});
   const sectionRef = useRef<HTMLElement>(null);
-  const imgRefs = useRef<Partial<Record<ShowcaseTabId, HTMLImageElement | null>>>({});
+  const imgRefs = useRef<Partial<Record<string, HTMLImageElement | null>>>({});
   const activeTabIdRef = useRef<ShowcaseTabId>('overview');
   const reduced = useHydratedReducedMotion();
   const uid = useId();
   const headingId = variant === 'work' ? 'work-multi-agent-h' : 'multi-agent-system-h';
 
-  const activeBuild = buildId === 'accounting' ? ACCOUNTING_BUILD : SOLAR_BUILD;
-  const isSolar = activeBuild.id === 'solar';
+  const activeBuild = BUILDS.find((build) => build.id === buildId) ?? SOLAR_BUILD;
+  const usesImagePreview = activeBuild.id !== 'accounting';
+  const viewportBgClass = activeBuild.id === 'solar' ? 'bg-[#f1f0eb]' : 'bg-[#f3f5f8]';
 
   useEffect(() => {
     activeTabIdRef.current = activeTabId;
   }, [activeTabId]);
 
-  const markLoaded = useCallback((id: ShowcaseTabId) => {
-    setLoadedIds((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
-    if (id === activeTabIdRef.current) {
-      setLastLoadedId((prev) => (prev === id ? prev : id));
+  const markLoaded = useCallback((bId: BuildId, tId: ShowcaseTabId) => {
+    const key = imageKey(bId, tId);
+    setLoadedKeys((prev) => (prev[key] ? prev : { ...prev, [key]: true }));
+    if (tId === activeTabIdRef.current) {
+      setLastLoadedByBuild((prev) => (prev[bId] === tId ? prev : { ...prev, [bId]: tId }));
     }
   }, []);
 
@@ -496,12 +632,14 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
   }, []);
 
   useEffect(() => {
-    if (!isSolar) return;
-    const alreadyComplete: ShowcaseTabId[] = [];
-    for (const tab of SOLAR_BUILD.tabs) {
-      const el = imgRefs.current[tab.id];
-      if (el && el.complete && el.naturalWidth > 0) {
-        alreadyComplete.push(tab.id);
+    if (!usesImagePreview) return;
+    const alreadyComplete: { bId: BuildId; tId: ShowcaseTabId }[] = [];
+    for (const build of IMAGE_BUILDS) {
+      for (const tab of build.tabs) {
+        const el = imgRefs.current[imageKey(build.id, tab.id)];
+        if (el && el.complete && el.naturalWidth > 0) {
+          alreadyComplete.push({ bId: build.id, tId: tab.id });
+        }
       }
     }
     if (alreadyComplete.length === 0) return;
@@ -509,36 +647,41 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
     let cancelled = false;
     Promise.resolve().then(() => {
       if (cancelled) return;
-      for (const id of alreadyComplete) {
-        markLoaded(id);
+      for (const item of alreadyComplete) {
+        markLoaded(item.bId, item.tId);
       }
     });
     return () => {
       cancelled = true;
     };
-  }, [isSolar, markLoaded, preloadAll]);
+  }, [markLoaded, preloadAll, usesImagePreview]);
 
   const handleSelectBuild = (next: BuildId) => {
     if (next === buildId) return;
     setBuildId(next);
     setLiveMode(false);
-    if (next === 'solar') {
+    if (next !== 'accounting') {
       setPreloadAll(true);
     }
   };
 
   const handleSelectTab = (id: ShowcaseTabId) => {
-    if (isSolar) {
+    if (usesImagePreview) {
       setPreloadAll(true);
+      const currentBuildId = activeBuild.id;
+      const currentLoaded = Boolean(loadedKeys[imageKey(currentBuildId, activeTabId)]);
+      const nextLoaded = Boolean(loadedKeys[imageKey(currentBuildId, id)]);
+      const prevLast = lastLoadedByBuild[currentBuildId];
+
       if (id !== activeTabId) {
-        if (loadedIds[activeTabId]) {
-          setUnderlayId(activeTabId);
-        } else if (lastLoadedId) {
-          setUnderlayId(lastLoadedId);
+        if (currentLoaded) {
+          setUnderlayByBuild((prev) => ({ ...prev, [currentBuildId]: activeTabId }));
+        } else if (prevLast) {
+          setUnderlayByBuild((prev) => ({ ...prev, [currentBuildId]: prevLast }));
         }
       }
-      if (loadedIds[id]) {
-        setLastLoadedId(id);
+      if (nextLoaded) {
+        setLastLoadedByBuild((prev) => ({ ...prev, [currentBuildId]: id }));
       }
     }
 
@@ -550,7 +693,9 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
   const activeTab = activeBuild.tabs.find((item) => item.id === activeTabId) ?? activeBuild.tabs[0];
   const activeUrl = `${activeBuild.baseUrl}#${activeTab.hash}`;
   const secondaryUrl = `${activeBuild.baseUrl}#${activeBuild.secondaryCtaHash}`;
-  const activeLoaded = Boolean(loadedIds[activeTab.id]);
+  const activeLoaded = Boolean(loadedKeys[imageKey(activeBuild.id, activeTab.id)]);
+  const lastLoadedId = lastLoadedByBuild[activeBuild.id] ?? null;
+  const underlayId = underlayByBuild[activeBuild.id] ?? null;
 
   return (
     <section
@@ -590,24 +735,26 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
         </div>
 
         {/* Industry / build switcher */}
-        <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-9 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div
             role="tablist"
             aria-label="Choose agent system build"
-            className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-2xl border border-fg/14 bg-canvas p-1 sm:rounded-full"
+            className="flex w-full flex-col gap-1 rounded-2xl border border-fg/14 bg-canvas p-1 sm:inline-flex sm:w-auto sm:max-w-full sm:flex-row sm:flex-nowrap sm:items-center sm:self-start sm:rounded-full"
           >
             {BUILDS.map((build) => {
               const selected = build.id === activeBuild.id;
-              const Icon = build.id === 'solar' ? Sun : Landmark;
+              const Icon = BUILD_ICONS[build.id];
               return (
                 <button
                   key={build.id}
                   type="button"
                   role="tab"
                   aria-selected={selected}
+                  onPointerEnter={() => build.id !== 'accounting' && setPreloadAll(true)}
+                  onFocus={() => build.id !== 'accounting' && setPreloadAll(true)}
                   onClick={() => handleSelectBuild(build.id)}
                   className={cn(
-                    'relative inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-xl px-4 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:rounded-full',
+                    'relative inline-flex min-h-[40px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-4 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto sm:shrink-0 sm:rounded-full',
                     selected ? 'text-[#0b0d10]' : 'text-dim hover:text-fg',
                   )}
                 >
@@ -626,7 +773,7 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
           </div>
 
           <p className="font-label text-[10.5px] uppercase tracking-[0.12em] text-dim">
-            2 industry builds · {activeBuild.industryTag}
+            {BUILDS.length} industry builds · {activeBuild.industryTag}
           </p>
         </div>
 
@@ -660,8 +807,8 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
                   role="tab"
                   id={`${uid}-${item.id}`}
                   aria-selected={selected}
-                  onPointerEnter={() => isSolar && setPreloadAll(true)}
-                  onFocus={() => isSolar && setPreloadAll(true)}
+                  onPointerEnter={() => usesImagePreview && setPreloadAll(true)}
+                  onFocus={() => usesImagePreview && setPreloadAll(true)}
                   onClick={() => handleSelectTab(item.id)}
                   className={cn(
                     'relative inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[12.5px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
@@ -755,53 +902,61 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
             aria-labelledby={`${uid}-${activeTab.id}`}
             className={cn(
               'relative w-full overflow-hidden',
-              isSolar
-                ? 'aspect-[16/10] bg-[#f1f0eb]'
+              usesImagePreview
+                ? cn('aspect-[16/10]', viewportBgClass)
                 : 'min-h-[380px] bg-[#f3f5f8] sm:aspect-[16/10] sm:min-h-0',
             )}
           >
-            {isSolar ? (
+            {usesImagePreview ? (
               <>
-                {lastLoadedId === null && !activeLoaded ? <DashboardSkeletonUnderlay /> : null}
+                {lastLoadedId === null && !activeLoaded ? (
+                  <DashboardSkeletonUnderlay tone={activeBuild.id === 'clinic' ? 'clinic' : 'solar'} />
+                ) : null}
 
-                {SOLAR_BUILD.tabs.map((item) => {
-                  const shouldMount =
-                    preloadAll ||
-                    item.id === 'overview' ||
-                    item.id === activeTab.id ||
-                    Boolean(loadedIds[item.id]);
-                  if (!shouldMount || !item.image) return null;
+                {IMAGE_BUILDS.map((build) =>
+                  build.tabs.map((item) => {
+                    const key = imageKey(build.id, item.id);
+                    const isBuildActive = build.id === activeBuild.id;
+                    const isItemLoaded = Boolean(loadedKeys[key]);
+                    const shouldMount =
+                      isBuildActive &&
+                      (preloadAll || item.id === 'overview' || item.id === activeTab.id || isItemLoaded);
+                    const keepWarm = !isBuildActive && (preloadAll || isItemLoaded);
+                    if ((!shouldMount && !keepWarm) || !item.image) return null;
 
-                  const isActive = item.id === activeTab.id;
-                  const isHoldover =
-                    !isActive && (item.id === underlayId || (!activeLoaded && item.id === lastLoadedId));
-                  const isVisible = isActive ? activeLoaded || lastLoadedId === null : isHoldover;
-                  const zClass = isActive ? 'z-10' : isHoldover ? 'z-[5]' : 'z-0 pointer-events-none';
+                    const isActive = isBuildActive && item.id === activeTab.id;
+                    const isHoldover =
+                      isBuildActive &&
+                      !isActive &&
+                      (item.id === underlayId || (!activeLoaded && item.id === lastLoadedId));
+                    const isVisible = isActive ? activeLoaded || lastLoadedId === null : isHoldover;
+                    const zClass = isActive ? 'z-10' : isHoldover ? 'z-[5]' : 'z-0 pointer-events-none';
 
-                  return (
-                    <img
-                      key={item.id}
-                      ref={(el) => {
-                        imgRefs.current[item.id] = el;
-                      }}
-                      src={item.image}
-                      alt={isActive ? (item.alt ?? '') : ''}
-                      aria-hidden={!isActive || undefined}
-                      width={1600}
-                      height={1000}
-                      loading="eager"
-                      decoding="async"
-                      fetchPriority={isActive ? 'high' : 'low'}
-                      onLoad={() => markLoaded(item.id)}
-                      className={cn(
-                        'absolute inset-0 h-full w-full object-cover object-top',
-                        isActive && !reduced && 'transition-opacity duration-200 ease-out',
-                        zClass,
-                        isVisible ? 'opacity-100' : 'opacity-0',
-                      )}
-                    />
-                  );
-                })}
+                    return (
+                      <img
+                        key={key}
+                        ref={(el) => {
+                          imgRefs.current[key] = el;
+                        }}
+                        src={item.image}
+                        alt={isActive ? (item.alt ?? '') : ''}
+                        aria-hidden={!isActive || undefined}
+                        width={1600}
+                        height={1000}
+                        loading="eager"
+                        decoding="async"
+                        fetchPriority={isActive ? 'high' : 'low'}
+                        onLoad={() => markLoaded(build.id, item.id)}
+                        className={cn(
+                          'absolute inset-0 h-full w-full object-cover object-top',
+                          isActive && !reduced && 'transition-opacity duration-200 ease-out',
+                          zClass,
+                          isVisible ? 'opacity-100' : 'opacity-0',
+                        )}
+                      />
+                    );
+                  }),
+                )}
               </>
             ) : !liveMode ? (
               <AccountingDashboardPreview tab={activeTab.id} onSelectTab={handleSelectTab} />
@@ -813,17 +968,18 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
                 baseUrl={activeBuild.baseUrl}
                 hash={activeTab.hash}
                 title={`${activeBuild.iframeTitlePrefix}: ${activeTab.label}`}
+                bgClass={viewportBgClass}
               />
             ) : (
               <>
-                {isSolar && !activeLoaded && lastLoadedId !== null ? (
+                {usesImagePreview && !activeLoaded && lastLoadedId !== null ? (
                   <div className="pointer-events-none absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/14 bg-[#0b0d10]/90 px-3 py-1.5 text-[11px] font-medium text-white shadow-sm backdrop-blur-sm sm:top-4 sm:right-4">
                     <Loader2 aria-hidden className="size-3 animate-spin text-[#FFD60A]" />
                     Loading {activeTab.shortLabel}...
                   </div>
                 ) : null}
 
-                {isSolar ? (
+                {usesImagePreview ? (
                   <button
                     type="button"
                     onClick={() => setLiveMode(true)}
