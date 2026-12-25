@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
+import { AgentSystemShowcase } from '@/components/site/AgentSystemShowcase';
 import { CtaBand } from '@/components/site/CtaBand';
 import { WorkGrid } from '@/components/site/Forms';
 import { Testimonials } from '@/components/site/Interactive';
@@ -58,6 +59,8 @@ export default function WorkPage() {
           { label: 'Explore tools', href: '/tools', variant: 'ghost' },
         ]}
       />
+
+      <AgentSystemShowcase variant="work" />
 
       <section className="bg-canvas py-16 sm:py-24">
         <Container>

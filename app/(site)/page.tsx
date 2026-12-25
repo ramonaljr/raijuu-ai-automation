@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { AgentSystemShowcase } from '@/components/site/AgentSystemShowcase';
 import { AutomationShowcase } from '@/components/site/AutomationShowcase';
 import { FounderSection } from '@/components/site/FounderSection';
 import { BusyworkCalculator } from '@/components/site/BusyworkCalculator';
@@ -94,6 +95,9 @@ export default function Home() {
 
       {/* 8. Automation builds */}
       <Automations />
+
+      {/* 8b. Multi-AI Agentic Workflow System */}
+      <AgentSystemShowcase variant="home" />
 
       {/* 9. Night Log */}
       <LiveLogSection />
