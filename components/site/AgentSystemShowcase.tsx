@@ -1,30 +1,22 @@
 'use client';
 
-import { useId, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useId, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
-  AlertTriangle,
-  ArrowDown,
-  ArrowRight,
-  Bell,
+  ArrowUpRight,
+  BarChart3,
   CalendarCheck,
-  CheckCircle2,
-  ClipboardList,
-  Cog,
-  FileSearch,
-  FileText,
-  Mail,
-  MessageSquareText,
-  Package,
-  PenTool,
+  ExternalLink,
+  Kanban,
+  LayoutDashboard,
+  Megaphone,
+  MessageCircle,
+  MessagesSquare,
+  Monitor,
+  PenLine,
+  Play,
   Receipt,
-  RotateCcw,
-  Shield,
   ShieldCheck,
-  Sparkles,
-  Star,
-  UserCheck,
-  Wallet,
   Workflow,
   type LucideIcon,
 } from 'lucide-react';
@@ -32,321 +24,173 @@ import { SPRINGS, useHydratedReducedMotion } from '@/lib/site/motion';
 import { Reveal } from './Reveal';
 import { Btn, Container, Heading, Label, cn } from './ui';
 
-type DeptId = 'sales' | 'operations' | 'finance' | 'marketing' | 'customer-care';
+type ShowcaseTabId = 'overview' | 'swarms' | 'canvas' | 'kanban' | 'conversations' | 'analytics';
 
-type RoleNode = {
-  name: string;
-  kind: 'AI agent' | 'Automation';
-  detail: string;
-  icon: LucideIcon;
-  highlight?: string;
-};
-
-type DepartmentSpec = {
-  id: DeptId;
+type ShowcaseTab = {
+  id: ShowcaseTabId;
   label: string;
-  triggerLabel: string;
-  triggerSub: string;
-  gateNote: string;
-  outputLabel: string;
-  outputSub: string;
-  roles: readonly RoleNode[];
-  footerNote: string;
+  shortLabel: string;
+  hash: string;
+  image: string;
+  alt: string;
+  title: string;
+  caption: string;
+  icon: LucideIcon;
 };
 
-const DEPARTMENTS: readonly DepartmentSpec[] = [
+const DASHBOARD_BASE_URL = 'https://ramonvallejera.com/agent-demo';
+const DANA_TASK_URL = `${DASHBOARD_BASE_URL}#task:sales-dana`;
+
+const SHOWCASE_TABS: readonly ShowcaseTab[] = [
   {
-    id: 'sales',
-    label: 'Sales',
-    triggerLabel: 'New solar website lead',
-    triggerSub: 'Dana Whitlock inquiry',
-    gateNote: 'Nothing sends without your yes',
-    outputLabel: 'Corrected solar quote',
-    outputSub: 'Ready for owner yes',
-    footerNote: 'Sales pairs 4 AI agents with 1 deterministic price check inside its n8n task canvas.',
-    roles: [
-      {
-        name: 'Lead',
-        kind: 'AI agent',
-        detail: 'Reads incoming solar inquiry and tags roof, city, and power bill.',
-        icon: MessageSquareText,
-      },
-      {
-        name: 'Research',
-        kind: 'AI agent',
-        detail: 'Checks roof shading, parcel notes, and utility rate tier.',
-        icon: FileSearch,
-      },
-      {
-        name: 'Sales',
-        kind: 'AI agent',
-        detail: 'Drafts Dana Whitlock solar and battery quote inside n8n.',
-        icon: Sparkles,
-      },
-      {
-        name: 'Price check',
-        kind: 'Automation',
-        detail: 'Flags $8,200 draft vs $9,800 catalog battery price and loops back to Sales.',
-        icon: AlertTriangle,
-        highlight: '$8,200 vs $9,800',
-      },
-      {
-        name: 'Checking',
-        kind: 'AI agent',
-        detail: 'Verifies the rebuilt solar quote against research facts and battery specs.',
-        icon: UserCheck,
-      },
-    ],
+    id: 'overview',
+    label: 'Overview',
+    shortLabel: 'Overview',
+    hash: 'home',
+    image: '/media/agent-dashboard/home.webp',
+    alt: 'Brightfold Solar agent dashboard overview showing 20 roles, weekly hand-offs chart, conversations, and owner approvals',
+    title: 'Command overview',
+    caption:
+      'One calm home screen tracking all 20 sample roles (10 AI agents, 10 automations), weekly hand-offs, top-scoring roles, and pending owner approvals.',
+    icon: LayoutDashboard,
   },
   {
-    id: 'operations',
-    label: 'Operations',
-    triggerLabel: 'Accepted solar quote',
-    triggerSub: 'Signed roof & battery scope',
-    gateNote: 'Nothing sends without your yes',
-    outputLabel: 'Install schedule',
-    outputSub: 'Crew & permits queued',
-    footerNote: 'Operations turns an accepted solar quote into a scheduled crew install packet.',
-    roles: [
-      {
-        name: 'Crew notes',
-        kind: 'AI agent',
-        detail: 'Turns accepted solar scope into a roof install brief for the crew.',
-        icon: ClipboardList,
-      },
-      {
-        name: 'Parts ordering',
-        kind: 'Automation',
-        detail: 'Prepares panels, mounting rails, and battery order once approved.',
-        icon: Package,
-      },
-      {
-        name: 'Permit reminders',
-        kind: 'Automation',
-        detail: 'Queues solar and electrical permit filings plus inspection dates.',
-        icon: Cog,
-      },
-      {
-        name: 'Site visit booking',
-        kind: 'Automation',
-        detail: 'Holds an open slot for the roof and main-panel site visit.',
-        icon: CalendarCheck,
-      },
-    ],
+    id: 'swarms',
+    label: 'Swarms',
+    shortLabel: 'Swarms',
+    hash: 'flows',
+    image: '/media/agent-dashboard/workflows.webp',
+    alt: 'Brightfold Solar Sales department agent swarm diagram showing AI agents, fixed Price check automation, owner approval gate, and Gmail draft output',
+    title: 'Department swarms',
+    caption:
+      'Switch between Sales, Operations, Finance, Marketing, and Customer care to inspect how AI agents pair with fixed n8n rule checks before every approval gate.',
+    icon: Workflow,
   },
   {
-    id: 'finance',
-    label: 'Finance',
-    triggerLabel: 'Booked solar job',
-    triggerSub: 'BF-1042 ($17,700 scope)',
-    gateNote: 'Approve the invoice before sending',
-    outputLabel: 'Accounts record',
-    outputSub: '$5,310 deposit (30%) logged',
-    footerNote: 'Every dollar in the AI monthly summary is verified in code against the solar job sheet.',
-    roles: [
-      {
-        name: 'Deposit invoice',
-        kind: 'Automation',
-        detail: 'Builds Dana 30% solar deposit ($5,310) and blocks duplicate invoices.',
-        icon: Receipt,
-      },
-      {
-        name: 'Payment follow-up',
-        kind: 'Automation',
-        detail: 'Checks invoice due dates and flags overdue solar balance reminders.',
-        icon: Bell,
-      },
-      {
-        name: 'Expense log',
-        kind: 'Automation',
-        detail: 'Matches panels, battery, and permit costs to compute job margin.',
-        icon: Wallet,
-      },
-      {
-        name: 'Monthly summary',
-        kind: 'AI agent',
-        detail: 'Writes plain-English monthly solar summary with code-checked totals.',
-        icon: FileText,
-      },
-    ],
+    id: 'canvas',
+    label: 'n8n Canvas',
+    shortLabel: 'Canvas',
+    hash: 'task:sales-dana',
+    image: '/media/agent-dashboard/canvas.webp',
+    alt: 'Brightfold Solar per-task n8n workflow canvas paused at Step 5 where Price check catches the $8,200 vs $9,800 battery price mismatch',
+    title: 'The $8,200 vs $9,800 battery price catch',
+    caption:
+      'Replay Dana Whitlock\u2019s solar quote step by step. When Sales drafts an $8,200 battery instead of the $9,800 list price, Price check sends it back before you ever see the email.',
+    icon: Play,
   },
   {
-    id: 'marketing',
-    label: 'Marketing',
-    triggerLabel: 'Finished solar job',
-    triggerSub: '6.6 kW + 10 kWh, 5-star review',
-    gateNote: 'Approve the post before queuing',
-    outputLabel: 'Social queue',
-    outputSub: 'Draft held, no auto-publish',
-    footerNote: 'Scheduler blocks savings guarantees, homeowner surnames, and street addresses.',
-    roles: [
-      {
-        name: 'Content writer',
-        kind: 'AI agent',
-        detail: 'Drafts a finished solar and battery spotlight post without private details.',
-        icon: PenTool,
-      },
-      {
-        name: 'Review replies',
-        kind: 'AI agent',
-        detail: 'Writes a polite thank-you reply to the 5-star solar install review.',
-        icon: Star,
-      },
-      {
-        name: 'Post scheduler',
-        kind: 'Automation',
-        detail: 'Checks rules and character limits, then picks the next free weekday slot.',
-        icon: CalendarCheck,
-      },
-    ],
+    id: 'kanban',
+    label: 'Task Board',
+    shortLabel: 'Tasks',
+    hash: 'kanban',
+    image: '/media/agent-dashboard/kanban.webp',
+    alt: 'Brightfold Solar task board showing who is busy and a five-column task pipeline ending with owner approvals',
+    title: 'Task pipeline & approval queue',
+    caption:
+      'See who is busy right now and follow every solar quote, site visit, deposit invoice, spotlight post, and warranty reply from Queued to Needs you.',
+    icon: Kanban,
   },
   {
-    id: 'customer-care',
-    label: 'Customer care',
-    triggerLabel: 'Homeowner question',
-    triggerSub: '10 kWh battery warranty email',
-    gateNote: 'Approve the answer before sending',
-    outputLabel: 'Gmail draft',
-    outputSub: '5y / 10y / 25y reminders set',
-    footerNote: 'Support answers cite only verified Brightfold Solar warranty guide coverage years.',
-    roles: [
-      {
-        name: 'Support replies',
-        kind: 'AI agent',
-        detail: 'Drafts a battery warranty answer strictly from the Brightfold Solar guide.',
-        icon: Mail,
-      },
-      {
-        name: 'Follow-up messages',
-        kind: 'Automation',
-        detail: 'Schedules a 14-day post-install solar check-in skipping weekends.',
-        icon: MessageSquareText,
-      },
-      {
-        name: 'Warranty reminders',
-        kind: 'Automation',
-        detail: 'Sets 5-year inverter, 10-year battery, and 25-year panel reminders.',
-        icon: Shield,
-      },
-      {
-        name: 'Feedback summary',
-        kind: 'AI agent',
-        detail: 'Groups repeat homeowner solar questions and suggests guide updates.',
-        icon: FileText,
-      },
-    ],
+    id: 'conversations',
+    label: 'Conversations',
+    shortLabel: 'Inbox',
+    hash: 'chat',
+    image: '/media/agent-dashboard/conversations.webp',
+    alt: 'Brightfold Solar customer conversations inbox showing sample homeowner threads and agent hand-offs',
+    title: 'Customer conversations',
+    caption:
+      'Read incoming homeowner threads alongside the draft prepared by each department role, add a note, or take over any conversation yourself.',
+    icon: MessagesSquare,
+  },
+  {
+    id: 'analytics',
+    label: 'Analytics',
+    shortLabel: 'Analytics',
+    hash: 'numbers',
+    image: '/media/agent-dashboard/analytics.webp',
+    alt: 'Brightfold Solar analytics view with weekly hand-offs comparison, average step times, department share donut chart, and message channels',
+    title: 'Weekly analytics',
+    caption:
+      'Compare hand-offs against the prior period, inspect average step time by department, and track how many mistakes checks caught before you.',
+    icon: BarChart3,
   },
 ];
 
-const DANA_STEPS = [
-  {
-    step: '01',
-    actor: 'Sales agent',
-    kind: 'AI agent',
-    tone: 'neutral' as const,
-    text: 'Drafted Dana Whitlock solar quote with a 10 kWh battery listed at $8,200.',
-  },
-  {
-    step: '02',
-    actor: 'Price check',
-    kind: 'Automation',
-    tone: 'alert' as const,
-    text: 'Flagged $8,200 vs the $9,800 solar price list and sent it back to Sales to rebuild.',
-  },
-  {
-    step: '03',
-    actor: 'Checking agent',
-    kind: 'AI agent',
-    tone: 'loop' as const,
-    text: 'Verified the rebuilt $9,800 battery draft against research facts and solar specs.',
-  },
-  {
-    step: '04',
-    actor: 'Owner approval gate',
-    kind: 'Human yes',
-    tone: 'safe' as const,
-    text: 'Held before email send. Nothing sends without your yes.',
-  },
-] as const;
-
 const SCOPE_STATS = [
   { value: '20', label: 'Built roles', note: 'All 5 solar departments' },
-  { value: '10', label: 'AI agents', note: 'Sales (4), Ops (1), Finance (1), Marketing (2), Care (2)' },
-  { value: '10', label: 'Automations', note: 'Checks, permits, invoices, scheduling, warranties' },
-  { value: '05', label: 'Departments', note: 'Sales, Operations, Finance, Marketing, Customer care' },
+  { value: '10', label: 'AI agents', note: 'Read, research, draft, and check' },
+  { value: '10', label: 'Automations', note: 'Prices, parts, permits, and dates' },
+  { value: '14', label: 'Dashboard pages', note: 'Swarms, n8n canvases, tasks, inbox' },
 ] as const;
 
-const DASHBOARD_URL = 'https://ramonvallejera.com/agent-demo';
-const DANA_TASK_URL = 'https://ramonvallejera.com/agent-demo#task:sales-dana';
+type DepartmentLink = {
+  slug: string;
+  name: string;
+  roles: string;
+  icon: LucideIcon;
+};
 
-function RoleCard({ role }: { role: RoleNode }) {
-  const Icon = role.icon;
-  const isAgent = role.kind === 'AI agent';
-  const hasAlert = Boolean(role.highlight);
+const DEPARTMENT_LINKS: readonly DepartmentLink[] = [
+  { slug: 'sales', name: 'Sales', roles: '4 AI · 1 auto', icon: PenLine },
+  { slug: 'operations', name: 'Operations', roles: '1 AI · 3 auto', icon: CalendarCheck },
+  { slug: 'finance', name: 'Finance', roles: '1 AI · 3 auto', icon: Receipt },
+  { slug: 'marketing', name: 'Marketing', roles: '2 AI · 1 auto', icon: Megaphone },
+  { slug: 'customer-care', name: 'Customer care', roles: '2 AI · 2 auto', icon: MessageCircle },
+];
+
+const LOGICAL_W = 1440;
+const LOGICAL_H = 900;
+
+function ScaledDashboardFrame({ src, title }: { src: string; title: string }) {
+  const hostRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const el = hostRef.current;
+    if (!el) return;
+
+    const update = () => {
+      const width = el.clientWidth;
+      if (width > 0) setScale(width / LOGICAL_W);
+    };
+
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <div
-      className={cn(
-        'flex flex-col rounded-xl border p-3.5 transition-colors',
-        hasAlert
-          ? 'border-[#FFD60A]/70 bg-[#FFD60A]/10'
-          : 'border-fg/14 bg-panel/90 hover:border-fg/28',
-      )}
-    >
-      <div className="flex items-start justify-between gap-2">
-        <span
-          className={cn(
-            'grid size-8 shrink-0 place-items-center rounded-lg border',
-            hasAlert
-              ? 'border-[#FFD60A]/60 bg-[#FFD60A] text-[#0b0d10]'
-              : isAgent
-                ? 'border-fg/16 bg-raised text-accent'
-                : 'border-fg/16 bg-raised text-fg/85',
-          )}
-        >
-          <Icon aria-hidden className="size-4" strokeWidth={2} />
-        </span>
-        <span
-          className={cn(
-            'font-label rounded-full border px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.08em]',
-            isAgent
-              ? 'border-accent/40 bg-accent/12 text-accent'
-              : hasAlert
-                ? 'border-[#FFD60A] bg-[#FFD60A] text-[#0b0d10]'
-                : 'border-fg/16 bg-canvas text-dim',
-          )}
-        >
-          {role.kind}
-        </span>
-      </div>
-
-      <p className="font-display mt-3 text-[15.5px] font-semibold leading-tight text-fg">
-        {role.name}
-      </p>
-      <p className="mt-1.5 text-[13px] leading-snug text-dim">{role.detail}</p>
-
-      {role.highlight ? (
-        <p className="font-label mt-2.5 inline-flex w-fit items-center gap-1.5 rounded-md bg-[#0b0d10] px-2 py-1 text-[10.5px] font-medium text-[#FFD60A]">
-          <RotateCcw aria-hidden className="size-3" />
-          {role.highlight}
-        </p>
-      ) : null}
+    <div ref={hostRef} className="relative h-full w-full overflow-hidden bg-[#f1f0eb]">
+      <iframe
+        src={src}
+        title={title}
+        className="border-0 bg-[#f1f0eb]"
+        style={{
+          width: `${LOGICAL_W}px`,
+          height: `${LOGICAL_H}px`,
+          transform: `scale(${scale})`,
+          transformOrigin: 'top left',
+        }}
+        loading="lazy"
+      />
     </div>
   );
 }
 
 /**
- * Interactive showcase for the Brightfold Solar 5-department, 20-role sample system.
+ * Browser-framed dashboard showcase for the Brightfold Solar 5-department, 20-role sample system.
  * Matches Raijuu's semantic tokens across light and dark scopes.
  */
 export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | 'work' }) {
-  const [deptId, setDeptId] = useState<DeptId>('sales');
+  const [activeTabId, setActiveTabId] = useState<ShowcaseTabId>('overview');
+  const [liveMode, setLiveMode] = useState(false);
   const reduced = useHydratedReducedMotion();
   const uid = useId();
   const headingId = variant === 'work' ? 'work-multi-agent-h' : 'multi-agent-system-h';
 
-  const activeDept = DEPARTMENTS.find((d) => d.id === deptId) ?? DEPARTMENTS[0];
-  const roleCount = activeDept.roles.length;
+  const activeTab = SHOWCASE_TABS.find((item) => item.id === activeTabId) ?? SHOWCASE_TABS[0];
+  const activeUrl = `${DASHBOARD_BASE_URL}#${activeTab.hash}`;
 
   return (
     <section
@@ -371,7 +215,7 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
           </div>
           <Reveal delay={120}>
             <p className="max-w-lg text-[15.5px] leading-relaxed text-dim">
-              Explore how Brightfold Solar (a made-up residential solar company) connects 5 department agent swarms and 20 built roles (10 AI agents, 10 automations) to per-task n8n canvases. Every draft passes code checks and stops at your approval gate before anything leaves your business.
+              Explore the Brightfold Solar dashboard: 5 departments, 20 built roles (10 AI agents, 10 automations), and 14 pages connecting agent swarms to per-task n8n canvases. Preview six views below or click Try live to interact inside the frame.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
               <span className="font-label inline-flex items-center gap-2 rounded-full border border-fg/18 bg-raised px-3 py-1.5 text-[10.5px] font-medium uppercase tracking-[0.1em] text-fg">
@@ -387,10 +231,10 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
         </div>
 
         {/* Honest 5-department, 20-role scope strip */}
-        <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-fg/14 bg-fg/14 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-fg/14 bg-fg/14 lg:grid-cols-4">
           {SCOPE_STATS.map((item) => (
             <div key={item.label} className="bg-raised px-5 py-4 sm:py-5">
-              <p className="font-display text-[34px] font-semibold leading-none tracking-[-0.04em] text-accent tabular-nums">
+              <p className="font-display text-[32px] font-semibold leading-none tracking-[-0.04em] text-accent tabular-nums sm:text-[34px]">
                 {item.value}
               </p>
               <p className="mt-2 text-[14px] font-semibold text-fg">{item.label}</p>
@@ -399,221 +243,173 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
           ))}
         </div>
 
-        {/* Main interactive showcase split */}
-        <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)]">
-          {/* Left: Obsidian Department Agent Swarm board */}
-          <div className="theme-dark flex min-w-0 flex-col rounded-3xl border border-fg/14 bg-canvas p-5 text-fg sm:p-7">
-            <div className="flex flex-col gap-4 border-b border-fg/14 pb-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <p className="font-label flex items-center gap-2 whitespace-nowrap text-[10.5px] font-medium uppercase tracking-[0.12em] text-accent">
-                  <Workflow aria-hidden className="size-3.5 shrink-0" />
-                  Department agent swarms
-                </p>
-                <p className="font-label text-[10.5px] uppercase tracking-[0.1em] text-dim">
-                  5 built · 20 roles (10 + 10)
-                </p>
-              </div>
-              <p className="font-display text-[20px] font-semibold tracking-[-0.025em] text-fg">
-                Brightfold Solar · Complete 5-department map
-              </p>
-
-              <div
-                role="group"
-                aria-label="Choose department swarm view"
-                className="flex w-fit max-w-full flex-wrap items-center gap-1 rounded-2xl border border-fg/14 bg-panel p-1 sm:rounded-full"
-              >
-                {DEPARTMENTS.map((d) => {
-                  const active = d.id === activeDept.id;
-                  return (
-                    <button
-                      key={d.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setDeptId(d.id)}
-                      className={cn(
-                        'relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[12px] font-medium transition-colors sm:px-3 sm:text-[12.5px]',
-                        active ? 'text-[#0b0d10]' : 'text-dim hover:text-fg',
-                      )}
-                    >
-                      {active ? (
-                        <motion.span
-                          layoutId={`agent-dept-pill-${uid}`}
-                          transition={reduced ? { duration: 0 } : SPRINGS.snappy}
-                          className="absolute inset-0 rounded-full bg-[#FFD60A]"
-                        />
-                      ) : null}
-                      <span className="relative z-10">{d.label}</span>
-                      <span
-                        className={cn(
-                          'font-label relative z-10 text-[10px] tabular-nums',
-                          active ? 'text-[#0b0d10]/75' : 'text-dim/80',
-                        )}
-                      >
-                        {d.roles.length}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="mt-6 flex flex-1 flex-col gap-5">
-              {/* Trigger strip */}
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-                <div className="flex min-w-0 items-center gap-3 rounded-xl border border-fg/14 bg-panel px-3.5 py-2.5">
-                  <span className="font-label rounded bg-raised px-2 py-0.5 text-[10px] uppercase tracking-[0.08em] text-accent">
-                    Trigger
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-[13.5px] font-semibold text-fg">{activeDept.triggerLabel}</p>
-                    <p className="text-[12px] text-dim">{activeDept.triggerSub}</p>
-                  </div>
-                </div>
-
-                <span aria-hidden className="hidden text-dim sm:inline-flex">
-                  <ArrowRight className="size-4" />
-                </span>
-                <span aria-hidden className="inline-flex pl-4 text-dim sm:hidden">
-                  <ArrowDown className="size-4" />
-                </span>
-
-                <p className="font-label text-[11px] uppercase tracking-[0.1em] text-dim">
-                  Runs inside {activeDept.label} swarm ({roleCount} built roles)
-                </p>
-              </div>
-
-              {/* Role cards grid */}
-              <div
-                className={cn(
-                  'grid gap-3',
-                  roleCount === 4
-                    ? 'sm:grid-cols-2'
-                    : 'sm:grid-cols-2 sm:[&>*:last-child]:col-span-2 xl:grid-cols-3 xl:[&>*:last-child]:col-span-1',
-                )}
-              >
-                {activeDept.roles.map((role) => (
-                  <RoleCard key={role.name} role={role} />
-                ))}
-              </div>
-
-              {/* Owner Approval Gate -> Output */}
-              <div className="mt-auto grid gap-3 pt-1 sm:grid-cols-[1.25fr_auto_1fr] sm:items-center">
-                <div className="flex items-center gap-3 rounded-xl border border-[#FFD60A]/45 bg-[#FFD60A]/10 px-4 py-3">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#FFD60A] text-[#0b0d10]">
-                    <ShieldCheck aria-hidden className="size-4.5" strokeWidth={2.2} />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-label text-[10px] font-medium uppercase tracking-[0.1em] text-accent">
-                      Owner approval gate
-                    </p>
-                    <p className="text-[13.5px] font-semibold text-fg">
-                      {activeDept.gateNote}
-                    </p>
-                  </div>
-                </div>
-
-                <span aria-hidden className="hidden justify-center text-dim sm:inline-flex">
-                  <ArrowRight className="size-4" />
-                </span>
-                <span aria-hidden className="inline-flex pl-4 text-dim sm:hidden">
-                  <ArrowDown className="size-4" />
-                </span>
-
-                <div className="flex items-center gap-3 rounded-xl border border-fg/14 bg-panel px-4 py-3">
-                  <CheckCircle2 aria-hidden className="size-5 shrink-0 text-accent" />
-                  <div className="min-w-0">
-                    <p className="text-[13.5px] font-semibold text-fg">{activeDept.outputLabel}</p>
-                    <p className="text-[12px] text-dim">{activeDept.outputSub}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <p className="mt-5 border-t border-fg/12 pt-4 text-[12.5px] leading-relaxed text-dim">
-              {activeDept.footerNote} Sample run data only.
-            </p>
+        {/* 6-screen view switcher */}
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div
+            role="tablist"
+            aria-label="Dashboard screens"
+            className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-fg/14 bg-canvas p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {SHOWCASE_TABS.map((item) => {
+              const Icon = item.icon;
+              const selected = item.id === activeTab.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  id={`${uid}-${item.id}`}
+                  aria-selected={selected}
+                  onClick={() => setActiveTabId(item.id)}
+                  className={cn(
+                    'relative inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[12.5px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+                    selected ? 'text-[#0b0d10]' : 'text-dim hover:text-fg',
+                  )}
+                >
+                  {selected ? (
+                    <motion.span
+                      layoutId={`dashboard-showcase-pill-${uid}`}
+                      transition={reduced ? { duration: 0 } : SPRINGS.snappy}
+                      className="absolute inset-0 rounded-full bg-[#FFD60A]"
+                    />
+                  ) : null}
+                  <Icon aria-hidden className="relative z-10 size-3.5 shrink-0" />
+                  <span className="relative z-10 sm:hidden">{item.shortLabel}</span>
+                  <span className="relative z-10 hidden sm:inline">{item.label}</span>
+                </button>
+              );
+            })}
           </div>
 
-          {/* Right: Dana Whitlock battery price catch + CTAs */}
-          <div className="flex min-w-0 flex-col rounded-3xl border border-fg/14 bg-raised p-5 sm:p-7">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-label text-[10.5px] font-medium uppercase tracking-[0.12em] text-accent">
-                Per-task n8n canvas · Dana Whitlock
-              </p>
-              <span className="font-label rounded-full border border-fg/14 bg-canvas px-2.5 py-0.5 text-[10px] uppercase tracking-[0.08em] text-dim">
-                Sample run
+          <p className="font-label hidden text-[10.5px] uppercase tracking-[0.12em] text-dim sm:block">
+            {liveMode ? 'Interactive mode active' : '6 preview views · 14 pages live'}
+          </p>
+        </div>
+
+        {/* Full-width Obsidian Browser Window Frame */}
+        <div className="mt-4 overflow-hidden rounded-3xl border border-fg/14 bg-raised shadow-[0_32px_70px_-38px_rgba(0,0,0,0.55)]">
+          {/* Dark window chrome matching Raijuu ShowcaseGallery */}
+          <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#111318] px-3.5 py-2.5 sm:px-4">
+            <div aria-hidden className="flex shrink-0 items-center gap-1.5">
+              <span className="size-2.5 rounded-full bg-white/20" />
+              <span className="size-2.5 rounded-full bg-white/15" />
+              <span className="size-2.5 rounded-full bg-[#FFD60A]/90" />
+            </div>
+
+            <div className="flex min-w-0 flex-1 items-center justify-center">
+              <span className="inline-flex max-w-full items-center gap-1.5 truncate rounded-md border border-white/10 bg-black/35 px-2.5 py-1">
+                <Monitor aria-hidden className="size-3 shrink-0 text-[#FFD60A]" />
+                <span className="font-label truncate text-[10.5px] tracking-[0.04em] text-white/75">
+                  ramonvallejera.com/agent-demo#{activeTab.hash}
+                </span>
               </span>
             </div>
 
-            <h3 className="font-display mt-3 text-[clamp(1.35rem,2.2vw,1.75rem)] font-semibold leading-[1.15] tracking-[-0.03em] text-fg">
-              The $8,200 vs $9,800 battery price catch.
-            </h3>
-            <p className="mt-2 text-[14.5px] leading-relaxed text-dim">
-              When the Sales agent underpriced a 10 kWh battery on Dana Whitlock&rsquo;s draft quote, the Price check automation caught it and sent it back before the owner even saw the email.
-            </p>
-
-            {/* Compact before/after diff bar */}
-            <div className="mt-5 grid grid-cols-3 gap-1.5 rounded-2xl border border-fg/14 bg-canvas p-2 sm:gap-2 sm:p-3">
-              <div className="min-w-0 rounded-xl border border-danger/25 bg-danger/8 px-2 py-2.5 sm:px-3">
-                <p className="font-label text-[9.5px] uppercase tracking-[0.06em] text-danger sm:text-[10px] sm:tracking-[0.08em]">
-                  Draft
-                </p>
-                <p className="font-display mt-1 text-[15px] font-semibold leading-none tracking-[-0.03em] text-fg line-through decoration-danger/70 tabular-nums sm:text-[20px]">
-                  $8,200
-                </p>
-              </div>
-              <div className="min-w-0 rounded-xl border border-[#FFD60A] bg-[#FFD60A]/18 px-2 py-2.5 sm:px-3">
-                <p className="font-label text-[9.5px] uppercase tracking-[0.06em] text-fg/80 sm:text-[10px] sm:tracking-[0.08em]">
-                  Catalog
-                </p>
-                <p className="font-display mt-1 text-[15px] font-semibold leading-none tracking-[-0.03em] text-fg tabular-nums sm:text-[20px]">
-                  $9,800
-                </p>
-              </div>
-              <div className="min-w-0 rounded-xl border border-fg/12 bg-panel px-2 py-2.5 sm:px-3">
-                <p className="font-label text-[9.5px] uppercase tracking-[0.06em] text-dim sm:text-[10px] sm:tracking-[0.08em]">
-                  Gap
-                </p>
-                <p className="font-display mt-1 text-[15px] font-semibold leading-none tracking-[-0.03em] text-accent tabular-nums sm:text-[20px]">
-                  +$1,600
-                </p>
-              </div>
-            </div>
-
-            {/* 4-step n8n trace */}
-            <ol className="mt-5 space-y-2.5">
-              {DANA_STEPS.map((s) => (
-                <li
-                  key={s.step}
+            <div className="flex shrink-0 items-center gap-2">
+              <div
+                role="group"
+                aria-label="Dashboard showcase mode"
+                className="hidden items-center gap-0.5 rounded-full border border-white/14 bg-black/40 p-0.5 sm:inline-flex"
+              >
+                <button
+                  type="button"
+                  aria-pressed={!liveMode}
+                  onClick={() => setLiveMode(false)}
                   className={cn(
-                    'flex items-start gap-3 rounded-xl border px-3.5 py-2.5',
-                    s.tone === 'alert'
-                      ? 'border-[#FFD60A]/65 bg-[#FFD60A]/10'
-                      : s.tone === 'safe'
-                        ? 'border-fg/20 bg-panel'
-                        : 'border-fg/12 bg-canvas',
+                    'cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD60A]',
+                    !liveMode ? 'bg-white text-[#0b0d10]' : 'text-white/65 hover:text-white',
                   )}
                 >
-                  <span className="font-label mt-0.5 shrink-0 text-[11px] font-medium text-accent tabular-nums">
-                    {s.step}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[13px] font-semibold text-fg">
-                      <span>{s.actor}</span>
-                      <span className="font-label text-[10px] font-medium uppercase tracking-[0.08em] text-dim">
-                        {s.kind}
-                      </span>
-                    </p>
-                    <p className="mt-0.5 text-[13px] leading-snug text-dim">{s.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+                  Preview
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={liveMode}
+                  onClick={() => setLiveMode(true)}
+                  className={cn(
+                    'cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD60A]',
+                    liveMode ? 'bg-[#FFD60A] text-[#0b0d10]' : 'text-white/65 hover:text-white',
+                  )}
+                >
+                  Try live
+                </button>
+              </div>
 
-            {/* Primary & Secondary CTAs */}
-            <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row sm:flex-wrap">
+              <a
+                href={activeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[28px] items-center gap-1 rounded-full border border-white/18 bg-white/8 px-2.5 text-[11px] font-medium text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD60A]"
+              >
+                <span className="hidden md:inline">Full screen</span>
+                <ExternalLink aria-hidden className="size-3 shrink-0" />
+              </a>
+            </div>
+          </div>
+
+          {/* 16:10 Viewport */}
+          <div
+            role="tabpanel"
+            aria-labelledby={`${uid}-${activeTab.id}`}
+            className="relative aspect-[16/10] w-full overflow-hidden bg-[#f1f0eb]"
+          >
+            {liveMode ? (
+              <ScaledDashboardFrame
+                key={activeTab.hash}
+                src={activeUrl}
+                title={`Interactive Brightfold Solar Agent Dashboard: ${activeTab.label}`}
+              />
+            ) : (
+              <>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.img
+                    key={activeTab.id}
+                    src={activeTab.image}
+                    alt={activeTab.alt}
+                    width={1600}
+                    height={1000}
+                    initial={reduced ? false : { opacity: 0.25, scale: 1.008 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={reduced ? { opacity: 0 } : { opacity: 0.2 }}
+                    transition={{ duration: reduced ? 0 : 0.24, ease: [0.2, 0.8, 0.2, 1] }}
+                    className="h-full w-full object-cover object-top"
+                  />
+                </AnimatePresence>
+
+                <button
+                  type="button"
+                  onClick={() => setLiveMode(true)}
+                  className="hidden cursor-pointer items-center gap-2 rounded-full bg-[#0b0d10] px-4 py-2 text-[12px] font-semibold text-white shadow-[0_14px_30px_-14px_rgba(0,0,0,0.75)] transition-transform hover:scale-[1.02] hover:bg-[#1a1d22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD60A] sm:absolute sm:right-4 sm:bottom-4 sm:inline-flex"
+                >
+                  <Play aria-hidden className="size-3.5 text-[#FFD60A]" />
+                  Try live inside frame
+                </button>
+              </>
+            )}
+          </div>
+
+          {/* Caption + CTAs */}
+          <div className="flex flex-col gap-4 border-t border-fg/14 bg-raised px-5 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+            <div className="min-w-0">
+              <p className="font-display text-[17px] font-semibold tracking-[-0.02em] text-fg">
+                {activeTab.title}
+              </p>
+              <p className="mt-1 max-w-[66ch] text-[13.5px] leading-relaxed text-dim">
+                {activeTab.caption}
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+              {liveMode ? (
+                <button
+                  type="button"
+                  onClick={() => setLiveMode(false)}
+                  className="inline-flex min-h-[42px] cursor-pointer items-center justify-center rounded-full border border-fg/20 bg-canvas px-4 text-[13px] font-medium text-fg transition-colors hover:border-fg/40"
+                >
+                  Exit live view
+                </button>
+              ) : null}
               <Btn
-                href={DASHBOARD_URL}
+                href={DASHBOARD_BASE_URL}
                 variant="volt"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -634,8 +430,40 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
           </div>
         </div>
 
+        {/* 5-Department Quick-Jump Row */}
+        <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+          {DEPARTMENT_LINKS.map((dept) => {
+            const Icon = dept.icon;
+            return (
+              <a
+                key={dept.slug}
+                href={`${DASHBOARD_BASE_URL}#${dept.slug}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-3 rounded-2xl border border-fg/14 bg-canvas px-3.5 py-3 transition-colors hover:border-fg/35"
+              >
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-fg/14 bg-panel text-accent">
+                  <Icon aria-hidden className="size-4" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[13.5px] font-semibold text-fg">
+                    {dept.name}
+                  </span>
+                  <span className="font-label block truncate text-[10.5px] uppercase tracking-[0.06em] text-dim">
+                    {dept.roles}
+                  </span>
+                </span>
+                <ArrowUpRight
+                  aria-hidden
+                  className="size-3.5 shrink-0 text-dim transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+                />
+              </a>
+            );
+          })}
+        </div>
+
         {/* Plain honesty note */}
-        <p className="mt-6 flex items-start gap-3 rounded-xl border border-fg/14 bg-canvas px-5 py-3.5 text-[13.5px] leading-relaxed text-dim">
+        <p className="mt-5 flex items-start gap-3 rounded-xl border border-fg/14 bg-canvas px-5 py-3.5 text-[13.5px] leading-relaxed text-dim">
           <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full bg-[#FFD60A]" />
           <span>
             <strong className="text-fg">Sample data:</strong> Brightfold Solar is a made-up residential solar company with sample customer Dana Whitlock. All 5 departments are built as interactive sample workflows covering 20 roles total (10 AI agents and 10 automations across Sales, Operations, Finance, Marketing, and Customer care). Nothing runs against real customer data or sends without owner approval.
