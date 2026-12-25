@@ -30,7 +30,6 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { SPRINGS, useHydratedReducedMotion } from '@/lib/site/motion';
-import { AccountingDashboardPreview } from './AccountingDashboardPreview';
 import { Reveal } from './Reveal';
 import { Btn, Container, Heading, Label, cn } from './ui';
 
@@ -205,9 +204,9 @@ const ACCOUNTING_BUILD: BuildConfig = {
   baseUrl: `${DASHBOARD_ORIGIN}/accounting-demo`,
   displayPath: 'ramonvallejera.com/accounting-demo',
   primaryCtaLabel: 'Open accounting demo',
-  secondaryCtaLabel: 'Inspect Taxation & BIR flow',
-  secondaryCtaHash: 'taxation',
-  frameLabel: '6 interactive views · Sample PH data',
+  secondaryCtaLabel: 'Watch the RR 10-2002 EAR catch',
+  secondaryCtaHash: 'task:tax-marco',
+  frameLabel: '6 preview views · 14 pages live',
   previewBadge: 'Try live inside frame',
   iframeTitlePrefix: 'Interactive Alder & Finch Accounting Dashboard',
   stats: [
@@ -222,6 +221,8 @@ const ACCOUNTING_BUILD: BuildConfig = {
       label: 'Overview',
       shortLabel: 'Overview',
       hash: 'home',
+      image: '/media/accounting-dashboard/home.webp',
+      alt: 'Alder and Finch Accounting dashboard overview showing 20 roles across Philippine PFRS and BIR departments, weekly hand-offs, and Partner approvals',
       title: 'Philippine firm command overview',
       caption:
         'Tracks all 20 built roles (10 AI agents, 10 automations) for sample client Harbourline Roasters Inc., highlighting QuickBooks Online sync, BIR Q3 tax payable amounts, and pending Managing Partner approvals.',
@@ -232,6 +233,8 @@ const ACCOUNTING_BUILD: BuildConfig = {
       label: 'Swarms',
       shortLabel: 'Swarms',
       hash: 'flows',
+      image: '/media/accounting-dashboard/workflows.webp',
+      alt: 'Alder and Finch Accounting Taxation and BIR department swarm diagram showing AI agents, fixed BIR rule checks, Partner approval gate, and filing pack output',
       title: 'Taxation & BIR department swarm',
       caption:
         'Shows how 4 AI agents pair with 1 fixed n8n rule check node to verify RR 10-2002 EAR limits, EOPT RA 11976 VAT receipts, EWT ATC rates, and Form 2307 support before Partner sign-off.',
@@ -241,10 +244,12 @@ const ACCOUNTING_BUILD: BuildConfig = {
       id: 'canvas',
       label: 'n8n Canvas',
       shortLabel: 'Canvas',
-      hash: 'taxation',
+      hash: 'task:tax-marco',
+      image: '/media/accounting-dashboard/canvas.webp',
+      alt: 'Alder and Finch Accounting per-task n8n workflow canvas showing the RR 10-2002 EAR cap send-back loop and disallowed input VAT check',
       title: 'The RR 10-2002 EAR cap catch',
       caption:
-        'Toggle Draft 1 and Draft 2 inside the preview. When ₱85,000 in entertainment, amusement, and recreation is claimed against ₱3,200,000 goods sales, the 0.50% cap enforces ₱16,000 max and sends back ₱69,000 disallowed.',
+        'Replay Harbourline Roasters Inc. Q3 tax review step by step. When ₱85,000 in entertainment, amusement, and recreation is claimed against ₱3,200,000 goods sales, the 0.50% cap enforces ₱16,000 max and sends back ₱69,000 disallowed.',
       icon: Play,
     },
     {
@@ -252,6 +257,8 @@ const ACCOUNTING_BUILD: BuildConfig = {
       label: 'Task Board',
       shortLabel: 'Tasks',
       hash: 'kanban',
+      image: '/media/accounting-dashboard/kanban.webp',
+      alt: 'Alder and Finch Accounting task board showing active roles and a five-column engagement and BIR filing queue ending with Partner approval',
       title: 'Month-end close & filing queue',
       caption:
         'Follows Harbourline Roasters Inc. across Client Onboarding, Bookkeeping & AP/AR, Financial Statements (DR = CR = ₱7,394,000), Taxation & BIR Compliance, and Advisory & Client Care.',
@@ -262,6 +269,8 @@ const ACCOUNTING_BUILD: BuildConfig = {
       label: 'Conversations',
       shortLabel: 'Inbox',
       hash: 'chat',
+      image: '/media/accounting-dashboard/conversations.webp',
+      alt: 'Alder and Finch Accounting client conversations inbox showing Harbourline Roasters threads and draft replies in Philippine Peso',
       title: 'Client advisory inbox',
       caption:
         'Drafts replies to Marco Santos (marco@example.com) with verified BIR filing dates (2550Q, 1601-EQ, 0619-E, 1702Q) while enforcing zero invented tax rates and zero BIR audit guarantees.',
@@ -272,6 +281,8 @@ const ACCOUNTING_BUILD: BuildConfig = {
       label: 'Analytics',
       shortLabel: 'Analytics',
       hash: 'numbers',
+      image: '/media/accounting-dashboard/analytics.webp',
+      alt: 'Alder and Finch Accounting analytics view with weekly hand-offs, average step times, department share donut chart, and compliance metrics',
       title: 'Compliance & tie-out analytics',
       caption:
         'Summarizes Q3 sample computations across 2550Q VAT (₱156,000), 1702Q CREATE Act 20% RCIT vs 2% MCIT (₱115,800 net payable), EWT (₱19,000), and balance sheet tie-outs (A = L + E = ₱4,478,000).',
@@ -404,7 +415,7 @@ const CLINIC_BUILD: BuildConfig = {
 };
 
 const BUILDS: readonly BuildConfig[] = [SOLAR_BUILD, ACCOUNTING_BUILD, CLINIC_BUILD];
-const IMAGE_BUILDS: readonly BuildConfig[] = [SOLAR_BUILD, CLINIC_BUILD];
+const IMAGE_BUILDS: readonly BuildConfig[] = [SOLAR_BUILD, ACCOUNTING_BUILD, CLINIC_BUILD];
 const BUILD_ICONS: Record<BuildId, LucideIcon> = {
   solar: Sun,
   accounting: Landmark,
@@ -598,7 +609,7 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
   const headingId = variant === 'work' ? 'work-multi-agent-h' : 'multi-agent-system-h';
 
   const activeBuild = BUILDS.find((build) => build.id === buildId) ?? SOLAR_BUILD;
-  const usesImagePreview = activeBuild.id !== 'accounting';
+  const usesImagePreview = true;
   const viewportBgClass = activeBuild.id === 'solar' ? 'bg-[#f1f0eb]' : 'bg-[#f3f5f8]';
 
   useEffect(() => {
@@ -958,8 +969,6 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
                   }),
                 )}
               </>
-            ) : !liveMode ? (
-              <AccountingDashboardPreview tab={activeTab.id} onSelectTab={handleSelectTab} />
             ) : null}
 
             {liveMode ? (
