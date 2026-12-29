@@ -200,7 +200,7 @@ const ACCOUNTING_BUILD: BuildConfig = {
   industryTag: 'PH PFRS & BIR · 20 roles',
   eyebrow: 'Featured build · Alder & Finch Accounting · Sample data',
   intro:
-    'Explore the Alder & Finch Accounting build (Makati, Metro Manila): 5 departments, 20 built roles (10 AI agents, 10 automations), QuickBooks Online, and dedicated n8n App Nodes covering Philippine PFRS, Audited FS, and BIR filings (2550Q, 0619-E, 1601-EQ, 1702Q, and RR 10-2002 EAR caps).',
+    'Explore the Alder & Finch Accounting build (Makati, Metro Manila): 5 departments, 20 built roles (10 AI agents, 10 automations), Hybrid Google Sheets templates or read-only QuickBooks Online, and dedicated n8n App Nodes covering Period-End Close multi-form BIR filings (1601-C, 0619-E/1601-EQ, 1601-FQ, 2550Q, 2551Q 3%, 1701Q/1702Q, 1604-C/2316), PFRS Financial Statements + Notes 1-11 + Draft Audit Report, RR 10-2002 EAR caps, and AI Tax Consultant advisory.',
   baseUrl: `${DASHBOARD_ORIGIN}/accounting-demo`,
   displayPath: 'ramonvallejera.com/accounting-demo',
   primaryCtaLabel: 'Open accounting demo',
@@ -213,7 +213,7 @@ const ACCOUNTING_BUILD: BuildConfig = {
     { value: '20', label: 'Built roles', note: 'All 5 accounting departments' },
     { value: '10', label: 'AI agents', note: 'Read, research, draft, and check' },
     { value: '10', label: 'Automations', note: 'EAR caps, VAT, EWT, and tie-outs' },
-    { value: '5', label: 'Core BIR/FS rules', note: '2550Q, 0619-E, 1601-EQ, 1702Q, PFRS' },
+    { value: '12+', label: 'BIR & PFRS outputs', note: '1601-C/EQ/FQ, 2550Q/2551Q, ITR, Notes 1-11' },
   ],
   tabs: [
     {
@@ -225,7 +225,7 @@ const ACCOUNTING_BUILD: BuildConfig = {
       alt: 'Alder and Finch Accounting dashboard overview showing 20 roles across Philippine PFRS and BIR departments, weekly hand-offs, and Partner approvals',
       title: 'Philippine firm command overview',
       caption:
-        'Tracks all 20 built roles (10 AI agents, 10 automations) for sample client Harbourline Roasters Inc., highlighting QuickBooks Online sync, BIR Q3 tax payable amounts, and pending Managing Partner approvals.',
+        'Tracks all 20 built roles (10 AI agents, 10 automations) across Hybrid Google Sheets and read-only QuickBooks Online workflows, highlighting BIR multi-form payable summaries, Notes 1-11 and Draft Audit Report readiness, and pending Managing Partner approvals.',
       icon: LayoutDashboard,
     },
     {
@@ -237,7 +237,7 @@ const ACCOUNTING_BUILD: BuildConfig = {
       alt: 'Alder and Finch Accounting Taxation and BIR department swarm diagram showing AI agents, fixed BIR rule checks, Partner approval gate, and filing pack output',
       title: 'Taxation & BIR department swarm',
       caption:
-        'Shows how 4 AI agents pair with 1 fixed n8n rule check node to verify RR 10-2002 EAR limits, EOPT RA 11976 VAT receipts, EWT ATC rates, and Form 2307 support before Partner sign-off.',
+        'Shows how 4 AI agents pair with fixed n8n rule checks to verify RR 10-2002 EAR limits, EOPT RA 11976 VAT invoices, EWT ATC + Form 2307 checks, and Period-End Close fan-out alongside PFRS FS & Notes builder, FS, Notes & Audit drafter, and AI Tax Consultant roles before Partner sign-off.',
       icon: Workflow,
     },
     {
@@ -261,7 +261,7 @@ const ACCOUNTING_BUILD: BuildConfig = {
       alt: 'Alder and Finch Accounting task board showing active roles and a five-column engagement and BIR filing queue ending with Partner approval',
       title: 'Month-end close & filing queue',
       caption:
-        'Follows Harbourline Roasters Inc. across Client Onboarding, Bookkeeping & AP/AR, Financial Statements (DR = CR = ₱7,394,000), Taxation & BIR Compliance, and Advisory & Client Care.',
+        'Follows engagements across Client Onboarding, Bookkeeping & AP/AR, Financial Statements (Notes 1-11, SMR & Draft Audit Report), Quarter-End Multi-Form BIR Close, and AI Tax Consultant advisory.',
       icon: Kanban,
     },
     {
@@ -270,10 +270,10 @@ const ACCOUNTING_BUILD: BuildConfig = {
       shortLabel: 'Inbox',
       hash: 'chat',
       image: '/media/accounting-dashboard/conversations.webp',
-      alt: 'Alder and Finch Accounting client conversations inbox showing Harbourline Roasters threads and draft replies in Philippine Peso',
-      title: 'Client advisory inbox',
+      alt: 'Alder and Finch Accounting AI Tax Consultant and client conversations inbox showing Harbourline Roasters and Manila Bean threads in Philippine Peso',
+      title: 'AI Tax Consultant & client inbox',
       caption:
-        'Drafts replies to Marco Santos (marco@example.com) with verified BIR filing dates (2550Q, 1601-EQ, 0619-E, 1702Q) while enforcing zero invented tax rates and zero BIR audit guarantees.',
+        'Drafts grounded replies for Marco Santos (marco@example.com) and Elena Reyes (elena@example.com) covering BIR filing dates (1601-C, 2550Q, 2551Q, 1601-EQ, 1701Q/1702Q) and 8% flat vs 3% Percentage Tax comparisons with zero invented rates or audit guarantees.',
       icon: MessagesSquare,
     },
     {
@@ -285,7 +285,7 @@ const ACCOUNTING_BUILD: BuildConfig = {
       alt: 'Alder and Finch Accounting analytics view with weekly hand-offs, average step times, department share donut chart, and compliance metrics',
       title: 'Compliance & tie-out analytics',
       caption:
-        'Summarizes Q3 sample computations across 2550Q VAT (₱156,000), 1702Q CREATE Act 20% RCIT vs 2% MCIT (₱115,800 net payable), EWT (₱19,000), and balance sheet tie-outs (A = L + E = ₱4,478,000).',
+        'Summarizes Q3 sample computations across 2550Q VAT (₱156,000), 1702Q CREATE Act 20% RCIT vs 2% MCIT (₱115,800 net payable), EWT (₱19,000), balance sheet tie-outs (A = L + E = ₱4,478,000), and cross-form BIR-to-FS tie-out accuracy.',
       icon: BarChart3,
     },
   ],
@@ -303,7 +303,7 @@ const ACCOUNTING_BUILD: BuildConfig = {
   ],
   honestyTitle: 'Sample data:',
   honestyBody:
-    'Alder & Finch Accounting is a made-up Makati, Metro Manila accounting firm with sample client Harbourline Roasters Inc. (Marco Santos, marco@example.com). All 5 departments cover 20 roles total (10 AI agents and 10 automations) built with QuickBooks Online and dedicated n8n App Nodes. Figures follow Philippine PFRS and BIR rules for demonstration only, and nothing runs against live client books or sends without Managing Partner approval.',
+    'Alder & Finch Accounting is a made-up Makati, Metro Manila accounting firm with sample client Harbourline Roasters Inc. (Marco Santos, marco@example.com). All 5 departments cover 20 roles total (10 AI agents and 10 automations) built with Hybrid Google Sheets templates or read-only QuickBooks Online and dedicated n8n App Nodes. Figures follow Philippine PFRS and BIR rules for demonstration only; Draft Audit Reports require licensed External Auditor CPA signature before BIR or SEC filing, and nothing runs against live client books or sends without Managing Partner approval.',
 };
 
 const CLINIC_BUILD: BuildConfig = {
