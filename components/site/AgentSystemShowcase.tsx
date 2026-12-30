@@ -98,14 +98,14 @@ const SOLAR_BUILD: BuildConfig = {
   primaryCtaLabel: 'Open full dashboard',
   secondaryCtaLabel: "Watch Dana\u2019s quote get fixed",
   secondaryCtaHash: 'task:sales-dana',
-  frameLabel: '6 preview views · 14 pages live',
+  frameLabel: '6 preview views · 15 pages live',
   previewBadge: 'Try live inside frame',
   iframeTitlePrefix: 'Interactive Brightfold Solar Agent Dashboard',
   stats: [
     { value: '20', label: 'Built roles', note: 'All 5 solar departments' },
     { value: '10', label: 'AI agents', note: 'Read, research, draft, and check' },
     { value: '10', label: 'Automations', note: 'Prices, parts, permits, and dates' },
-    { value: '14', label: 'Dashboard pages', note: 'Swarms, n8n canvases, tasks, inbox' },
+    { value: '15', label: 'Dashboard pages', note: 'Brain, swarms, schedules, governance' },
   ],
   tabs: [
     {
@@ -206,14 +206,14 @@ const ACCOUNTING_BUILD: BuildConfig = {
   primaryCtaLabel: 'Open accounting demo',
   secondaryCtaLabel: 'Watch the RR 10-2002 EAR catch',
   secondaryCtaHash: 'task:tax-marco',
-  frameLabel: '6 preview views · 14 pages live',
+  frameLabel: '6 preview views · 15 pages live',
   previewBadge: 'Try live inside frame',
   iframeTitlePrefix: 'Interactive Alder & Finch Accounting Dashboard',
   stats: [
     { value: '25', label: 'Built roles', note: 'All 6 accounting departments' },
     { value: '10', label: 'AI agents', note: 'Read, research, draft, and check' },
     { value: '15', label: 'Automations', note: 'WTax, VAT, % Tax, ITR, FS tie-outs' },
-    { value: '12+', label: 'BIR & PFRS outputs', note: '1601-C/EQ/FQ, 2550Q/2551Q, ITR, Notes 1-11' },
+    { value: '15', label: 'Dashboard pages', note: 'Brain, schedules, governance, BIR' },
   ],
   tabs: [
     {
@@ -320,14 +320,14 @@ const CLINIC_BUILD: BuildConfig = {
   primaryCtaLabel: 'Open clinic dashboard',
   secondaryCtaLabel: 'Watch the clinical guardrail catch',
   secondaryCtaHash: 'task:intake-camille',
-  frameLabel: '6 preview views · 14 pages live',
+  frameLabel: '6 preview views · 15 pages live',
   previewBadge: 'Try live inside frame',
   iframeTitlePrefix: 'Interactive Kalinaw Dental & Aesthetics Dashboard',
   stats: [
     { value: '20', label: 'Built roles', note: 'All 5 clinic departments' },
     { value: '10', label: 'AI agents', note: 'Triage, draft, summarize, check' },
     { value: '10', label: 'Automations', note: 'Safety, slots, HMO, lot expiry' },
-    { value: '14', label: 'Dashboard pages', note: 'Swarms, n8n canvases, tasks, inbox' },
+    { value: '15', label: 'Dashboard pages', note: 'Brain, swarms, schedules, governance' },
   ],
   tabs: [
     {
