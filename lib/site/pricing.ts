@@ -168,6 +168,8 @@ export type AutomationLevel = {
   monthlyAndUp?: boolean;
   text: string;
   example: string;
+  /** The example in a few words, for tight spots. */
+  short: string;
 };
 
 export const AUTOMATION_LEVELS: readonly AutomationLevel[] = [
@@ -178,6 +180,7 @@ export const AUTOMATION_LEVELS: readonly AutomationLevel[] = [
     monthly: 1000,
     text: 'One trigger and one action.',
     example: 'A new inquiry form sends the customer an instant reply.',
+    short: 'Instant reply to a new inquiry',
   },
   {
     name: 'Standard',
@@ -185,6 +188,7 @@ export const AUTOMATION_LEVELS: readonly AutomationLevel[] = [
     monthly: 2500,
     text: 'Several steps that follow fixed rules.',
     example: 'A new inquiry is saved to your CRM, your team gets an alert, and a follow up goes out after 2 days with no reply.',
+    short: 'Save the lead, alert you, then follow up',
   },
   {
     name: 'Complex',
@@ -194,6 +198,7 @@ export const AUTOMATION_LEVELS: readonly AutomationLevel[] = [
     monthlyAndUp: true,
     text: 'AI reads, decides, and waits for your approval.',
     example: 'AI reads supplier invoices, checks them against purchase orders, flags mismatches, and records each one after you approve it.',
+    short: 'Check invoices and ask you to approve',
   },
 ];
 
@@ -308,7 +313,7 @@ export const LEVEL_COMPARE_GROUPS: readonly { name: string; rows: readonly Compa
       { label: 'AI reads emails or documents and picks the next step', values: COMPLEX_ONLY },
       { label: 'A person approves key steps', values: COMPLEX_ONLY },
       { label: 'Handles exceptions and records each decision', values: COMPLEX_ONLY },
-      { label: 'Example', values: ['Instant reply to a new inquiry', 'Save the lead, alert you, then follow up', 'Check invoices and ask you to approve'] },
+      { label: 'Example', values: [AUTOMATION_LEVELS[0].short, AUTOMATION_LEVELS[1].short, AUTOMATION_LEVELS[2].short] },
     ],
   },
   {
