@@ -183,7 +183,9 @@ function CompareTable({
                       </span>
                     ) : null}
                     <span className="text-[12px] font-semibold leading-tight sm:text-sm">{plan.name}</span>
-                    {plan.prefix ? <span className="mt-1 text-[11px] text-fg/75">{plan.prefix}</span> : null}
+                    {columns.some((c) => c.prefix) ? (
+                      <span className="mt-1 text-[11px] text-fg/75">{plan.prefix ?? '\u00a0'}</span>
+                    ) : null}
                     <span className="font-display mt-1 text-[15px] font-semibold tabular-nums tracking-[-0.03em] sm:text-2xl">
                       {plan.price}
                     </span>
