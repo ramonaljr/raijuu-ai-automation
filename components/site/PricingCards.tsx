@@ -1,11 +1,12 @@
+import type { ReactNode } from 'react';
 import { Check } from 'lucide-react';
 import { PACKAGES, peso } from '@/lib/site/pricing';
 import { GLASS, GlassStage } from './GlassStage';
 import { SpotlightCard } from './SubpageMotion';
 import { Btn, cn } from './ui';
 
-/** The three packages: one-time setup plus a monthly fee, as frosted glass over a photo. */
-export function PricingCards() {
+/** The three packages: one-time setup plus a monthly fee, as frosted glass over a photo. Children sit below them on the same photo. */
+export function PricingCards({ children }: { children?: ReactNode }) {
   return (
     <GlassStage className="mt-10">
       <div data-reveal="stagger" className="grid gap-4 lg:grid-cols-3 lg:gap-5">
@@ -77,6 +78,7 @@ export function PricingCards() {
           );
         })}
       </div>
+      {children}
     </GlassStage>
   );
 }

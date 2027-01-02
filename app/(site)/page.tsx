@@ -5,6 +5,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { AgentSystemShowcase } from '@/components/site/AgentSystemShowcase';
 import { AutomationShowcase } from '@/components/site/AutomationShowcase';
 import { FounderSection } from '@/components/site/FounderSection';
+import { AutomationPreview } from '@/components/site/AutomationPreview';
 import { BusyworkCalculator } from '@/components/site/BusyworkCalculator';
 import { DemoShowcase } from '@/components/site/DemoShowcase';
 import { HeroCompare } from '@/components/site/HeroCompare';
@@ -34,6 +35,7 @@ import { WhyBento } from '@/components/site/WhyBento';
 import { Btn, Chip, Container, Heading, Label } from '@/components/site/ui';
 import { ARTICLES, FAQ, PHOTOS, SITE, TOOLS, formatDate } from '@/lib/site/content';
 import { createPageMetadata } from '@/lib/site/metadata';
+import { AUTOMATION_LEVELS, PACKAGES, peso } from '@/lib/site/pricing';
 import { JsonLd, faqSchema } from '@/lib/site/schema';
 
 export const metadata = createPageMetadata({
@@ -379,16 +381,22 @@ function LiveLogSection() {
   );
 }
 
-/** 10. Pricing preview: the three packages. */
+/** 10. Pricing preview: the three packages, then the AI Automation levels. */
 function PricingPreview() {
   return (
     <section className="border-t border-fg/14 bg-canvas py-24" aria-labelledby="pricing-h">
       <Container>
         <div className="text-center">
           <Label>Pricing</Label>
-          <Heading id="pricing-h" lines={['Start with a website.', 'From ₱12,000.']} className="mx-auto mt-5 max-w-xl" />
+          <Heading
+            id="pricing-h"
+            lines={[`Websites from ${peso(PACKAGES[0].price)}.`, `Automation from ${peso(AUTOMATION_LEVELS[0].setup)}.`]}
+            className="mx-auto mt-5 max-w-3xl"
+          />
         </div>
-        <PricingCards />
+        <PricingCards>
+          <AutomationPreview />
+        </PricingCards>
         <p data-reveal="fade" className="mt-9 text-center text-sm text-dim">
           Need something else? Ask for a quote.{' '}
           <Link

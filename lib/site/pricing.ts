@@ -150,6 +150,12 @@ export const AI_AUTOMATION: QuoteService = {
   text: 'Invoices, approvals, support, and other repeat work. Setup and monthly fees are per workflow. A workflow is one task from start to finish, such as handling new inquiries or approving invoices.',
 };
 
+/** Home page wording. Tells AI Automation apart from the Automate package. */
+export const AUTOMATION_VS_PACKAGE = {
+  title: 'Just need one task done for you?',
+  text: 'The Automate package is a website with a chatbot and online booking. AI Automation takes one repeat task off your hands, such as handling new inquiries or approving invoices. Each price below is for one task, from start to finish.',
+} as const;
+
 export const EXTRA_WORKFLOW_NOTE =
   'More than one workflow? Your first pays the full monthly fee, and each extra one pays half the monthly fee for its level.';
 
