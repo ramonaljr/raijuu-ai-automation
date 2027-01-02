@@ -42,6 +42,8 @@ export function PricingCards() {
                 {peso(site.monthly)} a month{site.monthlyOptional ? ', optional' : ''}
               </p>
 
+              {site.extraCost ? <p className="relative z-10 mt-1 text-sm text-dim">{site.extraCost}</p> : null}
+
               <p className="relative z-10 mt-4 text-[15px] font-medium text-fg">{site.sub}</p>
 
               <ul className="relative z-10 mt-5 space-y-3 text-[15px] text-fg/90">

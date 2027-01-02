@@ -18,6 +18,9 @@ import {
 } from '@/lib/site/content';
 import {
   CARE_NOTES,
+  CRM_NOTE,
+  CRM_OPTIONS,
+  GOOD_TO_KNOW,
   PACKAGES,
   PAYMENT_NOTE,
   PRICING_NOTE,
@@ -158,6 +161,11 @@ export function GET() {
     );
   }
   for (const note of CARE_NOTES) lines.push(`- ${clean(note)}`);
+  for (const note of GOOD_TO_KNOW) lines.push(`- ${clean(note)}`);
+  lines.push('');
+  lines.push('### CRM subscription');
+  for (const item of CRM_OPTIONS) lines.push(`- ${item.name}: ${item.price}. ${clean(item.text)}`);
+  lines.push(clean(CRM_NOTE));
   lines.push('');
   lines.push('### Ask for a quote');
   for (const item of QUOTE_SERVICES) lines.push(`- ${clean(item.name)}: ${clean(item.text)}`);

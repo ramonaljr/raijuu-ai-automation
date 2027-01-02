@@ -9,6 +9,9 @@ import { FAQ, PHOTOS } from '@/lib/site/content';
 import { createPageMetadata } from '@/lib/site/metadata';
 import {
   CARE_NOTES,
+  CRM_NOTE,
+  CRM_OPTIONS,
+  GOOD_TO_KNOW,
   PACKAGES,
   PAYMENT_NOTE,
   PRICING_NOTE,
@@ -59,6 +62,11 @@ export default function PricingPage() {
           <Label>Packages</Label>
           <h2 data-reveal="" className={H2}>Pick the package that fits.</h2>
           <PricingCards />
+          <ul data-reveal="" className="mt-8 max-w-3xl list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-dim">
+            {GOOD_TO_KNOW.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
           <div data-reveal="" className="mt-8 flex flex-wrap items-center gap-2">
             <p className="mr-2 text-[15px] text-dim">See a sample dental clinic:</p>
             <DemoLink demo={{ id: 'dental' }}>Sample site</DemoLink>
@@ -91,6 +99,23 @@ export default function PricingPage() {
             ))}
           </ul>
           <p className="mt-6 max-w-3xl text-[15px] leading-relaxed text-dim">{PAYMENT_NOTE}</p>
+        </Container>
+      </section>
+
+      <section id="crm-cost" className="scroll-mt-20 border-t border-fg/14 bg-canvas py-20">
+        <Container>
+          <Label>CRM subscription</Label>
+          <h2 data-reveal="" className={H2}>What the CRM software costs.</h2>
+          <div data-reveal="stagger" className="mt-8 grid gap-4 md:grid-cols-3">
+            {CRM_OPTIONS.map((option) => (
+              <div key={option.name} className="rounded-2xl border border-fg/14 bg-panel p-6">
+                <h3 className="font-display text-lg font-semibold text-fg">{option.name}</h3>
+                <p className="mt-2 font-display text-2xl font-semibold tracking-[-0.03em] text-fg">{option.price}</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-dim">{option.text}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 max-w-3xl text-[15px] leading-relaxed text-dim">{CRM_NOTE}</p>
         </Container>
       </section>
 
