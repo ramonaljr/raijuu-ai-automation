@@ -1,40 +1,53 @@
+import Image from 'next/image';
 import { Check } from 'lucide-react';
 import { PACKAGES, peso } from '@/lib/site/pricing';
 import { SpotlightCard } from './SubpageMotion';
-import { Btn, Chip, cn } from './ui';
+import { Btn, cn } from './ui';
 
-/** The three packages: one-time setup plus a monthly fee. */
+/** The three packages: one-time setup plus a monthly fee, as frosted glass over a photo. */
 export function PricingCards() {
   return (
-    <div className="mt-10">
-      <div data-reveal="stagger" className="mt-12 grid gap-5 lg:grid-cols-3">
+    <div className="theme-dark relative mt-10 overflow-clip rounded-[32px] bg-canvas px-3 py-4 sm:px-6 sm:py-10 lg:py-12">
+      {/* The photo stays in view while stacked cards scroll over it on small screens. */}
+      <div aria-hidden className="absolute inset-0">
+        <div className="sticky top-0 h-[min(100svh,100%)] overflow-hidden">
+          <Image
+            src="/media/site/hero.jpg"
+            alt=""
+            fill
+            sizes="(min-width: 1280px) 1216px, 100vw"
+            className="scale-105 object-cover object-[70%_center] blur-[2px]"
+          />
+          <div className="absolute inset-0 bg-[#0b0d10]/45" />
+        </div>
+      </div>
+
+      <div data-reveal="stagger" className="relative grid gap-4 lg:grid-cols-3 lg:gap-5">
         {PACKAGES.map((site) => {
           return (
             <SpotlightCard
               key={site.id}
               className={cn(
-                'relative flex flex-col rounded-2xl border p-7 transition-colors duration-300',
-                site.featured
-                  ? 'border-beam border-volt/25 bg-panel text-fg shadow-[0_28px_72px_-24px_rgba(255,214,10,0.22)]'
-                  : 'border-fg/14 bg-panel/85 text-fg hover:border-fg/28',
+                'flex flex-col rounded-[28px] border bg-[#0b0d10]/30 bg-linear-to-br from-white/[0.18] via-white/[0.04] to-white/[0.1] px-6 pt-14 pb-4 text-fg backdrop-blur-xl backdrop-saturate-150',
+                'shadow-[inset_0_1px_0_rgba(255,255,255,0.45),inset_0_0_32px_rgba(255,255,255,0.07),0_28px_60px_-28px_rgba(0,0,0,0.85)]',
+                site.featured ? 'border-beam border-white/45 lg:-my-4 lg:pt-[72px]' : 'border-white/25',
               )}
             >
               {site.featured ? (
-                <Chip active className="absolute -top-3 left-7 z-10 shadow-[0_8px_24px_-6px_rgba(255,214,10,0.45)]">
+                <span className="font-label absolute top-4 right-4 z-10 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[10.5px] font-medium uppercase tracking-[0.09em] text-fg">
+                  <span aria-hidden className="size-1.5 rounded-full bg-volt" />
                   Recommended
-                </Chip>
+                </span>
               ) : null}
 
-              <h3 className="font-label relative z-10 flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-fg">
-                <span aria-hidden className="size-1.5 rounded-full bg-volt" />
-                {site.name}
-              </h3>
-
-              <div className="relative z-10 mt-5 flex items-baseline gap-2">
-                <span className="font-display whitespace-nowrap text-5xl font-semibold tabular-nums tracking-[-0.04em] text-fg lg:text-[2.6rem] xl:text-5xl">
-                  {peso(site.price)}
-                </span>
-                <span className="whitespace-nowrap text-sm text-dim">setup</span>
+              <div className="relative z-10 flex flex-col">
+                <h3 className="font-label order-2 mt-3 text-[12px] uppercase tracking-[0.12em] text-fg">{site.name}</h3>
+                <div className="order-1 flex items-baseline gap-2">
+                  <span className="font-display whitespace-nowrap text-5xl font-semibold tabular-nums tracking-[-0.04em] text-fg lg:text-[2.6rem] xl:text-5xl">
+                    {peso(site.price)}
+                  </span>
+                  <span className="whitespace-nowrap text-sm text-fg/75">setup</span>
+                </div>
               </div>
 
               <p className="relative z-10 mt-1.5 text-sm font-medium text-fg">
@@ -42,27 +55,34 @@ export function PricingCards() {
                 {peso(site.monthly)} a month{site.monthlyOptional ? ', optional' : ''}
               </p>
 
-              {site.extraCost ? <p className="relative z-10 mt-1 text-sm text-dim">{site.extraCost}</p> : null}
+              {site.extraCost ? <p className="relative z-10 mt-1 text-sm text-fg/75">{site.extraCost}</p> : null}
 
-              <p className="relative z-10 mt-4 text-[15px] font-medium text-fg">{site.sub}</p>
+              <p className="relative z-10 mt-5 border-t border-white/20 pt-5 text-[15px] font-medium text-fg">
+                {site.sub}
+              </p>
 
               <ul className="relative z-10 mt-5 space-y-3 text-[15px] text-fg/90">
                 {site.features.map((f) => (
-                  <li key={f} className="flex gap-2.5">
-                    <Check
+                  <li key={f} className="flex gap-3">
+                    <span
                       aria-hidden
-                      className={cn('mt-0.5 size-4 shrink-0', site.featured ? 'text-accent' : 'text-dim')}
-                    />
-                    <span>{f}</span>
+                      className={cn(
+                        'grid size-6 shrink-0 place-items-center rounded-full border border-white/20 bg-white/10',
+                        site.featured ? 'text-volt' : 'text-fg',
+                      )}
+                    >
+                      <Check className="size-3.5" />
+                    </span>
+                    <span className="pt-px">{f}</span>
                   </li>
                 ))}
               </ul>
 
-              <div className="relative z-10 mt-auto pt-8">
+              <div className="relative z-10 -mx-2 mt-auto pt-8">
                 <Btn
                   href={`/book?plan=${site.id}`}
                   variant={site.featured ? 'volt' : 'outline'}
-                  className="w-full justify-between"
+                  className={cn('w-full justify-between', !site.featured && 'bg-black/35!')}
                 >
                   {site.cta}
                 </Btn>

@@ -158,3 +158,61 @@ export function describePrice(item: Package): string {
 export function getPlanName(id: string | undefined): string | undefined {
   return [...PACKAGES, ...QUOTE_SERVICES].find((p) => p.id === id)?.name;
 }
+
+/** A tick, a dash, or a short value, in the order of PACKAGES. */
+export type CompareValue = boolean | string;
+
+export type CompareRow = { label: string; values: readonly [CompareValue, CompareValue, CompareValue] };
+
+const ALL = [true, true, true] as const;
+const CRM_UP = [false, true, true] as const;
+const AUTOMATE_ONLY = [false, false, true] as const;
+
+/** Side by side view of the three packages. Keep in step with PACKAGES. */
+export const COMPARE_GROUPS: readonly { name: string; rows: readonly CompareRow[] }[] = [
+  {
+    name: 'Website',
+    rows: [
+      { label: 'Pages', values: ['Up to 5', 'Up to 5', 'Up to 5'] },
+      { label: 'Inquiry form that sends you each new lead', values: ALL },
+      { label: 'Messenger and click to call buttons', values: ALL },
+      { label: 'We edit your text', values: ALL },
+      { label: 'Mobile layout and basic SEO', values: ALL },
+      { label: 'Google Business Profile setup', values: ALL },
+      { label: 'Visitor analytics', values: ALL },
+      { label: 'Revision rounds', values: ['2', '2', '2'] },
+    ],
+  },
+  {
+    name: 'Leads and follow up',
+    rows: [
+      { label: 'One lead list with every inquiry and its status', values: CRM_UP },
+      { label: 'Form questions that sort serious inquiries', values: CRM_UP },
+      { label: 'Instant email reply to every new inquiry', values: CRM_UP },
+      { label: 'Automatic follow ups by email or text', values: CRM_UP },
+      { label: 'New lead alerts sent to you', values: CRM_UP },
+      { label: 'Short walkthrough video and plain guide', values: CRM_UP },
+    ],
+  },
+  {
+    name: 'Chatbot and booking',
+    rows: [
+      { label: 'AI chatbot on your website and Messenger', values: AUTOMATE_ONLY },
+      { label: 'Answers only from information you approve', values: AUTOMATE_ONLY },
+      { label: 'Hard questions are passed to you', values: AUTOMATE_ONLY },
+      { label: 'Chats a month', values: [false, false, 'Up to 500'] },
+      { label: 'Online booking with Google Calendar or Outlook', values: AUTOMATE_ONLY },
+      { label: 'Booking confirmations and reminders', values: AUTOMATE_ONLY },
+      { label: 'Chatbot tested before launch', values: AUTOMATE_ONLY },
+    ],
+  },
+  {
+    name: 'Monthly and other costs',
+    rows: [
+      { label: 'Monthly fee', values: [`${peso(PACKAGES[0].monthly)}, optional`, peso(PACKAGES[1].monthly), peso(PACKAGES[2].monthly)] },
+      { label: 'Website hosting', values: ['With care plan', true, true] },
+      { label: 'Small changes', values: ['1 a month with care plan', true, true] },
+      { label: 'CRM subscription', values: [false, 'Paid separately', 'Paid separately'] },
+    ],
+  },
+];

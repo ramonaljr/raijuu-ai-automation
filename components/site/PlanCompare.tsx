@@ -1,0 +1,164 @@
+'use client';
+
+import Link from 'next/link';
+import { useState } from 'react';
+import { ArrowUpRight, Check } from 'lucide-react';
+import { COMPARE_GROUPS, PACKAGES, peso, type CompareValue } from '@/lib/site/pricing';
+import { cn } from './ui';
+
+const TOTAL = COMPARE_GROUPS.reduce((n, group) => n + group.rows.length, 0);
+
+const differs = (values: readonly CompareValue[]) => values.some((v) => v !== values[0]);
+
+/** Background that runs down the recommended column. */
+const FEATURED_CELL = 'border-x border-fg/12 bg-fg/[0.07]';
+
+function Value({ value, featured }: { value: CompareValue; featured?: boolean }) {
+  if (value === true) {
+    return (
+      <span
+        className={cn(
+          'inline-grid size-5 place-items-center rounded-full align-middle',
+          featured ? 'bg-volt text-[#0b0d10]' : 'bg-fg/10 text-fg/75',
+        )}
+      >
+        <Check aria-hidden className="size-3" strokeWidth={3} />
+        <span className="sr-only">Included</span>
+      </span>
+    );
+  }
+  if (value === false) {
+    return (
+      <span className="text-dim">
+        <span aria-hidden>–</span>
+        <span className="sr-only">Not included</span>
+      </span>
+    );
+  }
+  return <span className={featured ? 'font-semibold text-fg' : 'text-fg/75'}>{value}</span>;
+}
+
+/** The three packages row by row, with a switch that hides what they all share. */
+export function PlanCompare() {
+  const [onlyDifferences, setOnlyDifferences] = useState(false);
+  const groups = COMPARE_GROUPS.map((group) => ({
+    ...group,
+    rows: onlyDifferences ? group.rows.filter((row) => differs(row.values)) : group.rows,
+  })).filter((group) => group.rows.length > 0);
+  const shown = groups.reduce((n, group) => n + group.rows.length, 0);
+
+  return (
+    <div className="mt-8 overflow-hidden rounded-2xl border border-fg/14 bg-panel text-fg">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-fg/14 px-3 py-3.5 sm:px-4">
+        <p className="text-sm font-semibold">Compare plans</p>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={onlyDifferences}
+          onClick={() => setOnlyDifferences((on) => !on)}
+          className="flex cursor-pointer items-center gap-3 text-[13px] text-dim hover:text-fg"
+        >
+          Show differences only
+          <span
+            aria-hidden
+            className={cn(
+              'flex h-5 w-9 items-center rounded-full border p-0.5 transition-colors',
+              onlyDifferences ? 'border-volt bg-volt' : 'border-fg/28 bg-fg/10',
+            )}
+          >
+            <span
+              className={cn(
+                'size-3.5 rounded-full transition-transform',
+                onlyDifferences ? 'translate-x-4 bg-[#0b0d10]' : 'bg-fg/75',
+              )}
+            />
+          </span>
+        </button>
+      </div>
+
+      <table className="w-full table-fixed border-collapse text-[12px] sm:text-[13px]">
+        <caption className="sr-only">Comparison of the three Raijuu packages</caption>
+        <colgroup>
+          <col className="w-[34%] sm:w-[37%]" />
+          <col />
+          <col />
+          <col />
+        </colgroup>
+        <thead>
+          <tr>
+            <td className="px-3 pb-4 align-bottom sm:px-4">
+              <span className="font-label text-[10.5px] uppercase tracking-[0.09em] text-dim">
+                {shown} of {TOTAL} rows
+              </span>
+            </td>
+            {PACKAGES.map((plan) => (
+              <th
+                key={plan.id}
+                scope="col"
+                className={cn(
+                  'h-px px-1 py-0 text-left align-bottom font-normal sm:px-2',
+                  plan.featured && cn(FEATURED_CELL, 'shadow-[inset_0_2px_0_var(--color-volt)]'),
+                )}
+              >
+                <div className="flex h-full flex-col justify-end py-3">
+                  {plan.featured ? (
+                    <span className="font-label mb-1 text-[9px] uppercase tracking-[0.04em] text-volt sm:text-[10px] sm:tracking-[0.09em]">
+                      Recommended
+                    </span>
+                  ) : null}
+                  <span className="text-[12px] font-semibold leading-tight sm:text-sm">{plan.name}</span>
+                  <span className="font-display mt-1 text-[15px] font-semibold tabular-nums tracking-[-0.03em] sm:text-2xl">
+                    {peso(plan.price)}
+                  </span>
+                  <span className="text-[11px] text-dim">setup</span>
+                  <Link
+                    href={`/book?plan=${plan.id}`}
+                    className={cn(
+                      'mt-2.5 flex min-h-9 items-center justify-center gap-1 rounded-lg border px-1 py-1.5 text-center text-[10.5px] font-medium leading-tight transition-colors sm:text-[12px]',
+                      plan.featured
+                        ? 'border-volt bg-volt text-[#0b0d10] hover:bg-volt/85'
+                        : 'border-fg/20 hover:border-volt',
+                    )}
+                  >
+                    {plan.cta}
+                    <ArrowUpRight aria-hidden className="hidden size-3.5 shrink-0 sm:block" />
+                  </Link>
+                </div>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        {groups.map((group) => (
+          <tbody key={group.name}>
+            <tr className="border-y border-fg/12 bg-fg/[0.05]">
+              <th
+                scope="rowgroup"
+                className="font-label px-3 py-2 text-left text-[10px] font-medium uppercase tracking-[0.09em] text-dim sm:px-4"
+              >
+                {group.name}
+              </th>
+              {PACKAGES.map((plan) => (
+                <td key={plan.id} className={plan.featured ? FEATURED_CELL : undefined} />
+              ))}
+            </tr>
+            {group.rows.map((row) => (
+              <tr key={row.label}>
+                <th scope="row" className="px-3 py-2 text-left font-medium leading-snug sm:px-4">
+                  {row.label}
+                </th>
+                {row.values.map((value, i) => (
+                  <td
+                    key={PACKAGES[i].id}
+                    className={cn('px-1 py-2 text-center leading-snug', PACKAGES[i].featured && FEATURED_CELL)}
+                  >
+                    <Value value={value} featured={PACKAGES[i].featured} />
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+    </div>
+  );
+}
