@@ -176,7 +176,7 @@ function CompareTable({
                     plan.featured && cn(FEATURED_CELL, 'shadow-[inset_0_2px_0_var(--color-volt)]'),
                   )}
                 >
-                  <div className="flex h-full flex-col justify-end py-3">
+                  <div className={cn('flex h-full flex-col py-3', columns.some((c) => c.prefix) ? 'justify-start' : 'justify-end')}>
                     {plan.featured ? (
                       <span className="font-label mb-1 text-[9px] uppercase tracking-[0.04em] text-volt sm:text-[10px] sm:tracking-[0.09em]">
                         Recommended
@@ -193,7 +193,7 @@ function CompareTable({
                     <Link
                       href={plan.href}
                       className={cn(
-                        'mt-2.5 flex min-h-9 items-center justify-center gap-1.5 rounded-full border px-1.5 py-1.5 text-center text-[10.5px] font-medium leading-tight transition-colors sm:text-[12px]',
+                        'mt-2.5 flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border px-1.5 py-1.5 text-center text-[10.5px] font-medium leading-tight transition-colors sm:text-[12px]',
                         plan.featured
                           ? 'border-volt bg-volt text-[#0b0d10] hover:bg-volt/85'
                           : 'border-white/25 bg-black/35 hover:border-volt',

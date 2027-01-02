@@ -160,7 +160,7 @@ export const AUTOMATION_LEVELS: readonly AutomationLevel[] = [
     name: 'Simple',
     setup: 5000,
     from: true,
-    monthly: 2000,
+    monthly: 1000,
     text: 'One trigger and one action.',
     example: 'A new inquiry form sends the customer an instant reply.',
   },
@@ -309,7 +309,7 @@ export const LEVEL_COMPARE_GROUPS: readonly { name: string; rows: readonly Compa
     name: 'Price and timing, per workflow',
     rows: [
       { label: 'Setup', values: ['From ₱5,000', '₱20,000 to ₱35,000', 'From ₱50,000'] },
-      { label: 'Monthly fee', values: ['₱2,000', '₱3,500', '₱5,000 and up'] },
+      { label: 'Monthly fee', values: ['₱1,000', '₱3,500', '₱5,000 and up'] },
       { label: 'Usual time to go live', values: ['Within 14 days', 'Within 14 days', 'Dates set in week one'] },
     ],
   },
