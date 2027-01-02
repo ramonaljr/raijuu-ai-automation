@@ -20,7 +20,7 @@ export function GET() {
     `- [Services](${base}/services): Overview of Web Development, Funnels, and AI Automation.`,
     `- [Tools & Stack](${base}/tools): Categorized list of tools Raijuu AI connects across web, funnels, CRM, chat, operations, and reporting.`,
     `- [Process](${base}/process): Step-by-step 14-day build schedule, responsibilities, deliverables, and commitments.`,
-    `- [Pricing](${base}/pricing): Three packages: Website (₱12,000), Website plus CRM (₱29,999 and ₱2,499 a month), and Automate (₱59,999 and ₱4,999 a month). AI Automation setup starts at ₱5,000 per workflow, plus from ₱1,000 a month per workflow. Each extra workflow pays half its monthly fee. Other work has starting prices on the pricing page.`,
+    `- [Pricing](${base}/pricing): Three packages: Website (₱12,000), Website plus CRM (₱29,999 and ₱2,499 a month), and Automate (₱59,999 and ₱4,999 a month). AI Automation setup starts at ₱5,000 per workflow, plus from ₱1,000 a month per workflow. The workflow with the highest monthly fee pays in full, and each extra one pays half its monthly fee. Other work has starting prices on the pricing page.`,
     `- [Industries](${base}/industries): Business sectors we build for, including home services, clinics, salons, contractors, consultants, CPAs, e-commerce, and retail.`,
     `- [Work](${base}/work): Working builds and architecture blueprints showing workflows before and after.`,
     `- [About](${base}/about): Founder profile (Ramon A. Vallejera, Jr.), studio story, timeline, and values.`,

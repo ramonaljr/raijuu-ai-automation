@@ -1154,7 +1154,7 @@ export const SLA_GUARANTEES = [
   {
     num: '03',
     title: 'Fast Support & Monitoring',
-    text: 'Every automation ships with error alerts and retry logic. Monthly monitoring plans add fixes and small changes.',
+    text: 'Every automation ships with error alerts and retry logic. Monthly monitoring plans add fixes and 1 small change a month.',
   },
 ];
 
@@ -1208,7 +1208,7 @@ export const FAQ = [
   },
   {
     q: 'How much does it cost?',
-    a: 'There are three packages. Website is ₱12,000 setup, with an optional ₱999 monthly care plan. Website plus CRM is ₱29,999 setup and ₱2,499 a month. Automate is ₱59,999 setup and ₱4,999 a month. AI Automation setup starts at ₱5,000 per workflow, plus from ₱1,000 a month per workflow. Each extra workflow pays half its monthly fee. Other work has starting prices on the pricing page.',
+    a: 'There are three packages. Website is ₱12,000 setup, with an optional ₱999 monthly care plan. Website plus CRM is ₱29,999 setup and ₱2,499 a month. Automate is ₱59,999 setup and ₱4,999 a month. AI Automation setup starts at ₱5,000 per workflow, plus from ₱1,000 a month per workflow. The workflow with the highest monthly fee pays in full, and each extra one pays half its monthly fee. Other work has starting prices on the pricing page.',
   },
   {
     q: 'Do I own my website, data, and workflows?',
@@ -1220,7 +1220,7 @@ export const FAQ = [
   },
   {
     q: 'What happens if an automation breaks or an API changes?',
-    a: 'Every workflow includes retries, duplicate protection, and error alerts. The AI Automation monthly fee for each workflow covers monitoring, fixes, and small changes.',
+    a: 'Every workflow includes retries, duplicate protection, and error alerts. The AI Automation monthly fee covers monitoring and fixes for each workflow, plus 1 small change a month in total.',
   },
   {
     q: 'Which tools do you use to build automations?',

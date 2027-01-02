@@ -53,7 +53,7 @@ export const PACKAGES: readonly Package[] = [
     price: 29999,
     monthly: 2499,
     monthlyCovers:
-      'Website hosting, upkeep of your lead tracking and follow ups, fixes, and small edits. The CRM software is paid separately.',
+      'Website hosting, upkeep of your lead tracking and follow ups, fixes, and 1 small change a month. The CRM software is paid separately.',
     sub: 'Follow up every inquiry',
     featured: true,
     features: [
@@ -65,7 +65,7 @@ export const PACKAGES: readonly Package[] = [
       'New lead alerts sent to you',
       'Short walkthrough video and plain guide',
     ],
-    extraCost: 'CRM subscription is paid separately',
+    extraCost: 'CRM software is paid separately, from about ₱580 a month per user',
     cta: 'Start with CRM',
   },
   {
@@ -86,38 +86,39 @@ export const PACKAGES: readonly Package[] = [
       'Booking confirmations and reminders',
       'Chatbot tested with sample questions before launch',
     ],
-    extraCost: 'CRM subscription is paid separately',
+    extraCost: 'CRM software is paid separately, from about ₱580 a month per user',
     cta: 'Start with Automate',
   },
 ];
 
 export const CARE_NOTES = [
-  'A small change takes up to 30 minutes.',
+  'Every monthly fee includes 1 small change a month, however many workflows you have. Extra small changes are ₱750 each.',
+  'A small change takes up to 30 minutes. Fixing something that breaks is not counted as a change.',
   'Pay the care plan yearly and get 2 months free.',
   'Website with no care plan? We host your site free for 30 days, then move it to your own hosting account. Later changes are ₱750 each.',
 ] as const;
 
-/** What the CRM companies list, in US dollars before tax. Checked January 2027. */
+/** What the CRM companies list in US dollars before tax, shown in rounded pesos at 64.28 to US$1. Checked January 2027. */
 export const CRM_OPTIONS = [
   {
-    name: 'HubSpot',
-    price: 'US$20 per user a month',
-    text: 'Starter plan. New customers often get a lower rate. A free plan covers 2 users and 1,000 contacts.',
+    name: 'Zoho Bigin',
+    price: 'About ₱580 per user a month',
+    text: 'The one we suggest for most small businesses. Express plan, US$9, or US$7 when billed yearly. A free plan covers 1 user and 500 records.',
   },
   {
-    name: 'Zoho Bigin',
-    price: 'US$9 per user a month',
-    text: 'Express plan, or US$7 when billed yearly. A free plan covers 1 user and 500 records.',
+    name: 'HubSpot',
+    price: 'About ₱1,290 per user a month',
+    text: 'Starter plan, US$20. New customers often get a lower rate. A free plan covers 2 users and 1,000 contacts.',
   },
   {
     name: 'GoHighLevel',
-    price: 'US$97 a month',
-    text: 'Starter plan. Texts, calls, and emails are charged on top by usage.',
+    price: 'About ₱6,240 a month',
+    text: 'Starter plan, US$97. Texts, calls, and emails are charged on top by usage.',
   },
 ] as const;
 
 export const CRM_NOTE =
-  'The CRM subscription is not part of our fee. It is paid separately at the CRM company\'s price, and we agree on which one before we start. Prices were checked in January 2027 and can change.';
+  'The CRM subscription is not part of our fee. It is paid separately at the CRM company\'s price, and we agree on which one before we start. The CRM companies charge in US dollars. Peso amounts use ₱64.28 to US$1, were checked in January 2027, and can change.';
 
 export const GOOD_TO_KNOW = [
   'Most builds go live within 14 days of kickoff.',
@@ -128,15 +129,16 @@ export const GOOD_TO_KNOW = [
 export const QUOTE_SERVICES: readonly OtherService[] = [
   { id: 'custom-website', name: 'Bigger or custom website', price: 'From ₱25,000', text: 'More pages, custom design and motion, or copywriting.' },
   { id: 'online-store', name: 'Online store', price: 'From ₱45,000', text: 'Products, a cart, GCash, Maya, and card payments, and order emails.' },
-  { id: 'funnel', name: 'Sales funnel', price: 'From ₱18,000', text: 'One offer page, a qualifying form, and a booking calendar for your ads.' },
+  { id: 'funnel', name: 'Sales funnel', price: 'From ₱12,000', text: 'One offer page, a qualifying form, and a booking calendar for your ads.' },
   { id: 'ads', name: 'Ads management', price: 'From ₱12,000 a month', text: 'Meta or Google ads, set up and managed. Your ad spend is separate.' },
+  { id: 'messenger-chatbot', name: 'Messenger chatbot', price: 'From ₱15,000 setup and ₱3,000 a month', text: 'An AI chatbot for your Facebook page, with no website or CRM needed. It answers only from information you approve, up to 500 chats a month.' },
   { id: 'voice-agent', name: 'AI voice agent', price: 'From ₱30,000 setup and ₱6,000 a month', text: 'Answers calls and books appointments. Call minutes are separate.' },
-  { id: 'monitoring', name: 'Workflow monitoring', price: 'From ₱2,500 a month per workflow', text: 'Monitoring, fixes, and small changes for workflows you already have.' },
+  { id: 'monitoring', name: 'Workflow monitoring', price: 'From ₱1,000 a month per workflow', text: 'Monitoring and fixes for workflows you already have, plus 1 small change a month. Simple ₱1,000, Standard ₱2,500, Complex from ₱5,000.' },
   {
     id: 'extras',
     name: 'Extras',
-    price: 'From ₱2,500',
-    text: 'Extra page ₱2,500. Domain and business email setup ₱2,500. Extra app connection ₱3,000. Google Business Profile setup ₱3,500. Online payments ₱8,000. SEO setup ₱8,000. Rush delivery adds 30% to the setup fee.',
+    price: 'From ₱1,500',
+    text: 'Extra page ₱1,500. Domain and business email setup ₱2,500. Extra app connection ₱3,000. Google Business Profile setup ₱3,500. Online payments ₱8,000. SEO setup ₱8,000. Rush delivery adds 30% to the setup fee.',
   },
 ];
 
@@ -157,7 +159,7 @@ export const AUTOMATION_VS_PACKAGE = {
 } as const;
 
 export const EXTRA_WORKFLOW_NOTE =
-  'More than one workflow? Your first pays the full monthly fee, and each extra one pays half the monthly fee for its level.';
+  'More than one workflow? The one with the highest monthly fee counts as your first and pays in full. Each extra one pays half the monthly fee for its level.';
 
 export type AutomationLevel = {
   name: string;
@@ -184,9 +186,9 @@ export const AUTOMATION_LEVELS: readonly AutomationLevel[] = [
   },
   {
     name: 'Standard',
-    setup: 25000,
+    setup: 18000,
     monthly: 2500,
-    text: 'Several steps that follow fixed rules.',
+    text: 'Up to 8 steps that follow fixed rules, across up to 4 apps.',
     example: 'A new inquiry is saved to your CRM, your team gets an alert, and a follow up goes out after 2 days with no reply.',
     short: 'Save the lead, alert you, then follow up',
   },
@@ -208,6 +210,7 @@ export const LEVEL_TEST =
 
 export const AUTOMATION_NOTES = [
   'Every level includes mapping your steps and building the workflow.',
+  'Need more than 8 steps or 4 apps on Standard? We quote the extra work before we start.',
   'Software accounts are paid separately at cost. The finished workflow is yours.',
   'We confirm your level and price in writing before we start.',
 ] as const;
@@ -292,7 +295,7 @@ export const COMPARE_GROUPS: readonly { name: string; rows: readonly CompareRow[
     rows: [
       { label: 'Monthly fee', values: [`${peso(PACKAGES[0].monthly)}, optional`, peso(PACKAGES[1].monthly), peso(PACKAGES[2].monthly)] },
       { label: 'Website hosting', values: ['With care plan', true, true] },
-      { label: 'Small changes', values: ['1 a month with care plan', true, true] },
+      { label: 'Small changes', values: ['1 a month with care plan', '1 a month', '1 a month'] },
       { label: 'CRM subscription', values: [false, 'Paid separately', 'Paid separately'] },
     ],
   },
@@ -306,7 +309,7 @@ export const LEVEL_COMPARE_GROUPS: readonly { name: string; rows: readonly Compa
   {
     name: 'How it works',
     rows: [
-      { label: 'Steps', values: ['1 trigger, 1 action', 'Several, fixed rules', 'Several, AI decides'] },
+      { label: 'Steps', values: ['1 trigger, 1 action', 'Up to 8, fixed rules', 'Several, AI decides'] },
       { label: 'Apps connected', values: ['Up to 2', 'Up to 4', '5 or more'] },
       { label: 'Follow ups and reminders', values: STANDARD_UP },
       { label: 'Different paths by simple rules', values: STANDARD_UP },
@@ -321,13 +324,14 @@ export const LEVEL_COMPARE_GROUPS: readonly { name: string; rows: readonly Compa
     rows: [
       { label: 'Testing before launch', values: ALL },
       { label: 'Retries, duplicate protection, and error alerts', values: ALL },
-      { label: 'Monitoring, fixes, and small changes', values: ALL },
+      { label: 'Monitoring and fixes', values: ALL },
+      { label: 'Small changes, across all your workflows', values: ['1 a month', '1 a month', '1 a month'] },
     ],
   },
   {
     name: 'Price and timing, per workflow',
     rows: [
-      { label: 'Setup', values: ['From ₱5,000', '₱25,000 fixed', 'From ₱50,000'] },
+      { label: 'Setup', values: ['From ₱5,000', '₱18,000 fixed', 'From ₱50,000'] },
       { label: 'Monthly fee', values: ['₱1,000', '₱2,500', '₱5,000 and up'] },
       { label: 'Usual time to go live', values: ['Within 14 days', 'Within 14 days', 'Dates set in week one'] },
     ],
