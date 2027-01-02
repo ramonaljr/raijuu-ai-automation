@@ -103,7 +103,7 @@ export default function CookiesPage() {
             We keep measurement intentionally minimal. On our public marketing site, we do not run third-party ad-retargeting networks or sell visitor behavior to brokers. Technical diagnostics and error traces (processed via Sentry) help us catch broken pages, latency spikes, and server errors without tracking your browsing across other websites.
           </p>
           <p>
-            If we enable optional privacy-respecting site analytics in the future, we will update this table before launch and honor browser Do Not Track / Global Privacy Control signals where applicable.
+            We count page views with Vercel Web Analytics. It sets no cookies and does not follow you to other websites. It is not loaded when your browser sends a Do Not Track or Global Privacy Control signal.
           </p>
         </>
       ),
