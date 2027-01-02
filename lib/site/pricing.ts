@@ -188,7 +188,7 @@ export const AUTOMATION_LEVELS: readonly AutomationLevel[] = [
     name: 'Standard',
     setup: 18000,
     monthly: 2500,
-    text: 'Up to 8 steps that follow fixed rules, across up to 4 apps.',
+    text: 'Up to 8 steps that follow fixed rules, across up to 4 apps. One step can wait for your yes or no.',
     example: 'A new inquiry is saved to your CRM, your team gets an alert, and a follow up goes out after 2 days with no reply.',
     short: 'Save the lead, alert you, then follow up',
   },
@@ -198,15 +198,15 @@ export const AUTOMATION_LEVELS: readonly AutomationLevel[] = [
     from: true,
     monthly: 5000,
     monthlyAndUp: true,
-    text: 'AI reads, decides, and waits for your approval.',
+    text: 'AI reads, decides, and asks you to approve its work.',
     example: 'AI reads supplier invoices, checks them against purchase orders, flags mismatches, and records each one after you approve it.',
-    short: 'Check invoices and ask you to approve',
+    short: 'AI checks invoices, then asks you to approve',
   },
 ];
 
 /** Helps people who can't tell the two bigger levels apart. */
 export const LEVEL_TEST =
-  'Standard or Complex? If you can write down every step in advance, it is Standard. If something has to read, judge, or wait for your approval, it is Complex.';
+  'Standard or Complex? If you can write down every step in advance, it is Standard. If AI has to read or judge something, it is Complex. One simple yes or no from you still counts as Standard.';
 
 export const AUTOMATION_NOTES = [
   'Every level includes mapping your steps and building the workflow.',
@@ -313,8 +313,9 @@ export const LEVEL_COMPARE_GROUPS: readonly { name: string; rows: readonly Compa
       { label: 'Apps connected', values: ['Up to 2', 'Up to 4', '5 or more'] },
       { label: 'Follow ups and reminders', values: STANDARD_UP },
       { label: 'Different paths by simple rules', values: STANDARD_UP },
+      { label: 'One yes or no approval from you', values: STANDARD_UP },
       { label: 'AI reads emails or documents and picks the next step', values: COMPLEX_ONLY },
-      { label: 'A person approves key steps', values: COMPLEX_ONLY },
+      { label: 'Several approvals, or approving what AI decided', values: COMPLEX_ONLY },
       { label: 'Handles exceptions and records each decision', values: COMPLEX_ONLY },
       { label: 'Example', values: [AUTOMATION_LEVELS[0].short, AUTOMATION_LEVELS[1].short, AUTOMATION_LEVELS[2].short] },
     ],
