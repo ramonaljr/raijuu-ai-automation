@@ -152,7 +152,6 @@ export type AutomationLevel = {
   monthly: number;
   monthlyAndUp?: boolean;
   text: string;
-  includes: readonly string[];
   example: string;
 };
 
@@ -163,7 +162,6 @@ export const AUTOMATION_LEVELS: readonly AutomationLevel[] = [
     from: true,
     monthly: 2000,
     text: 'One trigger and one action.',
-    includes: ['Connects up to 2 apps', 'The same step every time', 'No AI decisions', 'Usually live within 14 days'],
     example: 'A new inquiry form sends the customer an instant reply.',
   },
   {
@@ -172,12 +170,6 @@ export const AUTOMATION_LEVELS: readonly AutomationLevel[] = [
     setupTo: 35000,
     monthly: 3500,
     text: 'Several steps that follow fixed rules.',
-    includes: [
-      'Connects up to 4 apps',
-      'Follow ups and reminders',
-      'Different paths by simple rules, such as service type',
-      'Usually live within 14 days',
-    ],
     example: 'A new inquiry is saved to your CRM, your team gets an alert, and a follow up goes out after 2 days with no reply.',
   },
   {
@@ -187,42 +179,16 @@ export const AUTOMATION_LEVELS: readonly AutomationLevel[] = [
     monthly: 5000,
     monthlyAndUp: true,
     text: 'AI reads, decides, and waits for your approval.',
-    includes: [
-      'Connects 5 or more apps or systems',
-      'AI reads emails, forms, or documents and picks the next step',
-      'A person approves money, refunds, and sensitive replies',
-      'Handles exceptions and records every decision',
-      'Milestone dates set in week one',
-    ],
     example: 'AI reads supplier invoices, checks them against purchase orders, flags mismatches, and records each one after you approve it.',
   },
 ];
 
 /** Helps people who can't tell the two bigger levels apart. */
-export const LEVEL_CHOICE = {
-  test: 'If you can write down every step in advance, it is Standard. If something has to read, judge, or wait for your approval, it is Complex.',
-  sides: [
-    {
-      name: 'Standard',
-      points: ['The steps are the same every time', 'Fixed rules decide what happens', 'Nobody has to approve a step'],
-      example: 'Saves every supplier invoice to a folder and alerts you.',
-    },
-    {
-      name: 'Complex',
-      points: [
-        'The next step depends on what a message or document says',
-        'A person approves before something important happens',
-        'Mistakes cost money, so exceptions need handling',
-      ],
-      example: 'Reads every supplier invoice, checks it against the order, and asks you to approve mismatches.',
-    },
-  ],
-} as const;
+export const LEVEL_TEST =
+  'Standard or Complex? If you can write down every step in advance, it is Standard. If something has to read, judge, or wait for your approval, it is Complex.';
 
 export const AUTOMATION_NOTES = [
-  'Every level includes mapping your steps, building, and testing before launch.',
-  'Every workflow has retries, duplicate protection, and error alerts.',
-  'The monthly fee covers monitoring, fixes, and small changes.',
+  'Every level includes mapping your steps and building the workflow.',
   'Software accounts are paid separately at cost. The finished workflow is yours.',
   'We confirm your level and price in writing before we start.',
 ] as const;
@@ -309,6 +275,42 @@ export const COMPARE_GROUPS: readonly { name: string; rows: readonly CompareRow[
       { label: 'Website hosting', values: ['With care plan', true, true] },
       { label: 'Small changes', values: ['1 a month with care plan', true, true] },
       { label: 'CRM subscription', values: [false, 'Paid separately', 'Paid separately'] },
+    ],
+  },
+];
+
+const STANDARD_UP = [false, true, true] as const;
+const COMPLEX_ONLY = [false, false, true] as const;
+
+/** Rows for the automation table, in the order of AUTOMATION_LEVELS. */
+export const LEVEL_COMPARE_GROUPS: readonly { name: string; rows: readonly CompareRow[] }[] = [
+  {
+    name: 'How it works',
+    rows: [
+      { label: 'Steps', values: ['1 trigger, 1 action', 'Several, fixed rules', 'Several, AI decides'] },
+      { label: 'Apps connected', values: ['Up to 2', 'Up to 4', '5 or more'] },
+      { label: 'Follow ups and reminders', values: STANDARD_UP },
+      { label: 'Different paths by simple rules', values: STANDARD_UP },
+      { label: 'AI reads emails or documents and picks the next step', values: COMPLEX_ONLY },
+      { label: 'A person approves key steps', values: COMPLEX_ONLY },
+      { label: 'Handles exceptions and records each decision', values: COMPLEX_ONLY },
+      { label: 'Example', values: ['Instant reply to a new inquiry', 'Save the lead, alert you, then follow up', 'Check invoices and ask you to approve'] },
+    ],
+  },
+  {
+    name: 'Every level',
+    rows: [
+      { label: 'Testing before launch', values: ALL },
+      { label: 'Retries, duplicate protection, and error alerts', values: ALL },
+      { label: 'Monitoring, fixes, and small changes', values: ALL },
+    ],
+  },
+  {
+    name: 'Price and timing, per workflow',
+    rows: [
+      { label: 'Setup', values: ['From ₱5,000', '₱20,000 to ₱35,000', 'From ₱50,000'] },
+      { label: 'Monthly fee', values: ['₱2,000', '₱3,500', '₱5,000 and up'] },
+      { label: 'Usual time to go live', values: ['Within 14 days', 'Within 14 days', 'Dates set in week one'] },
     ],
   },
 ];

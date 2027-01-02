@@ -20,7 +20,8 @@ import {
   AI_AUTOMATION,
   AUTOMATION_LEVELS,
   AUTOMATION_NOTES,
-  LEVEL_CHOICE,
+  LEVEL_COMPARE_GROUPS,
+  LEVEL_TEST,
   CARE_NOTES,
   CRM_NOTE,
   CRM_OPTIONS,
@@ -172,10 +173,16 @@ export function GET() {
   lines.push(AI_AUTOMATION.text);
   for (const level of AUTOMATION_LEVELS) {
     lines.push(
-      `- ${level.name}: ${describeLevel(level)} per workflow. ${clean(level.text)} Includes: ${level.includes.map(clean).join('; ')}. Example: ${clean(level.example)}`,
+      `- ${level.name}: ${describeLevel(level)} per workflow. ${clean(level.text)} Example: ${clean(level.example)}`,
     );
   }
-  lines.push(clean(LEVEL_CHOICE.test));
+  lines.push(clean(LEVEL_TEST));
+  AUTOMATION_LEVELS.forEach((level, i) => {
+    const has = LEVEL_COMPARE_GROUPS.flatMap((group) => group.rows)
+      .filter((row) => row.values[i] !== false)
+      .map((row) => (row.values[i] === true ? row.label : `${row.label}: ${row.values[i]}`));
+    lines.push(`- ${level.name} includes: ${has.map(clean).join('; ')}`);
+  });
   for (const note of AUTOMATION_NOTES) lines.push(`- ${clean(note)}`);
   lines.push('');
   lines.push('### CRM subscription');

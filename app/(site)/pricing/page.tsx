@@ -3,7 +3,7 @@ import { CtaBand } from '@/components/site/CtaBand';
 import { DemoLink } from '@/components/site/DemoLink';
 import { Faq } from '@/components/site/Interactive';
 import { PageIntro } from '@/components/site/PageIntro';
-import { PlanCompare } from '@/components/site/PlanCompare';
+import { LevelCompare, PlanCompare } from '@/components/site/PlanCompare';
 import { PricingCards } from '@/components/site/PricingCards';
 import { AutomationLevels } from '@/components/site/AutomationLevels';
 import { Container, Label } from '@/components/site/ui';
@@ -16,6 +16,7 @@ import {
   CRM_NOTE,
   CRM_OPTIONS,
   GOOD_TO_KNOW,
+  LEVEL_TEST,
   PACKAGES,
   PAYMENT_NOTE,
   PRICING_NOTE,
@@ -95,6 +96,11 @@ export default function PricingPage() {
           <h2 data-reveal="" className={H2}>Automation pricing by level.</h2>
           <p data-reveal="" className="mt-4 max-w-2xl text-[15px] leading-relaxed text-dim">{AI_AUTOMATION.text}</p>
           <AutomationLevels />
+          <h3 data-reveal="" className="font-display mt-14 text-[clamp(1.4rem,2.4vw,1.9rem)] font-semibold tracking-[-0.03em] text-fg">
+            Compare the three levels.
+          </h3>
+          <p data-reveal="" className="mt-3 max-w-3xl text-[15px] leading-relaxed text-dim">{LEVEL_TEST}</p>
+          <LevelCompare />
           <ul data-reveal="" className="mt-8 max-w-3xl list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-dim">
             {AUTOMATION_NOTES.map((note) => (
               <li key={note}>{note}</li>

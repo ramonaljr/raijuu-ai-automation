@@ -3,11 +3,50 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { ArrowUpRight, Check } from 'lucide-react';
-import { COMPARE_GROUPS, PACKAGES, peso, type CompareValue } from '@/lib/site/pricing';
+import {
+  AI_AUTOMATION,
+  AUTOMATION_LEVELS,
+  COMPARE_GROUPS,
+  LEVEL_COMPARE_GROUPS,
+  PACKAGES,
+  peso,
+  type CompareRow,
+  type CompareValue,
+} from '@/lib/site/pricing';
 import { GLASS, GlassStage } from './GlassStage';
 import { cn } from './ui';
 
-const TOTAL = COMPARE_GROUPS.reduce((n, group) => n + group.rows.length, 0);
+type Column = {
+  id: string;
+  name: string;
+  /** Small word above the price, such as "from". */
+  prefix?: string;
+  price: string;
+  note: string;
+  cta: string;
+  href: string;
+  featured?: boolean;
+};
+
+const PACKAGE_COLUMNS: readonly Column[] = PACKAGES.map((plan) => ({
+  id: plan.id,
+  name: plan.name,
+  price: peso(plan.price),
+  note: 'setup',
+  cta: plan.cta,
+  href: `/book?plan=${plan.id}`,
+  featured: plan.featured,
+}));
+
+const LEVEL_COLUMNS: readonly Column[] = AUTOMATION_LEVELS.map((level) => ({
+  id: level.name,
+  name: level.name,
+  prefix: level.from ? 'from' : undefined,
+  price: peso(level.setup),
+  note: level.setupTo ? `to ${peso(level.setupTo)} setup` : 'setup',
+  cta: 'Ask for a quote',
+  href: `/book?plan=${AI_AUTOMATION.id}`,
+}));
 
 const differs = (values: readonly CompareValue[]) => values.some((v) => v !== values[0]);
 
@@ -39,10 +78,45 @@ function Value({ value, featured }: { value: CompareValue; featured?: boolean })
   return <span className={featured ? 'font-semibold text-fg' : 'text-fg/85'}>{value}</span>;
 }
 
-/** The three packages row by row, with a switch that hides what they all share. */
+/** The three packages row by row. */
 export function PlanCompare() {
+  return (
+    <CompareTable
+      title="Compare plans"
+      caption="Comparison of the three Raijuu packages"
+      columns={PACKAGE_COLUMNS}
+      rowGroups={COMPARE_GROUPS}
+    />
+  );
+}
+
+/** Simple, Standard and Complex automation row by row. */
+export function LevelCompare() {
+  return (
+    <CompareTable
+      title="Compare levels"
+      caption="Comparison of the three AI Automation levels"
+      columns={LEVEL_COLUMNS}
+      rowGroups={LEVEL_COMPARE_GROUPS}
+    />
+  );
+}
+
+/** Side by side columns, with a switch that hides what they all share. */
+function CompareTable({
+  title,
+  caption,
+  columns,
+  rowGroups,
+}: {
+  title: string;
+  caption: string;
+  columns: readonly Column[];
+  rowGroups: readonly { name: string; rows: readonly CompareRow[] }[];
+}) {
   const [onlyDifferences, setOnlyDifferences] = useState(false);
-  const groups = COMPARE_GROUPS.map((group) => ({
+  const total = rowGroups.reduce((n, group) => n + group.rows.length, 0);
+  const groups = rowGroups.map((group) => ({
     ...group,
     rows: onlyDifferences ? group.rows.filter((row) => differs(row.values)) : group.rows,
   })).filter((group) => group.rows.length > 0);
@@ -52,7 +126,7 @@ export function PlanCompare() {
     <GlassStage className="mt-10 px-2 sm:px-6">
       <div className={cn(GLASS, 'mx-auto max-w-4xl overflow-hidden border-white/25')}>
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/20 px-3 py-4 sm:px-5">
-          <p className="text-sm font-semibold">Compare plans</p>
+          <p className="text-sm font-semibold">{title}</p>
           <button
             type="button"
             role="switch"
@@ -79,7 +153,7 @@ export function PlanCompare() {
         </div>
 
         <table className="w-full table-fixed border-collapse text-[12px] sm:text-[13px]">
-          <caption className="sr-only">Comparison of the three Raijuu packages</caption>
+          <caption className="sr-only">{caption}</caption>
           <colgroup>
             <col className="w-[34%] sm:w-[37%]" />
             <col />
@@ -90,10 +164,10 @@ export function PlanCompare() {
             <tr>
               <td className="px-3 pb-4 align-bottom sm:px-5">
                 <span className="font-label text-[10.5px] uppercase tracking-[0.09em] text-fg/70">
-                  {shown} of {TOTAL} rows
+                  {shown} of {total} rows
                 </span>
               </td>
-              {PACKAGES.map((plan) => (
+              {columns.map((plan) => (
                 <th
                   key={plan.id}
                   scope="col"
@@ -109,12 +183,13 @@ export function PlanCompare() {
                       </span>
                     ) : null}
                     <span className="text-[12px] font-semibold leading-tight sm:text-sm">{plan.name}</span>
+                    {plan.prefix ? <span className="mt-1 text-[11px] text-fg/75">{plan.prefix}</span> : null}
                     <span className="font-display mt-1 text-[15px] font-semibold tabular-nums tracking-[-0.03em] sm:text-2xl">
-                      {peso(plan.price)}
+                      {plan.price}
                     </span>
-                    <span className="text-[11px] text-fg/75">setup</span>
+                    <span className="text-[11px] text-fg/75">{plan.note}</span>
                     <Link
-                      href={`/book?plan=${plan.id}`}
+                      href={plan.href}
                       className={cn(
                         'mt-2.5 flex min-h-9 items-center justify-center gap-1.5 rounded-full border px-1.5 py-1.5 text-center text-[10.5px] font-medium leading-tight transition-colors sm:text-[12px]',
                         plan.featured
@@ -139,7 +214,7 @@ export function PlanCompare() {
                 >
                   {group.name}
                 </th>
-                {PACKAGES.map((plan) => (
+                {columns.map((plan) => (
                   <td key={plan.id} className={plan.featured ? FEATURED_CELL : undefined} />
                 ))}
               </tr>
@@ -150,10 +225,10 @@ export function PlanCompare() {
                   </th>
                   {row.values.map((value, i) => (
                     <td
-                      key={PACKAGES[i].id}
-                      className={cn('px-1 py-2.5 text-center leading-snug', PACKAGES[i].featured && FEATURED_CELL)}
+                      key={columns[i].id}
+                      className={cn('px-1 py-2.5 text-center leading-snug', columns[i].featured && FEATURED_CELL)}
                     >
-                      <Value value={value} featured={PACKAGES[i].featured} />
+                      <Value value={value} featured={columns[i].featured} />
                     </td>
                   ))}
                 </tr>
