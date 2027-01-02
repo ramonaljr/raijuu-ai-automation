@@ -49,7 +49,7 @@ export function Footer() {
               Ready when your next lead is
             </p>
             <p className="font-display mt-3 text-[clamp(1.9rem,3.6vw,2.9rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-fg">
-              Every lead, <span className="hl text-[#0b0d10]">answered.</span>
+              Every inquiry, <span className="hl text-[#0b0d10]">answered.</span>
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">

@@ -141,7 +141,7 @@ export default function OpenGraphImage() {
               maxWidth: '820px',
             }}
           >
-            Every lead, answered. Websites, funnels, and workflows that reply, book, and follow up while you work.
+            Every inquiry, answered. Websites and automations that reply, book, and follow up while you work.
           </div>
         </div>
 

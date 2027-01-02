@@ -11,7 +11,7 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://raijuu.vercel.app',
   email: 'hello@raijuu.ai',
   tagline: 'AI Automation, Web Development, and Funnels',
-  slogan: ['Every lead,', 'answered.'] as const,
+  slogan: ['Every inquiry,', 'answered.'] as const,
   description:
     'Raijuu AI builds fast websites, high-converting funnels, and AI automations that reply, qualify, book, and follow up while you run your business. Live in 14 days.',
   location: 'Remote, Worldwide',
