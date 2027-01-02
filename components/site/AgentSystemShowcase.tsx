@@ -92,7 +92,7 @@ const SOLAR_BUILD: BuildConfig = {
   industryTag: 'Residential solar · 20 roles',
   eyebrow: 'Featured build · Brightfold Solar · Sample data',
   intro:
-    'Explore the Brightfold Solar dashboard: 5 departments, 20 built roles (10 AI agents, 10 automations), and 14 pages connecting agent swarms to per-task n8n canvases. Preview six views below or click Try live to interact inside the frame.',
+    'Explore the Brightfold Solar dashboard: 5 departments, 20 built roles (10 AI agents, 10 automations), and 15 pages connecting a 5-layer Brain & Memory and agent swarms to per-task n8n canvases. Preview six views below or click Try live to interact inside the frame.',
   baseUrl: `${DASHBOARD_ORIGIN}/agent-demo`,
   displayPath: 'ramonvallejera.com/agent-demo',
   primaryCtaLabel: 'Open full dashboard',
@@ -105,7 +105,7 @@ const SOLAR_BUILD: BuildConfig = {
     { value: '20', label: 'Built roles', note: 'All 5 solar departments' },
     { value: '10', label: 'AI agents', note: 'Read, research, draft, and check' },
     { value: '10', label: 'Automations', note: 'Prices, parts, permits, and dates' },
-    { value: '15', label: 'Dashboard pages', note: 'Brain, swarms, schedules, governance' },
+    { value: '15', label: 'Dashboard pages', note: 'Brain, schedules, governance, RA 10173' },
   ],
   tabs: [
     {
@@ -113,7 +113,7 @@ const SOLAR_BUILD: BuildConfig = {
       label: 'Overview',
       shortLabel: 'Overview',
       hash: 'home',
-      image: '/media/agent-dashboard/home.webp',
+      image: '/media/agent-dashboard/home.webp?v=2',
       alt: 'Brightfold Solar agent dashboard overview showing 20 roles, weekly hand-offs chart, conversations, and owner approvals',
       title: 'Command overview',
       caption:
@@ -125,7 +125,7 @@ const SOLAR_BUILD: BuildConfig = {
       label: 'Swarms',
       shortLabel: 'Swarms',
       hash: 'flows',
-      image: '/media/agent-dashboard/workflows.webp',
+      image: '/media/agent-dashboard/workflows.webp?v=2',
       alt: 'Brightfold Solar Sales department agent swarm diagram showing AI agents, fixed Price check automation, owner approval gate, and Gmail draft output',
       title: 'Department swarms',
       caption:
@@ -137,11 +137,11 @@ const SOLAR_BUILD: BuildConfig = {
       label: 'n8n Canvas',
       shortLabel: 'Canvas',
       hash: 'task:sales-dana',
-      image: '/media/agent-dashboard/canvas.webp',
-      alt: 'Brightfold Solar per-task n8n workflow canvas paused at Step 5 where Price check catches the $8,200 vs $9,800 battery price mismatch',
+      image: '/media/agent-dashboard/canvas.webp?v=2',
+      alt: 'Brightfold Solar per-task n8n workflow canvas paused at Step 5 where Price check catches the $8,200 vs $9,800 battery price mismatch before correcting BF-1042 to $17,700',
       title: 'The $8,200 vs $9,800 battery price catch',
       caption:
-        "Replay Dana Whitlock\u2019s solar quote step by step. When Sales drafts an $8,200 battery instead of the $9,800 list price, Price check sends it back before you ever see the email.",
+        "Replay Dana Whitlock\u2019s solar quote (BF-1042) step by step. When Sales drafts an $8,200 battery instead of the $9,800 list price, Price check sends it back and corrects the quote to $17,700 before you ever see the email.",
       icon: Play,
     },
     {
@@ -149,7 +149,7 @@ const SOLAR_BUILD: BuildConfig = {
       label: 'Task Board',
       shortLabel: 'Tasks',
       hash: 'kanban',
-      image: '/media/agent-dashboard/kanban.webp',
+      image: '/media/agent-dashboard/kanban.webp?v=2',
       alt: 'Brightfold Solar task board showing who is busy and a five-column task pipeline ending with owner approvals',
       title: 'Task pipeline & approval queue',
       caption:
@@ -161,7 +161,7 @@ const SOLAR_BUILD: BuildConfig = {
       label: 'Conversations',
       shortLabel: 'Inbox',
       hash: 'chat',
-      image: '/media/agent-dashboard/conversations.webp',
+      image: '/media/agent-dashboard/conversations.webp?v=2',
       alt: 'Brightfold Solar customer conversations inbox showing sample homeowner threads and agent hand-offs',
       title: 'Customer conversations',
       caption:
@@ -173,7 +173,7 @@ const SOLAR_BUILD: BuildConfig = {
       label: 'Analytics',
       shortLabel: 'Analytics',
       hash: 'numbers',
-      image: '/media/agent-dashboard/analytics.webp',
+      image: '/media/agent-dashboard/analytics.webp?v=2',
       alt: 'Brightfold Solar analytics view with weekly hand-offs comparison, average step times, department share donut chart, and message channels',
       title: 'Weekly analytics',
       caption:
@@ -190,7 +190,7 @@ const SOLAR_BUILD: BuildConfig = {
   ],
   honestyTitle: 'Sample data:',
   honestyBody:
-    'Brightfold Solar is a made-up residential solar company with sample customer Dana Whitlock. All 5 departments are built as interactive sample workflows covering 20 roles total (10 AI agents and 10 automations across Sales, Operations, Finance, Marketing, and Customer care). Nothing runs against real customer data or sends without owner approval.',
+    'Brightfold Solar is a made-up residential solar company with sample customer Dana Whitlock (quote BF-1042). All 5 departments are built as interactive sample workflows covering 20 roles total (10 AI agents and 10 automations across Sales, Operations, Finance, Marketing, and Customer care), backed by a 5-layer Brain & Memory model. Nothing runs against real customer data or sends without owner approval.',
 };
 
 const ACCOUNTING_BUILD: BuildConfig = {
@@ -200,7 +200,7 @@ const ACCOUNTING_BUILD: BuildConfig = {
   industryTag: 'PH PFRS & BIR · 25 roles',
   eyebrow: 'Featured build · Alder & Finch Accounting · Sample data',
   intro:
-    'Explore the Alder & Finch Accounting build (Makati, Metro Manila): 6 departments, 25 built roles (10 AI agents, 15 automations), Hybrid Google Sheets templates or read-only QuickBooks Online, and dedicated n8n App Nodes covering Period-End Close multi-form BIR filings (WTax 1601-C/0619-E/1601-EQ/1601-FQ, VAT 2550Q, 3% Percentage Tax 2551Q, ITR 1701Q/1702Q, 1604-C/2316), PFRS Financial Statements + Notes 1-11 + Draft Audit Report, RR 10-2002 EAR caps, and AI Tax Consultant advisory.',
+    'Explore the Alder & Finch Accounting build (Makati, Metro Manila): 6 departments, 25 built roles (10 AI agents, 15 automations), 15 pages, Hybrid Google Sheets templates or read-only QuickBooks Online, and dedicated n8n App Nodes covering Period-End Close multi-form BIR filings (WTax 1601-C/0619-E/1601-EQ/1601-FQ, VAT 2550Q, 3% Percentage Tax 2551Q, ITR 1701Q/1702Q, 1604-C/2316), Q3 Interim FS & Selected Notes (with Annual AFS, Notes 1-11, SMR & Draft Audit Report on the Year-End workflow), RR 10-2002 EAR caps, and AI Tax Consultant advisory.',
   baseUrl: `${DASHBOARD_ORIGIN}/accounting-demo`,
   displayPath: 'ramonvallejera.com/accounting-demo',
   primaryCtaLabel: 'Open accounting demo',
@@ -221,11 +221,11 @@ const ACCOUNTING_BUILD: BuildConfig = {
       label: 'Overview',
       shortLabel: 'Overview',
       hash: 'home',
-      image: '/media/accounting-dashboard/home.webp',
+      image: '/media/accounting-dashboard/home.webp?v=2',
       alt: 'Alder and Finch Accounting dashboard overview showing 25 roles across 6 Philippine PFRS and BIR departments, weekly hand-offs, and Partner approvals',
       title: 'Philippine firm command overview',
       caption:
-        'Tracks all 25 built roles (10 AI agents, 15 automations) across Hybrid Google Sheets and read-only QuickBooks Online workflows, highlighting WTax (1601-C, 0619-E/1601-EQ, 1601-FQ), VAT (2550Q), 3% Percentage Tax (2551Q), ITR (1701Q/1702Q), Notes 1-11 & Draft Audit Report readiness, and pending Managing Partner approvals.',
+        'Tracks all 25 built roles (10 AI agents, 15 automations) across Hybrid Google Sheets and read-only QuickBooks Online workflows, highlighting WTax (1601-C, 0619-E/1601-EQ, 1601-FQ), VAT (2550Q), 3% Percentage Tax (2551Q), ITR (1701Q/1702Q), Q3 Interim FS & Selected Notes (plus Year-End Annual AFS, Notes 1-11, SMR & Draft Audit Report readiness), and pending Managing Partner approvals.',
       icon: LayoutDashboard,
     },
     {
@@ -233,7 +233,7 @@ const ACCOUNTING_BUILD: BuildConfig = {
       label: 'Swarms',
       shortLabel: 'Swarms',
       hash: 'flows',
-      image: '/media/accounting-dashboard/workflows.webp',
+      image: '/media/accounting-dashboard/workflows.webp?v=2',
       alt: 'Alder and Finch Accounting department swarm diagram across 6 departments including Period-End Close & BIR',
       title: '6-department swarm & Period-End Close',
       caption:
@@ -245,7 +245,7 @@ const ACCOUNTING_BUILD: BuildConfig = {
       label: 'n8n Canvas',
       shortLabel: 'Canvas',
       hash: 'task:tax-marco',
-      image: '/media/accounting-dashboard/canvas.webp',
+      image: '/media/accounting-dashboard/canvas.webp?v=2',
       alt: 'Alder and Finch Accounting per-task n8n workflow canvas showing the RR 10-2002 EAR cap send-back loop and disallowed input VAT check',
       title: 'The RR 10-2002 EAR cap catch',
       caption:
@@ -257,11 +257,11 @@ const ACCOUNTING_BUILD: BuildConfig = {
       label: 'Task Board',
       shortLabel: 'Tasks',
       hash: 'kanban',
-      image: '/media/accounting-dashboard/kanban.webp',
+      image: '/media/accounting-dashboard/kanban.webp?v=2',
       alt: 'Alder and Finch Accounting task board showing active roles and a five-column engagement and BIR filing queue ending with Partner approval',
       title: 'Month-end close & filing queue',
       caption:
-        'Follows engagements across Client Onboarding, Bookkeeping & AP/AR, Financial Statements (Notes 1-11, SMR & Draft Audit Report), Taxation & BIR, Period-End Close & BIR (WTax, 2550Q/2551Q, ITR), and AI Tax Consultant advisory.',
+        'Follows engagements across Client Onboarding, Bookkeeping & AP/AR, Financial Statements (Q3 Interim FS & Selected Notes, plus Year-End Annual AFS, Notes 1-11, SMR & Draft Audit Report), Taxation & BIR, Period-End Close & BIR (WTax, 2550Q/2551Q, ITR), and AI Tax Consultant advisory.',
       icon: Kanban,
     },
     {
@@ -269,7 +269,7 @@ const ACCOUNTING_BUILD: BuildConfig = {
       label: 'Conversations',
       shortLabel: 'Inbox',
       hash: 'chat',
-      image: '/media/accounting-dashboard/conversations.webp',
+      image: '/media/accounting-dashboard/conversations.webp?v=2',
       alt: 'Alder and Finch Accounting AI Tax Consultant and client conversations inbox showing Harbourline Roasters, Manila Bean, and Bayview Trading threads',
       title: 'AI Tax Consultant & client inbox',
       caption:
@@ -281,11 +281,11 @@ const ACCOUNTING_BUILD: BuildConfig = {
       label: 'Analytics',
       shortLabel: 'Analytics',
       hash: 'numbers',
-      image: '/media/accounting-dashboard/analytics.webp',
+      image: '/media/accounting-dashboard/analytics.webp?v=2',
       alt: 'Alder and Finch Accounting analytics view with weekly hand-offs, average step times, department share donut chart, and compliance metrics',
       title: 'Compliance & tie-out analytics',
       caption:
-        'Summarizes sample computations across all 6 departments including 2550Q VAT (₱156,000), 1702Q CREATE Act 20% RCIT vs 2% MCIT (₱115,800 net payable), EWT (₱19,000), balance sheet tie-outs (A = L + E = ₱4,478,000), and cross-form BIR-to-FS tie-out accuracy.',
+        'Summarizes sample computations across all 6 departments including 2550Q VAT (₱156,000), 1702Q CREATE Act reconciled net payable of ₱52,600 (Book NI ₱284,000 + ₱69,000 EAR disallowance = ₱353,000 taxable -> 20% RCIT ₱70,600 vs 2% MCIT ₱25,600 - ₱18,000 received 2307 CWT = ₱52,600 net 1702Q), EWT (₱19,000), balance sheet tie-outs (A = L + E = ₱4,478,000), and cross-form BIR-to-FS tie-out accuracy.',
       icon: BarChart3,
     },
   ],
@@ -314,7 +314,7 @@ const CLINIC_BUILD: BuildConfig = {
   industryTag: 'Dental & aesthetics · 20 roles',
   eyebrow: 'Featured build · Kalinaw Dental & Aesthetics · Sample data',
   intro:
-    'Explore the Kalinaw Dental & Aesthetics dashboard (BGC, Taguig, Metro Manila): 5 departments, 20 built roles (10 AI agents, 10 automations), and 14 pages connecting clinical safety guardrails, Chair 1-3 scheduling, Maxicare HMO billing, post-visit care, and lot expiry audits. Preview six views below or click Try live to interact inside the frame.',
+    'Explore the Kalinaw Dental & Aesthetics dashboard (BGC, Taguig, Metro Manila): 5 departments, 20 built roles (10 AI agents, 10 automations), and 15 pages connecting clinical safety guardrails, Chair 1-2 scheduling, Maxicare HMO billing (+12% VAT), post-visit care, and lot expiry audits. Preview six views below or click Try live to interact inside the frame.',
   baseUrl: `${DASHBOARD_ORIGIN}/clinic-demo`,
   displayPath: 'ramonvallejera.com/clinic-demo',
   primaryCtaLabel: 'Open clinic dashboard',
@@ -327,7 +327,7 @@ const CLINIC_BUILD: BuildConfig = {
     { value: '20', label: 'Built roles', note: 'All 5 clinic departments' },
     { value: '10', label: 'AI agents', note: 'Triage, draft, summarize, check' },
     { value: '10', label: 'Automations', note: 'Safety, slots, HMO, lot expiry' },
-    { value: '15', label: 'Dashboard pages', note: 'Brain, swarms, schedules, governance' },
+    { value: '15', label: 'Dashboard pages', note: 'Brain, schedules, governance, RA 10173' },
   ],
   tabs: [
     {
@@ -335,11 +335,11 @@ const CLINIC_BUILD: BuildConfig = {
       label: 'Overview',
       shortLabel: 'Overview',
       hash: 'home',
-      image: '/media/clinic-dashboard/home.webp',
-      alt: 'Kalinaw Dental & Aesthetics dashboard overview showing 20 roles, 236 weekly hand-offs, top-scoring clinical guard roles, and 5 pending approvals',
+      image: '/media/clinic-dashboard/home.webp?v=2',
+      alt: 'Kalinaw Dental & Aesthetics dashboard overview showing 20 roles, 235 weekly hand-offs, top-scoring Clinical guard roles, and 5 pending approvals',
       title: 'Clinic command overview',
       caption:
-        'Tracks all 20 built roles (10 AI agents, 10 automations) for Kalinaw Dental & Aesthetics with 236 weekly hand-offs, 96% right first time, top-scoring guardrails, and pending Medical Director approvals.',
+        'Tracks all 20 built roles (10 AI agents, 10 automations) for Kalinaw Dental & Aesthetics with 235 weekly hand-offs, 96% right first time, top-scoring Clinical guard checks, and pending Medical Director approvals.',
       icon: LayoutDashboard,
     },
     {
@@ -347,7 +347,7 @@ const CLINIC_BUILD: BuildConfig = {
       label: 'Swarms',
       shortLabel: 'Swarms',
       hash: 'flows',
-      image: '/media/clinic-dashboard/workflows.webp',
+      image: '/media/clinic-dashboard/workflows.webp?v=2',
       alt: 'Kalinaw Clinic Patient Intake & Triage swarm diagram with 4 AI agents, Clinical guard n8n automation with send-back loop, Dr. Bianca Santos approval gate, and WhatsApp draft output',
       title: 'Clinical department swarms',
       caption:
@@ -359,7 +359,7 @@ const CLINIC_BUILD: BuildConfig = {
       label: 'n8n Canvas',
       shortLabel: 'Canvas',
       hash: 'task:intake-camille',
-      image: '/media/clinic-dashboard/canvas.webp',
+      image: '/media/clinic-dashboard/canvas.webp?v=2',
       alt: 'Kalinaw Clinic per-task n8n workflow canvas paused at Step 5 of 9 where Clinical guard sends Camille Reyes draft 1 back for diagnosis, antibiotic dosage, outcome guarantee, and fee errors',
       title: 'The clinical guardrail catch',
       caption:
@@ -371,7 +371,7 @@ const CLINIC_BUILD: BuildConfig = {
       label: 'Task Board',
       shortLabel: 'Tasks',
       hash: 'kanban',
-      image: '/media/clinic-dashboard/kanban.webp',
+      image: '/media/clinic-dashboard/kanban.webp?v=2',
       alt: 'Kalinaw Clinic task board showing role utilization and a five-column task pipeline with 16 tasks today and 5 waiting for Dr. Bianca Santos',
       title: 'Clinic task pipeline & approval queue',
       caption:
@@ -383,7 +383,7 @@ const CLINIC_BUILD: BuildConfig = {
       label: 'Conversations',
       shortLabel: 'Inbox',
       hash: 'chat',
-      image: '/media/clinic-dashboard/conversations.webp',
+      image: '/media/clinic-dashboard/conversations.webp?v=2',
       alt: 'Kalinaw Clinic conversations inbox with WhatsApp, Gmail, and Slack threads showing Camille Reyes triage inquiry and Draft 2 awaiting Dr. Bianca Santos',
       title: 'Patient & team conversations',
       caption:
@@ -395,11 +395,11 @@ const CLINIC_BUILD: BuildConfig = {
       label: 'Analytics',
       shortLabel: 'Analytics',
       hash: 'numbers',
-      image: '/media/clinic-dashboard/analytics.webp',
-      alt: 'Kalinaw Clinic analytics view comparing 236 weekly hand-offs against 212 last week, 5 mistakes caught before review, average step times, department share donut, and channel counts',
+      image: '/media/clinic-dashboard/analytics.webp?v=2',
+      alt: 'Kalinaw Clinic analytics view comparing 235 weekly hand-offs against 212 last week, 5 mistakes caught before review, average step times, department share donut, and channel counts',
       title: 'Clinic weekly analytics',
       caption:
-        'Compare 236 hand-offs against 212 last week (+11%), inspect 5 mistakes caught before doctor review, check average step times across all 5 departments, and view channel volume across WhatsApp, Gmail, Slack, and Airtable.',
+        'Compare 235 hand-offs against 212 last week (+11%), inspect 5 mistakes caught before doctor review, check average step times across all 5 departments, and view channel volume across WhatsApp, Gmail, Slack, and Airtable.',
       icon: BarChart3,
     },
   ],
@@ -473,16 +473,19 @@ function ScaledDashboardFrame({
   hash,
   title,
   bgClass = 'bg-[#f1f0eb]',
+  onHashChange,
 }: {
   baseUrl: string;
   hash: string;
   title: string;
   bgClass?: string;
+  onHashChange?: (hash: string) => void;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const bridgeReadyRef = useRef(false);
   const latestHashRef = useRef(hash);
+  const onHashChangeRef = useRef(onHashChange);
   const [initialSrc] = useState(() => `${baseUrl}#${hash}`);
   const [iframeSrc, setIframeSrc] = useState(initialSrc);
   const [scale, setScale] = useState(1);
@@ -492,6 +495,10 @@ function ScaledDashboardFrame({
   useEffect(() => {
     latestHashRef.current = hash;
   }, [hash]);
+
+  useEffect(() => {
+    onHashChangeRef.current = onHashChange;
+  }, [onHashChange]);
 
   useEffect(() => {
     const el = hostRef.current;
@@ -517,13 +524,17 @@ function ScaledDashboardFrame({
       if (event.source !== iframeRef.current?.contentWindow) return;
 
       const data = event.data;
-      if (typeof data === 'object' && data !== null && (data as { type?: unknown }).type === 'bfs:ready') {
+      if (typeof data !== 'object' || data === null) return;
+      const msg = data as { type?: unknown; hash?: unknown };
+      if (msg.type === 'bfs:ready') {
         bridgeReadyRef.current = true;
         setFrameReady(true);
         iframeRef.current?.contentWindow?.postMessage(
           { type: 'bfs:navigate', hash: latestHashRef.current },
           DASHBOARD_ORIGIN,
         );
+      } else if (msg.type === 'bfs:hash' && typeof msg.hash === 'string') {
+        onHashChangeRef.current?.(msg.hash);
       }
     };
 
@@ -598,12 +609,15 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
   const [buildId, setBuildId] = useState<BuildId>('solar');
   const [activeTabId, setActiveTabId] = useState<ShowcaseTabId>('overview');
   const [liveMode, setLiveMode] = useState(false);
+  const [liveHash, setLiveHash] = useState<string | null>(null);
   const [preloadAll, setPreloadAll] = useState(false);
   const [loadedKeys, setLoadedKeys] = useState<Partial<Record<string, boolean>>>({});
   const [lastLoadedByBuild, setLastLoadedByBuild] = useState<Partial<Record<BuildId, ShowcaseTabId>>>({});
   const [underlayByBuild, setUnderlayByBuild] = useState<Partial<Record<BuildId, ShowcaseTabId>>>({});
   const sectionRef = useRef<HTMLElement>(null);
   const imgRefs = useRef<Partial<Record<string, HTMLImageElement | null>>>({});
+  const buildTabRefs = useRef<Partial<Record<BuildId, HTMLButtonElement | null>>>({});
+  const viewTabRefs = useRef<Partial<Record<ShowcaseTabId, HTMLButtonElement | null>>>({});
   const activeTabIdRef = useRef<ShowcaseTabId>('overview');
   const reduced = useHydratedReducedMotion();
   const uid = useId();
@@ -672,9 +686,15 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
     if (next === buildId) return;
     setBuildId(next);
     setLiveMode(false);
+    setLiveHash(null);
     if (next !== 'accounting') {
       setPreloadAll(true);
     }
+  };
+
+  const handleExitLiveMode = () => {
+    setLiveMode(false);
+    setLiveHash(null);
   };
 
   const handleSelectTab = (id: ShowcaseTabId) => {
@@ -697,13 +717,44 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
       }
     }
 
+    setLiveHash(null);
     if (id === activeTabId) return;
     activeTabIdRef.current = id;
     setActiveTabId(id);
   };
 
+  const handleBuildKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let nextIndex = -1;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % BUILDS.length;
+    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + BUILDS.length) % BUILDS.length;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = BUILDS.length - 1;
+    if (nextIndex === -1) return;
+
+    event.preventDefault();
+    const target = BUILDS[nextIndex];
+    handleSelectBuild(target.id);
+    buildTabRefs.current[target.id]?.focus();
+  };
+
+  const handleViewKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const tabs = activeBuild.tabs;
+    let nextIndex = -1;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = tabs.length - 1;
+    if (nextIndex === -1) return;
+
+    event.preventDefault();
+    const target = tabs[nextIndex];
+    handleSelectTab(target.id);
+    viewTabRefs.current[target.id]?.focus();
+  };
+
   const activeTab = activeBuild.tabs.find((item) => item.id === activeTabId) ?? activeBuild.tabs[0];
-  const activeUrl = `${activeBuild.baseUrl}#${activeTab.hash}`;
+  const displayHash = liveMode && liveHash ? liveHash : activeTab.hash;
+  const activeUrl = `${activeBuild.baseUrl}#${displayHash}`;
   const secondaryUrl = `${activeBuild.baseUrl}#${activeBuild.secondaryCtaHash}`;
   const activeLoaded = Boolean(loadedKeys[imageKey(activeBuild.id, activeTab.id)]);
   const lastLoadedId = lastLoadedByBuild[activeBuild.id] ?? null;
@@ -753,17 +804,22 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
             aria-label="Choose agent system build"
             className="flex w-full flex-col gap-1 rounded-2xl border border-fg/14 bg-canvas p-1 sm:inline-flex sm:w-auto sm:max-w-full sm:flex-row sm:flex-nowrap sm:items-center sm:self-start sm:rounded-full"
           >
-            {BUILDS.map((build) => {
+            {BUILDS.map((build, index) => {
               const selected = build.id === activeBuild.id;
               const Icon = BUILD_ICONS[build.id];
               return (
                 <button
                   key={build.id}
+                  ref={(el) => {
+                    buildTabRefs.current[build.id] = el;
+                  }}
                   type="button"
                   role="tab"
+                  tabIndex={selected ? 0 : -1}
                   aria-selected={selected}
                   onPointerEnter={() => build.id !== 'accounting' && setPreloadAll(true)}
                   onFocus={() => build.id !== 'accounting' && setPreloadAll(true)}
+                  onKeyDown={(e) => handleBuildKeyDown(e, index)}
                   onClick={() => handleSelectBuild(build.id)}
                   className={cn(
                     'relative inline-flex min-h-[40px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-4 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto sm:shrink-0 sm:rounded-full',
@@ -809,18 +865,23 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
             aria-label="Dashboard screens"
             className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-fg/14 bg-canvas p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            {activeBuild.tabs.map((item) => {
+            {activeBuild.tabs.map((item, index) => {
               const Icon = item.icon;
               const selected = item.id === activeTab.id;
               return (
                 <button
                   key={item.id}
+                  ref={(el) => {
+                    viewTabRefs.current[item.id] = el;
+                  }}
                   type="button"
                   role="tab"
                   id={`${uid}-${item.id}`}
+                  tabIndex={selected ? 0 : -1}
                   aria-selected={selected}
                   onPointerEnter={() => usesImagePreview && setPreloadAll(true)}
                   onFocus={() => usesImagePreview && setPreloadAll(true)}
+                  onKeyDown={(e) => handleViewKeyDown(e, index)}
                   onClick={() => handleSelectTab(item.id)}
                   className={cn(
                     'relative inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[12.5px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
@@ -861,7 +922,7 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
               <span className="inline-flex max-w-full items-center gap-1.5 truncate rounded-md border border-white/10 bg-black/35 px-2.5 py-1">
                 <Monitor aria-hidden className="size-3 shrink-0 text-[#FFD60A]" />
                 <span className="font-label truncate text-[10.5px] tracking-[0.04em] text-white/75">
-                  {activeBuild.displayPath}#{activeTab.hash}
+                  {activeBuild.displayPath}#{displayHash}
                 </span>
               </span>
             </div>
@@ -875,7 +936,7 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
                 <button
                   type="button"
                   aria-pressed={!liveMode}
-                  onClick={() => setLiveMode(false)}
+                  onClick={handleExitLiveMode}
                   className={cn(
                     'cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD60A]',
                     !liveMode ? 'bg-white text-[#0b0d10]' : 'text-white/65 hover:text-white',
@@ -979,6 +1040,7 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
                 hash={activeTab.hash}
                 title={`${activeBuild.iframeTitlePrefix}: ${activeTab.label}`}
                 bgClass={viewportBgClass}
+                onHashChange={setLiveHash}
               />
             ) : (
               <>
@@ -1017,7 +1079,7 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
               {liveMode ? (
                 <button
                   type="button"
-                  onClick={() => setLiveMode(false)}
+                  onClick={handleExitLiveMode}
                   className="inline-flex min-h-[42px] cursor-pointer items-center justify-center rounded-full border border-fg/20 bg-canvas px-4 text-[13px] font-medium text-fg transition-colors hover:border-fg/40"
                 >
                   Exit live view
@@ -1045,8 +1107,13 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
           </div>
         </div>
 
-        {/* 5-Department Quick-Jump Row */}
-        <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+        {/* Department Quick-Jump Row */}
+        <div
+          className={cn(
+            'mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2',
+            activeBuild.departments.length === 6 ? 'lg:grid-cols-3' : 'lg:grid-cols-5',
+          )}
+        >
           {activeBuild.departments.map((dept) => {
             const Icon = dept.icon;
             return (
