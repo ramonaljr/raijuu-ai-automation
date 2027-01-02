@@ -29,7 +29,7 @@ export function AutomationPreview() {
                 <p className="mt-1 text-sm font-medium text-fg">
                   Plus {peso(level.monthly)} a month{level.monthlyAndUp ? ' and up' : ''}
                 </p>
-                <p className="mt-3 text-[15px] leading-relaxed text-fg/90">
+                <p className="mt-3 text-[15px] leading-relaxed text-balance text-fg/90">
                   <span className="text-fg/75">Example: </span>
                   {level.short}
                 </p>
