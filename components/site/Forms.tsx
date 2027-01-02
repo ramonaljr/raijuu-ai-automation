@@ -6,10 +6,9 @@ import { useEffect, useId, useRef, useState, useTransition } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { sendSiteInquiry, type SiteInquiryInput } from '@/app/actions/site-inquiry';
-import { ARTICLES, BUSINESS_TYPES, LEAD_VOLUME, NEEDS, WORK, formatDate } from '@/lib/site/content';
+import { ARTICLES, WORK, formatDate } from '@/lib/site/content';
 import { getAutomation } from '@/lib/site/automations';
 import { EASE_OUT, SPRINGS, useHydratedReducedMotion } from '@/lib/site/motion';
-import { getPlanName } from '@/lib/site/pricing';
 import { ToolLogo } from './StageMap';
 import { Btn, Chip, cn } from './ui';
 import { canvasTone } from './WorkflowCanvas';
@@ -119,173 +118,6 @@ function Done({ title, text }: { title: string; text: string }) {
         </Btn>
       </div>
     </div>
-  );
-}
-
-/* --------- Book a call --------- */
-
-export function BookForm({
-  initial,
-}: {
-  initial: { type?: string; need?: string; plan?: string; team?: string };
-}) {
-  const reduced = useHydratedReducedMotion();
-  const teamSizes = ['1-5', '6-20', '21-100', '100+'] as const;
-  const [type, setType] = useState<string | null>(initial.type && BUSINESS_TYPES.includes(initial.type) ? initial.type : null);
-  const [need, setNeed] = useState<string | null>(initial.need && NEEDS.includes(initial.need) ? initial.need : null);
-  const [leads, setLeads] = useState<string | null>(null);
-  const [team] = useState<string | null>(
-    initial.team && (teamSizes as readonly string[]).includes(initial.team) ? initial.team : null,
-  );
-  const [consent, setConsent] = useState(false);
-  const { pending, state, submit } = useSubmit();
-
-  const planName = getPlanName(initial.plan) ?? null;
-  const brief = [
-    ['Business type', type],
-    ['What you need', need],
-    ...(team ? ([['Team size', team]] as const) : []),
-    ['Monthly leads', leads],
-    ['Plan', planName],
-  ] as const;
-
-  return (
-    <AnimatePresence mode="wait">
-      {state?.ok ? (
-        <motion.div
-          key="book-done"
-          initial={reduced ? { opacity: 1 } : { opacity: 0, y: 14, scale: 0.99 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={reduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
-          transition={reduced ? { duration: 0 } : { duration: 0.35, ease: EASE_OUT }}
-        >
-          <Done
-            title="Thanks. We will reply today."
-            text="We will send times for a 20-minute call and review your current site and lead flow before we talk."
-          />
-        </motion.div>
-      ) : (
-        <motion.div
-          key="book-form"
-          initial={false}
-          exit={reduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
-          transition={reduced ? { duration: 0 } : { duration: 0.25, ease: EASE_OUT }}
-          className="grid gap-8 lg:grid-cols-[0.9fr_1.25fr]"
-        >
-          <aside data-reveal="" className="h-fit rounded-2xl border border-fg/15 bg-panel p-6 sm:p-7 lg:sticky lg:top-28">
-            <p className="font-label flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.14em] text-fg">
-              <span className="inline-flex items-center gap-2">
-                <span aria-hidden className="size-1.5 rounded-full bg-[#FFD60A] shadow-[0_0_8px_rgba(255,214,10,0.8)]" />
-                Your brief
-              </span>
-              <span className="text-dim">
-                {brief.filter(([, v]) => v).length} / {brief.length} picked
-              </span>
-            </p>
-            <dl className="mt-5 divide-y divide-fg/12">
-              {brief.map(([k, v]) => (
-                <div key={k} className="flex items-center justify-between gap-4 py-3.5 text-sm">
-                  <dt className="font-label text-[11px] uppercase tracking-[0.1em] text-dim">{k}</dt>
-                  <dd className={v ? 'font-medium text-accent' : 'text-dim'}>{v ?? 'Not picked'}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <div className="mt-8 border-t border-fg/12 pt-6">
-              <p className="font-label text-[11px] uppercase tracking-[0.12em] text-dim">What happens next</p>
-              <ol className="mt-4 space-y-3.5 text-sm text-fg">
-                {[
-                  'We read your brief and inspect your current website.',
-                  'We email times for a focused 20-minute call.',
-                  'You leave with a clear 14-day build plan.',
-                ].map((step, i) => (
-                  <li key={step} className="flex gap-3">
-                    <span className="font-label pt-0.5 text-[11px] text-accent">0{i + 1}</span>
-                    <span className="text-dim">{step}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <p className="mt-7 border-t border-fg/12 pt-5 text-xs leading-relaxed text-dim">
-              Prefer answers before booking? Read our{' '}
-              <Link href="/faq" className="text-fg underline decoration-[#FFD60A]/70 underline-offset-4 hover:text-accent">
-                full FAQ
-              </Link>{' '}
-              or{' '}
-              <Link href="/pricing" className="text-fg underline decoration-[#FFD60A]/70 underline-offset-4 hover:text-accent">
-                compare plans
-              </Link>
-              .
-            </p>
-          </aside>
-
-          <form
-            data-reveal=""
-            className="space-y-6 rounded-2xl border border-fg/15 bg-panel p-6 sm:p-8"
-            onSubmit={(e) => {
-              e.preventDefault();
-              const f = new FormData(e.currentTarget);
-              const rawMessage = String(f.get('message') ?? '').trim();
-              const teamNote = team ? `Team size: ${team}` : '';
-              const combinedMessage = [teamNote, rawMessage].filter(Boolean).join(' | ');
-              submit({
-                kind: 'book',
-                name: String(f.get('name') ?? ''),
-                email: String(f.get('email') ?? ''),
-                business: String(f.get('business') ?? ''),
-                message: combinedMessage,
-                type: type ?? undefined,
-                need: need ?? undefined,
-                leads: leads ?? undefined,
-                plan: planName ?? undefined,
-                consent,
-              });
-            }}
-          >
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label htmlFor="b-name" className={labelCls}>01 Your name</label>
-                <input id="b-name" name="name" required minLength={2} autoComplete="name" placeholder="Full name" className={field} />
-              </div>
-              <div>
-                <label htmlFor="b-email" className={labelCls}>02 Email</label>
-                <input id="b-email" name="email" type="email" required autoComplete="email" placeholder="you@company.com" className={field} />
-              </div>
-            </div>
-            <div>
-              <label htmlFor="b-business" className={labelCls}>03 Business or website</label>
-              <input id="b-business" name="business" autoComplete="organization" placeholder="Company name or URL" className={field} />
-            </div>
-            <fieldset className="space-y-5">
-              <legend className="sr-only">Your business and needs</legend>
-              <DarkChoiceRow label="04 Business type" options={BUSINESS_TYPES} value={type} set={setType} />
-              <DarkChoiceRow label="05 What you need" options={NEEDS} value={need} set={setNeed} />
-              <DarkChoiceRow label="06 Monthly leads" options={LEAD_VOLUME} value={leads} set={setLeads} />
-            </fieldset>
-            <div>
-              <label htmlFor="b-msg" className={labelCls}>07 Where do leads go quiet today?</label>
-              <textarea
-                id="b-msg"
-                name="message"
-                rows={4}
-                placeholder="Missed calls, slow ad follow-up, manual invoice checks, or an outdated site."
-                className={field}
-              />
-            </div>
-            <Consent checked={consent} set={setConsent} />
-            {state && !state.ok ? (
-              <p role="alert" className="rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger">
-                {state.message}
-              </p>
-            ) : null}
-            <Btn type="submit" variant="volt" disabled={pending} className="w-full justify-between">
-              {pending ? 'Sending...' : 'Request a 20-minute call'}
-            </Btn>
-          </form>
-        </motion.div>
-      )}
-    </AnimatePresence>
   );
 }
 
@@ -430,7 +262,7 @@ export function NewsletterForm() {
 const SCRIPT = [
   { from: 'bot', text: 'Hi there. Looking to automate replies, build a site, or fix a funnel?' },
   { from: 'you', text: 'Can you text back callers we miss after closing?' },
-  { from: 'bot', text: 'Yes. Callers receive a plain SMS in seconds with a booking link. Want to pick a 20-minute walkthrough?' },
+  { from: 'bot', text: 'Yes. Callers receive a plain SMS in seconds with a booking link. Want to pick a time for a quick walkthrough?' },
   { from: 'you', text: 'Sure, Thursday morning works.' },
   { from: 'bot', text: 'Done. Held for Thursday at 10:00, confirmation emailed.' },
 ] as const;

@@ -9,8 +9,8 @@ const FORM_PAGES = ['/book', '/contact'];
 
 /**
  * "Book a call" fixed to the bottom of phones and tablets, where the header has no
- * button. Appears after the first screen and steps aside for the footer, which has
- * its own button. Sits under the open menu (z-40).
+ * button. Appears after the first screen and steps aside for the calendar and for the
+ * footer, which has its own button. Sits under the open menu (z-40).
  */
 export function PhoneBookBar() {
   const pathname = usePathname();
@@ -24,7 +24,9 @@ export function PhoneBookBar() {
       frame = 0;
       const footer = document.querySelector('.site footer');
       const footerTop = footer ? footer.getBoundingClientRect().top : Infinity;
-      setShow(window.scrollY > window.innerHeight * 0.8 && footerTop > window.innerHeight);
+      const calendar = document.querySelector('[data-booking]')?.getBoundingClientRect();
+      const onCalendar = calendar ? calendar.top < window.innerHeight && calendar.bottom > 0 : false;
+      setShow(window.scrollY > window.innerHeight * 0.8 && footerTop > window.innerHeight && !onCalendar);
     };
     const queue = () => {
       if (!frame) frame = requestAnimationFrame(check);

@@ -110,14 +110,15 @@ export function ScrollWords({
  * Desktop with motion allowed gets a pinned horizontal track driven by framer-motion
  * useScroll + useSpring + useTransform; phones and reduced-motion users get a swipeable row.
  */
-export function ProcessScroll() {
+export function ProcessScroll({ compact = false }: { compact?: boolean }) {
   const wide = useSyncExternalStore(
     subscribeWide,
     () => window.matchMedia(WIDE_QUERY).matches,
     () => false,
   );
   const reduced = useHydratedReducedMotion();
-  return wide && !reduced ? <ProcessPinned /> : <ProcessRow />;
+  // `compact` keeps the short row on desktop too, where the pinned version adds over three screens.
+  return wide && !reduced && !compact ? <ProcessPinned /> : <ProcessRow />;
 }
 
 function ProcessCardImage({

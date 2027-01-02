@@ -415,8 +415,19 @@ const CLINIC_BUILD: BuildConfig = {
     'Kalinaw Dental & Aesthetics is a made-up BGC, Taguig clinic led by Medical Director Dr. Bianca Santos with sample patient Camille Reyes (camille@example.com). All 5 departments cover 20 roles total (10 AI agents and 10 automations across Patient Intake & Triage, Appointment & Recall, Billing & HMO, Post-Visit Care, and Inventory & Expiry). No real patient records, medical advice, or messages are sent without doctor approval.',
 };
 
-const BUILDS: readonly BuildConfig[] = [SOLAR_BUILD, ACCOUNTING_BUILD, CLINIC_BUILD];
-const IMAGE_BUILDS: readonly BuildConfig[] = [SOLAR_BUILD, ACCOUNTING_BUILD, CLINIC_BUILD];
+/** The two Philippine firms come first. */
+const BUILDS: readonly BuildConfig[] = [CLINIC_BUILD, ACCOUNTING_BUILD, SOLAR_BUILD];
+
+/** Plain words for the homepage. /work keeps each build's detailed intro. */
+const HOME_INTRO: Record<BuildId, string> = {
+  clinic:
+    'A sample dental and skin clinic in BGC, Taguig. AI drafts patient replies, sets appointments, and prepares HMO bills. The doctor approves before anything is sent.',
+  accounting:
+    'A sample accounting firm in Makati. AI sorts client files, prepares BIR forms, and drafts replies. A partner approves before anything is sent.',
+  solar:
+    'A sample solar company. AI answers new inquiries, drafts quotes, and follows up. The owner approves before anything is sent.',
+};
+const IMAGE_BUILDS: readonly BuildConfig[] = BUILDS;
 const BUILD_ICONS: Record<BuildId, LucideIcon> = {
   solar: Sun,
   accounting: Landmark,
@@ -606,7 +617,7 @@ function ScaledDashboardFrame({
  * tokens across light and dark scopes.
  */
 export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | 'work' }) {
-  const [buildId, setBuildId] = useState<BuildId>('solar');
+  const [buildId, setBuildId] = useState<BuildId>('clinic');
   const [activeTabId, setActiveTabId] = useState<ShowcaseTabId>('overview');
   const [liveMode, setLiveMode] = useState(false);
   const [liveHash, setLiveHash] = useState<string | null>(null);
@@ -623,7 +634,7 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
   const uid = useId();
   const headingId = variant === 'work' ? 'work-multi-agent-h' : 'multi-agent-system-h';
 
-  const activeBuild = BUILDS.find((build) => build.id === buildId) ?? SOLAR_BUILD;
+  const activeBuild = BUILDS.find((build) => build.id === buildId) ?? CLINIC_BUILD;
   const usesImagePreview = true;
   const viewportBgClass = activeBuild.id === 'solar' ? 'bg-[#f1f0eb]' : 'bg-[#f3f5f8]';
 
@@ -776,14 +787,14 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
             <Label>{activeBuild.eyebrow}</Label>
             <Heading
               id={headingId}
-              lines={['Multi-AI Agentic', 'Workflow System']}
+              lines={variant === 'home' ? ['See an AI team', 'at work.'] : ['Multi-AI Agentic', 'Workflow System']}
               tone="band"
               enter="lines"
               className="mt-5"
             />
           </div>
           <Reveal delay={120}>
-            <p className="max-w-lg text-[15.5px] leading-relaxed text-dim">{activeBuild.intro}</p>
+            <p className="max-w-lg text-[15.5px] leading-relaxed text-dim">{variant === 'home' ? HOME_INTRO[activeBuild.id] : activeBuild.intro}</p>
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
               <span className="font-label inline-flex items-center gap-2 rounded-full border border-fg/18 bg-raised px-3 py-1.5 text-[10.5px] font-medium uppercase tracking-[0.1em] text-fg">
                 <span aria-hidden className="size-1.5 rounded-full bg-[#FFD60A]" />

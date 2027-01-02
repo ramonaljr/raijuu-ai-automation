@@ -1,15 +1,15 @@
-import { BookForm } from '@/components/site/Forms';
-import { MediaReveal } from '@/components/site/MediaReveal';
-import { ParallaxFrame } from '@/components/site/MotionPrimitives';
+import Link from 'next/link';
+import { CalendlyEmbed } from '@/components/site/CalendlyEmbed';
 import { PageIntro } from '@/components/site/PageIntro';
 import { Container } from '@/components/site/ui';
 import { PHOTOS } from '@/lib/site/content';
 import { createPageMetadata } from '@/lib/site/metadata';
+import { getPlanName } from '@/lib/site/pricing';
 import { JsonLd, breadcrumbSchema, webPageSchema } from '@/lib/site/schema';
 
 export const metadata = createPageMetadata({
   title: 'Book a Call',
-  description: 'Tell Raijuu AI where leads go quiet or admin repeats. We reply today with times for a free 20-minute scoping call.',
+  description: 'Pick a time for a free 30-minute call about your website or AI automation. Booked straight on the calendar.',
   path: '/book',
 });
 
@@ -17,12 +17,13 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 export default async function BookPage(props: PageProps<'/book'>) {
   const sp = await props.searchParams;
+  const planName = getPlanName(one(sp.plan));
   return (
     <>
       <JsonLd
         data={webPageSchema({
           name: 'Book a Discovery Call with Raijuu AI',
-          description: 'Request a 20-minute audit and scoping call for AI automation, web development, or funnels.',
+          description: 'Book a free 30-minute call about your website or AI automation.',
           path: '/book',
         })}
       />
@@ -35,33 +36,39 @@ export default async function BookPage(props: PageProps<'/book'>) {
 
       <PageIntro
         label="Book a call"
-        lines={['Tell us where leads', 'go quiet.']}
-        intro="Share your business type and priority. We review your current setup before we talk so the 20 minutes stay practical."
+        lines={['Pick a time', 'that suits you.']}
+        intro="You talk straight to Ramon. Bring one thing you want fixed, and leave knowing what to build first and what it costs."
         photo={PHOTOS.desk}
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Book a call' },
         ]}
         specs={[
-          { value: '20 min', label: 'Focused scoping call' },
-          { value: 'Same day', label: 'Reply target' },
-          { value: '14 days', label: 'Build delivery window' },
+          { value: '30 min', label: 'Call on Google Meet' },
+          { value: 'Free', label: 'No card needed' },
+          { value: '14 days', label: 'Typical build time' },
         ]}
       />
 
-      <section className="bg-canvas py-14 sm:py-20">
+      <section className="bg-canvas py-12 sm:py-16" aria-label="Pick a time">
         <Container>
-          <BookForm
-            initial={{
-              type: one(sp.type),
-              need: one(sp.need) ?? one(sp.focus),
-              plan: one(sp.plan),
-              team: one(sp.team),
-            }}
-          />
-          <ParallaxFrame distance={20} className="mt-12 aspect-[21/9] rounded-2xl border border-fg/14">
-            <MediaReveal img={PHOTOS.desk} variant="center" className="h-full w-full" sizes="100vw" />
-          </ParallaxFrame>
+          {planName ? (
+            <p className="mx-auto mb-6 max-w-[1000px] rounded-2xl border border-volt/60 bg-panel px-5 py-4 text-[15px] text-fg">
+              You picked <strong className="font-semibold">{planName}</strong>. Ramon will see it on your booking.
+            </p>
+          ) : null}
+          <div className="mx-auto max-w-[1000px]">
+            <CalendlyEmbed plan={planName} />
+          </div>
+          <p className="mt-8 text-center text-[15px] text-dim">
+            Rather write first?{' '}
+            <Link
+              href="/contact"
+              className="font-medium text-fg underline decoration-volt decoration-2 underline-offset-4 hover:text-accent"
+            >
+              Send a message
+            </Link>
+          </p>
         </Container>
       </section>
     </>

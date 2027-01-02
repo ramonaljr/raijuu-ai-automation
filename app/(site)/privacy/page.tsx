@@ -132,6 +132,7 @@ export default function PrivacyPage() {
           <ul>
             <li><strong>Vercel:</strong> web hosting, serverless execution, and edge delivery.</li>
             <li><strong>Neon Postgres:</strong> managed relational database storage for application and workspace records.</li>
+            <li><strong>Calendly:</strong> call booking, including the name, email, and answers you give when you pick a time.</li>
             <li><strong>Clerk:</strong> user authentication, session security, and access control for portal routes.</li>
             <li><strong>Sentry:</strong> application error monitoring and diagnostic tracing to spot and fix outages quickly.</li>
             <li><strong>Resend:</strong> transactional email delivery for inquiries, notifications, and client updates.</li>

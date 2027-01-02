@@ -177,7 +177,7 @@ export default function IndustriesPage() {
 
       <CtaBand
         lines={['Do not see your sector?', 'Ask us anyway.']}
-        body="If your business receives inquiries, sends quotes, or handles repeat admin, we can map the workflow in 20 minutes."
+        body="If your business receives inquiries, sends quotes, or handles repeat admin, we can map it with you in 30 minutes."
       />
     </>
   );

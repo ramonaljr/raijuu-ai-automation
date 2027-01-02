@@ -46,7 +46,7 @@ export default function AboutPage() {
       />
 
       <PageIntro
-        label="Remote · Worldwide"
+        label="Based in the Philippines"
         lines={['Founder-led,', 'answers fast.']}
         intro="You work directly with Ramon A. Vallejera, Jr., the architect designing and building your website, funnel, and AI automations. No account-manager relay."
         photo={PHOTOS.desk}
@@ -56,7 +56,7 @@ export default function AboutPage() {
         ]}
         specs={[
           { value: '2025', label: 'Studio founded' },
-          { value: 'Remote', label: 'Global delivery' },
+          { value: 'Remote', label: 'Works across the country' },
           { value: '1 day', label: 'Direct reply target' },
         ]}
         ctas={[

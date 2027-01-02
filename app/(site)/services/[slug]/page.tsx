@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { AutomationShowcase } from '@/components/site/AutomationShowcase';
+import { BusyworkCalculator } from '@/components/site/BusyworkCalculator';
 import { CtaBand } from '@/components/site/CtaBand';
 import { DemoShowcase } from '@/components/site/DemoShowcase';
 import { Faq } from '@/components/site/Interactive';
@@ -222,6 +223,9 @@ export default async function ServicePage(props: PageProps<'/services/[slug]'>) 
           )}
         </Container>
       </section>
+
+      {/* The calculator moved here from the homepage */}
+      {s.slug === 'automation' ? <BusyworkCalculator /> : null}
 
       {/* Next service */}
       <section className="bg-canvas pb-6 pt-14">

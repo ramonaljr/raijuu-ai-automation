@@ -132,7 +132,7 @@ export default function ProcessPage() {
 
       <CtaBand
         label="Kickoff"
-        lines={['Start with a 20-minute call.', 'No pitch deck.']}
+        lines={['Start with a 30-minute call.', 'No pitch deck.']}
         body="Tell us where leads stall or which admin task repeats every week. We reply with a clear two-week build plan."
       />
     </>

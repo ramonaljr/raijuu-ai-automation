@@ -7,7 +7,7 @@ import { Btn, Container } from './ui';
 export function CtaBand({
   label = 'Next step',
   lines = ['Ready when your next lead is.', 'Let us build yours.'] as const,
-  body = 'One focused 20-minute call. We map the leaks, confirm the build scope, and launch in 14 days.',
+  body = 'One free 30-minute call. We find what to fix first, agree on the price, and launch in 14 days.',
   primary = { label: 'Book a call', href: '/book' },
   secondary = { label: 'Write to us', href: '/contact' },
 }: {

@@ -20,7 +20,6 @@ import {
   type Img,
 } from '@/lib/site/content';
 import { EASE_OUT, SPRINGS, useHydratedReducedMotion } from '@/lib/site/motion';
-import { MagneticWrap } from './MotionPrimitives';
 import { Btn, Chip, Toast, cn } from './ui';
 
 /* ───────── Services: full-bleed cross-fading obsidian rows ───────── */
@@ -690,121 +689,6 @@ export function Faq({ items, photo }: { items: { q: string; a: string }[]; photo
           </Btn>
         </div>
       ) : null}
-    </div>
-  );
-}
-
-/* ───────── ChoiceRow: shared obsidian pill selector with spring feedback ───────── */
-
-export function ChoiceRow({
-  label,
-  options,
-  value,
-  set,
-}: {
-  label: string;
-  options: readonly string[] | string[];
-  value: string | null;
-  set: (v: string) => void;
-}) {
-  const reduced = useHydratedReducedMotion();
-  return (
-    <div className="flex flex-col gap-2.5 sm:flex-row">
-      <span className="font-label shrink-0 text-[10.5px] uppercase tracking-[0.1em] text-dim sm:w-24 sm:pt-3">
-        {label}
-      </span>
-      <div className="flex flex-wrap gap-2">
-      {options.map((o) => {
-        const active = value === o;
-        return (
-          <motion.button
-            key={o}
-            type="button"
-            aria-pressed={active}
-            onClick={() => set(o)}
-            whileTap={reduced ? undefined : { scale: 0.94 }}
-            animate={reduced ? undefined : { scale: active ? 1.03 : 1 }}
-            transition={reduced ? { duration: 0 } : SPRINGS.snappy}
-            className={cn(
-              'min-h-10 cursor-pointer rounded-full border px-3.5 py-1.5 text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-              active
-                ? 'border-volt bg-volt font-medium text-[#0b0d10]'
-                : 'border-fg/18 bg-canvas/65 text-fg/85 hover:border-fg/45 hover:text-fg',
-            )}
-          >
-            {o}
-          </motion.button>
-        );
-      })}
-      </div>
-    </div>
-  );
-}
-
-/* ───────── BookTeaser: brief that answers back as options are picked ───────── */
-
-const TEAM_SIZES = ['1-5', '6-20', '21-100', '100+'] as const;
-const FOCUS_OPTIONS = ['AI Automation', 'Web Development', 'Funnels', 'All three'] as const;
-
-const FIRST_LOOK: Record<(typeof FOCUS_OPTIONS)[number], string> = {
-  'AI Automation': 'We start with your missed calls and slow replies, then map the first workflow to automate.',
-  'Web Development': 'We start with your current site, then map the pages that turn a visit into a booking.',
-  Funnels: 'We start with where your ad clicks land, then map one offer page and its follow-up.',
-  'All three': 'We follow one lead from click to booking, then pick the leak worth fixing first.',
-};
-
-export function BookTeaser() {
-  const reduced = useHydratedReducedMotion();
-  const [team, setTeam] = useState<string | null>(null);
-  const [focus, setFocus] = useState<string | null>(null);
-  const qs = new URLSearchParams();
-  if (team) qs.set('team', team);
-  if (focus) qs.set('focus', focus);
-  const href = `/book${qs.size ? `?${qs.toString()}` : ''}`;
-  const picked = Number(Boolean(team)) + Number(Boolean(focus));
-  const plan = focus
-    ? FIRST_LOOK[focus as (typeof FOCUS_OPTIONS)[number]]
-    : 'Pick a focus and we will tell you where the call starts.';
-
-  return (
-    <div className="rounded-2xl border border-fg/16 bg-panel/88 p-6 shadow-[0_30px_70px_-24px_var(--shade)] backdrop-blur-md sm:p-8">
-      <div className="flex items-center justify-between gap-4">
-        <p className="text-[17px] font-semibold text-fg">Your brief</p>
-        <span className="text-[13px] text-dim">{picked} of 2 picked</span>
-      </div>
-      <div aria-hidden className="mt-4 h-[3px] overflow-hidden rounded-full bg-fg/12">
-        <motion.span
-          className="block h-full origin-left rounded-full bg-volt"
-          initial={false}
-          animate={{ scaleX: picked / 2 }}
-          transition={reduced ? { duration: 0 } : { duration: 0.6, ease: EASE_OUT }}
-        />
-      </div>
-
-      <div className="mt-6 space-y-5">
-        <ChoiceRow label="Team size" options={TEAM_SIZES} value={team} set={setTeam} />
-        <ChoiceRow label="Focus" options={FOCUS_OPTIONS} value={focus} set={setFocus} />
-      </div>
-
-      <div className="mt-6 min-h-[92px] rounded-xl bg-canvas/60 p-4" aria-live="polite">
-        <p className="text-[13px] font-medium text-accent">On the call</p>
-        <motion.p
-          key={plan}
-          initial={reduced ? false : { opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={reduced ? { duration: 0 } : { duration: 0.4, ease: EASE_OUT }}
-          className="mt-1 text-[15px] leading-relaxed text-fg/88"
-        >
-          {plan}
-        </motion.p>
-      </div>
-
-      <MagneticWrap className="mt-6 w-full">
-        <Btn href={href} variant="volt" className="w-full justify-between">
-          Book a 20-minute call
-        </Btn>
-      </MagneticWrap>
-      <p className="mt-4 text-[13px] text-dim">No long-term contract. Most builds go live in 14 days.</p>
     </div>
   );
 }

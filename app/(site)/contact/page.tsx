@@ -44,10 +44,10 @@ export default function ContactPage() {
         specs={[
           { value: '1 day', label: 'Reply window' },
           { value: 'Human', label: 'Answers every note' },
-          { value: 'Global', label: 'Remote support' },
+          { value: 'Philippines', label: 'Where we are based' },
         ]}
         ctas={[
-          { label: 'Book a 20-min call', href: '/book', variant: 'ghost' },
+          { label: 'Book a 30-min call', href: '/book', variant: 'ghost' },
         ]}
       />
 
@@ -71,7 +71,7 @@ export default function ContactPage() {
                 {[
                   'Ramon reads and replies personally.',
                   'Standard reply time is within one working day.',
-                  'Building something new? Start on the Book page for faster scoping.',
+                  'Building something new? Pick a time on the Book page.',
                 ].map((item, i) => (
                   <li key={item} className="flex gap-4 py-3.5 text-sm text-fg">
                     <span className="font-label text-[11px] text-accent">0{i + 1}</span>

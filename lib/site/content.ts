@@ -13,9 +13,12 @@ export const SITE = {
   tagline: 'AI Automation, Web Development, and Funnels',
   slogan: ['Every inquiry,', 'answered.'] as const,
   description:
-    'Raijuu AI builds fast websites, high-converting funnels, and AI automations that reply, qualify, book, and follow up while you run your business. Live in 14 days.',
-  location: 'Remote, Worldwide',
+    'Websites and AI automation for Philippine businesses. Raijuu AI builds systems that reply to inquiries, book appointments, and follow up while you run your business. Live in 14 days.',
+  location: 'Philippines',
 };
+
+/** Ramon's Calendly page, shared with ramonvallejera.com. Calendly owns the hours and the questions. */
+export const BOOKING_URL = 'https://calendly.com/ramonvallejerajr/30min';
 
 export const LEGAL_CONFIG = {
   companyLegalName: 'Raijuu AI Automation',
@@ -523,7 +526,7 @@ export const INDUSTRIES: Industry[] = [
     slug: 'home-services',
     name: 'Home services',
     tags: ['Missed calls', 'Text back'],
-    text: 'Plumbers, electricians, HVAC, and cleaners who are on a job site when new callers ring.',
+    text: 'Plumbers, electricians, aircon technicians, and cleaners who are on a job when new customers call.',
     photo: PHOTOS.owner,
     share: '22% of builds',
     typicalWorkflows: ['Missed-call text back', 'Photo quote intake', 'Google review nudges'],
@@ -1111,15 +1114,15 @@ export const getWork = (slug: string) => WORK.find((w) => w.slug === slug);
 /* ------------- Process & Guarantees ------------- */
 
 export const PROCESS = [
-  { week: 'Week 1', title: 'Audit', text: 'We inspect your site, inbox, and lead path to pinpoint exactly where buyers drop off.', photo: PHOTOS.funnels },
-  { week: 'Week 1', title: 'Map', text: 'We draft the sitemap, funnel flow, message copy, and workflow rules for your approval.', photo: PHOTOS.desk },
-  { week: 'Week 2', title: 'Build', text: 'We code your pages, wire CRM pipelines, and build AI automations with safety stops.', photo: PHOTOS.web },
-  { week: 'Week 2', title: 'Launch', text: 'We test every edge case, go live on your domain, and record a short walkthrough.', photo: PHOTOS.automation },
-  { week: 'Monthly', title: 'Monitor', text: 'We watch logs, handle updates, fix upstream API changes, and sharpen conversion.', photo: PHOTOS.hero },
+  { week: 'Week 1', title: 'Audit', text: 'We look at your site, your inbox, and how customers reach you, then find where you lose them.', photo: PHOTOS.funnels },
+  { week: 'Week 1', title: 'Map', text: 'We plan the pages, the messages, and the automatic steps. You approve them first.', photo: PHOTOS.desk },
+  { week: 'Week 2', title: 'Build', text: 'We build your pages, connect your customer list, and set up the automations.', photo: PHOTOS.web },
+  { week: 'Week 2', title: 'Launch', text: 'We test everything, put it live, and record a short video guide for you.', photo: PHOTOS.automation },
+  { week: 'Monthly', title: 'Monitor', text: 'We watch for errors, fix problems, and keep improving what you have.', photo: PHOTOS.hero },
 ];
 
 export const YOU_DO = [
-  'Join a 20-minute discovery call',
+  'Join a free 30-minute call',
   'Share brand assets and tool access',
   'Approve the sitemap, copy, and rules',
   'Sign off on final live test runs',
@@ -1169,14 +1172,14 @@ export const TESTIMONIALS: Testimonial[] = [];
 export const FAQ = [
   {
     q: 'What exactly does Raijuu AI build?',
-    a: 'We build three connected layers: your custom Next.js website, the paid-traffic funnel behind your ads, and the AI automations that reply, qualify, book calls, file documents, and chase follow-ups.',
+    a: 'We build your website, the page your ads lead to, and the AI automations that reply to inquiries, book appointments, file documents, and follow up for you.',
   },
   {
     q: 'How long does it take to go live?',
     a: 'Most website, funnel, and starter automation builds launch within 14 days of kickoff. Larger multi-system AI automation projects are mapped in week one with clear milestone dates.',
   },
   {
-    q: 'Do I need to buy a whole new stack of software?',
+    q: 'Do I need to buy new software?',
     a: 'Usually not. We connect the tools you already pay for, such as Google Workspace, Outlook, Slack, QuickBooks, Stripe, Airtable, and Pipedrive, and add only what is missing.',
   },
   {
@@ -1343,20 +1346,6 @@ export const TOOLS = [
   'Meta Ads',
   'Google Ads',
 ];
-
-export const BUSINESS_TYPES = [
-  'Home services',
-  'Clinic',
-  'Salon & spa',
-  'Contractor',
-  'Consultant / coach',
-  'CPA / agency',
-  'E-commerce',
-  'Other',
-];
-
-export const NEEDS = ['AI Automation', 'Web Development', 'Funnels', 'All three'];
-export const LEAD_VOLUME = ['1-20', '21-100', '100+', 'Not tracking yet'];
 
 /* ------------- Insights (6 substantive guides, AEO-ready) ------------- */
 

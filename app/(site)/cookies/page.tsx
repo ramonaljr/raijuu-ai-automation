@@ -115,7 +115,7 @@ export default function CookiesPage() {
       content: (
         <>
           <p>
-            When you click through to pay an invoice via Stripe, sign into our portal via Clerk, or open an external link, those providers may set their own cookies subject to their published privacy and cookie notices. We do not control cookies set directly on third-party domains.
+            When you book a call on the Calendly calendar, click through to pay an invoice via Stripe, sign into our portal via Clerk, or open an external link, those providers may set their own cookies subject to their published privacy and cookie notices. We do not control cookies set directly on third-party domains.
           </p>
         </>
       ),

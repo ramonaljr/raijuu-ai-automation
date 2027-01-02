@@ -131,7 +131,7 @@ export function organizationGraphSchema(): Record<string, unknown> {
         image: logoUrl,
         description: SITE.description,
         priceRange: '₱12,000 - ₱59,999',
-        areaServed: 'Worldwide',
+        areaServed: 'Philippines',
         parentOrganization: {
           '@id': ids.organization,
         },
@@ -195,7 +195,7 @@ export function serviceSchema(service: Service): Record<string, unknown> {
     description: extended.answerCapsule ?? service.intro ?? service.short,
     url,
     image: absoluteUrl(service.photo.src),
-    areaServed: 'Worldwide',
+    areaServed: 'Philippines',
     provider: {
       '@id': ids.organization,
     },
