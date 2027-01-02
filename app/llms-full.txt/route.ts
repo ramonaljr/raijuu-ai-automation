@@ -22,7 +22,6 @@ import {
   PAYMENT_NOTE,
   PRICING_NOTE,
   QUOTE_SERVICES,
-  STARTER_OFFER,
   describePrice,
 } from '@/lib/site/pricing';
 
@@ -151,7 +150,6 @@ export function GET() {
   lines.push('## Pricing');
   lines.push('');
   lines.push(clean(PRICING_NOTE));
-  if (STARTER_OFFER.active) lines.push(`${STARTER_OFFER.label}: ${clean(STARTER_OFFER.text)}`);
   lines.push('');
   lines.push('### Packages');
   for (const item of PACKAGES) {

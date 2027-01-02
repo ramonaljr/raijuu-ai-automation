@@ -1,25 +1,14 @@
 // Single source of truth for public prices. All amounts are whole Philippine pesos.
 // Three packages carry a price. Everything else is quoted.
 
-/** Starter rates for the first clients. Set `active` to false once the spots are taken. */
-export const STARTER_OFFER = {
-  active: true,
-  spots: 5,
-  label: 'First 5 clients',
-  text: '30% off setup, in exchange for an honest review and permission to show the work. Monthly fees stay the same.',
-};
-
 export type Price = {
   id: string;
   name: string;
   /** One-time setup price. */
   price: number;
-  /** One-time price while the starter offer runs. */
-  starterPrice?: number;
 };
 
 export type Package = Price & {
-  starterPrice: number;
   monthly: number;
   monthlyOptional?: boolean;
   /** What the monthly fee covers. */
@@ -37,7 +26,6 @@ export const PACKAGES: readonly Package[] = [
     id: 'website',
     name: 'Website',
     price: 12000,
-    starterPrice: 8400,
     monthly: 999,
     monthlyOptional: true,
     monthlyCovers: 'Care plan: hosting and SSL, backups and uptime checks, and 1 small change a month.',
@@ -55,7 +43,6 @@ export const PACKAGES: readonly Package[] = [
     id: 'crm',
     name: 'Website plus CRM',
     price: 29999,
-    starterPrice: 20999,
     monthly: 3999,
     monthlyCovers:
       'Website hosting, upkeep of your lead tracking and follow ups, fixes, and small edits. The CRM software is paid separately.',
@@ -68,7 +55,6 @@ export const PACKAGES: readonly Package[] = [
     id: 'automate',
     name: 'Automate',
     price: 59999,
-    starterPrice: 41999,
     monthly: 7999,
     monthlyCovers:
       'Everything in the Website plus CRM monthly fee, plus upkeep of the chatbot and online booking. The CRM software is paid separately.',
@@ -114,15 +100,9 @@ export function peso(amount: number): string {
   return `₱${amount.toLocaleString('en-US')}`;
 }
 
-/** What a client pays today: the starter price while the offer runs, otherwise the regular one. */
-export function priceNow(item: Price, offerActive: boolean = STARTER_OFFER.active): number {
-  return offerActive && item.starterPrice !== undefined ? item.starterPrice : item.price;
-}
-
 /** One line of plain text, for the llms files. */
 export function describePrice(item: Package): string {
   const parts = [`${peso(item.price)} setup`];
-  if (STARTER_OFFER.active) parts.push(`${peso(item.starterPrice)} for the first ${STARTER_OFFER.spots} clients`);
   parts.push(`${peso(item.monthly)} a month${item.monthlyOptional ? ' (optional)' : ''}`);
   return parts.join('; ');
 }

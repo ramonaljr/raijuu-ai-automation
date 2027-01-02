@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PACKAGES, getPlanName, peso, priceNow } from './pricing';
+import { PACKAGES, getPlanName, peso } from './pricing';
 
 describe('peso', () => {
   it('formats whole pesos', () => {
@@ -17,16 +17,6 @@ describe('packages', () => {
     ]);
     expect(PACKAGES.filter((p) => p.featured).map((p) => p.id)).toEqual(['crm']);
     expect(PACKAGES.filter((p) => p.monthlyOptional).map((p) => p.id)).toEqual(['website']);
-  });
-});
-
-describe('starter offer', () => {
-  it('takes 30% off every setup price', () => {
-    for (const item of PACKAGES) {
-      expect(1 - item.starterPrice / item.price, item.id).toBeCloseTo(0.3, 2);
-      expect(priceNow(item, true)).toBe(item.starterPrice);
-      expect(priceNow(item, false)).toBe(item.price);
-    }
   });
 });
 

@@ -1,29 +1,12 @@
 import { Check } from 'lucide-react';
-import { PACKAGES, STARTER_OFFER, peso } from '@/lib/site/pricing';
+import { PACKAGES, peso } from '@/lib/site/pricing';
 import { SpotlightCard } from './SubpageMotion';
 import { Btn, Chip, cn } from './ui';
-
-/** Says who the starter rates are for. Renders nothing once the offer ends. */
-export function StarterOffer({ className }: { className?: string }) {
-  if (!STARTER_OFFER.active) return null;
-  return (
-    <p
-      className={cn(
-        'rounded-2xl border border-volt/40 bg-volt/10 px-5 py-4 text-[15px] leading-relaxed text-fg',
-        className,
-      )}
-    >
-      <strong className="font-semibold">{STARTER_OFFER.label}:</strong> {STARTER_OFFER.text}
-    </p>
-  );
-}
 
 /** The three packages: one-time setup plus a monthly fee. */
 export function PricingCards() {
   return (
     <div className="mt-10">
-      <StarterOffer className="mx-auto max-w-3xl text-center" />
-
       <div data-reveal="stagger" className="mt-12 grid gap-5 lg:grid-cols-3">
         {PACKAGES.map((site) => {
           return (
@@ -58,11 +41,6 @@ export function PricingCards() {
                 {site.monthlyOptional ? 'Care plan ' : 'Plus '}
                 {peso(site.monthly)} a month{site.monthlyOptional ? ', optional' : ''}
               </p>
-              {STARTER_OFFER.active ? (
-                <p className="relative z-10 mt-1 text-sm text-dim">
-                  First {STARTER_OFFER.spots} clients: {peso(site.starterPrice)} setup
-                </p>
-              ) : null}
 
               <p className="relative z-10 mt-4 text-[15px] font-medium text-fg">{site.sub}</p>
 
