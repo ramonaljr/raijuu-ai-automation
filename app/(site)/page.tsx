@@ -391,7 +391,7 @@ function PricingPreview() {
           <Heading
             id="pricing-h"
             lines={[`Websites from ${peso(PACKAGES[0].price)}.`, `Automation from ${peso(AUTOMATION_LEVELS[0].setup)}.`]}
-            className="mx-auto mt-5 max-w-3xl"
+            className="mx-auto mt-5 max-w-3xl max-sm:text-[1.75rem]!"
           />
         </div>
         <PricingCards>
