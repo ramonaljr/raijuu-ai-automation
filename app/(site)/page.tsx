@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { AgentSystemShowcase } from '@/components/site/AgentSystemShowcase';
 import { AutomationPreview } from '@/components/site/AutomationPreview';
 import { CalendlyEmbed } from '@/components/site/CalendlyEmbed';
-import { DemoShowcase } from '@/components/site/DemoShowcase';
+import { DemoPicks } from '@/components/site/DemoShowcase';
 import { FounderSection } from '@/components/site/FounderSection';
 import { HeroCompare } from '@/components/site/HeroCompare';
 import { HeroHeadline } from '@/components/site/HeroHeadline';
@@ -184,7 +184,7 @@ function SampleWebsites() {
             </Btn>
           </Reveal>
         </div>
-        <DemoShowcase variant="service" ids={HOME_DEMOS} />
+        <DemoPicks ids={HOME_DEMOS} />
       </Container>
     </section>
   );

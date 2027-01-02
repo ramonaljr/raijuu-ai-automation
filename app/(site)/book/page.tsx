@@ -37,20 +37,15 @@ export default async function BookPage(props: PageProps<'/book'>) {
       <PageIntro
         label="Book a call"
         lines={['Pick a time', 'that suits you.']}
-        intro="You talk straight to Ramon. Bring one thing you want fixed, and leave knowing what to build first and what it costs."
+        intro="A free 30-minute Google Meet call, straight with Ramon. Bring one thing you want fixed, and leave knowing what to build first and what it costs."
         photo={PHOTOS.desk}
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Book a call' },
         ]}
-        specs={[
-          { value: '30 min', label: 'Call on Google Meet' },
-          { value: 'Free', label: 'No card needed' },
-          { value: '14 days', label: 'Typical build time' },
-        ]}
       />
 
-      <section className="bg-canvas py-12 sm:py-16" aria-label="Pick a time">
+      <section className="bg-canvas py-8 sm:py-14" aria-label="Pick a time">
         <Container>
           {planName ? (
             <p className="mx-auto mb-6 max-w-[1000px] rounded-2xl border border-volt/60 bg-panel px-5 py-4 text-[15px] text-fg">
