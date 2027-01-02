@@ -155,10 +155,10 @@ export function DemoShowcase({
                   aria-hidden
                   className="size-1.5 shrink-0 rounded-full bg-[#FFD60A] shadow-[0_0_8px_rgba(255,214,10,0.65)]"
                 />
-                Modular architecture
+                Three packages
               </p>
               <h3 className="font-display mt-2.5 text-[clamp(1.35rem,2.2vw,1.85rem)] font-semibold tracking-[-0.03em] text-fg">
-                Start with the site. Add the funnel and automation when ready.
+                Start with the site. Add the CRM and automation when ready.
               </h3>
             </div>
             <Btn href="/book" variant="volt">
@@ -166,7 +166,7 @@ export function DemoShowcase({
             </Btn>
           </div>
 
-          <div data-reveal="stagger" className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-reveal="stagger" className="mt-6 grid gap-4 md:grid-cols-3">
             {BUILD_PACKAGES.map((pkg) => (
               <div
                 key={pkg.number}

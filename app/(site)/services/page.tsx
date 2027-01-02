@@ -11,7 +11,7 @@ import { JsonLd, breadcrumbSchema, webPageSchema } from '@/lib/site/schema';
 
 export const metadata = createPageMetadata({
   title: 'Services',
-  description: 'Web development, funnels, and AI automation built by one remote team so every lead gets captured, qualified, booked, and followed up.',
+  description: 'Web development, funnels, and AI automation built by one founder so every lead gets captured, qualified, booked, and followed up.',
   path: '/services',
 });
 

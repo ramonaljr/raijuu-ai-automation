@@ -32,7 +32,7 @@ export default function AboutPage() {
       <JsonLd
         data={webPageSchema({
           name: 'About Raijuu AI',
-          description: 'A small remote studio building AI automations, fast websites, and paid-traffic funnels directly with business owners.',
+          description: 'A founder-led remote studio building AI automations, fast websites, and paid-traffic funnels directly with business owners.',
           path: '/about',
           type: 'AboutPage',
         })}
@@ -49,7 +49,7 @@ export default function AboutPage() {
         label="Remote · Worldwide"
         lines={['Founder-led,', 'answers fast.']}
         intro="You work directly with Ramon A. Vallejera, Jr., the architect designing and building your website, funnel, and AI automations. No account-manager relay."
-        photo={PHOTOS.team}
+        photo={PHOTOS.desk}
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'About' },

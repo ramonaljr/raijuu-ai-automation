@@ -1,7 +1,7 @@
 // Single source of truth for Raijuu's live multi-zone industry sample websites.
 // Copy rules: plain English, zero em-dashes or en-dashes.
 
-import { SERVICE_PRICES, WEBSITES, peso, priceNow, type Price } from './pricing';
+import { PACKAGES, peso } from './pricing';
 
 export type DemoCategoryId = 'all' | 'home-local' | 'health-beauty' | 'b2b-retail';
 
@@ -227,47 +227,34 @@ export const SAMPLE_WEBSITES: readonly SampleWebsite[] = [
   },
 ];
 
-const setupPrice = (items: readonly Price[], id: string) => {
-  const item = items.find((p) => p.id === id);
+const packagePrice = (id: string) => {
+  const item = PACKAGES.find((p) => p.id === id);
   if (!item) throw new Error(`Unknown price: ${id}`);
-  return peso(priceNow(item));
+  return `${peso(item.price)} setup`;
 };
-const websitePrice = (id: string) => setupPrice(WEBSITES, id);
-const servicePrice = (id: string) => setupPrice(SERVICE_PRICES, id);
 
 export const BUILD_PACKAGES: readonly BuildPackage[] = [
   {
     number: '01',
-    price: websitePrice('basic'),
-    tag: 'Starter layer',
-    title: 'Basic Website',
-    description:
-      'A fast, clean mobile-first site with clear service sections, trust proof, and an inquiry form.',
+    price: packagePrice('website'),
+    tag: 'Package',
+    title: 'Website',
+    description: 'A fast, mobile-first site with an inquiry form and Messenger button.',
   },
   {
     number: '02',
-    price: websitePrice('premium'),
-    tag: 'Flagship layer',
-    title: 'Premium Website',
-    description:
-      'Custom editorial design, rich motion, technical SEO, schema markup, and full conversion flow.',
+    price: packagePrice('crm'),
+    tag: 'Package',
+    title: 'Website plus CRM',
+    description: 'Adds lead tracking and automatic follow ups.',
     featured: true,
   },
   {
     number: '03',
-    price: `${servicePrice('funnel-crm')} setup`,
-    tag: 'Growth add-on',
-    title: 'Add-on: Funnel & CRM',
-    description:
-      'Single-offer landing pages, qualification forms, booking calendars, and a CRM pipeline.',
-  },
-  {
-    number: '04',
-    price: `From ${servicePrice('workflow-simple')}`,
-    tag: 'Ops add-on',
-    title: 'Add-on: AI Automation',
-    description:
-      'Instant follow-up, missed-call text back, and workflows in n8n, Zapier, or Make.',
+    price: packagePrice('automate'),
+    tag: 'Package',
+    title: 'Automate',
+    description: 'Adds an AI chatbot and online booking.',
   },
 ];
 

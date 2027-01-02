@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react';
-import { STARTER_OFFER, WEBSITES, peso, priceNow } from '@/lib/site/pricing';
+import { PACKAGES, STARTER_OFFER, peso } from '@/lib/site/pricing';
 import { SpotlightCard } from './SubpageMotion';
 import { Btn, Chip, cn } from './ui';
 
@@ -18,15 +18,14 @@ export function StarterOffer({ className }: { className?: string }) {
   );
 }
 
-/** The three website packages, paid once. */
+/** The three packages: one-time setup plus a monthly fee. */
 export function PricingCards() {
   return (
     <div className="mt-10">
       <StarterOffer className="mx-auto max-w-3xl text-center" />
 
       <div data-reveal="stagger" className="mt-12 grid gap-5 lg:grid-cols-3">
-        {WEBSITES.map((site) => {
-          const now = priceNow(site);
+        {PACKAGES.map((site) => {
           return (
             <SpotlightCard
               key={site.id}
@@ -50,20 +49,20 @@ export function PricingCards() {
 
               <div className="relative z-10 mt-5 flex items-baseline gap-2">
                 <span className="font-display whitespace-nowrap text-5xl font-semibold tabular-nums tracking-[-0.04em] text-fg lg:text-[2.6rem] xl:text-5xl">
-                  {peso(now)}
+                  {peso(site.price)}
                 </span>
-                <span className="whitespace-nowrap text-sm text-dim">one time</span>
+                <span className="whitespace-nowrap text-sm text-dim">setup</span>
               </div>
 
-              <p className="relative z-10 mt-1.5 min-h-5 text-sm text-dim">
-                {now < site.price ? (
-                  <>
-                    Regular price <s>{peso(site.price)}</s>
-                  </>
-                ) : (
-                  'Maintenance not included'
-                )}
+              <p className="relative z-10 mt-1.5 text-sm font-medium text-fg">
+                {site.monthlyOptional ? 'Care plan ' : 'Plus '}
+                {peso(site.monthly)} a month{site.monthlyOptional ? ', optional' : ''}
               </p>
+              {STARTER_OFFER.active ? (
+                <p className="relative z-10 mt-1 text-sm text-dim">
+                  First {STARTER_OFFER.spots} clients: {peso(site.starterPrice)} setup
+                </p>
+              ) : null}
 
               <p className="relative z-10 mt-4 text-[15px] font-medium text-fg">{site.sub}</p>
 

@@ -379,23 +379,23 @@ function LiveLogSection() {
   );
 }
 
-/** 10. Pricing preview: the three website packages. */
+/** 10. Pricing preview: the three packages. */
 function PricingPreview() {
   return (
     <section className="border-t border-fg/14 bg-canvas py-24" aria-labelledby="pricing-h">
       <Container>
         <div className="text-center">
           <Label>Pricing</Label>
-          <Heading id="pricing-h" lines={['Start with a website.', 'From ₱4,999.']} className="mx-auto mt-5 max-w-xl" />
+          <Heading id="pricing-h" lines={['Start with a website.', 'From ₱12,000.']} className="mx-auto mt-5 max-w-xl" />
         </div>
         <PricingCards />
         <p data-reveal="fade" className="mt-9 text-center text-sm text-dim">
-          Maintenance is optional. Funnels, chatbots, and automation are priced too.{' '}
+          Need something else? Ask for a quote.{' '}
           <Link
             href="/pricing"
             className="font-medium text-fg underline decoration-volt decoration-2 underline-offset-4 transition-colors hover:text-accent"
           >
-            See all prices
+            See pricing details
           </Link>
         </p>
       </Container>

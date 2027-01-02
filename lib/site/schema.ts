@@ -1,6 +1,6 @@
 import { createElement } from 'react';
 import { FOUNDER, PROCESS, SITE, type Article, type Service, type Work } from '@/lib/site/content';
-import { BUNDLES, SERVICE_PRICES, WEBSITES, priceNow } from '@/lib/site/pricing';
+import { PACKAGES } from '@/lib/site/pricing';
 
 const SITE_NAME = 'Raijuu AI';
 const LEGAL_NAME = 'Raijuu AI Automation';
@@ -56,32 +56,19 @@ export function founderPersonSchema(): Record<string, unknown> {
   };
 }
 
-/** One-time prices in pesos. `from` prices are published as a minimum, not a fixed amount. */
+/** One-time setup prices in pesos for the three packages. */
 function priceOffers(): Record<string, unknown>[] {
   const url = absoluteUrl('/pricing');
-  const items = [
-    ...WEBSITES.map((item) => ({ item, description: `${item.sub}. ${item.features.join(', ')}.` })),
-    ...SERVICE_PRICES.map((item) => ({ item, description: item.text })),
-    ...BUNDLES.map((item) => ({
-      item: { ...item, name: `${item.name} bundle` },
-      description: `${item.text} Includes ${item.includes.join(', ')}.`,
-    })),
-  ];
-  return items.map(({ item, description }) => {
-    const price = priceNow(item);
-    return {
-      '@type': 'Offer',
-      name: item.name,
-      description,
-      url,
-      availability: 'https://schema.org/InStock',
-      priceCurrency: 'PHP',
-      ...(item.from
-        ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: price, priceCurrency: 'PHP' } }
-        : { price }),
-      seller: { '@id': getIds().organization },
-    };
-  });
+  return PACKAGES.map((item) => ({
+    '@type': 'Offer',
+    name: item.name,
+    description: `${item.sub}. ${item.features.join(', ')}.`,
+    url,
+    availability: 'https://schema.org/InStock',
+    priceCurrency: 'PHP',
+    price: item.price,
+    seller: { '@id': getIds().organization },
+  }));
 }
 
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
@@ -143,7 +130,7 @@ export function organizationGraphSchema(): Record<string, unknown> {
         email: SITE.email,
         image: logoUrl,
         description: SITE.description,
-        priceRange: '₱4,999 - ₱84,999',
+        priceRange: '₱12,000 - ₱59,999',
         areaServed: 'Worldwide',
         parentOrganization: {
           '@id': ids.organization,
@@ -252,7 +239,7 @@ export function pricingSchema(): Record<string, unknown> {
     '@id': `${url}#catalog`,
     name: 'Raijuu AI Prices',
     url,
-    description: 'Peso prices for websites, funnels, chatbots, ads, and automation. Websites start at ₱4,999, paid once.',
+    description: 'Peso prices for three packages: website, website plus CRM, and automation. Websites start at ₱12,000 setup.',
     provider: {
       '@id': ids.organization,
     },

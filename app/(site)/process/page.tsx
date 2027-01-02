@@ -30,7 +30,7 @@ export default function ProcessPage() {
         label="The Process"
         lines={['From first call', 'to live in 14 days.']}
         intro="Five steps, two focused weeks, and a clear split of who handles what. Most owners spend about two hours in total."
-        photo={PHOTOS.team}
+        photo={PHOTOS.desk}
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Process' },

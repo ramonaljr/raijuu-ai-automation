@@ -157,8 +157,8 @@ export default function OpenGraphImage() {
           }}
         >
           <div style={{ display: 'flex', gap: '28px' }}>
-            <span>Websites from ₱4,999</span>
-            <span>Maintenance from ₱999/mo</span>
+            <span>Websites from ₱12,000</span>
+            <span>Care plan ₱999/mo</span>
           </div>
           <div style={{ color: '#f2f3ee', fontWeight: 600 }}>hello@raijuu.ai</div>
         </div>

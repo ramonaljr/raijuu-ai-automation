@@ -33,7 +33,7 @@ export default function InsightsPage() {
       <PageIntro
         label="Insights · Blog"
         lines={['Field notes on leads', 'and automation.']}
-        intro="Practical guides written in plain English by the builders running real workflows, funnels, and fast websites."
+        intro="Practical guides written in plain English by the founder building real workflows, funnels, and fast websites."
         photo={PHOTOS.automation}
         breadcrumbs={[
           { label: 'Home', href: '/' },

@@ -17,18 +17,13 @@ import {
   YOU_DO,
 } from '@/lib/site/content';
 import {
-  ADDONS,
-  BUNDLES,
   CARE_NOTES,
-  CARE_PLANS,
-  MONITORING_PLANS,
+  PACKAGES,
   PAYMENT_NOTE,
   PRICING_NOTE,
-  SERVICE_PRICES,
+  QUOTE_SERVICES,
   STARTER_OFFER,
-  WEBSITES,
   describePrice,
-  peso,
 } from '@/lib/site/pricing';
 
 export const dynamic = 'force-static';
@@ -158,32 +153,16 @@ export function GET() {
   lines.push(clean(PRICING_NOTE));
   if (STARTER_OFFER.active) lines.push(`${STARTER_OFFER.label}: ${clean(STARTER_OFFER.text)}`);
   lines.push('');
-  lines.push('### Websites');
-  for (const item of WEBSITES) {
-    lines.push(`- ${clean(item.name)}: ${describePrice(item)}. Includes: ${item.features.map(clean).join('; ')}.`);
-  }
-  lines.push('');
-  lines.push('### Monthly maintenance (optional)');
-  for (const plan of CARE_PLANS) {
-    lines.push(`- ${clean(plan.name)}: ${peso(plan.monthly)} a month. ${plan.features.map(clean).join('; ')}.`);
+  lines.push('### Packages');
+  for (const item of PACKAGES) {
+    lines.push(
+      `- ${clean(item.name)}: ${describePrice(item)}. Includes: ${item.features.map(clean).join('; ')}. Monthly: ${clean(item.monthlyCovers)}`,
+    );
   }
   for (const note of CARE_NOTES) lines.push(`- ${clean(note)}`);
   lines.push('');
-  lines.push('### Funnels, chat, ads, and automation');
-  for (const item of SERVICE_PRICES) {
-    lines.push(`- ${clean(item.name)}: ${describePrice(item)}. ${clean(item.text)}`);
-  }
-  for (const plan of MONITORING_PLANS) {
-    lines.push(`- Workflow monitoring, ${plan.name.toLowerCase()}: ${peso(plan.monthly)} a month.`);
-  }
-  lines.push('');
-  lines.push('### Bundles');
-  for (const item of BUNDLES) {
-    lines.push(`- ${clean(item.name)}: ${describePrice(item)}. Includes: ${item.includes.map(clean).join('; ')}.`);
-  }
-  lines.push('');
-  lines.push('### Add-ons');
-  for (const addon of ADDONS) lines.push(`- ${clean(addon.title)}: ${addon.price}`);
+  lines.push('### Ask for a quote');
+  for (const item of QUOTE_SERVICES) lines.push(`- ${clean(item.name)}: ${clean(item.text)}`);
   lines.push('');
   lines.push(clean(PAYMENT_NOTE));
   lines.push('');

@@ -37,7 +37,7 @@ export default async function BookPage(props: PageProps<'/book'>) {
         label="Book a call"
         lines={['Tell us where leads', 'go quiet.']}
         intro="Share your business type and priority. We review your current setup before we talk so the 20 minutes stay practical."
-        photo={PHOTOS.team}
+        photo={PHOTOS.desk}
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Book a call' },
@@ -60,7 +60,7 @@ export default async function BookPage(props: PageProps<'/book'>) {
             }}
           />
           <ParallaxFrame distance={20} className="mt-12 aspect-[21/9] rounded-2xl border border-fg/14">
-            <MediaReveal img={PHOTOS.team} variant="center" className="h-full w-full" sizes="100vw" />
+            <MediaReveal img={PHOTOS.desk} variant="center" className="h-full w-full" sizes="100vw" />
           </ParallaxFrame>
         </Container>
       </section>

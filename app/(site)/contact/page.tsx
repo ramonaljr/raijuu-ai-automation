@@ -10,7 +10,7 @@ import { JsonLd, breadcrumbSchema, webPageSchema } from '@/lib/site/schema';
 
 export const metadata = createPageMetadata({
   title: 'Contact',
-  description: 'Write directly to the builders at Raijuu AI. A person replies within one working day.',
+  description: 'Write directly to Ramon, founder of Raijuu AI. Replies come within one working day.',
   path: '/contact',
 });
 
@@ -34,7 +34,7 @@ export default function ContactPage() {
 
       <PageIntro
         label="Write to us"
-        lines={['Ask the people', 'who build it.']}
+        lines={['Ask the person', 'who builds it.']}
         intro="Questions about a new project, an existing automation, or billing? Write directly to Ramon. For new projects, booking a call is faster."
         photo={PHOTOS.automation}
         breadcrumbs={[

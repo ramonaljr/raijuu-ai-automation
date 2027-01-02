@@ -134,6 +134,6 @@ export async function submitLandingInquiry(
   return {
     ok: true,
     message:
-      'Audit request received. Ramon and the engineering team will reply with your bottleneck map within 1 business day.',
+      'Audit request received. Ramon will reply with your bottleneck map within 1 business day.',
   };
 }

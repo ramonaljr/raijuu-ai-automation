@@ -33,19 +33,19 @@ const landingImg = (name: string, alt: string): Img => ({ src: `/media/landing/$
 const portfolioImg = (name: string, alt: string): Img => ({ src: `/media/portfolio/${name}.webp`, alt });
 
 export const PHOTOS = {
-  hero: siteImg('hero', 'A small team collaborating in an office with the city skyline outside'),
+  hero: siteImg('city', 'A city avenue illuminated at night seen from above'),
   deskBefore: siteImg('desk-before', 'A work desk buried in folders, invoices, sticky notes and a phone off the hook'),
   deskAfter: siteImg('desk-after', 'The same desk, clear and tidy'),
   owner: siteImg('owner', 'A business owner taking a customer call at a workshop desk'),
   web: siteImg('web', 'A developer building a custom website layout inside a brick studio'),
-  funnels: siteImg('funnels', 'Two strategists mapping a lead conversion funnel on a whiteboard'),
-  automation: siteImg('automation', 'An engineer monitoring automated workflows on a laptop at night'),
+  funnels: siteImg('phone', 'A smartphone resting on a desk beside a cup of coffee'),
+  automation: siteImg('automation', 'Monitoring automated workflows on a laptop at night'),
   clinic: siteImg('clinic', 'A calm dental and wellness clinic reception desk in the evening'),
   salon: siteImg('salon', 'A modern hair salon interior with mirrors and styling chairs'),
   roofing: siteImg('roofing', 'Two roofing contractors working on a residential house at golden hour'),
   cpa: siteImg('cpa', 'An accountant reviewing client tax files at a lamp-lit desk'),
   retail: siteImg('retail', 'A local retail shop stocked with neatly arranged products'),
-  team: siteImg('team', 'The Raijuu AI team reviewing a build plan around a table'),
+  desk: siteImg('desk-after', 'A clear, tidy work desk'),
   phone: siteImg('phone', 'A smartphone resting on a desk beside a cup of coffee'),
   city: siteImg('city', 'A city avenue illuminated at night seen from above'),
   window: siteImg('window', 'An operator looking out across a city skyline at dusk'),
@@ -169,9 +169,9 @@ export const SERVICES: Service[] = [
     short: 'Fast sites that turn visitors into booked calls.',
     headline: ['Websites that', 'start conversations.'],
     intro:
-      'A fast, clear Next.js website built so customers understand you quickly and can reach you in one tap. Start with one page from ₱4,999, then add booking or an AI chat when you need it.',
+      'A fast, clear Next.js website built so customers understand you quickly and can reach you in one tap. Website setup starts at ₱12,000, and you can add a CRM, an AI chat, and booking when you need them.',
     answerCapsule:
-      'Raijuu AI builds Next.js websites engineered to load in under two seconds on mobile. A one-page Basic Website is ₱4,999, paid once, with an inquiry form and basic SEO. Business and Premium websites add more pages, analytics, copy help, and online booking. Monthly maintenance is optional, and you own the site.',
+      'Raijuu AI builds Next.js websites engineered to load in under two seconds on mobile. The Website package is ₱12,000 setup for up to 5 pages, with an inquiry form and Messenger button. The care plan is optional at ₱999 a month, and you own the site.',
     photo: PHOTOS.web,
     toast: { time: '22:03', label: 'Site live · 98 performance' },
     tags: ['Next.js', 'Technical SEO', 'Analytics', 'Booking Chat'],
@@ -179,7 +179,7 @@ export const SERVICES: Service[] = [
     showcase: {
       lines: ['Seven websites', 'you can click through.'],
       intro:
-        'Each one is a full website built for a sample business. Switch between Premium and Basic to compare, then open the one closest to yours.',
+        'Each one is a full website built for a sample business. Compare the views, then open the one closest to yours.',
       cta: 'See live websites',
     },
     fixes: 'slow pages, weak first impressions, and visitors who leave without booking.',
@@ -192,22 +192,22 @@ export const SERVICES: Service[] = [
       { time: '21:42', event: 'Confirmed', title: 'Booked call', text: 'They pick a live slot and receive instant calendar confirmation.' },
     ],
     included: [
-      { title: 'Fast Next.js build', text: 'Basic uses one of our own designs. Premium is designed from scratch for you.' },
-      { title: 'Help with the words', text: 'You supply the text on Basic. We edit it on Business and write it on Premium.' },
-      { title: 'Booking and AI chat', text: 'Online booking comes with Premium. The AI chatbot is an add-on for any site.' },
-      { title: 'SEO on every site', text: 'Basic SEO on every package. Premium adds full technical SEO and schema.' },
-      { title: 'Visitor analytics', text: 'See where visitors come from. Included with Business and Premium.' },
-      { title: 'Optional maintenance', text: 'Hosting, SSL, backups, uptime checks, and small edits, from ₱999 a month.' },
+      { title: 'Fast Next.js build', text: 'Up to 5 pages, built to load fast on a phone.' },
+      { title: 'Help with the words', text: 'You supply the text and photos. We edit the text.' },
+      { title: 'Booking and AI chat', text: 'Both come with the Automate package.' },
+      { title: 'SEO on every site', text: 'Basic SEO and a mobile layout on every package.' },
+      { title: 'Lead tracking', text: 'Automatic follow ups come with Website plus CRM.' },
+      { title: 'Optional maintenance', text: 'Hosting, SSL, backups, uptime checks, and 1 small change a month for ₱999.' },
     ],
     faq: [
-      { q: 'Do I have to write the website copy?', a: 'It depends on the package. You supply the text for Basic, we edit your text for Business, and we write it for you on Premium.' },
+      { q: 'Do I have to write the website copy?', a: 'You supply the text and photos and we edit the text. If you want it written for you, ask for a quote.' },
       { q: 'Will I own the code and domain?', a: 'Yes. Your domain stays in your account, and if you ever leave, we hand over the repository.' },
       { q: 'Can you connect my existing booking calendar?', a: 'Yes. We integrate Google Calendar, Outlook, Cal.com, and standard clinic schedulers.' },
     ],
     stats: [
       { value: '14 days', label: 'To launch' },
       { value: '< 2 sec', label: 'Phone load time' },
-      { value: '₱4,999', label: 'Starting price' },
+      { value: '₱12,000', label: 'Website setup' },
     ],
   },
   {
@@ -247,7 +247,7 @@ export const SERVICES: Service[] = [
       { title: 'Pipeline attribution', text: 'Track every contact from ad click through signed deal.' },
     ],
     faq: [
-      { q: 'Do you manage the Meta and Google ads?', a: 'Yes. Ads management is ₱7,999 a month, or 15% of your ad spend if that is higher, plus a one-time setup fee. Your ad spend is separate.' },
+      { q: 'Do you manage the Meta and Google ads?', a: 'Yes. Ads management is quoted for your campaign. Your ad spend is separate.' },
       { q: 'How fast does the first reply go out?', a: 'In under five seconds after form submission, including evenings and weekends.' },
       { q: 'What prevents poor-fit leads from filling my calendar?', a: 'Conditional form questions route non-fits to a polite waitlist instead of your open call slots.' },
     ],
@@ -291,7 +291,7 @@ export const SERVICES: Service[] = [
       { title: 'AI chat and voice agents', text: 'Answer only from approved policy documents and live calendar availability.' },
       { title: 'Finance and document ops', text: 'Invoice extraction, three-way PO matching, and automated attachment filing.' },
       { title: 'Human-in-the-loop stops', text: 'High-stakes actions never fire automatically without approval.' },
-      { title: 'Monitoring and error alerts', text: 'Retries and error logging in every build. Monthly monitoring starts at ₱2,499.' },
+      { title: 'Monitoring and error alerts', text: 'Retries and error logging in every build. Monthly monitoring is quoted.' },
     ],
     faq: [
       { q: 'Do I have to replace my current software?', a: 'Rarely. We integrate Google Workspace, Slack, Airtable, Pipedrive, QuickBooks, Stripe, and more.' },
@@ -1111,7 +1111,7 @@ export const getWork = (slug: string) => WORK.find((w) => w.slug === slug);
 
 export const PROCESS = [
   { week: 'Week 1', title: 'Audit', text: 'We inspect your site, inbox, and lead path to pinpoint exactly where buyers drop off.', photo: PHOTOS.funnels },
-  { week: 'Week 1', title: 'Map', text: 'We draft the sitemap, funnel flow, message copy, and workflow rules for your approval.', photo: PHOTOS.team },
+  { week: 'Week 1', title: 'Map', text: 'We draft the sitemap, funnel flow, message copy, and workflow rules for your approval.', photo: PHOTOS.desk },
   { week: 'Week 2', title: 'Build', text: 'We code your pages, wire CRM pipelines, and build AI automations with safety stops.', photo: PHOTOS.web },
   { week: 'Week 2', title: 'Launch', text: 'We test every edge case, go live on your domain, and record a short walkthrough.', photo: PHOTOS.automation },
   { week: 'Monthly', title: 'Monitor', text: 'We watch logs, handle updates, fix upstream API changes, and sharpen conversion.', photo: PHOTOS.hero },
@@ -1208,7 +1208,7 @@ export const FAQ = [
   },
   {
     q: 'How much does it cost?',
-    a: 'A Basic Website is ₱4,999, paid once. The regular price is ₱14,999 for Business and ₱34,999 for Premium. Monthly maintenance is optional and starts at ₱999. Funnels, chatbots, ads, and automation are priced one by one on the pricing page.',
+    a: 'There are three packages. Website is ₱12,000 setup, with an optional ₱999 monthly care plan. Website plus CRM is ₱29,999 setup and ₱3,999 a month. Automate is ₱59,999 setup and ₱7,999 a month. Other work is quoted.',
   },
   {
     q: 'Do I own my website, data, and workflows?',
@@ -1220,7 +1220,7 @@ export const FAQ = [
   },
   {
     q: 'What happens if an automation breaks or an API changes?',
-    a: 'Every workflow includes retries, duplicate protection, and error alerts. A monthly monitoring plan, from ₱2,499, covers fixes and small changes.',
+    a: 'Every workflow includes retries, duplicate protection, and error alerts. A monthly monitoring plan, quoted for your setup, covers fixes and small changes.',
   },
   {
     q: 'Which tools do you use to build automations?',
@@ -1251,7 +1251,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       FAQ[4],
       {
         q: 'Are software, texts, and ad spend included?',
-        a: 'Not all of it. Ad spend, domains, call minutes, and your own software accounts are billed at cost. Text messages are ₱1 each, prepaid. The Funnel + CRM monthly fee includes the CRM, and the chatbot fee covers up to 500 chats a month.',
+        a: 'Not all of it. Ad spend, domains, call minutes, and your own software accounts are billed at cost. Text messages are ₱1 each, prepaid. The CRM software is paid separately, and the Automate chatbot covers up to 500 chats a month.',
       },
     ],
   },
@@ -1295,7 +1295,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       FAQ[6],
       {
         q: 'How do I request changes after launch?',
-        a: 'Send a quick email or Slack note to the team. Small copy, offer, and routing updates are handled directly with zero agency ticket runaround.',
+        a: 'Send a quick email or Slack note to Ramon. Small copy, offer, and routing updates are handled directly with zero agency ticket runaround.',
       },
       {
         q: 'Do you work with teams outside the Philippines?',
@@ -1327,7 +1327,7 @@ export const TEAM = [FOUNDER];
 
 export const TIMELINE = [
   { year: '2024', title: 'First internal workflows', text: 'Started automating lead routing, invoicing, and inbox filing to replace slow manual ops.' },
-  { year: '2025', title: 'Raijuu AI founded', text: 'Unified Next.js web builds, conversion funnels, and AI automation into one small remote studio.' },
+  { year: '2025', title: 'Raijuu AI founded', text: 'Unified Next.js web builds, conversion funnels, and AI automation into one founder-led remote studio.' },
   { year: 'Early 2026', title: 'Open workflow library', text: 'Published 11 working n8n, Make, and Zapier demonstration builds covering finance, sales, support, and HR.' },
   { year: 'Late 2026', title: 'Full-stack revenue systems', text: 'Unified Next.js websites, paid acquisition funnels, AI search visibility, and human-approved workflows into one 14-day build model.' },
 ];
