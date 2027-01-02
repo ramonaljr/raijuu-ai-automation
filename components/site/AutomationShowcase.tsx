@@ -21,8 +21,11 @@ const FILTERS: readonly { id: PlatformFilter; label: string; icon?: ReactNode }[
   })),
 ];
 
-/** The n8n, Make and Zapier builds. Each card opens its case study. */
-export function AutomationShowcase() {
+/**
+ * The n8n, Make and Zapier builds. Each card opens its case study. With `slideOnScroll`
+ * the page holds still while the row slides through every card, which adds page length.
+ */
+export function AutomationShowcase({ slideOnScroll = true }: { slideOnScroll?: boolean }) {
   const [filter, setFilter] = useState<PlatformFilter>('all');
   const [view, setView] = useState<GalleryView>('rail');
 
@@ -50,7 +53,7 @@ export function AutomationShowcase() {
         noun="automation build"
         count={builds.length}
         gridClassName="md:grid-cols-2 xl:grid-cols-3"
-        slideOnScroll
+        slideOnScroll={slideOnScroll}
       >
         {builds.map((build) => (
           <AutomationCard key={build.slug} build={build} inRail={view === 'rail'} />

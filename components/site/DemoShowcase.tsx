@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useSyncExternalStore } from 'react';
+import { useState } from 'react';
 import { Layers } from 'lucide-react';
 import {
   BUILD_PACKAGES,
@@ -23,41 +23,6 @@ import {
 } from './ShowcaseGallery';
 import { Btn, cn } from './ui';
 
-const WIDE_QUERY = '(min-width: 768px)';
-const subscribeWide = (cb: () => void) => {
-  const m = window.matchMedia(WIDE_QUERY);
-  m.addEventListener('change', cb);
-  return () => m.removeEventListener('change', cb);
-};
-
-/**
- * A few hand-picked samples with no switches: a grid on wide screens, and one row to
- * swipe on phones, where stacked cards would push everything after them far down.
- */
-export function DemoPicks({ ids }: { ids: readonly string[] }) {
-  const wide = useSyncExternalStore(
-    subscribeWide,
-    () => window.matchMedia(WIDE_QUERY).matches,
-    () => false,
-  );
-  const tiers = DEMO_TIERS.slice(0, 1);
-  const samples = ids.flatMap((id) => SAMPLE_WEBSITES.find((site) => site.id === id) ?? []);
-
-  return (
-    <ShowcaseGallery
-      cards={samples.map((demo, i) => ({
-        ...toCard(demo, tiers, tiers[0], false),
-        number: String(i + 1).padStart(2, '0'),
-        links: [{ href: demo.slug, label: 'Open sample', active: true }],
-      }))}
-      view={wide ? 'grid' : 'rail'}
-      filterKey="picks"
-      label="Sample websites"
-      noun="sample website"
-    />
-  );
-}
-
 function getCategoryCount(category: DemoCategoryId): string {
   const count =
     category === 'all'
@@ -71,6 +36,7 @@ function toCard(
   tiers: readonly DemoTier[],
   activeTier: DemoTier,
   featured: boolean,
+  number = demo.number,
 ): ShowcaseCardData {
   const href = `${demo.slug}${activeTier.suffix}`;
 
@@ -89,7 +55,7 @@ function toCard(
       ariaLabel: `Launch ${demo.brand} ${activeTier.label} in a new tab`,
     },
     eyebrow: demo.industry,
-    number: demo.number,
+    number,
     title: demo.brand,
     badge: featured ? 'Featured Build' : undefined,
     summary: demo.summary,
@@ -106,24 +72,35 @@ function toCard(
 /**
  * The live demos. `home` is the plain gallery, `full` adds the industry filter,
  * and `service` drops the package strip. `tierIds` limits it to what a page sells.
+ * `first` names the samples to open with, and `defaultView` how they are laid out.
  */
 export function DemoShowcase({
   variant = 'home',
   tierIds,
+  first,
+  defaultView = 'grid',
 }: {
   variant?: 'home' | 'full' | 'service';
   tierIds?: readonly DemoTierId[];
+  first?: readonly string[];
+  defaultView?: GalleryView;
 }) {
   const tiers = tierIds ? DEMO_TIERS.filter((tier) => tierIds.includes(tier.id)) : DEMO_TIERS;
   const [activeTierId, setActiveTierId] = useState<DemoTierId>(tiers[0].id);
   const [activeCategory, setActiveCategory] = useState<DemoCategoryId>('all');
-  const [view, setView] = useState<GalleryView>('grid');
+  const [view, setView] = useState<GalleryView>(defaultView);
 
   const activeTier = tiers.find((tier) => tier.id === activeTierId) ?? tiers[0];
+  const samples = first
+    ? [
+        ...first.flatMap((id) => SAMPLE_WEBSITES.find((site) => site.id === id) ?? []),
+        ...SAMPLE_WEBSITES.filter((site) => !first.includes(site.id)),
+      ]
+    : SAMPLE_WEBSITES;
   const visibleDemos =
     variant === 'full' && activeCategory !== 'all'
-      ? SAMPLE_WEBSITES.filter((site) => site.category === activeCategory)
-      : SAMPLE_WEBSITES;
+      ? samples.filter((site) => site.category === activeCategory)
+      : samples;
 
   const isAllShown = activeCategory === 'all';
 
@@ -131,7 +108,7 @@ export function DemoShowcase({
     <div className="mt-10">
       <ShowcaseControls
         icon={Layers}
-        eyebrow="Switch live tier preview"
+        eyebrow="Choose a version"
         description={activeTier.description}
         view={view}
         onViewChange={setView}
@@ -172,7 +149,7 @@ export function DemoShowcase({
       </ShowcaseControls>
 
       <ShowcaseGallery
-        cards={visibleDemos.map((demo, i) => toCard(demo, tiers, activeTier, isAllShown && i === 0))}
+        cards={visibleDemos.map((demo, i) => toCard(demo, tiers, activeTier, isAllShown && i === 0, first ? String(i + 1).padStart(2, '0') : undefined))}
         view={view}
         filterKey={activeCategory}
         lead={isAllShown}
