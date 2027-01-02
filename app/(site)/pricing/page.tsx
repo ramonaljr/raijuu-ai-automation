@@ -80,15 +80,9 @@ export default function PricingPage() {
 
       <section id="compare" className="scroll-mt-20 bg-canvas pb-14 sm:pb-20">
         <Container>
-          <div className="theme-dark rounded-[32px] bg-canvas px-2 py-10 sm:px-6 sm:py-14">
-            <div className="mx-auto max-w-4xl">
-              <div className="px-2 sm:px-0">
-                <Label>Side by side</Label>
-                <h2 data-reveal="" className={H2}>Compare the three packages.</h2>
-              </div>
-              <PlanCompare />
-            </div>
-          </div>
+          <Label>Side by side</Label>
+          <h2 data-reveal="" className={H2}>Compare the three packages.</h2>
+          <PlanCompare />
         </Container>
       </section>
 
