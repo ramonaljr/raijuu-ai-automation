@@ -418,7 +418,7 @@ const CLINIC_BUILD: BuildConfig = {
 /** The two Philippine firms come first. */
 const BUILDS: readonly BuildConfig[] = [CLINIC_BUILD, ACCOUNTING_BUILD, SOLAR_BUILD];
 
-/** Plain words for the homepage. /work keeps each build's detailed intro. */
+/** Plain words for the homepage, where this sits inside ExamplesSection. /work keeps each build's detailed intro. */
 const HOME_INTRO: Record<BuildId, string> = {
   clinic:
     'A sample dental and skin clinic in BGC, Taguig. AI drafts patient replies, sets appointments, and prepares HMO bills. The doctor approves before anything is sent.',
@@ -632,7 +632,7 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
   const activeTabIdRef = useRef<ShowcaseTabId>('overview');
   const reduced = useHydratedReducedMotion();
   const uid = useId();
-  const headingId = variant === 'work' ? 'work-multi-agent-h' : 'multi-agent-system-h';
+  const headingId = 'work-multi-agent-h';
 
   const activeBuild = BUILDS.find((build) => build.id === buildId) ?? CLINIC_BUILD;
   const usesImagePreview = true;
@@ -771,15 +771,404 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
   const lastLoadedId = lastLoadedByBuild[activeBuild.id] ?? null;
   const underlayId = underlayByBuild[activeBuild.id] ?? null;
 
+  const embedded = variant === 'home';
+
+  const intro = (
+    <>
+      <p className="max-w-lg text-[15.5px] leading-relaxed text-dim">{embedded ? HOME_INTRO[activeBuild.id] : activeBuild.intro}</p>
+      <div className="mt-5 flex flex-wrap items-center gap-2.5">
+        <span className="font-label inline-flex items-center gap-2 rounded-full border border-fg/18 bg-raised px-3 py-1.5 text-[10.5px] font-medium uppercase tracking-[0.1em] text-fg">
+          <span aria-hidden className="size-1.5 rounded-full bg-[#FFD60A]" />
+          Sample data
+        </span>
+        <span className="font-label inline-flex items-center gap-2 rounded-full border border-fg/14 bg-canvas px-3 py-1.5 text-[10.5px] font-medium uppercase tracking-[0.1em] text-dim">
+          <ShieldCheck aria-hidden className="size-3.5 text-accent" />
+          Nothing sends without your yes
+        </span>
+      </div>
+    </>
+  );
+
+  const body = (
+    <>
+
+      {/* Industry / build switcher */}
+      <div className="mt-9 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div
+          role="tablist"
+          aria-label="Choose agent system build"
+          className="flex w-full flex-col gap-1 rounded-2xl border border-fg/14 bg-canvas p-1 sm:inline-flex sm:w-auto sm:max-w-full sm:flex-row sm:flex-nowrap sm:items-center sm:self-start sm:rounded-full"
+        >
+          {BUILDS.map((build, index) => {
+            const selected = build.id === activeBuild.id;
+            const Icon = BUILD_ICONS[build.id];
+            return (
+              <button
+                key={build.id}
+                ref={(el) => {
+                  buildTabRefs.current[build.id] = el;
+                }}
+                type="button"
+                role="tab"
+                tabIndex={selected ? 0 : -1}
+                aria-selected={selected}
+                onPointerEnter={() => build.id !== 'accounting' && setPreloadAll(true)}
+                onFocus={() => build.id !== 'accounting' && setPreloadAll(true)}
+                onKeyDown={(e) => handleBuildKeyDown(e, index)}
+                onClick={() => handleSelectBuild(build.id)}
+                className={cn(
+                  'relative inline-flex min-h-[40px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-4 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto sm:shrink-0 sm:rounded-full',
+                  selected ? 'text-[#0b0d10]' : 'text-dim hover:text-fg',
+                )}
+              >
+                {selected ? (
+                  <motion.span
+                    layoutId={`agent-build-pill-${uid}`}
+                    transition={reduced ? { duration: 0 } : SPRINGS.snappy}
+                    className="absolute inset-0 rounded-xl bg-[#FFD60A] sm:rounded-full"
+                  />
+                ) : null}
+                <Icon aria-hidden className="relative z-10 size-3.5 shrink-0" />
+                <span className="relative z-10 whitespace-nowrap">{build.shortName}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <p className="font-label text-[10.5px] uppercase tracking-[0.12em] text-dim">
+          {BUILDS.length} industry builds · {activeBuild.industryTag}
+        </p>
+      </div>
+
+      {/* Honest 5-department, 20-role scope strip */}
+      <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-fg/14 bg-fg/14 lg:grid-cols-4">
+        {activeBuild.stats.map((item) => (
+          <div key={`${activeBuild.id}-${item.label}`} className="bg-raised px-5 py-4 sm:py-5">
+            <p className="font-display text-[32px] font-semibold leading-none tracking-[-0.04em] text-accent tabular-nums sm:text-[34px]">
+              {item.value}
+            </p>
+            <p className="mt-2 text-[14px] font-semibold text-fg">{item.label}</p>
+            <p className="mt-1 text-[12.5px] leading-snug text-dim">{item.note}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* 6-screen view switcher */}
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div
+          role="tablist"
+          aria-label="Dashboard screens"
+          className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-fg/14 bg-canvas p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {activeBuild.tabs.map((item, index) => {
+            const Icon = item.icon;
+            const selected = item.id === activeTab.id;
+            return (
+              <button
+                key={item.id}
+                ref={(el) => {
+                  viewTabRefs.current[item.id] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`${uid}-${item.id}`}
+                tabIndex={selected ? 0 : -1}
+                aria-selected={selected}
+                onPointerEnter={() => usesImagePreview && setPreloadAll(true)}
+                onFocus={() => usesImagePreview && setPreloadAll(true)}
+                onKeyDown={(e) => handleViewKeyDown(e, index)}
+                onClick={() => handleSelectTab(item.id)}
+                className={cn(
+                  'relative inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[12.5px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+                  selected ? 'text-[#0b0d10]' : 'text-dim hover:text-fg',
+                )}
+              >
+                {selected ? (
+                  <motion.span
+                    layoutId={`dashboard-showcase-pill-${uid}`}
+                    transition={reduced ? { duration: 0 } : SPRINGS.snappy}
+                    className="absolute inset-0 rounded-full bg-[#FFD60A]"
+                  />
+                ) : null}
+                <Icon aria-hidden className="relative z-10 size-3.5 shrink-0" />
+                <span className="relative z-10 sm:hidden">{item.shortLabel}</span>
+                <span className="relative z-10 hidden sm:inline">{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <p className="font-label hidden text-[10.5px] uppercase tracking-[0.12em] text-dim sm:block">
+          {liveMode ? 'Interactive mode active' : activeBuild.frameLabel}
+        </p>
+      </div>
+
+      {/* Full-width Obsidian Browser Window Frame */}
+      <div className="mt-4 overflow-hidden rounded-3xl border border-fg/14 bg-raised shadow-[0_32px_70px_-38px_rgba(0,0,0,0.55)]">
+        {/* Dark window chrome matching Raijuu ShowcaseGallery */}
+        <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#111318] px-3.5 py-2.5 sm:px-4">
+          <div aria-hidden className="flex shrink-0 items-center gap-1.5">
+            <span className="size-2.5 rounded-full bg-white/20" />
+            <span className="size-2.5 rounded-full bg-white/15" />
+            <span className="size-2.5 rounded-full bg-[#FFD60A]/90" />
+          </div>
+
+          <div className="flex min-w-0 flex-1 items-center justify-center">
+            <span className="inline-flex max-w-full items-center gap-1.5 truncate rounded-md border border-white/10 bg-black/35 px-2.5 py-1">
+              <Monitor aria-hidden className="size-3 shrink-0 text-[#FFD60A]" />
+              <span className="font-label truncate text-[10.5px] tracking-[0.04em] text-white/75">
+                {activeBuild.displayPath}#{displayHash}
+              </span>
+            </span>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <div
+              role="group"
+              aria-label="Dashboard showcase mode"
+              className="hidden items-center gap-0.5 rounded-full border border-white/14 bg-black/40 p-0.5 sm:inline-flex"
+            >
+              <button
+                type="button"
+                aria-pressed={!liveMode}
+                onClick={handleExitLiveMode}
+                className={cn(
+                  'cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD60A]',
+                  !liveMode ? 'bg-white text-[#0b0d10]' : 'text-white/65 hover:text-white',
+                )}
+              >
+                Preview
+              </button>
+              <button
+                type="button"
+                aria-pressed={liveMode}
+                onClick={() => setLiveMode(true)}
+                className={cn(
+                  'cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD60A]',
+                  liveMode ? 'bg-[#FFD60A] text-[#0b0d10]' : 'text-white/65 hover:text-white',
+                )}
+              >
+                Try live
+              </button>
+            </div>
+
+            <a
+              href={activeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[28px] items-center gap-1 rounded-full border border-white/18 bg-white/8 px-2.5 text-[11px] font-medium text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD60A]"
+            >
+              <span className="hidden md:inline">Full screen</span>
+              <ExternalLink aria-hidden className="size-3 shrink-0" />
+            </a>
+          </div>
+        </div>
+
+        {/* 16:10 Viewport */}
+        <div
+          role="tabpanel"
+          aria-labelledby={`${uid}-${activeTab.id}`}
+          className={cn(
+            'relative w-full overflow-hidden',
+            usesImagePreview
+              ? cn('aspect-[16/10]', viewportBgClass)
+              : 'min-h-[380px] bg-[#f3f5f8] sm:aspect-[16/10] sm:min-h-0',
+          )}
+        >
+          {usesImagePreview ? (
+            <>
+              {lastLoadedId === null && !activeLoaded ? (
+                <DashboardSkeletonUnderlay tone={activeBuild.id === 'clinic' ? 'clinic' : 'solar'} />
+              ) : null}
+
+              {IMAGE_BUILDS.map((build) =>
+                build.tabs.map((item) => {
+                  const key = imageKey(build.id, item.id);
+                  const isBuildActive = build.id === activeBuild.id;
+                  const isItemLoaded = Boolean(loadedKeys[key]);
+                  const shouldMount =
+                    isBuildActive &&
+                    (preloadAll || item.id === 'overview' || item.id === activeTab.id || isItemLoaded);
+                  const keepWarm = !isBuildActive && (preloadAll || isItemLoaded);
+                  if ((!shouldMount && !keepWarm) || !item.image) return null;
+
+                  const isActive = isBuildActive && item.id === activeTab.id;
+                  const isHoldover =
+                    isBuildActive &&
+                    !isActive &&
+                    (item.id === underlayId || (!activeLoaded && item.id === lastLoadedId));
+                  const isVisible = isActive ? activeLoaded || lastLoadedId === null : isHoldover;
+                  const zClass = isActive ? 'z-10' : isHoldover ? 'z-[5]' : 'z-0 pointer-events-none';
+
+                  return (
+                    <img
+                      key={key}
+                      ref={(el) => {
+                        imgRefs.current[key] = el;
+                      }}
+                      src={item.image}
+                      alt={isActive ? (item.alt ?? '') : ''}
+                      aria-hidden={!isActive || undefined}
+                      width={1600}
+                      height={1000}
+                      loading="eager"
+                      decoding="async"
+                      fetchPriority={isActive ? 'high' : 'low'}
+                      onLoad={() => markLoaded(build.id, item.id)}
+                      className={cn(
+                        'absolute inset-0 h-full w-full object-cover object-top',
+                        isActive && !reduced && 'transition-opacity duration-200 ease-out',
+                        zClass,
+                        isVisible ? 'opacity-100' : 'opacity-0',
+                      )}
+                    />
+                  );
+                }),
+              )}
+            </>
+          ) : null}
+
+          {liveMode ? (
+            <ScaledDashboardFrame
+              key={activeBuild.id}
+              baseUrl={activeBuild.baseUrl}
+              hash={activeTab.hash}
+              title={`${activeBuild.iframeTitlePrefix}: ${activeTab.label}`}
+              bgClass={viewportBgClass}
+              onHashChange={setLiveHash}
+            />
+          ) : (
+            <>
+              {usesImagePreview && !activeLoaded && lastLoadedId !== null ? (
+                <div className="pointer-events-none absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/14 bg-[#0b0d10]/90 px-3 py-1.5 text-[11px] font-medium text-white shadow-sm backdrop-blur-sm sm:top-4 sm:right-4">
+                  <Loader2 aria-hidden className="size-3 animate-spin text-[#FFD60A]" />
+                  Loading {activeTab.shortLabel}...
+                </div>
+              ) : null}
+
+              {usesImagePreview ? (
+                <button
+                  type="button"
+                  onClick={() => setLiveMode(true)}
+                  className="z-20 hidden cursor-pointer items-center gap-2 rounded-full bg-[#0b0d10] px-4 py-2 text-[12px] font-semibold text-white shadow-[0_14px_30px_-14px_rgba(0,0,0,0.75)] transition-transform hover:scale-[1.02] hover:bg-[#1a1d22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD60A] sm:absolute sm:right-4 sm:bottom-4 sm:inline-flex"
+                >
+                  <Play aria-hidden className="size-3.5 text-[#FFD60A]" />
+                  {activeBuild.previewBadge}
+                </button>
+              ) : null}
+            </>
+          )}
+        </div>
+
+        {/* Caption + CTAs */}
+        <div className="flex flex-col gap-4 border-t border-fg/14 bg-raised px-5 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="min-w-0">
+            <p className="font-display text-[17px] font-semibold tracking-[-0.02em] text-fg">
+              {activeTab.title}
+            </p>
+            <p className="mt-1 max-w-[66ch] text-[13.5px] leading-relaxed text-dim">
+              {activeTab.caption}
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+            {liveMode ? (
+              <button
+                type="button"
+                onClick={handleExitLiveMode}
+                className="inline-flex min-h-[42px] cursor-pointer items-center justify-center rounded-full border border-fg/20 bg-canvas px-4 text-[13px] font-medium text-fg transition-colors hover:border-fg/40"
+              >
+                Exit live view
+              </button>
+            ) : null}
+            <Btn
+              href={activeBuild.baseUrl}
+              variant="volt"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto"
+            >
+              {activeBuild.primaryCtaLabel}
+            </Btn>
+            <Btn
+              href={secondaryUrl}
+              variant="outline"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto"
+            >
+              {activeBuild.secondaryCtaLabel}
+            </Btn>
+          </div>
+        </div>
+      </div>
+
+      {/* Department Quick-Jump Row */}
+      <div
+        className={cn(
+          'mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2',
+          activeBuild.departments.length === 6 ? 'lg:grid-cols-3' : 'lg:grid-cols-5',
+        )}
+      >
+        {activeBuild.departments.map((dept) => {
+          const Icon = dept.icon;
+          return (
+            <a
+              key={`${activeBuild.id}-${dept.slug}`}
+              href={`${activeBuild.baseUrl}#${dept.slug}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-3 rounded-2xl border border-fg/14 bg-canvas px-3.5 py-3 transition-colors hover:border-fg/35"
+            >
+              <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-fg/14 bg-panel text-accent">
+                <Icon aria-hidden className="size-4" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[13.5px] font-semibold text-fg">
+                  {dept.name}
+                </span>
+                <span className="font-label block truncate text-[10.5px] uppercase tracking-[0.06em] text-dim">
+                  {dept.roles}
+                </span>
+              </span>
+              <ArrowUpRight
+                aria-hidden
+                className="size-3.5 shrink-0 text-dim transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+              />
+            </a>
+          );
+        })}
+      </div>
+
+      {/* Plain honesty note */}
+      <p className="mt-5 flex items-start gap-3 rounded-xl border border-fg/14 bg-canvas px-5 py-3.5 text-[13.5px] leading-relaxed text-dim">
+        <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full bg-[#FFD60A]" />
+        <span>
+          <strong className="text-fg">{activeBuild.honestyTitle}</strong> {activeBuild.honestyBody}
+        </span>
+      </p>
+    </>
+  );
+
+  if (embedded) {
+    return (
+      <div
+        ref={(el) => {
+          sectionRef.current = el;
+        }}
+        className="mt-10"
+      >
+        {intro}
+        {body}
+      </div>
+    );
+  }
+
   return (
     <section
       ref={sectionRef}
       id="multi-agent-system"
       aria-labelledby={headingId}
-      className={cn(
-        'border-t border-fg/14 bg-panel py-20 sm:py-24',
-        variant === 'work' && 'border-b',
-      )}
+      className="border-y border-fg/14 bg-panel py-20 sm:py-24"
     >
       <Container>
         <div className="grid items-end gap-8 lg:grid-cols-[1.25fr_1fr]">
@@ -787,381 +1176,15 @@ export function AgentSystemShowcase({ variant = 'home' }: { variant?: 'home' | '
             <Label>{activeBuild.eyebrow}</Label>
             <Heading
               id={headingId}
-              lines={variant === 'home' ? ['See an AI team', 'at work.'] : ['Multi-AI Agentic', 'Workflow System']}
+              lines={['Multi-AI Agentic', 'Workflow System']}
               tone="band"
               enter="lines"
               className="mt-5"
             />
           </div>
-          <Reveal delay={120}>
-            <p className="max-w-lg text-[15.5px] leading-relaxed text-dim">{variant === 'home' ? HOME_INTRO[activeBuild.id] : activeBuild.intro}</p>
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              <span className="font-label inline-flex items-center gap-2 rounded-full border border-fg/18 bg-raised px-3 py-1.5 text-[10.5px] font-medium uppercase tracking-[0.1em] text-fg">
-                <span aria-hidden className="size-1.5 rounded-full bg-[#FFD60A]" />
-                Sample data
-              </span>
-              <span className="font-label inline-flex items-center gap-2 rounded-full border border-fg/14 bg-canvas px-3 py-1.5 text-[10.5px] font-medium uppercase tracking-[0.1em] text-dim">
-                <ShieldCheck aria-hidden className="size-3.5 text-accent" />
-                Nothing sends without your yes
-              </span>
-            </div>
-          </Reveal>
+          <Reveal delay={120}>{intro}</Reveal>
         </div>
-
-        {/* Industry / build switcher */}
-        <div className="mt-9 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div
-            role="tablist"
-            aria-label="Choose agent system build"
-            className="flex w-full flex-col gap-1 rounded-2xl border border-fg/14 bg-canvas p-1 sm:inline-flex sm:w-auto sm:max-w-full sm:flex-row sm:flex-nowrap sm:items-center sm:self-start sm:rounded-full"
-          >
-            {BUILDS.map((build, index) => {
-              const selected = build.id === activeBuild.id;
-              const Icon = BUILD_ICONS[build.id];
-              return (
-                <button
-                  key={build.id}
-                  ref={(el) => {
-                    buildTabRefs.current[build.id] = el;
-                  }}
-                  type="button"
-                  role="tab"
-                  tabIndex={selected ? 0 : -1}
-                  aria-selected={selected}
-                  onPointerEnter={() => build.id !== 'accounting' && setPreloadAll(true)}
-                  onFocus={() => build.id !== 'accounting' && setPreloadAll(true)}
-                  onKeyDown={(e) => handleBuildKeyDown(e, index)}
-                  onClick={() => handleSelectBuild(build.id)}
-                  className={cn(
-                    'relative inline-flex min-h-[40px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-4 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto sm:shrink-0 sm:rounded-full',
-                    selected ? 'text-[#0b0d10]' : 'text-dim hover:text-fg',
-                  )}
-                >
-                  {selected ? (
-                    <motion.span
-                      layoutId={`agent-build-pill-${uid}`}
-                      transition={reduced ? { duration: 0 } : SPRINGS.snappy}
-                      className="absolute inset-0 rounded-xl bg-[#FFD60A] sm:rounded-full"
-                    />
-                  ) : null}
-                  <Icon aria-hidden className="relative z-10 size-3.5 shrink-0" />
-                  <span className="relative z-10 whitespace-nowrap">{build.shortName}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <p className="font-label text-[10.5px] uppercase tracking-[0.12em] text-dim">
-            {BUILDS.length} industry builds · {activeBuild.industryTag}
-          </p>
-        </div>
-
-        {/* Honest 5-department, 20-role scope strip */}
-        <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-fg/14 bg-fg/14 lg:grid-cols-4">
-          {activeBuild.stats.map((item) => (
-            <div key={`${activeBuild.id}-${item.label}`} className="bg-raised px-5 py-4 sm:py-5">
-              <p className="font-display text-[32px] font-semibold leading-none tracking-[-0.04em] text-accent tabular-nums sm:text-[34px]">
-                {item.value}
-              </p>
-              <p className="mt-2 text-[14px] font-semibold text-fg">{item.label}</p>
-              <p className="mt-1 text-[12.5px] leading-snug text-dim">{item.note}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* 6-screen view switcher */}
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div
-            role="tablist"
-            aria-label="Dashboard screens"
-            className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-fg/14 bg-canvas p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {activeBuild.tabs.map((item, index) => {
-              const Icon = item.icon;
-              const selected = item.id === activeTab.id;
-              return (
-                <button
-                  key={item.id}
-                  ref={(el) => {
-                    viewTabRefs.current[item.id] = el;
-                  }}
-                  type="button"
-                  role="tab"
-                  id={`${uid}-${item.id}`}
-                  tabIndex={selected ? 0 : -1}
-                  aria-selected={selected}
-                  onPointerEnter={() => usesImagePreview && setPreloadAll(true)}
-                  onFocus={() => usesImagePreview && setPreloadAll(true)}
-                  onKeyDown={(e) => handleViewKeyDown(e, index)}
-                  onClick={() => handleSelectTab(item.id)}
-                  className={cn(
-                    'relative inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[12.5px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-                    selected ? 'text-[#0b0d10]' : 'text-dim hover:text-fg',
-                  )}
-                >
-                  {selected ? (
-                    <motion.span
-                      layoutId={`dashboard-showcase-pill-${uid}`}
-                      transition={reduced ? { duration: 0 } : SPRINGS.snappy}
-                      className="absolute inset-0 rounded-full bg-[#FFD60A]"
-                    />
-                  ) : null}
-                  <Icon aria-hidden className="relative z-10 size-3.5 shrink-0" />
-                  <span className="relative z-10 sm:hidden">{item.shortLabel}</span>
-                  <span className="relative z-10 hidden sm:inline">{item.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <p className="font-label hidden text-[10.5px] uppercase tracking-[0.12em] text-dim sm:block">
-            {liveMode ? 'Interactive mode active' : activeBuild.frameLabel}
-          </p>
-        </div>
-
-        {/* Full-width Obsidian Browser Window Frame */}
-        <div className="mt-4 overflow-hidden rounded-3xl border border-fg/14 bg-raised shadow-[0_32px_70px_-38px_rgba(0,0,0,0.55)]">
-          {/* Dark window chrome matching Raijuu ShowcaseGallery */}
-          <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#111318] px-3.5 py-2.5 sm:px-4">
-            <div aria-hidden className="flex shrink-0 items-center gap-1.5">
-              <span className="size-2.5 rounded-full bg-white/20" />
-              <span className="size-2.5 rounded-full bg-white/15" />
-              <span className="size-2.5 rounded-full bg-[#FFD60A]/90" />
-            </div>
-
-            <div className="flex min-w-0 flex-1 items-center justify-center">
-              <span className="inline-flex max-w-full items-center gap-1.5 truncate rounded-md border border-white/10 bg-black/35 px-2.5 py-1">
-                <Monitor aria-hidden className="size-3 shrink-0 text-[#FFD60A]" />
-                <span className="font-label truncate text-[10.5px] tracking-[0.04em] text-white/75">
-                  {activeBuild.displayPath}#{displayHash}
-                </span>
-              </span>
-            </div>
-
-            <div className="flex shrink-0 items-center gap-2">
-              <div
-                role="group"
-                aria-label="Dashboard showcase mode"
-                className="hidden items-center gap-0.5 rounded-full border border-white/14 bg-black/40 p-0.5 sm:inline-flex"
-              >
-                <button
-                  type="button"
-                  aria-pressed={!liveMode}
-                  onClick={handleExitLiveMode}
-                  className={cn(
-                    'cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD60A]',
-                    !liveMode ? 'bg-white text-[#0b0d10]' : 'text-white/65 hover:text-white',
-                  )}
-                >
-                  Preview
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={liveMode}
-                  onClick={() => setLiveMode(true)}
-                  className={cn(
-                    'cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD60A]',
-                    liveMode ? 'bg-[#FFD60A] text-[#0b0d10]' : 'text-white/65 hover:text-white',
-                  )}
-                >
-                  Try live
-                </button>
-              </div>
-
-              <a
-                href={activeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[28px] items-center gap-1 rounded-full border border-white/18 bg-white/8 px-2.5 text-[11px] font-medium text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD60A]"
-              >
-                <span className="hidden md:inline">Full screen</span>
-                <ExternalLink aria-hidden className="size-3 shrink-0" />
-              </a>
-            </div>
-          </div>
-
-          {/* 16:10 Viewport */}
-          <div
-            role="tabpanel"
-            aria-labelledby={`${uid}-${activeTab.id}`}
-            className={cn(
-              'relative w-full overflow-hidden',
-              usesImagePreview
-                ? cn('aspect-[16/10]', viewportBgClass)
-                : 'min-h-[380px] bg-[#f3f5f8] sm:aspect-[16/10] sm:min-h-0',
-            )}
-          >
-            {usesImagePreview ? (
-              <>
-                {lastLoadedId === null && !activeLoaded ? (
-                  <DashboardSkeletonUnderlay tone={activeBuild.id === 'clinic' ? 'clinic' : 'solar'} />
-                ) : null}
-
-                {IMAGE_BUILDS.map((build) =>
-                  build.tabs.map((item) => {
-                    const key = imageKey(build.id, item.id);
-                    const isBuildActive = build.id === activeBuild.id;
-                    const isItemLoaded = Boolean(loadedKeys[key]);
-                    const shouldMount =
-                      isBuildActive &&
-                      (preloadAll || item.id === 'overview' || item.id === activeTab.id || isItemLoaded);
-                    const keepWarm = !isBuildActive && (preloadAll || isItemLoaded);
-                    if ((!shouldMount && !keepWarm) || !item.image) return null;
-
-                    const isActive = isBuildActive && item.id === activeTab.id;
-                    const isHoldover =
-                      isBuildActive &&
-                      !isActive &&
-                      (item.id === underlayId || (!activeLoaded && item.id === lastLoadedId));
-                    const isVisible = isActive ? activeLoaded || lastLoadedId === null : isHoldover;
-                    const zClass = isActive ? 'z-10' : isHoldover ? 'z-[5]' : 'z-0 pointer-events-none';
-
-                    return (
-                      <img
-                        key={key}
-                        ref={(el) => {
-                          imgRefs.current[key] = el;
-                        }}
-                        src={item.image}
-                        alt={isActive ? (item.alt ?? '') : ''}
-                        aria-hidden={!isActive || undefined}
-                        width={1600}
-                        height={1000}
-                        loading="eager"
-                        decoding="async"
-                        fetchPriority={isActive ? 'high' : 'low'}
-                        onLoad={() => markLoaded(build.id, item.id)}
-                        className={cn(
-                          'absolute inset-0 h-full w-full object-cover object-top',
-                          isActive && !reduced && 'transition-opacity duration-200 ease-out',
-                          zClass,
-                          isVisible ? 'opacity-100' : 'opacity-0',
-                        )}
-                      />
-                    );
-                  }),
-                )}
-              </>
-            ) : null}
-
-            {liveMode ? (
-              <ScaledDashboardFrame
-                key={activeBuild.id}
-                baseUrl={activeBuild.baseUrl}
-                hash={activeTab.hash}
-                title={`${activeBuild.iframeTitlePrefix}: ${activeTab.label}`}
-                bgClass={viewportBgClass}
-                onHashChange={setLiveHash}
-              />
-            ) : (
-              <>
-                {usesImagePreview && !activeLoaded && lastLoadedId !== null ? (
-                  <div className="pointer-events-none absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/14 bg-[#0b0d10]/90 px-3 py-1.5 text-[11px] font-medium text-white shadow-sm backdrop-blur-sm sm:top-4 sm:right-4">
-                    <Loader2 aria-hidden className="size-3 animate-spin text-[#FFD60A]" />
-                    Loading {activeTab.shortLabel}...
-                  </div>
-                ) : null}
-
-                {usesImagePreview ? (
-                  <button
-                    type="button"
-                    onClick={() => setLiveMode(true)}
-                    className="z-20 hidden cursor-pointer items-center gap-2 rounded-full bg-[#0b0d10] px-4 py-2 text-[12px] font-semibold text-white shadow-[0_14px_30px_-14px_rgba(0,0,0,0.75)] transition-transform hover:scale-[1.02] hover:bg-[#1a1d22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD60A] sm:absolute sm:right-4 sm:bottom-4 sm:inline-flex"
-                  >
-                    <Play aria-hidden className="size-3.5 text-[#FFD60A]" />
-                    {activeBuild.previewBadge}
-                  </button>
-                ) : null}
-              </>
-            )}
-          </div>
-
-          {/* Caption + CTAs */}
-          <div className="flex flex-col gap-4 border-t border-fg/14 bg-raised px-5 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
-            <div className="min-w-0">
-              <p className="font-display text-[17px] font-semibold tracking-[-0.02em] text-fg">
-                {activeTab.title}
-              </p>
-              <p className="mt-1 max-w-[66ch] text-[13.5px] leading-relaxed text-dim">
-                {activeTab.caption}
-              </p>
-            </div>
-            <div className="flex shrink-0 flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
-              {liveMode ? (
-                <button
-                  type="button"
-                  onClick={handleExitLiveMode}
-                  className="inline-flex min-h-[42px] cursor-pointer items-center justify-center rounded-full border border-fg/20 bg-canvas px-4 text-[13px] font-medium text-fg transition-colors hover:border-fg/40"
-                >
-                  Exit live view
-                </button>
-              ) : null}
-              <Btn
-                href={activeBuild.baseUrl}
-                variant="volt"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto"
-              >
-                {activeBuild.primaryCtaLabel}
-              </Btn>
-              <Btn
-                href={secondaryUrl}
-                variant="outline"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto"
-              >
-                {activeBuild.secondaryCtaLabel}
-              </Btn>
-            </div>
-          </div>
-        </div>
-
-        {/* Department Quick-Jump Row */}
-        <div
-          className={cn(
-            'mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2',
-            activeBuild.departments.length === 6 ? 'lg:grid-cols-3' : 'lg:grid-cols-5',
-          )}
-        >
-          {activeBuild.departments.map((dept) => {
-            const Icon = dept.icon;
-            return (
-              <a
-                key={`${activeBuild.id}-${dept.slug}`}
-                href={`${activeBuild.baseUrl}#${dept.slug}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-3 rounded-2xl border border-fg/14 bg-canvas px-3.5 py-3 transition-colors hover:border-fg/35"
-              >
-                <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-fg/14 bg-panel text-accent">
-                  <Icon aria-hidden className="size-4" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13.5px] font-semibold text-fg">
-                    {dept.name}
-                  </span>
-                  <span className="font-label block truncate text-[10.5px] uppercase tracking-[0.06em] text-dim">
-                    {dept.roles}
-                  </span>
-                </span>
-                <ArrowUpRight
-                  aria-hidden
-                  className="size-3.5 shrink-0 text-dim transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
-                />
-              </a>
-            );
-          })}
-        </div>
-
-        {/* Plain honesty note */}
-        <p className="mt-5 flex items-start gap-3 rounded-xl border border-fg/14 bg-canvas px-5 py-3.5 text-[13.5px] leading-relaxed text-dim">
-          <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full bg-[#FFD60A]" />
-          <span>
-            <strong className="text-fg">{activeBuild.honestyTitle}</strong> {activeBuild.honestyBody}
-          </span>
-        </p>
+        {body}
       </Container>
     </section>
   );

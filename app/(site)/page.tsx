@@ -1,11 +1,9 @@
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { AgentSystemShowcase } from '@/components/site/AgentSystemShowcase';
 import { AutomationPreview } from '@/components/site/AutomationPreview';
-import { AutomationShowcase } from '@/components/site/AutomationShowcase';
 import { CalendlyEmbed } from '@/components/site/CalendlyEmbed';
-import { DemoShowcase } from '@/components/site/DemoShowcase';
+import { ExamplesSection } from '@/components/site/ExamplesSection';
 import { FounderSection } from '@/components/site/FounderSection';
 import { HeroCompare } from '@/components/site/HeroCompare';
 import { HeroHeadline } from '@/components/site/HeroHeadline';
@@ -28,9 +26,6 @@ export const metadata = createPageMetadata({
   path: '/',
 });
 
-/** The closest to everyday Philippine businesses, shown before the rest. */
-const FIRST_DEMOS = ['dental', 'restaurant', 'hotel', 'real-estate'];
-
 export default function Home() {
   return (
     <>
@@ -42,22 +37,16 @@ export default function Home() {
       {/* 2. Why: what happens after an inquiry */}
       <Why />
 
-      {/* 3. Sample websites */}
-      <SampleWebsites />
+      {/* 3. Examples: websites, automations, and AI teams behind one selector */}
+      <ExamplesSection />
 
-      {/* 4. Automations */}
-      <Automations />
-
-      {/* 5. Pricing */}
+      {/* 4. Pricing */}
       <PricingPreview />
 
-      {/* 6. AI team samples, Philippine firms first */}
-      <AgentSystemShowcase variant="home" />
-
-      {/* 7. Process */}
+      {/* 5. Process */}
       <ProcessStrip />
 
-      {/* 8. Client reviews: hidden until there are real ones */}
+      {/* 6. Client reviews: hidden until there are real ones */}
       {TESTIMONIALS.length > 0 ? (
         <SectionCurtain>
           <section
@@ -71,10 +60,10 @@ export default function Home() {
         </SectionCurtain>
       ) : null}
 
-      {/* 9. Founder */}
+      {/* 7. Founder */}
       <FounderSection />
 
-      {/* 10. FAQ */}
+      {/* 8. FAQ */}
       <section className="border-t border-fg/14 bg-canvas py-24" aria-labelledby="faq-h">
         <Container>
           <div className="mb-12 lg:ml-[396px]">
@@ -85,7 +74,7 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* 11. Book on the same Calendly calendar as /book */}
+      {/* 9. Book on the same Calendly calendar as /book */}
       <BookSection />
     </>
   );
@@ -146,7 +135,7 @@ function Why() {
   );
 }
 
-/** 7. Process as a short row of cards. */
+/** 5. Process as a short row of cards. */
 function ProcessStrip() {
   return (
     <section className="border-t border-fg/14 bg-canvas py-24" aria-labelledby="process-h">
@@ -169,63 +158,7 @@ function ProcessStrip() {
   );
 }
 
-/** 3. All ten sample websites, in one row. */
-function SampleWebsites() {
-  return (
-    <section className="bg-canvas py-24" aria-labelledby="demos-h">
-      <Container>
-        <div className="grid items-end gap-8 lg:grid-cols-[1.3fr_1fr]">
-          <div>
-            <Label>Live sample websites</Label>
-            <Heading id="demos-h" lines={['Sample sites', 'you can open now.']} className="mt-5" />
-          </div>
-          <Reveal delay={150}>
-            <p className="max-w-md text-dim">
-              Ten sample sites, from a dental clinic to a cafe. The businesses are made up, but the sites work, so you can click around before we build yours.
-            </p>
-            <Btn href="/demos" variant="outline" className="mt-6">
-              Browse by industry
-            </Btn>
-          </Reveal>
-        </div>
-        <DemoShowcase variant="service" first={FIRST_DEMOS} defaultView="rail" />
-      </Container>
-    </section>
-  );
-}
-
-/** 4. All eleven automation builds, in one row. */
-function Automations() {
-  return (
-    <section id="automations" className="border-t border-fg/14 bg-canvas py-24" aria-labelledby="automations-h">
-      <Container>
-        <div className="grid items-end gap-8 lg:grid-cols-[1.3fr_1fr]">
-          <div>
-            <Label>Automation examples</Label>
-            <Heading
-              id="automations-h"
-              lines={['Automations', 'you can try now.']}
-              tone="text"
-              enter="wipe"
-              className="mt-5"
-            />
-          </div>
-          <Reveal delay={150}>
-            <p className="max-w-md text-dim">
-              Eleven working automations built for sample businesses. Open one to see the problem, how it is fixed, and a test run.
-            </p>
-            <Btn href="/work" variant="outline" className="mt-6">
-              Open all work
-            </Btn>
-          </Reveal>
-        </div>
-        <AutomationShowcase slideOnScroll={false} />
-      </Container>
-    </section>
-  );
-}
-
-/** 5. Pricing preview: the three packages, then the AI Automation levels. */
+/** 4. Pricing preview: the three packages, then the AI Automation levels. */
 function PricingPreview() {
   return (
     <section className="border-t border-fg/14 bg-canvas py-24" aria-labelledby="pricing-h">
@@ -255,7 +188,7 @@ function PricingPreview() {
   );
 }
 
-/** 11. Closing scene: the city photo opens to full bleed around the calendar. */
+/** 9. Closing scene: the city photo opens to full bleed around the calendar. */
 function BookSection() {
   return (
     <ExpandScene>
