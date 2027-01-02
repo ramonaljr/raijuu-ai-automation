@@ -5,6 +5,7 @@ import { Footer } from '@/components/site/Footer';
 import { MotionObserver } from '@/components/site/Motion';
 import { SmoothScroll } from '@/components/site/SmoothScroll';
 import { IntroPreloader } from '@/components/site/IntroPreloader';
+import { VisitorCount } from '@/components/site/VisitorCount';
 import { PageTransition } from '@/components/site/MotionPrimitives';
 import { JsonLd, organizationGraphSchema } from '@/lib/site/schema';
 
@@ -50,6 +51,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       </main>
       <Footer />
       <MotionObserver />
+      <VisitorCount />
     </div>
   );
 }

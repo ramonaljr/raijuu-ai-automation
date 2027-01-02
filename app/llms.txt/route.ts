@@ -51,7 +51,7 @@ export function GET() {
     '',
     `- [Privacy Policy](${base}/privacy): How Raijuu AI Automation collects, isolates, protects, and deletes personal data.`,
     `- [Terms of Service](${base}/terms): Service scope, client ownership, billing, cancellation, and lawful messaging rules.`,
-    `- [Cookie Policy](${base}/cookies): Strictly necessary, preference, and analytics cookies used on raijuu.ai.`,
+    `- [Cookie Policy](${base}/cookies): Strictly necessary and preference cookies, and how page views are counted without cookies.`,
     '',
     '## Contact',
     '',
