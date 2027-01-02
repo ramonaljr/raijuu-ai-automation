@@ -1,5 +1,5 @@
 // Single source of truth for public prices. All amounts are whole Philippine pesos.
-// Three packages and three AI Automation levels carry a price. Everything else is quoted.
+// Three packages and three AI Automation levels carry a price. Other work carries a starting price.
 
 export type Price = {
   id: string;
@@ -22,6 +22,9 @@ export type Package = Price & {
 };
 
 export type QuoteService = { id: string; name: string; text: string };
+
+/** Work outside the packages, with the amount it starts at. */
+export type OtherService = QuoteService & { price: string };
 
 export const PACKAGES: readonly Package[] = [
   {
@@ -122,19 +125,23 @@ export const GOOD_TO_KNOW = [
   'Not included: domain, ad spend, call minutes, CRM subscription, and text messages.',
 ] as const;
 
-export const QUOTE_SERVICES: readonly QuoteService[] = [
-  { id: 'custom-website', name: 'Bigger or custom website', text: 'More pages, custom design and motion, or copywriting.' },
-  { id: 'online-store', name: 'Online store', text: 'Products, a cart, GCash, Maya, and card payments, and order emails.' },
-  { id: 'funnel', name: 'Sales funnel', text: 'One offer page, a qualifying form, and a booking calendar for your ads.' },
-  { id: 'ads', name: 'Ads management', text: 'Meta or Google ads, set up and managed. Your ad spend is separate.' },
-  { id: 'voice-agent', name: 'AI voice agent', text: 'Answers calls and books appointments.' },
-  { id: 'monitoring', name: 'Workflow monitoring', text: 'Monitoring, fixes, and small changes for workflows you already have.' },
+export const QUOTE_SERVICES: readonly OtherService[] = [
+  { id: 'custom-website', name: 'Bigger or custom website', price: 'From ₱25,000', text: 'More pages, custom design and motion, or copywriting.' },
+  { id: 'online-store', name: 'Online store', price: 'From ₱45,000', text: 'Products, a cart, GCash, Maya, and card payments, and order emails.' },
+  { id: 'funnel', name: 'Sales funnel', price: 'From ₱18,000', text: 'One offer page, a qualifying form, and a booking calendar for your ads.' },
+  { id: 'ads', name: 'Ads management', price: 'From ₱12,000 a month', text: 'Meta or Google ads, set up and managed. Your ad spend is separate.' },
+  { id: 'voice-agent', name: 'AI voice agent', price: 'From ₱30,000 setup and ₱6,000 a month', text: 'Answers calls and books appointments. Call minutes are separate.' },
+  { id: 'monitoring', name: 'Workflow monitoring', price: 'From ₱2,500 a month per workflow', text: 'Monitoring, fixes, and small changes for workflows you already have.' },
   {
     id: 'extras',
     name: 'Extras',
-    text: 'SEO setup, online payments, Google Business Profile, domain and business email, more app connections, and rush delivery.',
+    price: 'From ₱2,500',
+    text: 'Extra page ₱2,500. Domain and business email setup ₱2,500. Extra app connection ₱3,000. Google Business Profile setup ₱3,500. Online payments ₱8,000. SEO setup ₱8,000. Rush delivery adds 30% to the setup fee.',
   },
 ];
+
+export const OTHER_PRICE_NOTE =
+  'These are starting prices. We confirm your price in writing before we start. Ad spend, call minutes, domain fees, and software subscriptions are paid separately.';
 
 /** Booked and quoted under one plan id; the levels below give the price guide. */
 export const AI_AUTOMATION: QuoteService = {

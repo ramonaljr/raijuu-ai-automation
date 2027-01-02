@@ -18,6 +18,7 @@ import {
   EXTRA_WORKFLOW_NOTE,
   GOOD_TO_KNOW,
   LEVEL_TEST,
+  OTHER_PRICE_NOTE,
   PACKAGES,
   PAYMENT_NOTE,
   PRICING_NOTE,
@@ -156,21 +157,25 @@ export default function PricingPage() {
       <section id="services" className="scroll-mt-20 border-t border-fg/14 bg-canvas py-20">
         <Container>
           <Label>Other work</Label>
-          <h2 data-reveal="" className={H2}>Need something else? Ask for a quote.</h2>
+          <h2 data-reveal="" className={H2}>Other pricing.</h2>
+          <p data-reveal="" className="mt-4 max-w-2xl text-[15px] leading-relaxed text-dim">{OTHER_PRICE_NOTE}</p>
           <ul data-reveal="stagger" className="mt-8 divide-y divide-fg/12 border-y border-fg/12">
             {QUOTE_SERVICES.map((item) => (
-              <li key={item.id} className="grid gap-x-8 gap-y-3 py-5 md:grid-cols-[3fr_1fr] md:items-center">
+              <li key={item.id} className="grid gap-x-8 gap-y-3 py-5 md:grid-cols-[3fr_2fr] md:items-center">
                 <div>
                   <h3 className="font-display text-lg font-semibold text-fg">{item.name}</h3>
                   <p className="mt-1 text-[15px] leading-relaxed text-dim">{item.text}</p>
                 </div>
-                <Link
-                  href={`/book?plan=${item.id}`}
-                  aria-label={`Ask for a quote: ${item.name}`}
-                  className="text-[15px] font-medium text-accent hover:underline md:justify-self-end"
-                >
-                  Ask for a quote →
-                </Link>
+                <div className="md:text-right">
+                  <p className="font-display text-xl font-semibold tracking-[-0.02em] text-fg">{item.price}</p>
+                  <Link
+                    href={`/book?plan=${item.id}`}
+                    aria-label={`Ask for a quote: ${item.name}`}
+                    className="mt-1 inline-block text-[15px] font-medium text-accent hover:underline"
+                  >
+                    Ask for a quote →
+                  </Link>
+                </div>
               </li>
             ))}
           </ul>

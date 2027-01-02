@@ -30,6 +30,7 @@ import {
   PACKAGES,
   PAYMENT_NOTE,
   PRICING_NOTE,
+  OTHER_PRICE_NOTE,
   QUOTE_SERVICES,
   describeLevel,
   describePrice,
@@ -191,8 +192,9 @@ export function GET() {
   for (const item of CRM_OPTIONS) lines.push(`- ${item.name}: ${item.price}. ${clean(item.text)}`);
   lines.push(clean(CRM_NOTE));
   lines.push('');
-  lines.push('### Ask for a quote');
-  for (const item of QUOTE_SERVICES) lines.push(`- ${clean(item.name)}: ${clean(item.text)}`);
+  lines.push('### Other pricing');
+  lines.push(clean(OTHER_PRICE_NOTE));
+  for (const item of QUOTE_SERVICES) lines.push(`- ${clean(item.name)}: ${item.price}. ${clean(item.text)}`);
   lines.push('');
   lines.push(clean(PAYMENT_NOTE));
   lines.push('');

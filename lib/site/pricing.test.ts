@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AUTOMATION_LEVELS, PACKAGES, describeLevel, getPlanName, peso } from './pricing';
+import { AUTOMATION_LEVELS, PACKAGES, QUOTE_SERVICES, describeLevel, getPlanName, peso } from './pricing';
 
 describe('peso', () => {
   it('formats whole pesos', () => {
@@ -27,6 +27,12 @@ describe('AI Automation levels', () => {
       ['Standard', '₱25,000 setup; ₱2,500 a month'],
       ['Complex', 'from ₱50,000 setup; ₱5,000 a month and up'],
     ]);
+  });
+});
+
+describe('other work', () => {
+  it('gives every item a starting price', () => {
+    expect(QUOTE_SERVICES.every((item) => item.price.startsWith('From ₱'))).toBe(true);
   });
 });
 
