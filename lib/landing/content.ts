@@ -3,7 +3,7 @@ import type { ServiceMediaKey, TeamMediaKey } from './media';
 export const SITE_META = {
   name: 'Raijuu',
   legalName: 'Raijuu AI Automation',
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://raijuu.ai',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://raijuu.vercel.app',
   email: 'hello@raijuu.ai',
   tagline: 'AI automation that gives your team back hours every week.',
   description:

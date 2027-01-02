@@ -8,7 +8,7 @@ import { PageIntro } from '@/components/site/PageIntro';
 import { SectionEdge } from '@/components/site/SectionEdge';
 import { LightningPath } from '@/components/site/SubpageMotion';
 import { Btn, Container, Label, Odometer, Toast } from '@/components/site/ui';
-import { FOUNDER, PHOTOS, TIMELINE, VALUES } from '@/lib/site/content';
+import { FOUNDER, PHOTOS, TESTIMONIALS, TIMELINE, VALUES } from '@/lib/site/content';
 import { createPageMetadata } from '@/lib/site/metadata';
 import { JsonLd, breadcrumbSchema, founderPersonSchema, webPageSchema } from '@/lib/site/schema';
 
@@ -220,23 +220,27 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <SectionEdge variant="diagonal" from="night" to="bone" />
+      {TESTIMONIALS.length > 0 ? (
+        <>
+          <SectionEdge variant="diagonal" from="night" to="bone" />
 
-      <SectionCurtain className="reviews-light bg-[#f2f3ee] py-20 text-[#0b0d10] sm:py-24">
-        <section aria-label="Sample testimonials">
-          <Container>
-            <div className="mb-10">
-              <Label light>Client words</Label>
-              <h2 data-reveal="" className="font-display mt-3 text-[clamp(1.9rem,3.6vw,3rem)] font-semibold tracking-[-0.035em] text-[#0b0d10]">
-                Trusted by busy owners.
-              </h2>
-            </div>
-            <Testimonials />
-          </Container>
-        </section>
-      </SectionCurtain>
+          <SectionCurtain className="reviews-light bg-[#f2f3ee] py-20 text-[#0b0d10] sm:py-24">
+            <section aria-label="Client reviews">
+              <Container>
+                <div className="mb-10">
+                  <Label light>Client words</Label>
+                  <h2 data-reveal="" className="font-display mt-3 text-[clamp(1.9rem,3.6vw,3rem)] font-semibold tracking-[-0.035em] text-[#0b0d10]">
+                    Trusted by busy owners.
+                  </h2>
+                </div>
+                <Testimonials />
+              </Container>
+            </section>
+          </SectionCurtain>
 
-      <SectionEdge variant="diagonal" from="bone" to="night" />
+          <SectionEdge variant="diagonal" from="bone" to="night" />
+        </>
+      ) : null}
 
       <CtaBand />
     </>

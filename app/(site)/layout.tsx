@@ -4,7 +4,7 @@ import { Nav } from '@/components/site/Nav';
 import { Footer } from '@/components/site/Footer';
 import { MotionObserver } from '@/components/site/Motion';
 import { SmoothScroll } from '@/components/site/SmoothScroll';
-import { IntroPreloader } from '@/components/site/IntroPreloader';
+import { PhoneBookBar } from '@/components/site/PhoneBookBar';
 import { VisitorCount } from '@/components/site/VisitorCount';
 import { PageTransition } from '@/components/site/MotionPrimitives';
 import { JsonLd, organizationGraphSchema } from '@/lib/site/schema';
@@ -38,7 +38,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     >
       <JsonLd data={organizationGraphSchema()} />
       <SmoothScroll />
-      <IntroPreloader />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#FFD60A] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#0b0d10]"
@@ -50,6 +49,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <PageTransition>{children}</PageTransition>
       </main>
       <Footer />
+      <PhoneBookBar />
       <MotionObserver />
       <VisitorCount />
     </div>

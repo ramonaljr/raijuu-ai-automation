@@ -7,7 +7,8 @@ export const SITE = {
   name: 'Raijuu AI',
   shortName: 'Raijuu',
   legalName: 'Raijuu AI Automation',
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://raijuu.ai',
+  // Used for shared links, the sitemap and search tags, so it must be an address that opens.
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://raijuu.vercel.app',
   email: 'hello@raijuu.ai',
   tagline: 'AI Automation, Web Development, and Funnels',
   slogan: ['Every lead,', 'answered.'] as const,
@@ -1160,38 +1161,10 @@ export const SLA_GUARANTEES = [
 
 /* ------------- Social proof, FAQ, team, timeline, log ------------- */
 
-export const TESTIMONIALS = [
-  {
-    quote: 'Missed calls after 6 PM now get a text back before I even lock the van. Customers book their own morning slot.',
-    name: 'David Morales',
-    role: 'Owner, Harborview Plumbing',
-    photo: PHOTOS.owner,
-  },
-  {
-    quote: 'Putting one clear landing page behind our Google ads cut wasted clicks fast. Our Monday report finally makes sense.',
-    name: 'Hannah Reyes',
-    role: 'Managing Partner, Brightline Dental',
-    photo: PHOTOS.clinic,
-  },
-  {
-    quote: 'Every quote gets a polite check-in two days later without me remembering. That workflow paid for itself in the first month.',
-    name: 'Tom Gallagher',
-    role: 'Director, Crestline Roofing',
-    photo: PHOTOS.roofing,
-  },
-  {
-    quote: 'Tax season used to bury our inbox in scan001.pdf files. Now every document lands named, logged, and confirmed.',
-    name: 'Claire Bennett',
-    role: 'Principal, Bennett Tax & Advisory',
-    photo: PHOTOS.cpa,
-  },
-  {
-    quote: 'Clients rebook right from the reminder link instead of calling while our stylists are busy with hair.',
-    name: 'Sofia Navarro',
-    role: 'Founder, Studio Sol Salon',
-    photo: PHOTOS.salon,
-  },
-];
+/** Real client reviews only, published with permission. Review sections stay hidden while this is empty. */
+export type Testimonial = { quote: string; name: string; role: string; photo: Img };
+
+export const TESTIMONIALS: Testimonial[] = [];
 
 export const FAQ = [
   {

@@ -8,7 +8,7 @@ import { SectionCurtain } from '@/components/site/MotionPrimitives';
 import { PageIntro } from '@/components/site/PageIntro';
 import { SectionEdge } from '@/components/site/SectionEdge';
 import { Btn, Container, Label } from '@/components/site/ui';
-import { PHOTOS, WORK } from '@/lib/site/content';
+import { PHOTOS, TESTIMONIALS, WORK } from '@/lib/site/content';
 import { SAMPLE_WEBSITES } from '@/lib/site/demos';
 import { createPageMetadata } from '@/lib/site/metadata';
 import { JsonLd, breadcrumbSchema, webPageSchema } from '@/lib/site/schema';
@@ -126,25 +126,29 @@ export default function WorkPage() {
         </Container>
       </section>
 
-      <SectionEdge variant="diagonal" from="night" to="bone" />
+      {TESTIMONIALS.length > 0 ? (
+        <>
+          <SectionEdge variant="diagonal" from="night" to="bone" />
 
-      <SectionCurtain className="reviews-light bg-[#f2f3ee] py-20 text-[#0b0d10] sm:py-24">
-        <section aria-label="Client feedback">
-          <Container>
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <Label light>Client words</Label>
-                <h2 data-reveal="" className="font-display mt-3 text-[clamp(1.9rem,3.6vw,3rem)] font-semibold tracking-[-0.035em] text-[#0b0d10]">
-                  Built for speed on Monday.
-                </h2>
-              </div>
-            </div>
-            <Testimonials />
-          </Container>
-        </section>
-      </SectionCurtain>
+          <SectionCurtain className="reviews-light bg-[#f2f3ee] py-20 text-[#0b0d10] sm:py-24">
+            <section aria-label="Client feedback">
+              <Container>
+                <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+                  <div>
+                    <Label light>Client words</Label>
+                    <h2 data-reveal="" className="font-display mt-3 text-[clamp(1.9rem,3.6vw,3rem)] font-semibold tracking-[-0.035em] text-[#0b0d10]">
+                      Built for speed on Monday.
+                    </h2>
+                  </div>
+                </div>
+                <Testimonials />
+              </Container>
+            </section>
+          </SectionCurtain>
 
-      <SectionEdge variant="diagonal" from="bone" to="night" />
+          <SectionEdge variant="diagonal" from="bone" to="night" />
+        </>
+      ) : null}
 
       <CtaBand
         label="Start your build"

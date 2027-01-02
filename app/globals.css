@@ -746,18 +746,6 @@ html:has(dialog[data-lock-scroll][open]) {
     transform: translateY(125%);
   }
 }
-/* Rotating hero headline: each line leaves up through its mask, the next rises in. */
-@keyframes headline-out {
-  to {
-    transform: translateY(-125%);
-  }
-}
-.headline-in {
-  animation: intro-line 0.9s var(--ease-out) both;
-}
-.headline-out {
-  animation: headline-out 0.5s cubic-bezier(0.7, 0, 0.84, 0) both;
-}
 /*
  * Hero desk photo. It covers the hero from the bottom up, but in wide, short
  * windows plain "cover" crops the wall away and pushes the laptop up behind the
@@ -1185,8 +1173,6 @@ html.lenis body {
   .intro-photo,
   .intro-up,
   .intro-lines .mask > span,
-  .headline-in,
-  .headline-out,
   .log-row,
   .log-shift,
   .intro-toast,

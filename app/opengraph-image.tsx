@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { SITE } from '@/lib/site/content';
 
 export const alt = 'Raijuu AI | AI Automation, Web Development and Funnels';
 export const size = {
@@ -92,7 +93,7 @@ export default function OpenGraphImage() {
               letterSpacing: '0.04em',
             }}
           >
-            raijuu.ai
+            {new URL(SITE.url).host}
           </div>
         </div>
 

@@ -25,7 +25,7 @@ const geistMono = localFont({
   display: "swap",
 });
 
-const siteUrl = SITE.url || "https://raijuu.ai";
+const siteUrl = SITE.url;
 const defaultTitle = "Raijuu AI | AI Automation, Web Development and Funnels";
 
 export const viewport: Viewport = {

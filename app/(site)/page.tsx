@@ -33,7 +33,7 @@ import { SectionEdge } from '@/components/site/SectionEdge';
 import { StackMap } from '@/components/site/StackMap';
 import { WhyBento } from '@/components/site/WhyBento';
 import { Btn, Chip, Container, Heading, Label } from '@/components/site/ui';
-import { ARTICLES, FAQ, PHOTOS, SITE, TOOLS, formatDate } from '@/lib/site/content';
+import { ARTICLES, FAQ, PHOTOS, SITE, TESTIMONIALS, TOOLS, formatDate } from '@/lib/site/content';
 import { createPageMetadata } from '@/lib/site/metadata';
 import { AUTOMATION_LEVELS, PACKAGES, peso } from '@/lib/site/pricing';
 import { JsonLd, faqSchema } from '@/lib/site/schema';
@@ -111,16 +111,18 @@ export default function Home() {
       <PricingPreview />
 
       {/* 11. Client Reviews (SINGLE deliberate #f2f3ee bone contrast band) */}
-      <SectionCurtain>
-        <section
-          className="reviews-light bg-[#f2f3ee] py-24 text-[#0b0d10]"
-          aria-label="Sample reviews"
-        >
-          <Container>
-            <Testimonials />
-          </Container>
-        </section>
-      </SectionCurtain>
+      {TESTIMONIALS.length > 0 ? (
+        <SectionCurtain>
+          <section
+            className="reviews-light bg-[#f2f3ee] py-24 text-[#0b0d10]"
+            aria-label="Client reviews"
+          >
+            <Container>
+              <Testimonials />
+            </Container>
+          </section>
+        </SectionCurtain>
+      ) : null}
 
       {/* 12. Insights Preview */}
       <InsightsPreview />
@@ -155,7 +157,7 @@ function Hero() {
       headline={
         <>
           <p className="intro-up text-[15px] font-medium text-dim" style={step(0)}>
-            AI automation, websites and funnels
+            Websites and AI automation for small businesses
           </p>
           <HeroHeadline
             className="font-display mt-3 text-[length:var(--hero-size)] font-semibold leading-[0.94] tracking-[-0.05em] text-fg"
@@ -165,7 +167,7 @@ function Hero() {
       }
     >
       <p className="intro-up max-w-[470px] text-[17px] leading-relaxed text-fg/85 lg:max-w-[690px] lg:text-balance" style={step(3)}>
-        {SITE.description}
+        We build websites and automations that reply to inquiries, book appointments, and follow up while you run your business. Live in 14 days.
       </p>
       <div className="intro-up mt-6 flex flex-wrap gap-3" style={step(4)}>
         <MagneticWrap>

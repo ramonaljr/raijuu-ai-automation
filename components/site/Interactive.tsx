@@ -475,7 +475,7 @@ export function Testimonials() {
         <div className="flex flex-wrap items-center gap-3">
           <span className="font-label inline-flex items-center gap-2 rounded-full bg-[#0b0d10] px-3 py-1 text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#f2f3ee]">
             <span aria-hidden className="size-1.5 rounded-full bg-volt" />
-            Sample review
+            Client review
           </span>
           <span className="font-label text-[11px] uppercase tracking-[0.12em] text-[#4d524e]">
             {String(i + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
