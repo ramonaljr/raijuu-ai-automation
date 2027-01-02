@@ -11,6 +11,7 @@ import { FAQ, PHOTOS } from '@/lib/site/content';
 import { createPageMetadata } from '@/lib/site/metadata';
 import {
   AI_AUTOMATION,
+  AUTOMATION_NOTES,
   CARE_NOTES,
   CRM_NOTE,
   CRM_OPTIONS,
@@ -94,6 +95,11 @@ export default function PricingPage() {
           <h2 data-reveal="" className={H2}>Automation pricing by level.</h2>
           <p data-reveal="" className="mt-4 max-w-2xl text-[15px] leading-relaxed text-dim">{AI_AUTOMATION.text}</p>
           <AutomationLevels />
+          <ul data-reveal="" className="mt-8 max-w-3xl list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-dim">
+            {AUTOMATION_NOTES.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
         </Container>
       </section>
 

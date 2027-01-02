@@ -128,7 +128,7 @@ export const QUOTE_SERVICES: readonly QuoteService[] = [
   { id: 'funnel', name: 'Sales funnel', text: 'One offer page, a qualifying form, and a booking calendar for your ads.' },
   { id: 'ads', name: 'Ads management', text: 'Meta or Google ads, set up and managed. Your ad spend is separate.' },
   { id: 'voice-agent', name: 'AI voice agent', text: 'Answers calls and books appointments.' },
-  { id: 'monitoring', name: 'Workflow monitoring', text: 'Monitoring, fixes, and small changes for your workflows.' },
+  { id: 'monitoring', name: 'Workflow monitoring', text: 'Monitoring, fixes, and small changes for workflows you already have.' },
   {
     id: 'extras',
     name: 'Extras',
@@ -140,7 +140,7 @@ export const QUOTE_SERVICES: readonly QuoteService[] = [
 export const AI_AUTOMATION: QuoteService = {
   id: 'workflows',
   name: 'AI Automation',
-  text: 'Invoices, approvals, support, and other repeat work. Setup is priced per workflow.',
+  text: 'Invoices, approvals, support, and other repeat work. Setup and monthly fees are per workflow. A workflow is one task from start to finish, such as handling new inquiries or approving invoices.',
 };
 
 export type AutomationLevel = {
@@ -152,13 +152,80 @@ export type AutomationLevel = {
   monthly: number;
   monthlyAndUp?: boolean;
   text: string;
+  includes: readonly string[];
+  example: string;
 };
 
 export const AUTOMATION_LEVELS: readonly AutomationLevel[] = [
-  { name: 'Simple', setup: 5000, from: true, monthly: 2000, text: 'One trigger and one action, like an auto reply or a lead alert.' },
-  { name: 'Standard', setup: 20000, setupTo: 35000, monthly: 3500, text: 'A few apps connected, with follow ups.' },
-  { name: 'Complex', setup: 50000, from: true, monthly: 5000, monthlyAndUp: true, text: 'AI decisions, approvals, and several systems.' },
+  {
+    name: 'Simple',
+    setup: 5000,
+    from: true,
+    monthly: 2000,
+    text: 'One trigger and one action.',
+    includes: ['Connects up to 2 apps', 'The same step every time', 'No AI decisions', 'Usually live within 14 days'],
+    example: 'A new inquiry form sends the customer an instant reply.',
+  },
+  {
+    name: 'Standard',
+    setup: 20000,
+    setupTo: 35000,
+    monthly: 3500,
+    text: 'Several steps that follow fixed rules.',
+    includes: [
+      'Connects up to 4 apps',
+      'Follow ups and reminders',
+      'Different paths by simple rules, such as service type',
+      'Usually live within 14 days',
+    ],
+    example: 'A new inquiry is saved to your CRM, your team gets an alert, and a follow up goes out after 2 days with no reply.',
+  },
+  {
+    name: 'Complex',
+    setup: 50000,
+    from: true,
+    monthly: 5000,
+    monthlyAndUp: true,
+    text: 'AI reads, decides, and waits for your approval.',
+    includes: [
+      'Connects 5 or more apps or systems',
+      'AI reads emails, forms, or documents and picks the next step',
+      'A person approves money, refunds, and sensitive replies',
+      'Handles exceptions and records every decision',
+      'Milestone dates set in week one',
+    ],
+    example: 'AI reads supplier invoices, checks them against purchase orders, flags mismatches, and records each one after you approve it.',
+  },
 ];
+
+/** Helps people who can't tell the two bigger levels apart. */
+export const LEVEL_CHOICE = {
+  test: 'If you can write down every step in advance, it is Standard. If something has to read, judge, or wait for your approval, it is Complex.',
+  sides: [
+    {
+      name: 'Standard',
+      points: ['The steps are the same every time', 'Fixed rules decide what happens', 'Nobody has to approve a step'],
+      example: 'Saves every supplier invoice to a folder and alerts you.',
+    },
+    {
+      name: 'Complex',
+      points: [
+        'The next step depends on what a message or document says',
+        'A person approves before something important happens',
+        'Mistakes cost money, so exceptions need handling',
+      ],
+      example: 'Reads every supplier invoice, checks it against the order, and asks you to approve mismatches.',
+    },
+  ],
+} as const;
+
+export const AUTOMATION_NOTES = [
+  'Every level includes mapping your steps, building, and testing before launch.',
+  'Every workflow has retries, duplicate protection, and error alerts.',
+  'The monthly fee covers monitoring, fixes, and small changes.',
+  'Software accounts are paid separately at cost. The finished workflow is yours.',
+  'We confirm your level and price in writing before we start.',
+] as const;
 
 /** One line of plain text, for the llms files. */
 export function describeLevel(level: AutomationLevel): string {

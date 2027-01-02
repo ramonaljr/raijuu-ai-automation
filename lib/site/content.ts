@@ -291,7 +291,7 @@ export const SERVICES: Service[] = [
       { title: 'AI chat and voice agents', text: 'Answer only from approved policy documents and live calendar availability.' },
       { title: 'Finance and document ops', text: 'Invoice extraction, three-way PO matching, and automated attachment filing.' },
       { title: 'Human-in-the-loop stops', text: 'High-stakes actions never fire automatically without approval.' },
-      { title: 'Monitoring and error alerts', text: 'Retries and error logging in every build. Monthly monitoring is quoted.' },
+      { title: 'Monitoring and error alerts', text: 'Retries and error logging in every build. The monthly fee covers monitoring.' },
     ],
     faq: [
       { q: 'Do I have to replace my current software?', a: 'Rarely. We integrate Google Workspace, Slack, Airtable, Pipedrive, QuickBooks, Stripe, and more.' },
@@ -1208,7 +1208,7 @@ export const FAQ = [
   },
   {
     q: 'How much does it cost?',
-    a: 'There are three packages. Website is ₱12,000 setup, with an optional ₱999 monthly care plan. Website plus CRM is ₱29,999 setup and ₱2,499 a month. Automate is ₱59,999 setup and ₱4,999 a month. AI Automation setup starts at ₱5,000 per workflow, plus from ₱2,000 a month. Other work is quoted.',
+    a: 'There are three packages. Website is ₱12,000 setup, with an optional ₱999 monthly care plan. Website plus CRM is ₱29,999 setup and ₱2,499 a month. Automate is ₱59,999 setup and ₱4,999 a month. AI Automation setup starts at ₱5,000 per workflow, plus from ₱2,000 a month per workflow. Other work is quoted.',
   },
   {
     q: 'Do I own my website, data, and workflows?',
@@ -1220,7 +1220,7 @@ export const FAQ = [
   },
   {
     q: 'What happens if an automation breaks or an API changes?',
-    a: 'Every workflow includes retries, duplicate protection, and error alerts. A monthly monitoring plan, quoted for your setup, covers fixes and small changes.',
+    a: 'Every workflow includes retries, duplicate protection, and error alerts. The AI Automation monthly fee for each workflow covers monitoring, fixes, and small changes.',
   },
   {
     q: 'Which tools do you use to build automations?',

@@ -19,6 +19,8 @@ import {
 import {
   AI_AUTOMATION,
   AUTOMATION_LEVELS,
+  AUTOMATION_NOTES,
+  LEVEL_CHOICE,
   CARE_NOTES,
   CRM_NOTE,
   CRM_OPTIONS,
@@ -168,7 +170,13 @@ export function GET() {
   lines.push('');
   lines.push(`### ${AI_AUTOMATION.name}`);
   lines.push(AI_AUTOMATION.text);
-  for (const level of AUTOMATION_LEVELS) lines.push(`- ${level.name}: ${describeLevel(level)}. ${clean(level.text)}`);
+  for (const level of AUTOMATION_LEVELS) {
+    lines.push(
+      `- ${level.name}: ${describeLevel(level)} per workflow. ${clean(level.text)} Includes: ${level.includes.map(clean).join('; ')}. Example: ${clean(level.example)}`,
+    );
+  }
+  lines.push(clean(LEVEL_CHOICE.test));
+  for (const note of AUTOMATION_NOTES) lines.push(`- ${clean(note)}`);
   lines.push('');
   lines.push('### CRM subscription');
   for (const item of CRM_OPTIONS) lines.push(`- ${item.name}: ${item.price}. ${clean(item.text)}`);
