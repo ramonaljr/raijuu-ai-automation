@@ -23,6 +23,7 @@ import {
   LEVEL_COMPARE_GROUPS,
   LEVEL_TEST,
   CARE_NOTES,
+  EXTRA_WORKFLOW_NOTE,
   CRM_NOTE,
   CRM_OPTIONS,
   GOOD_TO_KNOW,
@@ -171,6 +172,7 @@ export function GET() {
   lines.push('');
   lines.push(`### ${AI_AUTOMATION.name}`);
   lines.push(AI_AUTOMATION.text);
+  lines.push(EXTRA_WORKFLOW_NOTE);
   for (const level of AUTOMATION_LEVELS) {
     lines.push(
       `- ${level.name}: ${describeLevel(level)} per workflow. ${clean(level.text)} Example: ${clean(level.example)}`,

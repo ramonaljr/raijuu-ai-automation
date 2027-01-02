@@ -1208,7 +1208,7 @@ export const FAQ = [
   },
   {
     q: 'How much does it cost?',
-    a: 'There are three packages. Website is ₱12,000 setup, with an optional ₱999 monthly care plan. Website plus CRM is ₱29,999 setup and ₱2,499 a month. Automate is ₱59,999 setup and ₱4,999 a month. AI Automation setup starts at ₱5,000 per workflow, plus from ₱1,000 a month per workflow. Other work is quoted.',
+    a: 'There are three packages. Website is ₱12,000 setup, with an optional ₱999 monthly care plan. Website plus CRM is ₱29,999 setup and ₱2,499 a month. Automate is ₱59,999 setup and ₱4,999 a month. AI Automation setup starts at ₱5,000 per workflow, plus from ₱1,000 a month per workflow. Each extra workflow pays half its monthly fee. Other work is quoted.',
   },
   {
     q: 'Do I own my website, data, and workflows?',

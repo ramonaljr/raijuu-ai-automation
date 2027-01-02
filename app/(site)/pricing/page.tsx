@@ -15,6 +15,7 @@ import {
   CARE_NOTES,
   CRM_NOTE,
   CRM_OPTIONS,
+  EXTRA_WORKFLOW_NOTE,
   GOOD_TO_KNOW,
   LEVEL_TEST,
   PACKAGES,
@@ -95,6 +96,7 @@ export default function PricingPage() {
           <Label>{AI_AUTOMATION.name}</Label>
           <h2 data-reveal="" className={H2}>Automation pricing by level.</h2>
           <p data-reveal="" className="mt-4 max-w-2xl text-[15px] leading-relaxed text-dim">{AI_AUTOMATION.text}</p>
+          <p data-reveal="" className="mt-3 max-w-2xl text-[15px] font-medium leading-relaxed text-fg">{EXTRA_WORKFLOW_NOTE}</p>
           <AutomationLevels />
           <h3 data-reveal="" className="font-display mt-14 text-[clamp(1.4rem,2.4vw,1.9rem)] font-semibold tracking-[-0.03em] text-fg">
             Compare the three levels.
