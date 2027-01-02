@@ -5,10 +5,12 @@ import { Faq } from '@/components/site/Interactive';
 import { PageIntro } from '@/components/site/PageIntro';
 import { PlanCompare } from '@/components/site/PlanCompare';
 import { PricingCards } from '@/components/site/PricingCards';
+import { AutomationLevels } from '@/components/site/AutomationLevels';
 import { Container, Label } from '@/components/site/ui';
 import { FAQ, PHOTOS } from '@/lib/site/content';
 import { createPageMetadata } from '@/lib/site/metadata';
 import {
+  AI_AUTOMATION,
   CARE_NOTES,
   CRM_NOTE,
   CRM_OPTIONS,
@@ -83,6 +85,15 @@ export default function PricingPage() {
           <Label>Side by side</Label>
           <h2 data-reveal="" className={H2}>Compare the three packages.</h2>
           <PlanCompare />
+        </Container>
+      </section>
+
+      <section id="automation" className="scroll-mt-20 bg-canvas pb-14 sm:pb-20">
+        <Container>
+          <Label>{AI_AUTOMATION.name}</Label>
+          <h2 data-reveal="" className={H2}>Automation pricing by level.</h2>
+          <p data-reveal="" className="mt-4 max-w-2xl text-[15px] leading-relaxed text-dim">{AI_AUTOMATION.text}</p>
+          <AutomationLevels />
         </Container>
       </section>
 

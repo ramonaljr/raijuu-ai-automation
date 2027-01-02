@@ -1,5 +1,5 @@
 // Single source of truth for public prices. All amounts are whole Philippine pesos.
-// Three packages carry a price. Everything else is quoted.
+// Three packages and three AI Automation levels carry a price. Everything else is quoted.
 
 export type Price = {
   id: string;
@@ -48,7 +48,7 @@ export const PACKAGES: readonly Package[] = [
     id: 'crm',
     name: 'Website plus CRM',
     price: 29999,
-    monthly: 3999,
+    monthly: 2499,
     monthlyCovers:
       'Website hosting, upkeep of your lead tracking and follow ups, fixes, and small edits. The CRM software is paid separately.',
     sub: 'Follow up every inquiry',
@@ -69,7 +69,7 @@ export const PACKAGES: readonly Package[] = [
     id: 'automate',
     name: 'Automate',
     price: 59999,
-    monthly: 7999,
+    monthly: 4999,
     monthlyCovers:
       'Everything in the Website plus CRM monthly fee, plus upkeep of the chatbot and online booking. The CRM software is paid separately.',
     sub: 'Answer and book customers automatically',
@@ -127,7 +127,6 @@ export const QUOTE_SERVICES: readonly QuoteService[] = [
   { id: 'online-store', name: 'Online store', text: 'Products, a cart, GCash, Maya, and card payments, and order emails.' },
   { id: 'funnel', name: 'Sales funnel', text: 'One offer page, a qualifying form, and a booking calendar for your ads.' },
   { id: 'ads', name: 'Ads management', text: 'Meta or Google ads, set up and managed. Your ad spend is separate.' },
-  { id: 'workflows', name: 'Custom workflows', text: 'Invoices, approvals, support, and other repeat work.' },
   { id: 'voice-agent', name: 'AI voice agent', text: 'Answers calls and books appointments.' },
   { id: 'monitoring', name: 'Workflow monitoring', text: 'Monitoring, fixes, and small changes for your workflows.' },
   {
@@ -136,6 +135,36 @@ export const QUOTE_SERVICES: readonly QuoteService[] = [
     text: 'SEO setup, online payments, Google Business Profile, domain and business email, more app connections, and rush delivery.',
   },
 ];
+
+/** Booked and quoted under one plan id; the levels below give the price guide. */
+export const AI_AUTOMATION: QuoteService = {
+  id: 'workflows',
+  name: 'AI Automation',
+  text: 'Invoices, approvals, support, and other repeat work. Setup is priced per workflow.',
+};
+
+export type AutomationLevel = {
+  name: string;
+  /** Setup price, or the lowest one when `from` is set or `setupTo` gives a range. */
+  setup: number;
+  setupTo?: number;
+  from?: boolean;
+  monthly: number;
+  monthlyAndUp?: boolean;
+  text: string;
+};
+
+export const AUTOMATION_LEVELS: readonly AutomationLevel[] = [
+  { name: 'Simple', setup: 5000, from: true, monthly: 2000, text: 'One trigger and one action, like an auto reply or a lead alert.' },
+  { name: 'Standard', setup: 20000, setupTo: 35000, monthly: 3500, text: 'A few apps connected, with follow ups.' },
+  { name: 'Complex', setup: 50000, from: true, monthly: 5000, monthlyAndUp: true, text: 'AI decisions, approvals, and several systems.' },
+];
+
+/** One line of plain text, for the llms files. */
+export function describeLevel(level: AutomationLevel): string {
+  const setup = `${level.from ? 'from ' : ''}${peso(level.setup)}${level.setupTo ? ` to ${peso(level.setupTo)}` : ''}`;
+  return `${setup} setup; ${peso(level.monthly)} a month${level.monthlyAndUp ? ' and up' : ''}`;
+}
 
 export const PRICING_NOTE =
   'Websites start at ₱12,000 setup. The Website care plan is optional at ₱999 a month. Every price is in Philippine pesos.';
@@ -156,7 +185,7 @@ export function describePrice(item: Package): string {
 
 /** Name shown on the booking form for a `?plan=` id. Unknown ids are ignored. */
 export function getPlanName(id: string | undefined): string | undefined {
-  return [...PACKAGES, ...QUOTE_SERVICES].find((p) => p.id === id)?.name;
+  return [...PACKAGES, AI_AUTOMATION, ...QUOTE_SERVICES].find((p) => p.id === id)?.name;
 }
 
 /** A tick, a dash, or a short value, in the order of PACKAGES. */

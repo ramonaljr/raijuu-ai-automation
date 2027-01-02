@@ -17,6 +17,8 @@ import {
   YOU_DO,
 } from '@/lib/site/content';
 import {
+  AI_AUTOMATION,
+  AUTOMATION_LEVELS,
   CARE_NOTES,
   CRM_NOTE,
   CRM_OPTIONS,
@@ -25,6 +27,7 @@ import {
   PAYMENT_NOTE,
   PRICING_NOTE,
   QUOTE_SERVICES,
+  describeLevel,
   describePrice,
 } from '@/lib/site/pricing';
 
@@ -162,6 +165,10 @@ export function GET() {
   }
   for (const note of CARE_NOTES) lines.push(`- ${clean(note)}`);
   for (const note of GOOD_TO_KNOW) lines.push(`- ${clean(note)}`);
+  lines.push('');
+  lines.push(`### ${AI_AUTOMATION.name}`);
+  lines.push(AI_AUTOMATION.text);
+  for (const level of AUTOMATION_LEVELS) lines.push(`- ${level.name}: ${describeLevel(level)}. ${clean(level.text)}`);
   lines.push('');
   lines.push('### CRM subscription');
   for (const item of CRM_OPTIONS) lines.push(`- ${item.name}: ${item.price}. ${clean(item.text)}`);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PACKAGES, getPlanName, peso } from './pricing';
+import { AUTOMATION_LEVELS, PACKAGES, describeLevel, getPlanName, peso } from './pricing';
 
 describe('peso', () => {
   it('formats whole pesos', () => {
@@ -12,11 +12,21 @@ describe('packages', () => {
   it('publishes exactly the three packages', () => {
     expect(PACKAGES.map((p) => [p.name, p.price, p.monthly])).toEqual([
       ['Website', 12000, 999],
-      ['Website plus CRM', 29999, 3999],
-      ['Automate', 59999, 7999],
+      ['Website plus CRM', 29999, 2499],
+      ['Automate', 59999, 4999],
     ]);
     expect(PACKAGES.filter((p) => p.featured).map((p) => p.id)).toEqual(['crm']);
     expect(PACKAGES.filter((p) => p.monthlyOptional).map((p) => p.id)).toEqual(['website']);
+  });
+});
+
+describe('AI Automation levels', () => {
+  it('publishes the three levels', () => {
+    expect(AUTOMATION_LEVELS.map((level) => [level.name, describeLevel(level)])).toEqual([
+      ['Simple', 'from ₱5,000 setup; ₱2,000 a month'],
+      ['Standard', '₱20,000 to ₱35,000 setup; ₱3,500 a month'],
+      ['Complex', 'from ₱50,000 setup; ₱5,000 a month and up'],
+    ]);
   });
 });
 
@@ -24,6 +34,7 @@ describe('getPlanName', () => {
   it('names known plans and ignores anything else', () => {
     expect(getPlanName('crm')).toBe('Website plus CRM');
     expect(getPlanName('online-store')).toBe('Online store');
+    expect(getPlanName('workflows')).toBe('AI Automation');
     expect(getPlanName('<script>')).toBeUndefined();
     expect(getPlanName(undefined)).toBeUndefined();
   });
