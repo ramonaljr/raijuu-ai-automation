@@ -14,15 +14,9 @@ export function AutomationLevels() {
           <SpotlightCard key={level.name} className={cn(GLASS, 'flex flex-col border-white/25 px-6 pt-8 pb-4')}>
             <div className="relative z-10">
               <h3 className="font-label text-[12px] uppercase tracking-[0.12em] text-fg">{level.name}</h3>
-              <p className="mt-3 text-sm text-fg/75">{level.from ? 'Setup from' : 'Setup'}</p>
-              <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
+              <p className="mt-3 text-sm text-fg/75">{level.from ? 'Setup from' : 'Fixed setup'}</p>
+              <p className="mt-1">
                 <span className={AMOUNT}>{peso(level.setup)}</span>
-                {level.setupTo ? (
-                  <>
-                    <span className="text-sm text-fg/75">to</span>
-                    <span className={AMOUNT}>{peso(level.setupTo)}</span>
-                  </>
-                ) : null}
               </p>
               <p className="mt-2 text-sm font-medium text-fg">
                 Plus {peso(level.monthly)} a month{level.monthlyAndUp ? ' and up' : ''}, per workflow

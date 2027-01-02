@@ -43,7 +43,7 @@ const LEVEL_COLUMNS: readonly Column[] = AUTOMATION_LEVELS.map((level) => ({
   name: level.name,
   prefix: level.from ? 'from' : undefined,
   price: peso(level.setup),
-  note: level.setupTo ? `to ${peso(level.setupTo)} setup` : 'setup',
+  note: level.from ? 'setup' : 'fixed setup',
   cta: 'Ask for a quote',
   href: `/book?plan=${AI_AUTOMATION.id}`,
 }));

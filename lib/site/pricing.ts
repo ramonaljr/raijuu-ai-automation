@@ -145,9 +145,8 @@ export const AI_AUTOMATION: QuoteService = {
 
 export type AutomationLevel = {
   name: string;
-  /** Setup price, or the lowest one when `from` is set or `setupTo` gives a range. */
+  /** Setup price: the lowest one when `from` is set, otherwise fixed. */
   setup: number;
-  setupTo?: number;
   from?: boolean;
   monthly: number;
   monthlyAndUp?: boolean;
@@ -166,9 +165,8 @@ export const AUTOMATION_LEVELS: readonly AutomationLevel[] = [
   },
   {
     name: 'Standard',
-    setup: 20000,
-    setupTo: 35000,
-    monthly: 3500,
+    setup: 25000,
+    monthly: 2500,
     text: 'Several steps that follow fixed rules.',
     example: 'A new inquiry is saved to your CRM, your team gets an alert, and a follow up goes out after 2 days with no reply.',
   },
@@ -195,7 +193,7 @@ export const AUTOMATION_NOTES = [
 
 /** One line of plain text, for the llms files. */
 export function describeLevel(level: AutomationLevel): string {
-  const setup = `${level.from ? 'from ' : ''}${peso(level.setup)}${level.setupTo ? ` to ${peso(level.setupTo)}` : ''}`;
+  const setup = `${level.from ? 'from ' : ''}${peso(level.setup)}`;
   return `${setup} setup; ${peso(level.monthly)} a month${level.monthlyAndUp ? ' and up' : ''}`;
 }
 
@@ -308,8 +306,8 @@ export const LEVEL_COMPARE_GROUPS: readonly { name: string; rows: readonly Compa
   {
     name: 'Price and timing, per workflow',
     rows: [
-      { label: 'Setup', values: ['From ₱5,000', '₱20,000 to ₱35,000', 'From ₱50,000'] },
-      { label: 'Monthly fee', values: ['₱1,000', '₱3,500', '₱5,000 and up'] },
+      { label: 'Setup', values: ['From ₱5,000', '₱25,000 fixed', 'From ₱50,000'] },
+      { label: 'Monthly fee', values: ['₱1,000', '₱2,500', '₱5,000 and up'] },
       { label: 'Usual time to go live', values: ['Within 14 days', 'Within 14 days', 'Dates set in week one'] },
     ],
   },

@@ -24,7 +24,7 @@ describe('AI Automation levels', () => {
   it('publishes the three levels', () => {
     expect(AUTOMATION_LEVELS.map((level) => [level.name, describeLevel(level)])).toEqual([
       ['Simple', 'from ₱5,000 setup; ₱1,000 a month'],
-      ['Standard', '₱20,000 to ₱35,000 setup; ₱3,500 a month'],
+      ['Standard', '₱25,000 setup; ₱2,500 a month'],
       ['Complex', 'from ₱50,000 setup; ₱5,000 a month and up'],
     ]);
   });
